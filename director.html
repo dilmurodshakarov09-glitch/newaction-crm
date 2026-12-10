@@ -55,7 +55,10 @@ window.NASync=(function(){
   return l}
  function setSt(s){st=s;listeners.forEach(function(f){try{f(s)}catch(e){}})}
  function mark(k,old){if(on?!canW(k):!synced())return;if(!(k in sbase)&&!dirty.has(k)){var bv=on&&(k in base)?base[k]:(old==null?null:toVal(old));try{if(old==null||old.length<1500000){sbase[k]=bv;saveBase()}}catch(e){}}dirty.add(k);saveDirty();if(on)schedule()}
- Storage.prototype.setItem=function(k,v){var tr=this===ls&&track(k),old=tr?this.getItem(k):null;rawSet.call(this,k,v);if(tr&&old!==String(v))mark(k,old)};
+ var pb={};
+ Storage.prototype.setItem=function(k,v){var tr=this===ls&&track(k),old=tr?this.getItem(k):null;
+  if(tr&&on&&(k in pb)&&old!=null){try{var nv=toVal(String(v)),mg=m3(pb[k],nv,toVal(old));pb[k]=nv;if(!eq(mg,nv))v=toStr(mg)}catch(e){}}
+  rawSet.call(this,k,v);if(tr&&old!==String(v))mark(k,old)};
  Storage.prototype.removeItem=function(k){var tr=this===ls&&track(k),old=tr?this.getItem(k):null;rawRm.call(this,k);if(tr&&old!=null)mark(k,old)};
  function schedule(){setSt('saving');clearTimeout(timer);timer=setTimeout(flush,1200)}
  async function pushKey(k){
@@ -80,9 +83,14 @@ window.NASync=(function(){
   var need=q.data.filter(function(r){return(ver[r.key]||0)<r.version&&!dirty.has(r.key)}).map(function(r){return r.key});
   if(!need.length)return;
   var d=await sb.from('app_state').select('key,data,version').in('key',need);if(d.error)return;
-  d.data.forEach(function(r){var cur=ls.getItem(r.key),loc=cur==null?undefined:toVal(cur),m=m3(base[r.key],loc,r.data);
-   ver[r.key]=r.version;base[r.key]=r.data;try{rawSet.call(ls,r.key,toStr(m))}catch(e){}});saveVer();
-  banner()}
+  var upd=[];d.data.forEach(function(r){if(dirty.has(r.key))return;var cur=ls.getItem(r.key),loc=cur==null?undefined:toVal(cur),m=m3(base[r.key],loc,r.data),s=toStr(m);
+   ver[r.key]=r.version;base[r.key]=r.data;if(s===cur)return;if(!(r.key in pb)&&cur!=null&&cur.length<1500000)pb[r.key]=loc;try{rawSet.call(ls,r.key,s);upd.push([r.key,cur,s])}catch(e){}});saveVer();
+  upd.forEach(function(u){try{window.dispatchEvent(new StorageEvent('storage',{key:u[0],oldValue:u[1],newValue:u[2],storageArea:ls,url:location.href}))}catch(e){}});
+  if(upd.some(function(u){return u[0]==='newActionDirectorSharedV1'})&&window.DirectorStore&&DirectorStore.refresh){try{DirectorStore.refresh()}catch(e){}}
+  if(upd.length)toast()}
+ function toast(){var b=document.getElementById('naSyncNew');if(b)b.remove();b=document.createElement('div');b.id='naSyncNew';
+  b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:10000;background:#12233f;color:#fff;border-radius:12px;padding:9px 14px;font:600 13px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;opacity:.95';
+  b.textContent='☁ Boshqa xodimning o‘zgarishlari qo‘shildi';document.body.appendChild(b);setTimeout(function(){b.remove()},3500)}
  function banner(){if(document.getElementById('naSyncNew'))return;var b=document.createElement('div');b.id='naSyncNew';
   b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:10000;background:#12233f;color:#fff;border-radius:12px;padding:10px 14px;font:600 13px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center';
   b.innerHTML='<span>Boshqa xodim ma’lumotlarni yangiladi</span>';var x=document.createElement('button');x.textContent='Yangilash';
@@ -3880,7 +3888,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
  const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
  const parse=raw=>raw.trim().split('\n').map(l=>{const [room,time,code,course,teacher,cnt,from,to]=l.split('|');return{room:Number(room),start:mins(time),code,course,teacher,cnt,from,to}});
  const DATA={};Object.keys(RAW).forEach(b=>{DATA[b]={rooms:RAW[b].rooms,odd:parse(RAW[b].odd),even:parse(RAW[b].even),other:parse(RAW[b].other)}});
- if((window.NA_DEMO_OFF&&NA_DEMO_OFF())&&window.DirectorStore){Object.keys(DATA).forEach(k=>delete DATA[k]);const S=DirectorStore,gs=S.data.groups.filter(g=>!['Arxiv','Yakunlangan'].includes(g.status)),brs=[...new Set(['26-mikrorayon','21-mikrorayon',...gs.map(g=>g.branch)])],td=S.today();brs.forEach(b=>{const bg=gs.filter(g=>g.branch===b),rooms=[...new Set([...(S.settingsForBranch(b).rooms||[]).map(r=>typeof r==='string'?r:r.name).filter(Boolean),...bg.map(g=>g.room||'—')])].sort((a,c)=>String(a).localeCompare(String(c),undefined,{numeric:true})),D={rooms:Math.max(rooms.length,1),names:rooms,odd:[],even:[],other:[]};bg.forEach(g=>{const d=g.days||[],ty=d.length&&d.every(x=>['mon','wed','fri'].includes(x))?'odd':d.length&&d.every(x=>['tue','thu','sat'].includes(x))?'even':'other',n=S.members(g.name).filter(S.present).length;D[ty].push({room:rooms.indexOf(g.room||'—')+1,start:mins(g.time||'09:00'),code:g.name,course:g.course||'',teacher:g.teacher||'',cnt:n+'/'+(g.capacity||'—'),from:g.startDate||td,to:g.endDate||td})});DATA[b]=D})}
+ function naRealSched(){if((window.NA_DEMO_OFF&&NA_DEMO_OFF())&&window.DirectorStore){Object.keys(DATA).forEach(k=>delete DATA[k]);const S=DirectorStore,gs=S.data.groups.filter(g=>!['Arxiv','Yakunlangan'].includes(g.status)),brs=[...new Set(['26-mikrorayon','21-mikrorayon',...gs.map(g=>g.branch)])],td=S.today();brs.forEach(b=>{const bg=gs.filter(g=>g.branch===b),rooms=[...new Set([...(S.settingsForBranch(b).rooms||[]).map(r=>typeof r==='string'?r:r.name).filter(Boolean),...bg.map(g=>g.room||'—')])].sort((a,c)=>String(a).localeCompare(String(c),undefined,{numeric:true})),D={rooms:Math.max(rooms.length,1),names:rooms,odd:[],even:[],other:[]};bg.forEach(g=>{const d=g.days||[],ty=d.length&&d.every(x=>['mon','wed','fri'].includes(x))?'odd':d.length&&d.every(x=>['tue','thu','sat'].includes(x))?'even':'other',n=S.members(g.name).filter(S.present).length;D[ty].push({room:rooms.indexOf(g.room||'—')+1,start:mins(g.time||'09:00'),code:g.name,course:g.course||'',teacher:g.teacher||'',cnt:n+'/'+(g.capacity||'—'),from:g.startDate||td,to:g.endDate||td})});DATA[b]=D})}}naRealSched();document.addEventListener('director:data-changed',()=>{naRealSched();try{render()}catch(_){}});
  window.__schedData=DATA;
  const nowParts=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'numeric',minute:'numeric',hour12:false,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()),g=t=>p.find(x=>x.type===t).value;const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g('weekday')];return{day:wd,min:(Number(g('hour'))%24)*60+Number(g('minute')),iso:`${g('year')}-${String(g('month')).padStart(2,'0')}-${String(g('day')).padStart(2,'0')}`}};
  const typeFor=d=>d===0?'other':d%2?'odd':'even';
