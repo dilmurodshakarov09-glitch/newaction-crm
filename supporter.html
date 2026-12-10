@@ -1,4 +1,4 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8">
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><script>window.NA_DEMO_OFF=function(){try{return localStorage.getItem('newActionDemoOffV1')==='1'}catch(e){return false}};</script><script>(function(){try{if(localStorage.getItem('newActionDemoOffV1')==='1'){var s=document.createElement('style');s.textContent='.demo-note{display:none!important}#fin .hint{visibility:hidden}';document.head.appendChild(s)}}catch(e){}})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 /* NEW ACTION bulut ulanishi (Supabase) */
@@ -99,7 +99,7 @@ window.NASync=(function(){
     var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){try{rawSet.call(ls,r.key,toStr(m3(undefined,toVal(cur),r.data)))}catch(e){}}return}var str=toStr(r.data);
     if(cur!==str&&!(cur!=null&&eq(toVal(cur),r.data))){try{rawSet.call(ls,r.key,str);changed=true}catch(e){}}})}
   saveVer();
-  keys.forEach(function(k){if(!remote.has(k)&&canW(k))dirty.add(k)});
+  var demoOff=remote.has('newActionDemoOffV1');keys.forEach(function(k){if(remote.has(k)||!canW(k))return;if(demoOff&&!dirty.has(k)){try{rawRm.call(ls,k);changed=true}catch(e){}return}dirty.add(k)});if(demoOff&&ls.getItem('newActionDemoOffV1')==null){try{rawSet.call(ls,'newActionDemoOffV1','1');changed=true}catch(e){}}
   Array.from(dirty).forEach(function(k){if(!canW(k))dirty.delete(k)});
   saveDirty();try{rawSet.call(ls,READY,p.id)}catch(e){}
   on=true;
