@@ -104,6 +104,9 @@ window.NASync=(function(){
    d.data.forEach(function(r){ver[r.key]=r.version;base[r.key]=r.data;
     var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){var sb0=r.key in sbase&&sbase[r.key]!=null?sbase[r.key]:undefined,mm=m3(sb0,toVal(cur),r.data);if(sb0!==undefined&&eq(mm,r.data)){dirty.delete(r.key);delete sbase[r.key]}try{rawSet.call(ls,r.key,toStr(mm));if(!eq(mm,toVal(cur)))changed=true}catch(e){}}return}var str=toStr(r.data);
     if(cur!==str&&!(cur!=null&&eq(toVal(cur),r.data))){try{rawSet.call(ls,r.key,str);changed=true}catch(e){}}})}
+  if(ready&&!ls.getItem('newActionSyncRecoverV1')){var rk=q.data.filter(function(r){return cache[r.key]===r.version&&!dirty.has(r.key)&&canW(r.key)&&r.key!=='newActionContentV1'&&ls.getItem(r.key)!=null}).map(function(r){return r.key});
+   if(rk.length){var d2=await sb.from('app_state').select('key,data,version').in('key',rk);if(!d2.error&&d2.data){d2.data.forEach(function(r){if(r.version!==cache[r.key])return;var loc=toVal(ls.getItem(r.key));if(!eq(loc,r.data)){dirty.add(r.key);base[r.key]=r.data;sbase[r.key]=r.data}})}else rk=null}
+   if(rk)try{rawSet.call(ls,'newActionSyncRecoverV1','1')}catch(e){}}
   saveVer();
   var demoOff=remote.has('newActionDemoOffV1')&&!wasOff;keys.forEach(function(k){if(remote.has(k)||!canW(k))return;if(demoOff&&!dirty.has(k)){try{rawRm.call(ls,k);changed=true}catch(e){}return}dirty.add(k)});if(demoOff&&ls.getItem('newActionDemoOffV1')==null){try{rawSet.call(ls,'newActionDemoOffV1','1');changed=true}catch(e){}}
   Array.from(dirty).forEach(function(k){if(!canW(k))dirty.delete(k)});Object.keys(sbase).forEach(function(k){if(!dirty.has(k))delete sbase[k]});saveBase();
