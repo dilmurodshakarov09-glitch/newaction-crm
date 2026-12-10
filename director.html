@@ -22,6 +22,7 @@ window.NASync=(function(){
  var SKIP=/^(newActionAuth|newActionCloud|newActionSync|newActionBdSeen|newActionBdMk)/;
  var track=function(k){return typeof k==='string'&&/^newAction/.test(k)&&!SKIP.test(k)};
  var rawSet=Storage.prototype.setItem,rawRm=Storage.prototype.removeItem;
+ var wasOff=false;try{wasOff=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}
  var DIRTY='newActionSyncDirtyV1',READY='newActionSyncReadyV1',VER='newActionSyncVerV1';
  var dirty;try{dirty=new Set(JSON.parse(ls.getItem(DIRTY)||'[]'))}catch(e){dirty=new Set()}
  var acl=null,canW=function(k){if(!acl)return false;if((acl.deny||[]).indexOf(k)>=0)return false;if(acl.all)return true;if((acl.rw||[]).indexOf(k)>=0)return true;return(acl.prefix_rw||[]).some(function(p){return k.indexOf(p)===0})};
@@ -101,7 +102,7 @@ window.NASync=(function(){
     var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){try{rawSet.call(ls,r.key,toStr(m3(undefined,toVal(cur),r.data)))}catch(e){}}return}var str=toStr(r.data);
     if(cur!==str&&!(cur!=null&&eq(toVal(cur),r.data))){try{rawSet.call(ls,r.key,str);changed=true}catch(e){}}})}
   saveVer();
-  var demoOff=remote.has('newActionDemoOffV1');keys.forEach(function(k){if(remote.has(k)||!canW(k))return;if(demoOff&&!dirty.has(k)){try{rawRm.call(ls,k);changed=true}catch(e){}return}dirty.add(k)});if(demoOff&&ls.getItem('newActionDemoOffV1')==null){try{rawSet.call(ls,'newActionDemoOffV1','1');changed=true}catch(e){}}
+  var demoOff=remote.has('newActionDemoOffV1')&&!wasOff;keys.forEach(function(k){if(remote.has(k)||!canW(k))return;if(demoOff&&!dirty.has(k)){try{rawRm.call(ls,k);changed=true}catch(e){}return}dirty.add(k)});if(demoOff&&ls.getItem('newActionDemoOffV1')==null){try{rawSet.call(ls,'newActionDemoOffV1','1');changed=true}catch(e){}}
   Array.from(dirty).forEach(function(k){if(!canW(k))dirty.delete(k)});
   saveDirty();try{rawSet.call(ls,READY,p.id)}catch(e){}
   on=true;
