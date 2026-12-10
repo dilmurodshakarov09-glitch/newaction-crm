@@ -3241,7 +3241,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
  let overlay;
  function unlock(phone){root.classList.add('auth-ok');overlay&&(overlay.hidden=true)}
  function enter(e){const v={staffId:e.id,v:e.v||1,at:Date.now()};wr(SESS,v);try{sessionStorage.setItem(SESS,JSON.stringify(v))}catch{}location.reload()}
- function logout(){rm(SESS);try{localStorage.removeItem('newActionCloudUserV1')}catch(e){}Promise.resolve(window.NACloud&&NACloud.signOut()).finally(()=>location.reload())}
+ function logout(){rm(SESS);try{sessionStorage.removeItem(SESS);sessionStorage.removeItem('naStaffFix');localStorage.removeItem('newActionCloudUserV1')}catch(e){}Promise.resolve(window.NACloud&&NACloud.signOut()).finally(()=>location.reload())}
  function build(){
   overlay=document.createElement('div');overlay.id='auth-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
   document.body.appendChild(overlay);
