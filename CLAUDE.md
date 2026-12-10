@@ -1,0 +1,31 @@
+# NEW ACTION Learning Centre CRM (prototip)
+
+Egasi o'zbek tilida yozadi: **barcha javoblar o'zbek tilida bo'lsin.**
+Maqsad: o'quv markazi uchun CRM. Hozir prototip (localStorage). Keyingi bosqich: backend (Supabase loyiha `new-action`, id `qbpvspxipqzdlhviurmm`).
+
+## Fayllar (panels/)
+director-panel, branch-manager-panel, admin-panel (bitta umumiy CRM kodi), student-panel, teacher-panel, supporter-panel, marketing-manager-panel, slovar.html (Rus), sozluk.html (Turk), wordlist.html (Ingliz). Publish nomlari: director/manager/admin/student/teacher/supporter/marketing.html.
+Har fayl bitta katta HTML (inline <script>). O'zgartirgach: <script> bloklarini `node --check` qiling, Playwright bilan sinang.
+
+## Ma'lumotlar (localStorage kalitlari)
+- `newActionDirectorSharedV1` (DirectorStore: groups/people/enrollments), `newActionStaffRegistryV1` (xodimlar, PIN)
+- `newActionKidsV1` (Kids/Rus/Turk ballari), `newActionStudentAppV1` (Ingliz urinishlar), `newActionStudentLedgerV1` (balans), `newActionLedgerEditsV1`
+- Bayramlar: `newActionDirectorSettingsDemoV1.holidays` (+ `newActionHolidaysV1`)
+
+## Yo'nalishlar
+- Ingliz tili: 5 daraja (Beginner..Upper-Intermediate), modul 1..12, har modul **a/b (Part 1)** va **c/d (Part 2)**; skilllar Grammar/Exercises/Speaking/Listening/Reading/Writing; o'tish 42/60. Ustoz skilllarni 3 tadan ochadi: `g.skills[m]` (a/b), `g.skills[m+'cd']` (c/d); `g.part`. Urinish sec: 'Grammar 1'/'Grammar 2'.
+- Kids: Go Getter / Family and Friends, ustoz qo'lda ball qo'yadi.
+- Rus tili: A1(22 modul)/A2(16)/B1(15)/B2(6), 6 rus skill, ustoz har darsda reyting ball (0–30), o'quvchi skillni o'zi sinaydi (reytingga kirmaydi). Словарь A1 yuklangan.
+- Turk tili: A1–B2, har biri 18 modul (1A,1B,1C…6C), 6 turk skill. Sözlük bo'sh.
+
+## Namuna akkauntlar
+Direktor Dilmurod 90 123 45 67 / 4826; menejer Gulnur 90 555 44 33 / 2026; admin Umida 90 664 33 77 / 1357; supporter Manzura 91 273 84 84 / 1470; marketing Aziza 90 210 11 22 / 1234;
+o'qituvchilar: Nodira 90 100 20 30/1010, Zarina (Kids) 90 100 20 38/1090, Svetlana (Rus) 90 100 20 39/1100, Elif (Turk) 90 100 20 40/1110;
+o'quvchilar (PIN 1234): Hoshim 90 123 45 67 (Ingliz), Madina 90 777 88 99 (Kids), Jasur 90 555 12 12 (Rus), Bekzod 90 555 13 12 (Turk).
+
+## Qoidalar
+- Reading/Listening savollari matn tartibiga mos bo'lsin (1-savol boshidan, oxirgisi oxiridan).
+- Bayram kunlari davomat bloklanadi, narx/muddat hisobiga kirmaydi.
+
+## Keyingi qadam
+Supabase'ga o'tish: jadvallar (people, groups, enrollments, payments, attendance, grades, staff), Auth + rollar (RLS), localStorage o'rniga API, namuna ma'lumotlarni ko'chirish.
