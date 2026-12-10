@@ -10,7 +10,7 @@ window.NACloud=(function(){
  let prof=null;
  async function profile(){if(!sb)return null;const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data}=await sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',user.id).maybeSingle();prof=data;return data}
  async function signIn(phone,pass){if(!sb)return{ok:false,offline:true};try{const {error}=await sb.auth.signInWithPassword({email:mail(phone),password:pass});if(error)return{ok:false,error:error.message};const p=await profile();if(!p||!p.active){await sb.auth.signOut();return{ok:false,error:'Hisob faol emas'}}return{ok:true,profile:p}}catch(e){return{ok:false,offline:true}}}
- async function signOut(){try{sb&&await sb.auth.signOut()}catch(e){}prof=null}
+ async function signOut(){try{sb&&await sb.auth.signOut({scope:'local'})}catch(e){}prof=null}
  return{client:()=>sb,signIn,signOut,profile,me:()=>prof,available:()=>!!sb};
 })();
 </script>

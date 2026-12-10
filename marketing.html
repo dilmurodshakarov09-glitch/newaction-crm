@@ -10,7 +10,7 @@ window.NACloud=(function(){
  let prof=null;
  async function profile(){if(!sb)return null;const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data}=await sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',user.id).maybeSingle();prof=data;return data}
  async function signIn(phone,pass){if(!sb)return{ok:false,offline:true};try{const {error}=await sb.auth.signInWithPassword({email:mail(phone),password:pass});if(error)return{ok:false,error:error.message};const p=await profile();if(!p||!p.active){await sb.auth.signOut();return{ok:false,error:'Hisob faol emas'}}return{ok:true,profile:p}}catch(e){return{ok:false,offline:true}}}
- async function signOut(){try{sb&&await sb.auth.signOut()}catch(e){}prof=null}
+ async function signOut(){try{sb&&await sb.auth.signOut({scope:'local'})}catch(e){}prof=null}
  return{client:()=>sb,signIn,signOut,profile,me:()=>prof,available:()=>!!sb};
 })();
 </script>
@@ -22,7 +22,10 @@ window.NASync=(function(){
  var track=function(k){return typeof k==='string'&&/^newAction/.test(k)&&!SKIP.test(k)};
  var rawSet=Storage.prototype.setItem,rawRm=Storage.prototype.removeItem;
  var wasOff=false;try{wasOff=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}
- var DIRTY='newActionSyncDirtyV1',READY='newActionSyncReadyV1',VER='newActionSyncVerV1';
+ var DIRTY='newActionSyncDirtyV1',READY='newActionSyncReadyV1',VER='newActionSyncVerV1',BASEK='newActionSyncBaseV1';
+ var sbase;try{sbase=JSON.parse(ls.getItem(BASEK)||'{}')||{}}catch(e){sbase={}}
+ var saveBase=function(){try{rawSet.call(ls,BASEK,JSON.stringify(sbase))}catch(e){}};
+ var synced=function(){try{return !!ls.getItem(READY)&&ls.getItem('newActionDemoOffV1')==='1'}catch(e){return false}};
  var dirty;try{dirty=new Set(JSON.parse(ls.getItem(DIRTY)||'[]'))}catch(e){dirty=new Set()}
  var acl=null,canW=function(k){if(!acl)return false;if((acl.deny||[]).indexOf(k)>=0)return false;if(acl.all)return true;if((acl.rw||[]).indexOf(k)>=0)return true;return(acl.prefix_rw||[]).some(function(p){return k.indexOf(p)===0})};
  var ver={},base={},on=false,sb=null,timer=null,busy=false,st='off',listeners=[];
@@ -50,16 +53,17 @@ window.NASync=(function(){
     if(iL&&iR)o2[k]=m3(bo[k],l[k],r[k]);else if(iL){if(iB&&eq(bo[k],l[k]))return;o2[k]=l[k]}else{if(iB&&eq(bo[k],r[k]))return;o2[k]=r[k]}});return o2}
   return l}
  function setSt(s){st=s;listeners.forEach(function(f){try{f(s)}catch(e){}})}
- Storage.prototype.setItem=function(k,v){rawSet.call(this,k,v);if(this===ls&&on&&track(k)&&canW(k)){dirty.add(k);saveDirty();schedule()}};
- Storage.prototype.removeItem=function(k){rawRm.call(this,k);if(this===ls&&on&&track(k)&&canW(k)){dirty.add(k);saveDirty();schedule()}};
+ function mark(k,old){if(on?!canW(k):!synced())return;if(!(k in sbase)&&!dirty.has(k)){var bv=on&&(k in base)?base[k]:(old==null?null:toVal(old));try{if(old==null||old.length<1500000){sbase[k]=bv;saveBase()}}catch(e){}}dirty.add(k);saveDirty();if(on)schedule()}
+ Storage.prototype.setItem=function(k,v){var tr=this===ls&&track(k),old=tr?this.getItem(k):null;rawSet.call(this,k,v);if(tr&&old!==String(v))mark(k,old)};
+ Storage.prototype.removeItem=function(k){var tr=this===ls&&track(k),old=tr?this.getItem(k):null;rawRm.call(this,k);if(tr&&old!=null)mark(k,old)};
  function schedule(){setSt('saving');clearTimeout(timer);timer=setTimeout(flush,1200)}
  async function pushKey(k){
   var cur=ls.getItem(k);
-  if(cur==null){var d=await sb.rpc('state_del',{p_key:k});if(d.error)throw d.error;delete ver[k];delete base[k];return}
+  if(cur==null){var d=await sb.rpc('state_del',{p_key:k});if(d.error)throw d.error;delete ver[k];delete base[k];if(k in sbase){delete sbase[k];saveBase()}return}
   var val=toVal(cur);
   for(var i=0;i<5;i++){
    var res=await sb.rpc('state_put',{p_key:k,p_data:val,p_version:ver[k]||0});
-   if(!res.error){ver[k]=res.data;base[k]=val;saveVer();return}
+   if(!res.error){ver[k]=res.data;base[k]=val;saveVer();if(k in sbase){delete sbase[k];saveBase()}return}
    if(!/conflict/.test(res.error.message||''))throw res.error;
    var q=await sb.from('app_state').select('data,version').eq('key',k).maybeSingle();if(q.error)throw q.error;
    var rv=q.data?q.data.data:undefined,merged=m3(base[k],val,rv);ver[k]=q.data?q.data.version:0;base[k]=rv;val=merged;
@@ -91,20 +95,20 @@ window.NASync=(function(){
   if(!acl.all||(acl.deny||[]).indexOf('newActionStaffRegistryV1')>=0){var sd=await sb.rpc('staff_directory');if(!sd.error&&sd.data){try{var lr=JSON.parse(ls.getItem('newActionStaffRegistryV1')||'null');var str0=JSON.stringify(sd.data);if(!lr||JSON.stringify(lr.list)!==JSON.stringify(sd.data.list)){rawSet.call(ls,'newActionStaffRegistryV1',str0)}}catch(e){}}}
   setSt('loading');
   var q=await sb.from('app_state').select('key,version');if(q.error){setSt('error');return}
-  var ready=ls.getItem(READY)===p.id;if(!ready){dirty.clear();saveDirty()}
+  var prev=ls.getItem(READY),ready=!!prev;if(!ready){dirty.clear();saveDirty();sbase={};saveBase()}
   var cache={};try{cache=ready?JSON.parse(ls.getItem(VER)||'{}'):{}}catch(e){}
   var keys=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(track(k))keys.push(k)}
   var changed=false,remote=new Set(),need=[];
   q.data.forEach(function(r){remote.add(r.key);ver[r.key]=r.version;var cur=ls.getItem(r.key);
-   if(cache[r.key]===r.version&&cur!=null){base[r.key]=toVal(cur);return}need.push(r.key)});
+   if(cache[r.key]===r.version&&cur!=null){base[r.key]=dirty.has(r.key)&&(r.key in sbase)?sbase[r.key]:toVal(cur);return}need.push(r.key)});
   if(need.length){var d=await sb.from('app_state').select('key,data,version').in('key',need);if(d.error){setSt('error');return}
    d.data.forEach(function(r){ver[r.key]=r.version;base[r.key]=r.data;
-    var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){try{rawSet.call(ls,r.key,toStr(m3(undefined,toVal(cur),r.data)))}catch(e){}}return}var str=toStr(r.data);
+    var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){var sb0=r.key in sbase&&sbase[r.key]!=null?sbase[r.key]:undefined,mm=m3(sb0,toVal(cur),r.data);if(sb0!==undefined&&eq(mm,r.data)){dirty.delete(r.key);delete sbase[r.key]}try{rawSet.call(ls,r.key,toStr(mm));if(!eq(mm,toVal(cur)))changed=true}catch(e){}}return}var str=toStr(r.data);
     if(cur!==str&&!(cur!=null&&eq(toVal(cur),r.data))){try{rawSet.call(ls,r.key,str);changed=true}catch(e){}}})}
   saveVer();
   var demoOff=remote.has('newActionDemoOffV1')&&!wasOff;keys.forEach(function(k){if(remote.has(k)||!canW(k))return;if(demoOff&&!dirty.has(k)){try{rawRm.call(ls,k);changed=true}catch(e){}return}dirty.add(k)});if(demoOff&&ls.getItem('newActionDemoOffV1')==null){try{rawSet.call(ls,'newActionDemoOffV1','1');changed=true}catch(e){}}
-  Array.from(dirty).forEach(function(k){if(!canW(k))dirty.delete(k)});
-  saveDirty();try{rawSet.call(ls,READY,p.id)}catch(e){}
+  Array.from(dirty).forEach(function(k){if(!canW(k))dirty.delete(k)});Object.keys(sbase).forEach(function(k){if(!dirty.has(k))delete sbase[k]});saveBase();
+  saveDirty();uid=p.id;try{sessionStorage.removeItem('naGuardRl')}catch(e){}try{rawSet.call(ls,READY,p.id)}catch(e){}
   on=true;
   if(changed&&!sessionStorage.getItem('naSyncReload')){sessionStorage.setItem('naSyncReload','1');location.reload();return}
   sessionStorage.removeItem('naSyncReload');
@@ -112,7 +116,22 @@ window.NASync=(function(){
   setInterval(poll,15000);
   window.addEventListener('beforeunload',function(e){if(dirty.size){e.preventDefault();e.returnValue=''}});
  }
+ var uid=null,gEl=null;
+ function marker(){try{if(ls.getItem('newActionAuthSessionV1'))return true;var ss=window.sessionStorage;return['newActionAuthSessionV1','naTeacherSession','naSupporterSession','naMarketingManagerDemoSession'].some(function(k){return ss.getItem(k)})}catch(e){return false}}
+ function guardHide(){if(gEl){gEl.remove();gEl=null}}
+ function guardShow(kind){if(gEl)return;on=false;gEl=document.createElement('div');gEl.id='naSessGuard';
+  gEl.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,40,.72);display:flex;align-items:center;justify-content:center;padding:16px;font:15px system-ui';
+  var box=document.createElement('div');box.style.cssText='background:#fff;color:#12233f;border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center';
+  var h=document.createElement('b');h.style.cssText='display:block;font-size:18px;margin-bottom:8px';h.textContent=kind==='changed'?'Boshqa hisobga kirildi':'Bulutga ulanish tugagan';
+  var p=document.createElement('p');p.style.cssText='margin:0 0 16px;line-height:1.45;color:#3a4a66';p.textContent=(kind==='changed'?'Shu brauzerning boshqa oynasida boshqa hisob bilan kirildi. ':'Siz bulut hisobidan chiqqansiz. ')+'Kiritgan ma’lumotlaringiz saqlanib turibdi — ular yo‘qolmasligi uchun qayta kiring.';
+  var b=document.createElement('button');b.textContent='Qayta kirish';b.style.cssText='background:#2357d9;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer';
+  b.onclick=function(){try{rawRm.call(ls,'newActionAuthSessionV1');rawRm.call(ls,'newActionCloudUserV1');sessionStorage.clear()}catch(e){}location.reload()};
+  box.appendChild(h);box.appendChild(p);box.appendChild(b);gEl.appendChild(box);(document.body||document.documentElement).appendChild(gEl)}
+ async function guard(){try{if(!window.NACloud||!NACloud.available())return;var rl=false;try{rl=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}if(!rl||!marker()){guardHide();return}
+  var s=await NACloud.client().auth.getSession(),u=s&&s.data&&s.data.session&&s.data.session.user&&s.data.session.user.id;
+  if(!u){guardShow('out');return}if(uid&&u!==uid){guardShow('changed');return}if(!uid&&!sessionStorage.getItem('naGuardRl')){var pr=await NACloud.profile();if(pr&&pr.role!=='student'){sessionStorage.setItem('naGuardRl','1');location.reload();return}}guardHide()}catch(e){}}
  var started=boot().catch(function(e){console.warn('NASync boot',e);setSt('error')});
+ started.then(function(){if(!window.NACloud||!NACloud.available())return;var c=NACloud.client();try{c.auth.onAuthStateChange(function(){setTimeout(guard,300)})}catch(e){}setTimeout(guard,500);setInterval(guard,4000)});
  return{status:function(){return st},onStatus:function(f){listeners.push(f);f(st)},flush:flush,ready:started,_m3:m3};
 })();
 </script>
