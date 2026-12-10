@@ -31,17 +31,18 @@ window.NASync=(function(){
  var saveDirty=function(){try{rawSet.call(ls,DIRTY,JSON.stringify(Array.from(dirty)))}catch(e){}};
  var toVal=function(s){if(s==null)return null;try{return JSON.parse(s)}catch(e){return{__raw:s}}};
  var toStr=function(v){return v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===1&&'__raw' in v?v.__raw:JSON.stringify(v)};
- var J=function(x){return JSON.stringify(x)},eq=function(a,b){return J(a)===J(b)};
+ var J=function C(x){if(Array.isArray(x))return '['+x.map(C).join(',')+']';if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(function(k){return JSON.stringify(k)+':'+C(x[k])}).join(',')+'}';return JSON.stringify(x===undefined?null:x)},eq=function(a,b){return J(a)===J(b)};
  var isObj=function(x){return x&&typeof x==='object'&&!Array.isArray(x)};
  function m3(b,l,r){
   if(r===undefined)return l;if(l===undefined)return r;
   if(eq(l,r))return l;if(b!==undefined&&eq(b,l))return r;if(b!==undefined&&eq(b,r))return l;
   if(Array.isArray(l)&&Array.isArray(r)){var ba=Array.isArray(b)?b:[];
-   var idk=function(a){return a.length>0&&a.every(function(x){return isObj(x)&&x.id!=null})};
+   var kf=function(x){if(!isObj(x))return null;if(x.id!=null)return 'i:'+x.id;if(x.name!=null||x.code!=null||x.date!=null)return 'k:'+[x.branch||'',x.code||'',x.name||'',x.date||''].join('|');return null};
+   var idk=function(a){if(!a.length)return false;var seen={};return a.every(function(x){var k=kf(x);if(k==null||seen[k])return false;seen[k]=1;return true})};
    if((idk(l)||!l.length)&&(idk(r)||!r.length)&&(idk(ba)||!ba.length)&&(l.length||r.length)){
-    var B=new Map(ba.map(function(x){return[String(x.id),x]})),L=new Map(l.map(function(x){return[String(x.id),x]})),seen=new Set(),out=[];
-    r.forEach(function(x){var k=String(x.id);seen.add(k);var bx=B.get(k);if(!L.has(k)){if(bx&&eq(bx,x))return;out.push(x);return}out.push(m3(bx,L.get(k),x))});
-    l.forEach(function(x){var k=String(x.id);if(seen.has(k)||B.has(k))return;out.push(x)});return out}
+    var B=new Map(ba.map(function(x){return[kf(x),x]})),L=new Map(l.map(function(x){return[kf(x),x]})),seen=new Set(),out=[];
+    r.forEach(function(x){var k=kf(x);seen.add(k);var bx=B.get(k);if(!L.has(k)){if(bx&&eq(bx,x))return;out.push(x);return}out.push(m3(bx,L.get(k),x))});
+    l.forEach(function(x){var k=kf(x);if(seen.has(k)||B.has(k))return;out.push(x)});return out}
    var bs=new Set(ba.map(J)),ls2=new Set(l.map(J)),rs=new Set(r.map(J));
    var o=r.filter(function(x){var s=J(x);return!(bs.has(s)&&!ls2.has(s))});
    l.forEach(function(x){var s=J(x);if(!bs.has(s)&&!rs.has(s))o.push(x)});return o}
