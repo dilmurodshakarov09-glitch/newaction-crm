@@ -4058,6 +4058,38 @@ localStorage.setItem(KK,JSON.stringify(k));localStorage.setItem('newActionLedger
  new MutationObserver(function(){var v=document.getElementById('view-settings');if(v&&v.classList.contains('active')&&!v.querySelector('#geo-panel'))panel()}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style>
+.hd-card{margin-top:18px}.hd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}.hd-head h2{margin:0}.hd-head p{margin:2px 0 0;color:#64748b;font-size:13px}
+.hd-all{border:1px solid #cfe0ff;background:#eef4ff;color:#1f4fc4;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.hd-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.hd-sum div{border:1px solid #e3e9f3;border-radius:12px;padding:10px 12px;background:#fff}.hd-sum small{display:block;color:#64748b;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}.hd-sum b{font-size:20px;color:#14284a}.hd-sum .bad b{color:#d02222}
+.hd-tw{overflow-x:auto}.hd-t{width:100%;border-collapse:collapse;font-size:13.5px}.hd-t th{text-align:left;color:#64748b;font-size:11.5px;font-weight:700;padding:8px;border-bottom:1px solid #e6ebf2;white-space:nowrap}.hd-t td{padding:9px 8px;border-bottom:1px solid #f0f3f7;vertical-align:middle}
+.hd-t tr[data-hd]{cursor:pointer}.hd-t tr[data-hd]:hover{background:#f7f9fd}.hd-t small{display:block;color:#7a889b;font-size:11.5px}.hd-t .neg{color:#c43636;font-weight:800;white-space:nowrap}.hd-empty{padding:18px;text-align:center;color:#64748b;border:1px dashed #d8e0eb;border-radius:12px}
+</style>
+<script>
+/* Bosh sahifa: qarzdorlar */
+(function(){
+ var main=document.querySelector('main'),anchor=main&&main.querySelector('.chart-grid');if(!anchor)return;
+ var sec=document.createElement('section');sec.className='card hd-card';sec.id='home-debts';anchor.parentNode.insertBefore(sec,anchor);
+ var esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var money=function(n){return Number(n||0).toLocaleString('uz-UZ')+' so‘m'},fd=function(v){return v?String(v).split('-').reverse().join('.'):'—'};
+ var br=function(){var s=document.getElementById('branch-select');return s&&s.value||'26-mikrorayon'};
+ var ord={Kechikkan:0,Bugun:1,Sanasiz:2,Kelgusi:3};
+ function render(){var D=window.NewActionDebt;if(!D||!D.rows){sec.innerHTML='';return}var all=[];try{all=D.rows(br()).filter(function(x){return !x.archived})}catch(e){all=[]}
+  all.sort(function(a,b){return (ord[a.cat]??9)-(ord[b.cat]??9)||(b.late||0)-(a.late||0)||String(a.promise||'9').localeCompare(String(b.promise||'9'))||b.debt-a.debt});
+  var total=all.reduce(function(n,x){return n+x.debt},0),late=all.filter(function(x){return x.late>0}),today=all.filter(function(x){return x.cat==='Bugun'}),shown=all.slice(0,10);
+  sec.innerHTML='<div class="hd-head"><div><h2>Qarzdorlar</h2><p>'+esc(br())+' · muddati o‘tganlar yuqorida</p></div><button type="button" class="hd-all" data-hd-all>Barchasi →</button></div>'+
+   '<div class="hd-sum"><div><small>Qarzdorlar</small><b>'+all.length+'</b></div><div><small>Jami qarz</small><b>'+money(total)+'</b></div><div class="'+(late.length?'bad':'')+'"><small>Muddati o‘tgan</small><b>'+late.length+'</b></div><div><small>Bugun to‘lashi kerak</small><b>'+today.length+'</b></div></div>'+
+   (shown.length?'<div class="hd-tw"><table class="hd-t"><thead><tr><th>O‘quvchi</th><th>Guruh · o‘qituvchi</th><th>Qarz</th><th>To‘lov sanasi</th><th>Holat</th></tr></thead><tbody>'+shown.map(function(x){return '<tr data-hd="'+esc(x.e.id)+'" data-hd-group="'+esc(x.g.name)+'"><td><strong class="'+(x.late>0?'dd-overdue':'dd-debt')+'">'+esc(x.person.name)+'</strong><small>'+esc(x.person.phone||'—')+'</small></td><td>'+esc(x.g.name)+'<small>'+esc(x.g.teacher||'')+'</small></td><td class="neg">−'+money(x.debt)+'</td><td>'+fd(x.promise)+'<small>oxirgi muddat '+fd(x.limit)+'</small></td><td><span class="dd-pill dd-'+esc(x.cat)+'">'+(x.cat==='Kechikkan'?'Kechikkan · '+x.late+' kun':esc(x.cat))+'</span></td></tr>'}).join('')+'</tbody></table></div>'+(all.length>shown.length?'<p style="margin:10px 0 0;color:#64748b;font-size:12.5px">Yana '+(all.length-shown.length)+' ta qarzdor — “Barchasi” tugmasini bosing.</p>':''):'<div class="hd-empty">Hozircha qarzdor o‘quvchi yo‘q 🎉</div>')}
+ sec.addEventListener('click',function(e){
+  if(e.target.closest('[data-hd-all]')){window.showDirectorView('finance');setTimeout(function(){var t=document.querySelector('#view-finance [data-fin-tab="debt"]');if(t)t.click()},60);return}
+  var tr=e.target.closest('[data-hd]');if(tr){document.dispatchEvent(new CustomEvent('director:group-open',{detail:{name:tr.dataset.hdGroup}}));window.showDirectorView('groupProfile');document.dispatchEvent(new CustomEvent('director:student-open',{detail:{id:tr.dataset.hd}}))}});
+ var t=0,sched=function(){clearTimeout(t);t=setTimeout(render,120)};
+ document.addEventListener('director:data-changed',sched);document.addEventListener('director:finance-changed',sched);document.addEventListener('director:settings-changed',sched);
+ window.addEventListener('storage',function(e){if(/^newAction(DirectorShared|FinanceMock|LedgerEdits)/.test(e.key||''))sched()});
+ var bs=document.getElementById('branch-select');if(bs)bs.addEventListener('change',sched);
+ setTimeout(render,0);setInterval(function(){if(!main.classList.contains('subview'))render()},60000);
+})();
+</script>
 </body></html>
 
 
