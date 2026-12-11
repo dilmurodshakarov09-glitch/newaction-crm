@@ -1829,7 +1829,7 @@ const studentRow=(s,i)=>{const arch=!DirectorStore.present(s),open=String(state.
   const late=toMin(r.in1)!=null&&toMin(r.in1)>toMin(sc.s1)+10;
   if(d===now.date)return{k:late?'late':'came',t:late?'Kechikdi':'Keldi'};
   return{k:late?'late':'came',t:late?'Kechikdi':'Keldi'}}
- function seed(){if(S.seed>=2)return;const now=nowInfo(),me=A.me()?.id;
+ function seed(){if(S.seed>=2)return;if(window.NA_DEMO_OFF&&NA_DEMO_OFF())return;const now=nowInfo(),me=A.me()?.id;
   for(const p of A.list()){for(let n=0;n<=21;n++){const d=addDays(now.date,-n),sc=sched(p.id),k=p.id+'|'+d;if(S.records[k]||!sc.days.includes(wd(d)))continue;if(n===0&&p.id===me)continue;const h=hash(k)%100,hh=hash(k+'x');
     const a=(m)=>{m=Math.max(0,Math.min(1439,m));return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
     if(n>0&&h<7)continue;if(n===0&&h<30)continue;const late=h<26?10+hh%35:0,s1=toMin(sc.s1),e1=toMin(sc.e1),s2=toMin(sc.s2),e2=toMin(sc.e2),r={source:'Namunaviy'};
@@ -3370,7 +3370,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
  const KEY='newActionDirectorLeadsDemoV1';
  const DEMO=['2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
  let today,curMonth,curDay,MONTHS;
- function clock(){today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tashkent'});curMonth=today.slice(0,7)<'2026-05'?'2026-05':today.slice(0,7);curDay=Number(today.slice(8));MONTHS=[];let y=2026,m=5;for(;;){const k=y+'-'+String(m).padStart(2,'0');if(k>curMonth)break;MONTHS.unshift(k);if(++m>12){m=1;y++}}}
+ function clock(){today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Tashkent'});curMonth=today.slice(0,7)<'2026-05'?'2026-05':today.slice(0,7);curDay=Number(today.slice(8));MONTHS=[];let y=2026,m=(window.NA_DEMO_OFF&&NA_DEMO_OFF())?12:5;for(;;){const k=y+'-'+String(m).padStart(2,'0');if(k>curMonth)break;MONTHS.unshift(k);if(++m>12){m=1;y++}}}
  clock();
  const MN=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
  const mLabel=m=>MN[Number(m.slice(5))-1]+' '+m.slice(0,4);
@@ -3386,6 +3386,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
  const pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
  const demoCache={};
  function demo(branch){
+  if(window.NA_DEMO_OFF&&NA_DEMO_OFF())return {recs:[],returning:{}};
   if(demoCache[branch])return demoCache[branch];
   const cfg=CFG[branch]||CFG['26-mikrorayon'],out=[],ret={};
   DEMO.filter(m=>m<=curMonth).forEach(m=>{
@@ -3835,12 +3836,12 @@ const addDays=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return new Date
  const diffMin=(a,b)=>(new Date(a+':00')-new Date(b+':00'))/60000;
  const spanTxt=mins=>{const m=Math.round(Math.abs(mins)),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;return [d?d+' kun':'',h?h+' soat':'',!d&&mm?mm+' daq':''].filter(Boolean).join(' ')||'1 daq'};
  const timing=(dl,at)=>{const d=diffMin(at,dl);return Math.abs(d)<1?{k:'on',t:'O‘z vaqtida'}:d>0?{k:'late',t:spanTxt(d)+' kech'}:{k:'early',t:spanTxt(d)+' oldin'}};
- function seedTasks(me){const S=tasksStore();S.seeded=S.seeded||{};if(S.seeded['sup|'+me.id])return;const n=nowInfo().iso,mk=(by,title,desc,dl,st)=>{const t={id:'t'+Math.random().toString(36).slice(2,9),title,desc,by,createdAt:shift(n,-3),deadline:dl,assignees:[{id:me.id,name:me.name,role:me.role,branch:me.branch}],pr:{}};t.pr[me.id]={status:st||'Yangi',deadline:dl,attempt:1,subs:[],reviews:[],log:[{at:t.createdAt,text:`${by.name} topshiriq berdi`}]};return t};
+ function seedTasks(me){if(window.NA_DEMO_OFF&&NA_DEMO_OFF())return;const S=tasksStore();S.seeded=S.seeded||{};if(S.seeded['sup|'+me.id])return;const n=nowInfo().iso,mk=(by,title,desc,dl,st)=>{const t={id:'t'+Math.random().toString(36).slice(2,9),title,desc,by,createdAt:shift(n,-3),deadline:dl,assignees:[{id:me.id,name:me.name,role:me.role,branch:me.branch}],pr:{}};t.pr[me.id]={status:st||'Yangi',deadline:dl,attempt:1,subs:[],reviews:[],log:[{at:t.createdAt,text:`${by.name} topshiriq berdi`}]};return t};
   const um={id:'A-026',name:'Umida Admin',role:'Administrator'},gu={id:'FM-026',name:'Gulnur Uzakbaeva',role:'Filial menejeri'};
   const a=mk(um,'Dars kuzatuvi jadvalini yangilash','Keyingi hafta uchun kuzatuvlar jadvalini tayyorlang.',shift(n,2));
   const b=mk(gu,'Sinf xonalari tayyorligini tekshirish','Har bir xonada jihozlar va tozalikni tekshirib, hisobot yuboring.',shift(n,1),'Jarayonda');b.pr[me.id].log.push({at:shift(n,0,-6),text:'Qabul qilindi — jarayonda'});
   S.tasks.push(a,b);S.seeded['sup|'+me.id]=1;W(TASK,S)}
- function seedAtt(id){const S=attStore();S.records=S.records||{};S.schedules=S.schedules||{};const now=nowInfo(),sc={...DEF,...(S.schedules[id]||{})};if(Object.keys(S.records).some(k=>k.startsWith(id+'|')))return;
+ function seedAtt(id){if(window.NA_DEMO_OFF&&NA_DEMO_OFF())return;const S=attStore();S.records=S.records||{};S.schedules=S.schedules||{};const now=nowInfo(),sc={...DEF,...(S.schedules[id]||{})};if(Object.keys(S.records).some(k=>k.startsWith(id+'|')))return;
   const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0)},a=m=>{m=Math.max(0,Math.min(1439,m));return pad(Math.floor(m/60))+':'+pad(m%60)};
   for(let n=1;n<=40;n++){const d=addDays(now.date,-n);if(!sc.days.includes(wd(d)))continue;const k=id+'|'+d,h=hash(k)%100,hh=hash(k+'x');if(h<7)continue;const late=h<22?10+hh%30:0,s1=toMin(sc.s1),e1=toMin(sc.e1),s2=toMin(sc.s2),e2=toMin(sc.e2);
    S.records[k]={in1:a(s1-(hh%6)+late),out1:a(e1+hh%9),in2:a(s2+(hh%7)-2),out2:a(e2+hh%14),source:'Namunaviy'}}
