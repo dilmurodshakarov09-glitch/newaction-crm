@@ -5220,7 +5220,23 @@ localStorage.setItem(KK,JSON.stringify(k));localStorage.setItem('newActionLedger
  .compare-chart{margin-bottom:34px!important}
  .chart-labels span{font-size:9.5px!important}
 }
-</style></body>
+</style><script>
+/* Direktor o'z parolini o'zgartirishi (faqat direktor paneli, bulut belgisini bosib) */
+(function(){
+ function open(){if(!window.NACloud||!NACloud.available())return;var me=NACloud.me&&NACloud.me();if(me&&me.role!=='super_admin')return;if(document.getElementById('naPwDlg'))return;
+  var m=document.createElement('div');m.id='naPwDlg';m.style.cssText='position:fixed;inset:0;z-index:10060;background:rgba(15,25,55,.55);display:grid;place-items:center;padding:16px';
+  m.innerHTML='<form style="background:#fff;border-radius:18px;padding:22px;width:min(380px,100%);display:grid;gap:10px;font:14px system-ui;color:#12213f"><b style="font-size:18px">Direktor paroli</b><span style="color:#64748b">Hozirgi parolni ko‘rsatib bo‘lmaydi (u shifrlab saqlanadi). Yangi parol aynan 6 ta raqam bo‘lsin.</span><input type="text" name="a" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Yangi parol (6 ta raqam)" required style="border:1px solid #d5dde8;border-radius:10px;padding:10px;letter-spacing:3px;font-size:16px"><p style="color:#b42318;margin:0;min-height:18px" data-e></p><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-x style="border:1px solid #d5dde8;background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer">Bekor qilish</button><button style="border:0;background:#2a56d3;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer">Saqlash</button></div></form>';
+  document.body.appendChild(m);var f=m.querySelector('form'),e=m.querySelector('[data-e]');
+  m.querySelector('[data-x]').onclick=function(){m.remove()};
+  f.a.oninput=function(){f.a.value=f.a.value.replace(/\D/g,'').slice(0,6)};
+  f.onsubmit=async function(ev){ev.preventDefault();var a=f.a.value;if(!/^\d{6}$/.test(a)){e.textContent='Parol aynan 6 ta raqam bo‘lsin.';return}if(/^(\d)\1+$/.test(a)||'0123456789'.indexOf(a)>=0||'9876543210'.indexOf(a)>=0){e.textContent='Juda oson parol. Boshqasini tanlang.';return}
+   e.textContent='Saqlanmoqda…';var r=await NACloud.client().auth.updateUser({password:a});if(r.error){e.textContent='Saqlanmadi: '+r.error.message;return}m.remove();var d=document.createElement('div');d.textContent='☁ Parol yangilandi: '+a+' — eslab qoling.';d.style.cssText='position:fixed;right:16px;bottom:16px;z-index:10061;background:#16794c;color:#fff;border-radius:12px;padding:10px 14px;font:600 13px system-ui';document.body.appendChild(d);setTimeout(function(){d.remove()},9000)}}
+ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('#naCloudBadge');if(b)open()});
+ function style(){var b=document.getElementById('naCloudBadge');if(b){b.style.pointerEvents='auto';b.style.cursor='pointer';b.title='Bosing: parolni o‘zgartirish'}else setTimeout(style,800)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',style);else style();
+})();
+</script>
+</body>
 </html>
 
 
