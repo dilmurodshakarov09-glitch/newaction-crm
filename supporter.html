@@ -319,7 +319,7 @@ setTimeout(run,5000);setInterval(run,60000);document.addEventListener('visibilit
  /* ---- davomat ---- */
  const DEF={days:[1,2,3,4,5,6],s1:'09:00',e1:'13:00',s2:'14:00',e2:'18:00'};
  const attStore=()=>{const v=J(ATT,null);return v&&v.records?v:{records:{},schedules:{},history:[],seed:0}};
- const sched=id=>({...DEF,...((attStore().schedules||{})[id]||{})});
+ const schedAt=(b,d)=>(b.split&&b.even&&d&&[2,4,6].includes(new Date(d+'T12:00:00').getDay()))?{...b,...b.even}:b,sched=(id,d)=>schedAt({...DEF,...((attStore().schedules||{})[id]||{})},d||today());
  const rec=(id,d)=>(attStore().records||{})[id+'|'+d]||{};
  function worked(r,d,now){let t=0,open=false;for(const [i,o] of [[r.in1,r.out1],[r.in2,r.out2]]){const a=toMin(i);if(a==null)continue;const b=toMin(o);if(b!=null){if(b>a)t+=b-a}else if(d===now.date){open=true;if(now.min>a)t+=now.min-a}}return{t,open}}
  function mark(id,k,note,geo){const S=attStore(),now=nowInfo(),key=id+'|'+now.date,r={...(S.records[key]||{})};if(r[k])return false;r[k]=now.hm;const n=(note||'').trim();if(n)r.note=(r.note?r.note+' · ':'')+`${now.hm}: ${n}`;r.source='O‘zi belgiladi';if(geo&&geo.dist!=null)r['geo_'+k]=geo.dist;S.records[key]=r;W(ATT,S);
