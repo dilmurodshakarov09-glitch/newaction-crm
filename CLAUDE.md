@@ -11,6 +11,8 @@ Har fayl bitta katta HTML (inline <script>). O'zgartirgach: <script> bloklarini 
 - `newActionDirectorSharedV1` (DirectorStore: groups/people/enrollments), `newActionStaffRegistryV1` (xodimlar, PIN)
 - `newActionKidsV1` (Kids/Rus/Turk ballari), `newActionStudentAppV1` (Ingliz urinishlar), `newActionStudentLedgerV1` (balans), `newActionLedgerEditsV1`
 - Bayramlar: `newActionDirectorSettingsDemoV1.holidays` (+ `newActionHolidaysV1`)
+- student.html: darslar banki (`newActionContentV1`) va Speaking audio (`newActionSpeakAudioV1`) localStorage'da emas, IndexedDB `newActionStudentDB`da (`window.NAStore`). Asosiy skriptlar `type="text/na-defer"` — `NAStore.ready`dan keyin ishga tushadi. Sinxron versiyalar: `newActionStuSyncVerV2`, yuborilmagan kalitlar: `newActionStuSyncDirtyV1`.
+- student.html testlari: `tests/student/run.sh` (soxta Supabase, Playwright).
 
 ## Yo'nalishlar
 - Ingliz tili: 5 daraja (Beginner..Upper-Intermediate), modul 1..12, har modul **a/b (Part 1)** va **c/d (Part 2)**; skilllar Grammar/Exercises/Speaking/Listening/Reading/Writing; o'tish 42/60. Ustoz skilllarni 3 tadan ochadi: `g.skills[m]` (a/b), `g.skills[m+'cd']` (c/d); `g.part`. Urinish sec: 'Grammar 1'/'Grammar 2'.
