@@ -151,6 +151,7 @@ window.NAStuSync=(function(){
   for(var k of Object.keys(keys)){var x=keys[k];if(x.same)continue;
    if(k===AUK){if(NS&&await NS.audio.merge(x.data,x.version))changed=true;continue}
    if(dirty.has(k)||(rev[k]||0)!==(r0[k]||0))continue;
+   if(k==='newActionStudentAppV1'&&x.data&&typeof x.data==='object'&&!x.data.v10)x.data=Object.assign({},x.data,{v10:1});/* serverdagi nusxada v10 belgisi yo'q: bo'lmasa S() butun o'quvchi holatini nolga tushirardi */
    var s=typeof x.data==='string'?x.data:JSON.stringify(x.data);
    if(k===CT&&NS){if(NS.content.get()!==s)changed=true;await NS.content.set(s,x.version);continue}
    if(ls.getItem(k)!==s||(NS&&NS.overlay(k))){changed=true;try{rawSet.call(ls,k,s);known[k]=x.version}catch(e){/* sig'madi: versiya yozilmaydi, keyingi safar qayta olinadi */}}
