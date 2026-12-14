@@ -1250,7 +1250,7 @@ setTimeout(run,5000);setInterval(run,60000);document.addEventListener('visibilit
  const key9=p=>{let d=digits(p);if(d.startsWith('998')&&d.length>9)d=d.slice(3);return d.slice(0,9)};
  const pretty=p=>{const d=key9(p);return d.length===9?`+998 ${d.slice(0,2)} ${d.slice(2,5)} ${d.slice(5,7)} ${d.slice(7,9)}`:String(p||'')};
  const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.list))return v}catch{}const v={list:seed.map(x=>({...x})),history:[]};try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}return v};
- const write=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}document.dispatchEvent(new CustomEvent('newaction:staff-changed'))};
+ const write=v=>{try{if(v&&Array.isArray(v.list))v.list.forEach(x=>{if(x&&typeof x.name==='string')x.name=x.name.replace(/\s+/g,' ').trim()})}catch{}try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}document.dispatchEvent(new CustomEvent('newaction:staff-changed'))};
  const ROLES={director:['Direktor'],manager:['Filial menejeri'],admin:['Administrator','Supporter']};
  const isMgr=()=>!!(window.NewActionManagerStaffBranch||document.querySelector('.manager-top'));const panel=()=>isMgr()?(document.querySelector('.account small')?.textContent.includes('Administrator')?'admin':'manager'):'director';
  const branch=()=>isMgr()?(window.NewActionManagerStaffBranch||'26-mikrorayon'):null;
