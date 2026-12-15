@@ -2045,7 +2045,7 @@ const reasonList=()=>[...DEFAULT_REASONS,...state.reasons.filter(x=>!DEFAULT_REA
     form.addEventListener('submit',event=>{
       event.preventDefault();const fields=Object.fromEntries(new FormData(form).entries());fields.name=fields.name.trim().replace(/\s+/g,' ');fields.phone=fields.phone.trim();fields.lastNote=fields.lastNote.trim();try{fields.phone2=window.NA_PH2(fields.phone2)}catch(er){result.textContent=er.message;return}
       if(normalPhone(fields.phone).length!==12||!normalPhone(fields.phone).startsWith('998')){result.textContent='Telefonni +998 kodi bilan to‘liq kiriting.';return}
-      if(fields.source==='__new'){const ns=(fields.newSource||'').trim().replace(/\s+/g,' ');if(!ns){result.textContent='Yangi manba nomini kiriting.';return}const known=['Instagram','Telegram','Telefon','Tavsiya','Sayt',...state.sources];if(known.some(k=>k.toLocaleLowerCase()===ns.toLocaleLowerCase())){fields.source=known.find(k=>k.toLocaleLowerCase()===ns.toLocaleLowerCase())}else{state.sources.push(ns);fields.source=ns}}
+      if(fields.source==='__new'){const ns=(fields.newSource||'').trim().replace(/\s+/g,' ');if(!ns){result.textContent='Yangi manba nomini kiriting.';return}const known=['Instagram','Telegram','Telefon','Tavsiya','Sayt',...state.sources];if(known.some(k=>k.toLocaleLowerCase()===ns.toLocaleLowerCase())){fields.source=known.find(k=>k.toLocaleLowerCase()===ns.toLocaleLowerCase())}else{state.sources.push(ns);fields.source=ns;try{save()}catch(e){}}}
       const gi=folderGroups(stages[0],0).find(g=>g[0]===fields.group);if(!gi){result.textContent='Bo‘limni tanlang.';return}
       const found=matches(fields);
       if(!found.length){create(fields);return}
