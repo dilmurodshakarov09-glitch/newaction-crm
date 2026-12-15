@@ -5377,7 +5377,28 @@ inp.addEventListener('input',draw);
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&list._r&&list._r[0]){e.preventDefault();open(list._r[0])}if(e.key==='Escape'){list.className='';inp.value=''}});
 list.addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(b&&list._r)open(list._r[Number(b.dataset.i)])});
 document.addEventListener('click',function(e){if(!box.contains(e.target))list.className=''});
-})();</script></body>
+})();</script><style id="na-nav-css">.shell{overflow:clip!important}#na-gs{position:sticky!important;top:0;z-index:60;display:flex;align-items:flex-start;gap:10px;margin:0 0 14px!important;padding:8px 0;background:linear-gradient(#eef3fdf2 70%,#eef3fd00)}main.subview>#na-gs{display:flex!important}#na-gs>label{flex:1;min-width:0}#na-back{flex:none;height:48px;padding:0 16px;border:1px solid #d6e0eb;border-radius:14px;background:#fff;color:#1e3a8a;font:700 14px/1 inherit;cursor:pointer;box-shadow:0 4px 14px #2235500a;white-space:nowrap}#na-back:hover{border-color:#2446b8;color:#2446b8;background:#f6f8fb}#na-back[hidden]{display:none}#na-gs #na-gs-list{top:60px}.crm-view-back{display:none!important}@media(max-width:700px){#na-back span{display:none}#na-back{padding:0 14px}}</style><script>(function(){
+if(window.__naNav)return;window.__naNav=1;var box=document.getElementById('na-gs');if(!box||typeof window.showDirectorView!=='function')return;
+var back=document.createElement('button');back.type='button';back.id='na-back';back.hidden=true;back.innerHTML='← <span>Orqaga</span>';back.setAttribute('aria-label','Orqaga');box.insertBefore(back,box.firstChild);
+var stack=[],cur={view:'home',group:'',branch:''},restoring=false;
+function activeView(){var a=document.querySelector('.view-section.active');return a?a.id.replace('view-',''):'home'}
+function vis(el){return !!(el&&el.offsetParent!==null)}
+function refresh(){back.hidden=(activeView()==='home'&&!openSub()&&!stack.length)}
+function openSub(){var a=document.querySelector('.view-section.active');return a?[].find.call(a.querySelectorAll('[data-profile-back]'),vis)||null:null}
+var orig=window.showDirectorView;
+window.showDirectorView=function(name,branch){var from=activeView();var r=orig.apply(this,arguments);var to=activeView();
+ if(!restoring&&to!==from){stack.push({view:from,group:from==='groupProfile'?cur.group:'',branch:cur.branch});if(stack.length>60)stack.shift()}
+ cur={view:to,group:to==='groupProfile'?cur.group:'',branch:branch||(window.directorCurrentBranch||'')};if(to==='home')stack.length=0;setTimeout(refresh,60);return r};
+document.addEventListener('director:group-open',function(e){var n=(e.detail||{}).name||'';if(cur.view==='groupProfile'&&cur.group&&cur.group!==n&&!restoring)stack.push({view:'groupProfile',group:cur.group,branch:cur.branch});cur.group=n;setTimeout(refresh,60)},true);
+document.addEventListener('click',function(){setTimeout(refresh,120)},true);
+back.addEventListener('click',function(){
+ var sub=openSub();if(sub){sub.click();setTimeout(refresh,100);return}
+ var p=stack.pop();if(!p){if(activeView()!=='home')window.showDirectorView('home');refresh();return}
+ restoring=true;try{window.showDirectorView(p.view,p.branch);if(p.view==='groupProfile'&&p.group)document.dispatchEvent(new CustomEvent('director:group-open',{detail:{name:p.group}}));cur={view:p.view,group:p.group,branch:p.branch}}finally{restoring=false}
+ setTimeout(refresh,100)});
+refresh();
+})();</script>
+</body>
 </html>
 
 
