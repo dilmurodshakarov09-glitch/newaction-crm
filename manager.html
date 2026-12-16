@@ -52,8 +52,8 @@ window.NASync=(function(){
     if(iL&&iR)o2[k]=m3(bo[k],l[k],r[k]);else if(iL){if(iB&&eq(bo[k],l[k]))return;o2[k]=l[k]}else{if(iB&&eq(bo[k],r[k]))return;o2[k]=r[k]}});return o2}
   return l}
  function setSt(s){st=s;listeners.forEach(function(f){try{f(s)}catch(e){}})}
- function mark(k,old){if(on?!canW(k):!synced())return;if(!(k in sbase)&&!dirty.has(k)){var bv=on&&(k in base)?base[k]:(old==null?null:toVal(old));try{if(old==null||old.length<1500000){sbase[k]=bv;saveBase()}}catch(e){}}dirty.add(k);saveDirty();if(on)schedule()}
- var pb={};
+ function mark(k,old){if(on?!canW(k):!synced())return;if(!(k in sbase)&&!dirty.has(k)){var bv=on&&(k in base)?base[k]:(old==null?null:toVal(old));try{if(old==null||old.length<1500000){sbase[k]=bv;saveBase()}}catch(e){}}gen[k]=(gen[k]||0)+1;dirty.add(k);saveDirty();if(on)schedule()}
+ var pb={},gen={};
  Storage.prototype.setItem=function(k,v){var tr=this===ls&&track(k),old=tr?this.getItem(k):null;
   if(tr&&on&&(k in pb)&&old!=null){try{var nv=toVal(String(v)),mg=m3(pb[k],nv,toVal(old));pb[k]=nv;if(!eq(mg,nv))v=toStr(mg)}catch(e){}}
   rawSet.call(this,k,v);if(tr&&old!==String(v))mark(k,old)};
@@ -62,19 +62,20 @@ window.NASync=(function(){
  async function pushKey(k){
   var cur=ls.getItem(k);
   if(cur==null){var d=await sb.rpc('state_del',{p_key:k});if(d.error)throw d.error;delete ver[k];delete base[k];if(k in sbase){delete sbase[k];saveBase()}return}
-  var val=toVal(cur);
+  var val=toVal(cur),snap=val;
   for(var i=0;i<5;i++){
    var res=await sb.rpc('state_put',{p_key:k,p_data:val,p_version:ver[k]||0});
    if(!res.error){ver[k]=res.data;base[k]=val;saveVer();if(k in sbase){delete sbase[k];saveBase()}return}
    if(!/conflict/.test(res.error.message||''))throw res.error;
    var q=await sb.from('app_state').select('data,version').eq('key',k).maybeSingle();if(q.error)throw q.error;
    var rv=q.data?q.data.data:undefined,merged=m3(base[k],val,rv);ver[k]=q.data?q.data.version:0;base[k]=rv;val=merged;
-   try{rawSet.call(ls,k,toStr(merged))}catch(e){}
+   try{var nowS=ls.getItem(k),nowV=nowS==null?undefined:toVal(nowS),fin=(nowV!==undefined&&!eq(nowV,snap))?m3(snap,nowV,merged):merged;rawSet.call(ls,k,toStr(fin));snap=fin}catch(e){}
   }
   throw new Error('conflict')}
  async function flush(){if(!on||busy)return;busy=true;var ok=true;
-  try{for(var k of Array.from(dirty)){try{await pushKey(k);dirty.delete(k);saveDirty()}catch(e){ok=false;console.warn('NASync',k,e&&e.message)}}}
+  try{for(var k of Array.from(dirty)){try{var g0=gen[k]||0;await pushKey(k);if((gen[k]||0)===g0){dirty.delete(k);saveDirty()}}catch(e){ok=false;console.warn('NASync',k,e&&e.message)}}}
   finally{busy=false}
+  if(ok&&dirty.size){clearTimeout(timer);timer=setTimeout(flush,1200)}
   setSt(ok?'saved':'error');if(!ok){clearTimeout(timer);timer=setTimeout(flush,15000)}}
  async function poll(){if(!on||busy)return;
   var q=await sb.from('app_state').select('key,version');if(q.error){setSt('error');return}
@@ -82,7 +83,7 @@ window.NASync=(function(){
   if(!need.length)return;
   var d=await sb.from('app_state').select('key,data,version').in('key',need);if(d.error)return;
   var upd=[];d.data.forEach(function(r){if(dirty.has(r.key))return;var cur=ls.getItem(r.key),loc=cur==null?undefined:toVal(cur),m=m3(base[r.key],loc,r.data),s=toStr(m);
-   ver[r.key]=r.version;base[r.key]=r.data;if(s===cur)return;if(!(r.key in pb)&&cur!=null&&cur.length<1500000)pb[r.key]=loc;try{rawSet.call(ls,r.key,s);upd.push([r.key,cur,s])}catch(e){}});saveVer();
+   if(s===cur){ver[r.key]=r.version;base[r.key]=r.data;return}if(!(r.key in pb)&&cur!=null&&cur.length<1500000)pb[r.key]=loc;try{rawSet.call(ls,r.key,s);ver[r.key]=r.version;base[r.key]=r.data;upd.push([r.key,cur,s])}catch(e){setSt('error')}});saveVer();
   upd.forEach(function(u){try{window.dispatchEvent(new StorageEvent('storage',{key:u[0],oldValue:u[1],newValue:u[2],storageArea:ls,url:location.href}))}catch(e){}});
   if(upd.some(function(u){return u[0]==='newActionDirectorSharedV1'})&&window.DirectorStore&&DirectorStore.refresh){try{DirectorStore.refresh()}catch(e){}}
   if(upd.length)toast()}
