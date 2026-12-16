@@ -3953,7 +3953,7 @@ const addDays=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return new Date
  function setField(native,value){if(!native)return;native.value=value;const wrap=native.closest('.crm-date-field'),vis=wrap&&wrap.querySelector('.crm-date-visible');if(vis)vis.value=fmt(value);native.dispatchEvent(new Event('input',{bubbles:true}));native.dispatchEvent(new Event('change',{bubbles:true}))}
  function open(anchorField,native){
   close();
-  const isRange=native.id==='fd-from'||native.id==='fd-to',fromN=isRange?document.querySelector('#fd-from'):null,toN=isRange?document.querySelector('#fd-to'):null;
+  const isRange=false,fromN=isRange?document.querySelector('#fd-from'):null,toN=isRange?document.querySelector('#fd-to'):null;
   let start=isRange?fromN.value:native.value,end=isRange?toN.value:'',picking=false,hover='';
   const base=(isRange?(native.id==='fd-to'&&toN.value?toN.value:fromN.value):native.value)||todayISO();let view=new Date(base+'T12:00:00');view.setDate(1);
   pop=document.createElement('div');pop.className='nx-cal'+(isRange?' range':'');
