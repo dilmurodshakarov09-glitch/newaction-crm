@@ -21,7 +21,7 @@ window.NASync=(function(){
  var track=function(k){return typeof k==='string'&&/^newAction/.test(k)&&!SKIP.test(k)&&k!=='newActionContentV1'};
  var rawSet=Storage.prototype.setItem,rawRm=Storage.prototype.removeItem;
  var wasOff=false;try{wasOff=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}
- var DIRTY='newActionSyncDirtyV1',READY='newActionSyncReadyV1',VER='newActionSyncVerV1',BASEK='newActionSyncBaseV1';
+ var DIRTY='newActionSyncDirtyV1',READY='newActionSyncReadyV1',VER='newActionSyncVerV2',BASEK='newActionSyncBaseV1';
  var sbase;try{sbase=JSON.parse(ls.getItem(BASEK)||'{}')||{}}catch(e){sbase={}}
  var saveBase=function(){try{rawSet.call(ls,BASEK,JSON.stringify(sbase))}catch(e){}};
  var synced=function(){try{return !!ls.getItem(READY)&&ls.getItem('newActionDemoOffV1')==='1'}catch(e){return false}};
