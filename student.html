@@ -251,7 +251,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(92vw,440px);background:va
  const J=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}};
  const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
  const lvIdx=g=>{const i=LVN.indexOf((g&&g.course)||'Beginner');return i<0?0:i};
- const modNo=g=>{const n=parseInt(g&&g.module,10)||0;return window.NA_FULL&&g&&/Beginner/.test(g.course||'')?Math.max(n,10):n};
+ const modNo=g=>{const n=parseInt(g&&g.module,10)||0;return g&&/Beginner/.test(g.course||'')?Math.max(n,10):n};
  const att=pid=>((J(AP,{u:{}}).u||{})[pid]||{}).attempts||[];
  const sc=a=>{if(a.workId){const w=(J(SW,{items:[]}).items||[]).find(x=>x.id===a.workId);if(w&&w.score!=null&&w.score!=='')return Math.min(MAXS,Number(w.score))}return a.score};
  const has=(pid,g,m)=>att(pid).some(a=>a.group===g.name&&a.mod===m);
