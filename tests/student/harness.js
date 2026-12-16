@@ -77,7 +77,7 @@ async function setup({ server, file = 'student.html', quota = null, mic = 'fake'
   await page.exposeFunction('__rpc', async (n, a) => JSON.stringify(await server.rpc(n, JSON.parse(a))));
   await page.route('https://cdn.jsdelivr.net/**', r => r.fulfill({ contentType: 'application/javascript', body: FAKE_SB }));
   if (OLD_HTML) await page.route('**/student_old.html', r => r.fulfill({ contentType: 'text/html', body: fs.readFileSync(OLD_HTML, 'utf8') }));
-  await page.addInitScript(({ quota, seedLS }) => {
+  await page.addInitScript(({ quota, seedLS }) => { window.NA_SP_MIC = true;
     if (seedLS && !sessionStorage.getItem('__seeded')) { sessionStorage.setItem('__seeded', '1'); localStorage.clear(); Object.entries(seedLS).forEach(([k, v]) => localStorage.setItem(k, v)); }
     if (!localStorage.getItem('newActionCloudUserV1')) localStorage.setItem('newActionCloudUserV1', JSON.stringify({ name: 'Test Student', role: 'student', phone: '998901112233', at: 1 }));
     sessionStorage.setItem('naStudentSession', '7');
