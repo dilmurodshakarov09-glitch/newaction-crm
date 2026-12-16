@@ -538,9 +538,9 @@ return{html,bind}})();
  /* ---------- OYLIK (foiz asosida) ---------- */
  const rate=()=>{const g=growth();return Number(g.cat&&g.cat.rate)||40};
  function accrued(month){const d=D(),now=L.today(),rt=rate(),parts=[];let total=0;
-  for(const g of myGroups()){const n=sessions(g,month).length,price=Number(g.price||480000),per=price/Math.max(12,n),rows=[];let gt=0;
-   for(const e of studentsOf(g.name,d)){if(e.status==='Muzlatilgan')continue;const marks=Object.entries(e.marks||{}).filter(([x,v])=>x.startsWith(month)&&x<=now&&['present','absent','late'].includes(v)).sort(([a],[b])=>a.localeCompare(b));let trial=e.status==='Sinov',st=0;
-    for(const [x] of marks){if(!lessonEnded(g,x))continue;if(trial){trial=false;continue}st+=per*rt/100}
+  for(const g of myGroups()){const n=sessions(g,month).length,rows=[];let gt=0;
+   for(const e of studentsOf(g.name,d)){if(e.status==='Muzlatilgan')continue;const price=Number(e.price??g.price)||480000,unit=Math.round(price/12/1000)*1000,per=Math.round(unit*rt/100/1000)*1000;const marks=Object.entries(e.marks||{}).filter(([x,v])=>x.startsWith(month)&&x<=now&&['present','absent','late'].includes(v)).sort(([a],[b])=>a.localeCompare(b));let trial=e.status==='Sinov',st=0;
+    for(const [x] of marks){if(!lessonEnded(g,x))continue;if(trial){trial=false;continue}st+=per}
     gt+=st;if(st)rows.push({name:e.name,amount:st})}
    total+=gt;parts.push({name:g.name,branch:g.branch,students:studentsOf(g.name,d).length,lessonCount:n,amount:gt,detail:rows})}
   const adj=window.NewActionMyAdj.list(ME.name,month),as=window.NewActionMyAdj.sums(adj);total+=as.net;
