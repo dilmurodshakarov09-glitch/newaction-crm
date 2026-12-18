@@ -17,6 +17,7 @@ window.NACloud=(function(){
 </script>
 <script>
 /* NEW ACTION: localStorage <-> Supabase sinxronlash (xodim panellari) */
+(function(){try{if(/[?&]reset=1(&|$)/.test(location.search)){var ls0=window.localStorage,del=[];for(var i=0;i<ls0.length;i++){var k=ls0.key(i);if(/^newAction/.test(k)&&!/^(newActionAuth|newActionCloud|newActionDemoOffV1)/.test(k))del.push(k)}del.forEach(function(k){ls0.removeItem(k)});try{sessionStorage.removeItem('naSyncReload')}catch(e){}location.replace(location.pathname+location.search.replace(/([?&])reset=1&?/,'$1').replace(/[?&]$/,'')+location.hash)}}catch(e){}})();
 window.NASync=(function(){
  var ls;try{ls=window.localStorage}catch(e){return{status:function(){return 'off'}}}
  var SKIP=/^(newActionAuth|newActionCloud|newActionSync|newActionBdSeen|newActionBdMk)/;
