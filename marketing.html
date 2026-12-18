@@ -551,7 +551,7 @@ window.NAVideos=window.NAVideos||(function(){
   d.addEventListener('click',e=>{const b=e.target.closest('[data-mai-copy],[data-mai-save],[data-mai-video]');if(!b)return;const a=b.closest('.mai-v'),i=+a.dataset.i,inSaved=!!b.closest('[data-pane=saved]');
    const x=inSaved?(rd(SK,{list:[]}).list||[])[i]:cur[i];if(!x)return;
    if(b.dataset.maiCopy!==undefined){const t=vtext(x.v);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='✓ Nusxalandi',()=>{prompt('Nusxa oling:',t)})}
-   else if(b.dataset.maiSave!==undefined){const S=rd(SK,{list:[]});S.list=[{id:'s'+Date.now().toString(36),at:new Date().toISOString(),p:x.p,v:x.v},...(S.list||[])].slice(0,60);wr(SK,S);b.textContent='✓ Saqlandi';b.disabled=true}
+   else if(b.dataset.maiSave!==undefined){const S=rd(SK,{list:[]});S.list=[{id:'s'+Date.now().toString(36),at:new Date().toISOString(),p:x.p,v:x.v},...(S.list||[])].slice(0,20);wr(SK,S);b.textContent='✓ Saqlandi';b.disabled=true}
    else if(window.NAVideosEditor){d.close();NAVideosEditor(null,{title:x.v.title,notes:vtext(x.v).slice(0,3000)})}});
  }
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mai-open'))open()});
