@@ -1,4 +1,36 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><script>window.NA_DEMO_OFF=function(){try{return localStorage.getItem('newActionDemoOffV1')==='1'}catch(e){return false}};</script><script>(function(){try{if(localStorage.getItem('newActionDemoOffV1')==='1'){var s=document.createElement('style');s.textContent='.demo-note{display:none!important}#fin .hint{visibility:hidden}';document.head.appendChild(s)}}catch(e){}})();</script>
+<!doctype html><html lang="uz"><head><script id="na-lz">(function(){
+/* NEW ACTION: katta localStorage qiymatlari (>60 000 belgi) siqilib saqlanadi, o'qilganda avtomatik ochiladi.
+   Brauzer limiti (~5 mln belgi) to'lib, eski nusxa ko'rinib qolmasligi uchun. Boshqa kod o'zgarmaydi. */
+try{
+var ls=window.localStorage,P=Storage.prototype,gi=P.getItem,si=P.setItem,MK='\u0001z1:',MIN=60000,CLR=32767,cache={};
+function enc(s){var al=[],ix=new Map(),i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);if(!ix.has(c)){ix.set(c,al.length);al.push(c)}}
+ if(al.length>4000)throw new Error('alphabet');
+ var out=[],E=function(v){out.push(String.fromCharCode(v+256))};
+ E(al.length);for(i=0;i<al.length;i++){E(al[i]>>8);E(al[i]&255)}
+ var dict=new Map(),nx=al.length,w=ix.get(s.charCodeAt(0)),k,key,g;
+ for(i=1;i<s.length;i++){k=ix.get(s.charCodeAt(i));key=w*4096+k;g=dict.get(key);
+  if(g!==undefined){w=g}else{E(w);if(nx<CLR){dict.set(key,nx++)}else{E(CLR);dict.clear();nx=al.length}w=k}}
+ E(w);return out.join('')}
+function dec(t){var p=0,R=function(){return t.charCodeAt(p++)-256},A=R(),dict=[],i,hi;
+ for(i=0;i<A;i++){hi=R();dict[i]=String.fromCharCode((hi<<8)|R())}
+ var nx=A,out=[],prev=null,c,e;
+ while(p<t.length){c=R();if(c===CLR){dict.length=A;nx=A;prev=null;continue}
+  if(c<nx)e=dict[c];else if(c===nx&&prev!==null)e=prev+prev.charAt(0);else throw new Error('bad');
+  if(prev!==null&&nx<CLR)dict[nx++]=prev+e.charAt(0);
+  out.push(e);prev=e}
+ return out.join('')}
+P.getItem=function(k){var r=gi.call(this,k);
+ if(this===ls&&typeof r==='string'&&r.lastIndexOf(MK,0)===0){var c=cache[k];if(c&&c.r===r)return c.v;
+  try{var v=dec(r.slice(MK.length));cache[k]={r:r,v:v};return v}catch(e){return null}}
+ return r};
+P.setItem=function(k,v){if(this===ls){v=String(v);
+  if(v.length>MIN){try{var e=MK+enc(v);if(e.length<v.length*0.8){si.call(this,k,e);cache[k]={r:e,v:v};return}}catch(x){if(x&&x.name==='QuotaExceededError')throw x}}
+  delete cache[k]}
+ return si.call(this,k,v)};
+window.__naLz={enc:enc,dec:dec};
+}catch(e){}
+})();</script>
+<meta charset="utf-8"><script>window.NA_DEMO_OFF=function(){try{return localStorage.getItem('newActionDemoOffV1')==='1'}catch(e){return false}};</script><script>(function(){try{if(localStorage.getItem('newActionDemoOffV1')==='1'){var s=document.createElement('style');s.textContent='.demo-note{display:none!important}#fin .hint{visibility:hidden}';document.head.appendChild(s)}}catch(e){}})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 /* NEW ACTION bulut ulanishi (Supabase) */
