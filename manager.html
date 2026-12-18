@@ -4754,6 +4754,27 @@ window.NAVideos=window.NAVideos||(function(){
  try{const st=document.createElement('style');st.id='nav-css';st.textContent=css;(document.head||document.documentElement).append(st)}catch(e){}
  return {K,PLAT,list,get,upsert,thumb,driveId,stats,noVideo,statsTable,pickerHTML,mount,apply,img,esc,lib};
 })();</script>
+<script id="na-teacher-branch">(function(){
+/* Yangi guruh/tahrirlash oynasi: o'qituvchilar faqat tanlangan filial (va yo'nalish) bo'yicha chiqadi */
+function reg(){try{return window.NewActionStaff?window.NewActionStaff.read().list.filter(function(x){return x&&x.role==='O‘qituvchi'&&(!x.status||x.status==='Faol')}):[]}catch(e){return[]}}
+function dirsOf(r){try{return window.NewActionTeacherDirs?window.NewActionTeacherDirs.of(r):['Ingliz tili']}catch(e){return['Ingliz tili']}}
+function groupTeachers(branch){try{var out=[];(DirectorStore.data.groups||[]).forEach(function(g){if(g&&g.branch===branch&&g.teacher&&out.indexOf(g.teacher)<0)out.push(g.teacher)});return out}catch(e){return[]}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function refresh(form){
+ var ts=form.elements.teacher,br=form.elements.branch;if(!ts||!br)return;
+ var branch=br.value,dir=form.elements.direction&&form.elements.direction.value,keep=ts.value,R=reg(),names=[];
+ R.forEach(function(x){var nm=String(x.name||'').trim();if(!nm||names.indexOf(nm)>=0)return;if(x.branch&&x.branch!==branch)return;if(dir&&dirsOf(x).indexOf(dir)<0)return;names.push(nm)});
+ groupTeachers(branch).forEach(function(nm){if(names.indexOf(nm)>=0)return;var r=R.filter(function(x){return x.name===nm})[0];if(r)return;names.push(nm)});
+ if(keep&&names.indexOf(keep)<0){var kr=R.filter(function(x){return x.name===keep})[0];if(!kr||!kr.branch||kr.branch===branch)names.push(keep)}
+ names.sort();
+ ts.innerHTML='<option value="">'+(names.length?'O‘qituvchini tanlang':'Bu filial/yo‘nalishda o‘qituvchi yo‘q')+'</option>'+names.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join('');
+ ts.value=names.indexOf(keep)>=0?keep:'';
+}
+function formOf(t){return t&&t.closest&&t.closest('.group-create-dialog')?t.closest('form'):null}
+document.addEventListener('change',function(e){var t=e.target;if(!t||(t.name!=='branch'&&t.name!=='direction'))return;var f=formOf(t);if(f)setTimeout(function(){refresh(f)},0)},true);
+new MutationObserver(function(ms){ms.forEach(function(m){var d=m.target;if(d.classList&&d.classList.contains('group-create-dialog')&&d.hasAttribute('open')){var f=d.querySelector('form');if(f)refresh(f)}})}).observe(document.documentElement,{attributes:true,attributeFilter:['open'],subtree:true});
+window.NATeacherBranchRefresh=refresh;
+})();</script>
 </body></html>
 
 
