@@ -4702,6 +4702,27 @@ window.NA_XR={list:list,tools:'<div class="na-xr-tools"><button type="button" da
  const mark=()=>{const b=document.querySelector('#lead-board');if(b)b.classList.toggle('na-foreign',leadForeign())};
  document.addEventListener('change',e=>{if(e.target&&e.target.id==='lead-branch')setTimeout(mark,0)},true);setInterval(mark,1500);
 })();</script><style>.na-foreign-note{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#fff7e6;border:1px solid #f5c26b;color:#8a5300;font-size:13px}.student-menu .na-foreign-note{margin:6px}#view-groupProfile.na-foreign button:not([data-join-student]):not([data-group-back]):not([data-tab]),#view-groupProfile.na-foreign input,#view-groupProfile.na-foreign textarea{opacity:.4;pointer-events:none}#view-groupProfile.na-foreign tr,#view-groupProfile.na-foreign [data-enr]{cursor:default}#lead-board.na-foreign .lead-person{cursor:default}#lead-board.na-foreign [data-edit-lead],#lead-board.na-foreign [data-delete-lead],#lead-board.na-foreign [data-lane-menu],#lead-board.na-foreign [data-add-folder],#lead-board.na-foreign [data-ready-menu]{display:none!important}</style>
+<script id="na-teacher-branch">(function(){
+/* Yangi guruh/tahrirlash oynasi: o'qituvchilar faqat tanlangan filial (va yo'nalish) bo'yicha chiqadi */
+function reg(){try{return window.NewActionStaff?window.NewActionStaff.read().list.filter(function(x){return x&&x.role==='O‘qituvchi'&&(!x.status||x.status==='Faol')}):[]}catch(e){return[]}}
+function dirsOf(r){try{return window.NewActionTeacherDirs?window.NewActionTeacherDirs.of(r):['Ingliz tili']}catch(e){return['Ingliz tili']}}
+function groupTeachers(branch){try{var out=[];(DirectorStore.data.groups||[]).forEach(function(g){if(g&&g.branch===branch&&g.teacher&&out.indexOf(g.teacher)<0)out.push(g.teacher)});return out}catch(e){return[]}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function refresh(form){
+ var ts=form.elements.teacher,br=form.elements.branch;if(!ts||!br)return;
+ var branch=br.value,dir=form.elements.direction&&form.elements.direction.value,keep=ts.value,R=reg(),names=[];
+ R.forEach(function(x){var nm=String(x.name||'').trim();if(!nm||names.indexOf(nm)>=0)return;if(x.branch&&x.branch!==branch)return;if(dir&&dirsOf(x).indexOf(dir)<0)return;names.push(nm)});
+ groupTeachers(branch).forEach(function(nm){if(names.indexOf(nm)>=0)return;var r=R.filter(function(x){return x.name===nm})[0];if(r)return;names.push(nm)});
+ if(keep&&names.indexOf(keep)<0){var kr=R.filter(function(x){return x.name===keep})[0];if(!kr||!kr.branch||kr.branch===branch)names.push(keep)}
+ names.sort();
+ ts.innerHTML='<option value="">'+(names.length?'O‘qituvchini tanlang':'Bu filial/yo‘nalishda o‘qituvchi yo‘q')+'</option>'+names.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>'}).join('');
+ ts.value=names.indexOf(keep)>=0?keep:'';
+}
+function formOf(t){return t&&t.closest&&t.closest('.group-create-dialog')?t.closest('form'):null}
+document.addEventListener('change',function(e){var t=e.target;if(!t||(t.name!=='branch'&&t.name!=='direction'))return;var f=formOf(t);if(f)setTimeout(function(){refresh(f)},0)},true);
+new MutationObserver(function(ms){ms.forEach(function(m){var d=m.target;if(d.classList&&d.classList.contains('group-create-dialog')&&d.hasAttribute('open')){var f=d.querySelector('form');if(f)refresh(f)}})}).observe(document.documentElement,{attributes:true,attributeFilter:['open'],subtree:true});
+window.NATeacherBranchRefresh=refresh;
+})();</script>
 </body></html>
 
 
