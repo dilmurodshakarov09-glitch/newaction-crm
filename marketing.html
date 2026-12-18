@@ -18,7 +18,7 @@ window.NACloud=(function(){
 /* NEW ACTION: localStorage <-> Supabase sinxronlash (xodim panellari) */
 window.NASync=(function(){
  var ls;try{ls=window.localStorage}catch(e){return{status:function(){return 'off'}}}
- var SKIP=/^(newActionAuth|newActionCloud|newActionSync|newActionBdSeen|newActionBdMk)/;
+ var SKIP=/^(newActionAuth|newActionCloud|newActionSync|newActionBdSeen|newActionBdMk|newActionContentV1|newActionSpeakAudioV1)/;try{['newActionContentV1','newActionSpeakAudioV1'].forEach(function(k){if(ls.getItem(k)!=null)Storage.prototype.removeItem.call(ls,k)})}catch(e){}
  var track=function(k){return typeof k==='string'&&/^newAction/.test(k)&&!SKIP.test(k)&&k!=='newActionContentV1'};
  var rawSet=Storage.prototype.setItem,rawRm=Storage.prototype.removeItem;
  var wasOff=false;try{wasOff=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}
