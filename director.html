@@ -29,7 +29,7 @@ P.setItem=function(k,v){if(this===ls){v=String(v);
   if(v.length>MIN){try{var e=MK+enc(v);if(e.length<v.length*0.8){si.call(this,k,e);cache[k]={r:e,v:v};return}}catch(x){if(x&&x.name==='QuotaExceededError')throw x}}
   delete cache[k]}
  return si.call(this,k,v)};
-window.__naLz={enc:enc,dec:dec};
+window.__naLz={enc:enc,dec:dec,raw:function(k){return gi.call(ls,k)}};
 }catch(e){}
 })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -5697,6 +5697,23 @@ window.NATeacherBranchRefresh=refresh;
  window.NAMktAI={open};
 })();</script><style>.nav-dialog footer .button-primary{background:#a51a3b;color:#fff;border-color:#a51a3b;width:auto;margin:0}.mai-dialog .nav-two{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.mai-dialog select,.mai-dialog input{width:100%;min-width:0;box-sizing:border-box}.mai-dialog{width:min(760px,96vw)}.mai-tabs{display:flex;gap:6px;margin:4px 0 12px}.mai-tabs button{border:1px solid #dfe6f2;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}.mai-tabs button.on{background:#a51a3b;color:#fff;border-color:#a51a3b}.mai-dialog textarea{width:100%;box-sizing:border-box}.mai-dialog footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.mai-warn{background:#fff7e6;border:1px solid #f5c26b;color:#8a5300;border-radius:8px;padding:6px 10px;font-size:13px}.mai-out,[data-pane=saved]{display:flex;flex-direction:column;gap:12px;margin-top:12px}.mai-v{border:1px solid #e3e8f1;border-radius:12px;padding:12px;background:#fbfcfe}.mai-v header{display:flex;justify-content:space-between;gap:8px}.mai-v small{color:#6b7a90}.mai-hook{font-weight:600;color:#a51a3b;margin:8px 0}.mai-v ol{padding-left:20px;margin:6px 0}.mai-v li{margin:4px 0;display:flex;flex-direction:column;gap:2px}.mai-shot{color:#334}.mai-cap{white-space:normal;background:#fff;border-radius:8px;padding:8px;border:1px dashed #dfe6f2}.mai-tags{color:#2a62c9;font-size:13px}.mai-why{font-size:13px;color:#5a6b80}.mai-acts{display:flex;flex-wrap:wrap;gap:6px}.mai-acts button{border:1px solid #dfe6f2;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}.mai-open-card{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#fff5f7,#f3f6ff);border:1px solid #f0d6dd}.mai-open-card p{margin:2px 0 0;color:#6b7a90;font-size:13px}</style>
 <style>.nav-lib-dialog{width:min(980px,96vw);max-height:92vh}.nav-lib-note{color:#6b7a90;font-size:13px;margin:0 0 8px}.nav-lib-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.nav-lib-top button{width:auto;margin:0;padding:8px 14px;border-radius:8px;border:1px solid #d5dcea;background:#fff;cursor:pointer}.nav-lib-top .button-primary{background:#a51a3b;color:#fff;border-color:#a51a3b}.nav-lib-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 0 6px}.nav-lib-h h4{margin:0}.nav-lib-h label{display:flex;flex-direction:row;align-items:center;gap:6px;margin:0}.nav-lib-h select{width:auto}.mai-dialog label,.nav-dialog form>label{text-align:left}</style>
+<script id="na-mem">(function(){try{
+var ls=window.localStorage,LIM=5200000,box,pop;
+function sizes(){var raw=(window.__naLz&&window.__naLz.raw)||function(k){return ls.getItem(k)},tot=0,rows=[];for(var i=0;i<ls.length;i++){var k=ls.key(i),v=raw(k)||'',n=k.length+v.length;tot+=n;rows.push([k,n,v.lastIndexOf('\u0001z1:',0)===0])}rows.sort(function(a,b){return b[1]-a[1]});return{tot:tot,rows:rows}}
+function mln(n){return (n/1e6).toFixed(2).replace('.',',')+' mln'}
+function paint(){var s=sizes(),p=Math.round(s.tot/LIM*100),c=p<60?'#16a34a':p<85?'#d97706':'#dc2626';
+ if(!box){box=document.createElement('button');box.type='button';box.id='na-mem-pill';box.style.cssText='position:fixed;left:8px;bottom:8px;z-index:9000;border:0;border-radius:999px;padding:5px 10px;font:600 11px system-ui;color:#fff;cursor:pointer;opacity:.85;box-shadow:0 2px 8px rgba(0,0,0,.25)';box.onclick=toggle;document.body.appendChild(box)}
+ box.style.background=c;box.textContent='Xotira '+p+'%';box.title='Brauzer xotirasi: '+mln(s.tot)+' / '+mln(LIM);
+ if(pop&&pop.style.display!=='none')fill(s,p)}
+function fill(s,p){var h='<b>Brauzer xotirasi: '+p+'%</b><div style="margin:4px 0 8px;color:#475569">'+mln(s.tot)+' / '+mln(LIM)+(p>=85?' — <b style="color:#dc2626">deyarli to‘lgan</b>':p>=60?' — diqqat':' — yetarli')+'</div>';
+ s.rows.slice(0,6).forEach(function(r){h+='<div style="display:flex;justify-content:space-between;gap:12px"><span>'+r[0].replace('newAction','').replace(/V\d$/,'')+(r[2]?' <small style="color:#16a34a">siqilgan</small>':'')+'</span><span>'+mln(r[1])+'</span></div>'});
+ h+='<div style="margin-top:10px;color:#64748b">Raqam noto‘g‘ri yoki 0 o‘quvchi ko‘rinsa:</div><a href="'+location.pathname+'?reset=1" style="display:inline-block;margin-top:4px;color:#2563eb;font-weight:700" onclick="return confirm(\'Brauzerdagi nusxa tozalanib, bulutdan qayta yuklanadi. Davom etamizmi?\')">Ma’lumotni qayta yuklash</a>';pop.innerHTML=h}
+function toggle(){if(!pop){pop=document.createElement('div');pop.style.cssText='position:fixed;left:8px;bottom:40px;z-index:9001;background:#fff;color:#0f172a;border:1px solid #d8e1ee;border-radius:12px;padding:12px 14px;font:12px system-ui;min-width:230px;box-shadow:0 10px 30px rgba(0,0,0,.2);display:none';document.body.appendChild(pop)}
+ if(pop.style.display==='none'){pop.style.display='block';var s=sizes();fill(s,Math.round(s.tot/LIM*100))}else pop.style.display='none'}
+document.addEventListener('click',function(e){if(pop&&pop.style.display!=='none'&&!pop.contains(e.target)&&e.target!==box)pop.style.display='none'});
+function start(){paint();setInterval(paint,10000)}
+if(document.body)start();else document.addEventListener('DOMContentLoaded',start)
+}catch(e){}})();</script>
 </body>
 </html>
 
