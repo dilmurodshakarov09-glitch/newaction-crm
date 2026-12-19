@@ -1,7 +1,8 @@
 -- Darslar banki (newActionContentV1): 2026-12-19 07:30 dagi v301 yozuvida standart darslar bilan bosilgan darslarni
 -- v299 avto-zaxirasidan (app_private.state_backups, id=106, 'auto: v299') tiklash.
 --
--- HALI ISHGA TUSHIRILMAGAN. Faqat egasi (Dilmurod) rozi bo'lgandan keyin, Supabase SQL Editor'da bir marta.
+-- QO'LLANGAN: 2026-12-19 12:23 UTC, egasi (Dilmurod) tasdig'i bilan: v301 -> v302, zaxiralar id 107 (guard oldidan), 108, 109.
+-- Qayta ishga tushirilmasin (0-qadam versiya 301 bo'lmasa to'xtatadi).
 -- Tartib: 1) 2026-12-content-merge-guard.sql  2) shu fayl  3) yangi director.html (deploy).
 -- Guard'siz tiklansa, ochiq qolgan eski director oynasi (8081227) darslarni yana standartga qaytarishi mumkin.
 --

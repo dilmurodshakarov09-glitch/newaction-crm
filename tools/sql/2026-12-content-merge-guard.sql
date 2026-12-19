@@ -25,6 +25,7 @@
 --   insert into app_private.state_backups(key,data,version,note,at)
 --   select key,data,version,'before content-merge-guard deploy',now() from app_private.app_state_store where key='newActionContentV1';
 -- Test: tests/content-merge/run.sh
+-- Production'ga qo'llangan: 2026-12-19 (migratsiya content_merge_guard), egasi tasdig'i bilan; oldidan zaxira id 107.
 -- ============================================================================
 
 -- updatedAt'ni solishtirish uchun: '2026-12-14T11:04:12+00:00' / '2026-12-14 11:04' -> '2026-12-14 11:04'
@@ -33,6 +34,7 @@ language sql immutable set search_path to '' as $$
  select left(replace(coalesce(v->>'updatedAt',''),'T',' '),16) $$;
 
 -- bitta dars: d — serverdagi, c — mijozdan kelgan. Natija — saqlanadigan nusxa.
+-- Qabul qilingan darsda img/qi bo'sh bo'lsa, serverdagi rasm qoladi.
 create or replace function app_private.st_ct_pick(d jsonb, c jsonb) returns jsonb
 language plpgsql immutable set search_path to '' as $$
 declare cc jsonb; dt numeric; ok boolean; q jsonb;
@@ -49,7 +51,6 @@ begin
         and app_private.st_ct_upd(c) > app_private.st_ct_upd(d);
  end if;
  if not ok then return d; end if;
- -- rasmlar: mijoz nusxasida yo'q bo'lsa serverdagisi qoladi
  if coalesce(cc->>'img','') = '' and coalesce(d->>'img','') <> '' then
   cc := cc || jsonb_build_object('img', d->'img');
  end if;
