@@ -218,7 +218,8 @@ Deno.serve(async (req: Request) => {
       `<previous_titles>\n${JSON.stringify(prev)}\n</previous_titles>\n\nBuyurtma: jami ${order.posts} ta post video, ${order.reels} ta reels; tarmoqlar: ${order.platforms.join(", ")}. ` +
       `Hozir ${batch.kind === "post" ? "post video" : "reels"} №${batch.from}–${batch.from + batch.count - 1} (${batch.count} ta) ni yozing.`;
   }
-  const client = new Anthropic({ apiKey: anthropicKey, maxRetries: 1, timeout: 140_000, baseURL: Deno.env.get("CONTENT_AI_BASE_URL") || undefined });
+  // Edge funksiya 150 s da to'xtatiladi: SDK qayta urinmaydi, bitta so'rov 120 s gacha
+  const client = new Anthropic({ apiKey: anthropicKey, maxRetries: 0, timeout: 120_000, baseURL: Deno.env.get("CONTENT_AI_BASE_URL") || undefined });
   let msg: any;
   try { msg = await callClaude(client, sys, userText, schema); } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return json({ error: "AI xizmati hozir band. Bir daqiqadan keyin urinib ko‘ring." }, 503);
@@ -228,6 +229,7 @@ Deno.serve(async (req: Request) => {
   }
   await fetch(`${url}/rest/v1/ai_usage`, { method: "POST", headers: { ...svc, Prefer: "return=minimal" }, body: JSON.stringify({ user_id: user.id, kind: KIND, model: String(msg?.model || MODEL), tokens_in: msg?.usage?.input_tokens ?? null, tokens_out: msg?.usage?.output_tokens ?? null }) }).catch((e) => console.error("usage log", e));
   if (msg?.stop_reason === "refusal") return json({ error: "AI bu so‘rovga javob bermadi. Yangiliklar matnini boshqacha yozib ko‘ring." }, 422);
+  if (msg?.stop_reason === "max_tokens") return json({ error: "AI javobi juda uzun bo‘lib qoldi. Qayta urinib ko‘ring; takrorlansa, yangiliklar matnini qisqartiring." }, 502);
   const text = (msg?.content ?? []).filter((c: any) => c.type === "text").map((c: any) => c.text).join("");
   let out: any;
   try { const m = text.match(/\{[\s\S]*\}/); out = JSON.parse(m ? m[0] : text); } catch { console.error("parse", msg?.stop_reason, text.slice(0, 300)); return json({ error: "AI javobi formati noto‘g‘ri. Qayta urinib ko‘ring." }, 502); }

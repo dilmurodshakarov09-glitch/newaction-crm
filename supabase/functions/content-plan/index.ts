@@ -62,7 +62,12 @@ export function salaryFor(payroll: any, finance: any, person: { id: string; name
   const rows = arr(payroll?.approvals).filter((a) => a?.month === month)
     .flatMap((a) => arr(a.rows).filter((r) => names.has(nm(r?.name))).map((r) => ({ branch: a.branch, accrued: num(r.accrued) + num(r.reward) - num(r.penalty) })));
   const accrued = rows.length ? rows.reduce((s, r) => s + r.accrued, 0) : null;
-  const mine = arr(finance?.expenses).filter((x) => x && x.payrollMonth === month && (x.payrollWorkerId === person.id || names.has(nm(x.payrollWorker))));
+  const inMonth = arr(finance?.expenses).filter((x) => x && x.payrollMonth === month);
+  // id bor yozuv faqat o'sha odamniki; id'siz (eski) yozuv ism yoki lavozim nomi bo'yicha
+  const mine = inMonth.filter((x) => x.payrollWorkerId ? x.payrollWorkerId === person.id : names.has(nm(x.payrollWorker)));
+  // Bu oyda lavozim bo'yicha faqat boshqa odamning yozuvlari bo'lsa — bu oldingi xodim davri, ko'rsatilmaydi
+  const others = inMonth.filter((x) => x.payrollWorkerId && x.payrollWorkerId !== person.id && (nm(x.payrollKey) === nm(POSITION) || nm(x.workerRole) === nm(POSITION)));
+  if (others.length && !mine.some((x) => x.payrollWorkerId === person.id)) return { month, hidden: false, other: true };
   const advances = mine.filter((x) => x.payrollKind !== "salary").map((x) => ({ date: x.date || String(x.createdAt || "").slice(0, 10), amount: num(x.amount), branch: x.branch || "", by: x.staff || "" }))
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
   const paid = mine.filter((x) => x.payrollKind === "salary").reduce((s, x) => s + num(x.amount), 0);

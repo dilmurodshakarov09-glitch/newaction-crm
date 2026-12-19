@@ -126,13 +126,14 @@ window.NACloud=(function(){
 
  // ---- kirish ----
  function showLogin(msg){$('#mb-boot').hidden=true;$('#mb-app').hidden=true;$('#mb-login').hidden=false;$('#mb-login-err').textContent=msg||''}
- async function enter(p){if(!p||p.role!=='marketing'||String(p.position||'').trim().toLowerCase()!=='mobilograf'){await NACloud.signOut();showLogin('Bu panel faqat mobilograf uchun. Boshqa xodimlar o‘z panelidan kirsin.');return}
+ const isMob=p=>!!p&&p.role==='marketing'&&String(p.position||'').trim().toLowerCase()==='mobilograf';
+ async function enter(p,fromForm){if(!isMob(p)){if(fromForm)await NACloud.signOut();showLogin(fromForm?'Bu panel faqat mobilograf uchun. Boshqa xodimlar o‘z panelidan kirsin.':'Siz boshqa lavozim bilan kirgansiz. Bu panel faqat mobilograf uchun — mobilograf telefon raqami va paroli bilan kiring.');return}
   $('#mb-boot').hidden=true;$('#mb-login').hidden=true;$('#mb-app').hidden=false;$('#mb-hello').textContent='Salom, '+String(p.full_name||'').split(' ')[0]+' 👋';await loadWeek()}
  $('#mb-phone').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').replace(/^998/,'').slice(0,9);e.target.value=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' ')});
  $('#mb-login').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button');const ph=$('#mb-phone').value.replace(/\D/g,''),pw=$('#mb-pass').value;
   if(ph.length!==9){$('#mb-login-err').textContent='Telefon raqamni to‘liq kiriting (9 ta raqam).';return}btn.disabled=true;btn.textContent='Tekshirilmoqda…';$('#mb-login-err').textContent='';
   const r=await NACloud.signIn(ph,pw);btn.disabled=false;btn.textContent='Kirish';
-  if(r.ok)return enter(r.profile);$('#mb-login-err').textContent=r.offline?'Bulutga ulanib bo‘lmadi. Internetni tekshiring.':/invalid/i.test(r.error||'')?'Telefon raqam yoki parol noto‘g‘ri.':(r.error||'Kirib bo‘lmadi.')});
+  if(r.ok)return enter(r.profile,true);$('#mb-login-err').textContent=r.offline?'Bulutga ulanib bo‘lmadi. Internetni tekshiring.':/invalid/i.test(r.error||'')?'Telefon raqam yoki parol noto‘g‘ri.':(r.error||'Kirib bo‘lmadi.')});
  $('#mb-logout').onclick=async()=>{await NACloud.signOut();ME=null;ITEMS=[];$('#mb-pass').value='';showLogin('')};
 
  // ---- tablar ----
@@ -183,6 +184,7 @@ window.NACloud=(function(){
  (function(){const s=$('#mb-month');const now=new Date(Date.now()+5*36e5);for(let k=0;k<6;k++){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-k,1));const v=d.toISOString().slice(0,7);s.insertAdjacentHTML('beforeend',`<option value="${v}">${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</option>`)}s.onchange=loadSalary})();
  async function loadSalary(){const box=$('#mb-salary');box.innerHTML='<p class="loading">Yuklanmoqda…</p>';try{const r=await call({action:'salary',month:$('#mb-month').value});
   if(r.hidden){box.innerHTML='<p class="empty">Direktor bu oy uchun oylik ko‘rinishini yopgan. Savol bo‘lsa, direktorga murojaat qiling.</p>';return}
+  if(r.other){box.innerHTML='<p class="empty">Bu oy boshqa xodim davriga tegishli — sizning oyligingiz yozuvlari yo‘q.</p>';return}
   const ST={ochiq:'Oy hali yopilmagan (taxminiy hisob)',tasdiqlangan:'Oy tasdiqlangan, oylik to‘lanishi kutilmoqda',yopilgan:'Oylik to‘langan'};
   box.innerHTML=`<div class="money"><span>Oylik (FIX)</span><b>${r.fixed!=null?money(r.fixed):'—'}</b></div>
    <div class="money"><span>Hisoblangan</span><b>${r.accrued!=null?money(r.accrued):'Oy tasdiqlanmagan'}</b></div>
