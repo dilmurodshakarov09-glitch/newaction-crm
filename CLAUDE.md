@@ -13,6 +13,7 @@ Har fayl bitta katta HTML (inline <script>). O'zgartirgach: <script> bloklarini 
 - Bayramlar: `newActionDirectorSettingsDemoV1.holidays` (+ `newActionHolidaysV1`)
 - student.html: darslar banki (`newActionContentV1`) va Speaking audio (`newActionSpeakAudioV1`) localStorage'da emas, IndexedDB `newActionStudentDB`da (`window.NAStore`). Asosiy skriptlar `type="text/na-defer"` — `NAStore.ready`dan keyin ishga tushadi. Sinxron versiyalar: `newActionStuSyncVerV2`, yuborilmagan kalitlar: `newActionStuSyncDirtyV1`.
 - student.html testlari: `tests/student/run.sh` (soxta Supabase, Playwright).
+- director.html darslar banki: standart darslar `content-seed.js`da (faqat "O‘quv kontenti" ochilganda yuklanadi, hammasi bitta o‘qish/yozish bilan qo‘llanadi). Yangi standart dars qo‘shilsa — `content-seed.js` va `student.html`. Direktor NASync darslar bankini (`newActionContentV1`) panel ochilganda tortmaydi, bo‘lim ochilganda `NASync.want()` bilan oladi; `newActionSpeakAudioV1` direktorga yuklanmaydi.
 
 ## Yo'nalishlar
 - Ingliz tili: 5 daraja (Beginner..Upper-Intermediate), modul 1..12, har modul **a/b (Part 1)** va **c/d (Part 2)**; skilllar Grammar/Exercises/Speaking/Listening/Reading/Writing; o'tish 42/60. Ustoz skilllarni 3 tadan ochadi: `g.skills[m]` (a/b), `g.skills[m+'cd']` (c/d); `g.part`. Urinish sec: 'Grammar 1'/'Grammar 2'.
