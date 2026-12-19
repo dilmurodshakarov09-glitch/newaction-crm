@@ -1,0 +1,22 @@
+// Telefon filtri, ism kodlari va provayder tanlash: DENO run -A tests/ai/pz_test.ts
+import { Pseudonyms, scrubPhones, geminiModels, aiProvider } from "../../supabase/functions/_shared/gemini.ts";
+let f = 0; const ok = (n: string, c: boolean, x = "") => { console.log((c ? "PASS " : "FAIL ") + n, c ? "" : x); if (!c) f++; };
+for (const s of ["2026-12-19", "14:00-15:30", "1 250 000 so‘m", "12 500 000", "250 000 000 so'm", "A 101", "2026-12-19T09:00", "IELTS 7.5", "qarz -350000"]) ok("not phone: " + s, scrubPhones(s) === s, scrubPhones(s));
+for (const s of ["+998 90 123 45 67", "+998901234567", "90 123 45 67", "901234567", "(90) 123-45-67", "998-90-123-45-67"]) ok("phone: " + s, !/\d{3}/.test(scrubPhones(s)), scrubPhones(s));
+const p = new Pseudonyms();
+const a = p.add("Nodira Karimova", "X"), b = p.add("Nodira Aliyeva", "X"), c = p.add("O‘ktam Raxmonov", "O");
+ok("codes", a === "[X1]" && b === "[X2]" && c === "[O1]", a + b + c);
+ok("same name same code", p.add("Nodira Karimova", "X") === "[X1]");
+ok("full names masked", p.mask("Nodira Karimova va Nodira Aliyeva") === "[X1] va [X2]", p.mask("Nodira Karimova va Nodira Aliyeva"));
+ok("unique surname masked, case-insensitive", p.mask("karimova qayerda?") === "[X1] qayerda?", p.mask("karimova qayerda?"));
+ok("apostrophe name", p.mask("O‘ktam keldimi") === "[O1] keldimi", p.mask("O‘ktam keldimi"));
+ok("not inside other words", p.mask("Nodiraxon") === "Nodiraxon", p.mask("Nodiraxon"));
+ok("unmask codes with/without brackets", p.unmask("[X1], X2 va [O1]; [X9] qoladi") === "Nodira Karimova, Nodira Aliyeva va O‘ktam Raxmonov; [X9] qoladi", p.unmask("[X1], X2 va [O1]; [X9] qoladi"));
+ok("unmask leaves ordinary text", p.unmask("MAX10 va X-ray, O'zbek") === "MAX10 va X-ray, O'zbek", p.unmask("MAX10 va X-ray, O'zbek"));
+Deno.env.delete("GEMINI_MODEL"); Deno.env.delete("AI_PROVIDER"); Deno.env.delete("GEMINI_API_KEY");
+ok("models default chain", JSON.stringify(geminiModels(undefined)) === '["gemini-3.5-flash-lite","gemini-2.5-flash-lite"]', JSON.stringify(geminiModels(undefined)));
+ok("provider: no key -> anthropic", aiProvider() === "anthropic");
+Deno.env.set("GEMINI_API_KEY", "x"); ok("provider: key -> gemini", aiProvider() === "gemini");
+Deno.env.set("AI_PROVIDER", "Anthropic"); ok("provider: AI_PROVIDER=Anthropic overrides", aiProvider() === "anthropic");
+Deno.env.set("AI_PROVIDER", "openai"); ok("provider: AI_PROVIDER=openai -> old path", aiProvider() === "anthropic");
+console.log(f ? `FAILED ${f}` : "ALL PASS"); Deno.exit(f ? 1 : 0);

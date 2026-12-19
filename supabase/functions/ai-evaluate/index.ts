@@ -1,4 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { aiProvider, geminiFailure, geminiGenerate, geminiModels, NO_KEY_MSG } from "../_shared/gemini.ts";
+
+// AI: GEMINI_API_KEY bo'lsa Gemini, AI_PROVIDER=openai|anthropic (yoki Gemini kaliti yo'q) — eski OpenAI yo'li.
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -21,7 +24,9 @@ Deno.serve(async (req: Request) => {
   const openAiKey = Deno.env.get("OPENAI_API_KEY");
 
   if (!auth || !supabaseUrl || !publicKey || !serviceKey) return json({ error: "Server sozlamasi to‘liq emas." }, 503);
-  if (!openAiKey) return json({ error: "OPENAI_API_KEY server sirlarida sozlanmagan." }, 503);
+  const geminiKey = Deno.env.get("GEMINI_API_KEY");
+  const useGemini = aiProvider() === "gemini";
+  if (useGemini ? !geminiKey : !openAiKey) return json({ error: !useGemini && geminiKey ? "OPENAI_API_KEY server sirlarida sozlanmagan." : NO_KEY_MSG }, 503);
 
   const authRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
     headers: { apikey: publicKey, Authorization: auth },
@@ -78,6 +83,13 @@ Deno.serve(async (req: Request) => {
       submission,
     });
 
+    let output: string;
+    if (useGemini) {
+      try {
+        const gr = await geminiGenerate({ key: geminiKey!, system: instruction, user: userInput, maxTokens: 3000, temperature: 0.2, models: geminiModels(Deno.env.get("EVAL_AI_GEMINI_MODEL")), budgetMs: 90_000 });
+        output = (gr.text.match(/\{[\s\S]*\}/) || [gr.text])[0];
+      } catch (e) { const f = geminiFailure(e, "AI baholash vaqtincha ishlamadi. Keyinroq urinib ko‘ring."); return json({ error: f.error }, f.status); }
+    } else {
     const aiRes = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
       headers: { Authorization: `Bearer ${openAiKey}`, "Content-Type": "application/json" },
@@ -96,7 +108,8 @@ Deno.serve(async (req: Request) => {
     }
 
     const aiData = await aiRes.json();
-    const output = aiData.output?.flatMap((item: any) => item.content ?? []).find((part: any) => part.type === "output_text")?.text ?? aiData.output_text;
+    output = aiData.output?.flatMap((item: any) => item.content ?? []).find((part: any) => part.type === "output_text")?.text ?? aiData.output_text;
+    }
     let grade: any;
     try { grade = JSON.parse(output); } catch { return json({ error: "AI javobi kutilgan formatda kelmadi." }, 502); }
     const score = Math.max(0, Math.min(Number(task.max_points), Number(grade.score)));

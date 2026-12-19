@@ -1,7 +1,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { aiProvider, geminiFailure, geminiGenerate, geminiModels, NO_KEY_MSG } from "../_shared/gemini.ts";
 
 // Bitta funksiya 3 xil tekshiruv: writing | speaking | exercises
-// Speaking: audio bo'lsa Gemini (eshitadi, talaffuzni ham baholaydi), bo'lmasa/xato bo'lsa Claude (faqat matn)
+// Speaking: audio bo'lsa Gemini (eshitadi, talaffuzni ham baholaydi), bo'lmasa/xato bo'lsa matn bo'yicha.
+// Matn: GEMINI_API_KEY bo'lsa Gemini, AI_PROVIDER=anthropic (yoki Gemini kaliti yo'q) — Claude.
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
@@ -12,7 +14,7 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 
 const DAILY_LIMIT = Number(Deno.env.get("AI_DAILY_LIMIT") ?? 30);
 const MODEL = Deno.env.get("ANTHROPIC_MODEL") ?? "claude-haiku-5-5";
-const GEMINI_MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash-lite";
+const gModels = () => geminiModels(Deno.env.get("AI_CHECK_GEMINI_MODEL"));
 const clip = (v: unknown, n: number) => String(v ?? "").slice(0, n);
 const arr = (v: unknown, n: number, l = 400) => (Array.isArray(v) ? v.slice(0, n).map((x) => clip(x, l)) : []);
 
@@ -82,7 +84,7 @@ function buildSpeaking(b: any) {
 }
 
 // Gemini: audio javoblarni to'g'ridan-to'g'ri tinglaydi
-async function geminiSpeaking(b: any, key: string) {
+async function geminiSpeaking(b: any, key: string, budgetMs: number) {
   const qs: string[] = arr(b.qs, 12, 400);
   const ans: any[] = Array.isArray(b.answers) ? b.answers.slice(0, 12) : [];
   const parts: any[] = [];
@@ -107,18 +109,8 @@ async function geminiSpeaking(b: any, key: string) {
     UZ,
     'Return ONLY valid JSON: {"heard": string[] (transcript of each answer, in order, "" if silent), "score": 0-10 step 0.5, "criteria": [task, fluency, grammar, vocabulary, pronunciation] each 0-2, "feedback": string (2-3 sentences), "strengths": string[] (max 3), "improvements": string[] (max 4, each with a concrete example; include pronunciation tips with the actual words), "better_answers": [{"q": number, "model": string}] (max 2, short model answer at the learner level)}',
   ].join("\n");
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`, {
-    method: "POST",
-    headers: { "x-goog-api-key": key, "content-type": "application/json" },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: "user", parts: [{ text: `Task: ${clip(b.title, 200)}` }, ...parts] }],
-      generationConfig: { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 2500 },
-    }),
-  });
-  if (!res.ok) throw new Error(`gemini ${res.status}: ${(await res.text()).slice(0, 600)}`);
-  const data = await res.json();
-  const out = (data.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? "").join("");
+  const gr = await geminiGenerate({ key, system, contents: [{ role: "user", parts: [{ text: `Task: ${clip(b.title, 200)}` }, ...parts] }], maxTokens: 4000, temperature: 0.2, models: gModels(), budgetMs });
+  const out = gr.text;
   const mm = out.match(/\{[\s\S]*\}/);
   const g = JSON.parse(mm ? mm[0] : out);
   const score = Math.max(0, Math.min(10, Number(g.score)));
@@ -131,7 +123,7 @@ async function geminiSpeaking(b: any, key: string) {
     heard: arr(g.heard, 12, 600),
     engine: "gemini", audio: true,
   };
-  return { result, tin: data.usageMetadata?.promptTokenCount ?? null, tout: data.usageMetadata?.candidatesTokenCount ?? null };
+  return { result, model: gr.model, tin: gr.tin, tout: gr.tout };
 }
 
 function buildExercises(b: any) {
@@ -158,6 +150,7 @@ function buildExercises(b: any) {
 }
 
 Deno.serve(async (req: Request) => {
+  const t0 = Date.now(); // edge funksiya ~150 s da to'xtatiladi: audio + matn urinishlari shu vaqt ichida
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "POST so‘rovi kerak." }, 405);
 
@@ -168,7 +161,8 @@ Deno.serve(async (req: Request) => {
   const anthropicKey = Deno.env.get("ANTHROPIC_API_KEY");
   const geminiKey = Deno.env.get("GEMINI_API_KEY");
   if (!auth || !supabaseUrl || !publicKey || !serviceKey) return json({ error: "Server sozlamasi to‘liq emas." }, 503);
-  if (!anthropicKey) return json({ error: "ANTHROPIC_API_KEY server sirlarida sozlanmagan." }, 503);
+  const provider = aiProvider();
+  if (provider === "gemini" ? !geminiKey : !anthropicKey) return json({ error: provider === "anthropic" && geminiKey ? "ANTHROPIC_API_KEY server sirlarida sozlanmagan." : NO_KEY_MSG }, 503);
 
   const authRes = await fetch(`${supabaseUrl}/auth/v1/user`, { headers: { apikey: publicKey, Authorization: auth } });
   if (!authRes.ok) return json({ error: "Kirish muddati tugagan. Qayta kiring." }, 401);
@@ -197,26 +191,37 @@ Deno.serve(async (req: Request) => {
   // 1) Speaking + audio + Gemini kaliti bor -> Gemini
   if (kind === "speaking" && geminiKey && Array.isArray(body.answers) && body.answers.some((a: any) => typeof a?.audio === "string" && a.audio.length > 200)) {
     try {
-      const g = await geminiSpeaking(body, geminiKey);
-      const result: any = { ...g.result, kind, model: GEMINI_MODEL };
-      await logUsage(GEMINI_MODEL, g.tin, g.tout);
+      const g = await geminiSpeaking(body, geminiKey, 75_000);
+      const result: any = { ...g.result, kind, model: g.model };
+      await logUsage(g.model, g.tin, g.tout);
       return json(result);
     } catch (e) {
       console.error("gemini speaking failed, falling back to text", (e as Error).message);
     }
   }
 
-  // 2) Boshqa hamma holat (yoki Gemini ishlamasa) -> Claude, faqat matn
+  // 2) Boshqa hamma holat (yoki audio tekshiruvi ishlamasa) -> matn bo'yicha: Gemini yoki Claude
   let spec: { system: string; user: string; shape: (g: any) => unknown; maxTokens: number };
   try {
     spec = kind === "speaking" ? buildSpeaking(body) : kind === "exercises" ? buildExercises(body) : buildWriting(body);
   } catch (e) { return json({ error: (e as Error).message }, 400); }
 
+  if (provider === "gemini") {
+    let gr;
+    try { gr = await geminiGenerate({ key: geminiKey!, system: spec.system, user: spec.user, maxTokens: spec.maxTokens + 2000, temperature: 0.2, models: gModels(), budgetMs: Math.min(90_000, 135_000 - (Date.now() - t0)) }); }
+    catch (e) { const f = geminiFailure(e, "AI tekshiruv vaqtincha ishlamadi."); return json({ error: f.error }, f.status); }
+    const gm = gr.text.match(/\{[\s\S]*\}/);
+    let gres: any;
+    try { gres = spec.shape(JSON.parse(gm ? gm[0] : gr.text)); } catch (e) { console.error("shape", e, gr.finish, gr.blocked, gr.text.slice(0, 300)); return json({ error: "AI javobi formati noto‘g‘ri." }, 502); }
+    await logUsage(gr.model, gr.tin, gr.tout);
+    return json({ ...gres, kind, model: gr.model, engine: "gemini", audio: false });
+  }
+
   let aiRes: Response;
   try {
     aiRes = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
-      headers: { "x-api-key": anthropicKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      headers: { "x-api-key": anthropicKey!, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model: MODEL, max_tokens: spec.maxTokens, system: spec.system, messages: [{ role: "user", content: spec.user }] }),
     });
   } catch (e) { console.error("anthropic fetch", e); return json({ error: "AI xizmatiga ulanib bo‘lmadi." }, 502); }
