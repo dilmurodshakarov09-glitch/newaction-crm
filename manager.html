@@ -3036,9 +3036,9 @@ const reasonList=()=>[...DEFAULT_REASONS,...state.reasons.filter(x=>!DEFAULT_REA
  let lastTasks=[];
  function ask(q){if(!state.enabled){directorToast('AI yordamchi o‘chirilgan.');return}const box=view.querySelector('.ax-messages'),now=new Date().toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',dateStyle:'short',timeStyle:'short'});view.querySelector('.ax-welcome')?.classList.add('gone');
   box.insertAdjacentHTML('beforeend',`<div class="ax-msg user">${esc(q)}</div>`);const wait=document.createElement('div');wait.className='ax-msg bot ax-typing';wait.innerHTML='<i></i><i></i><i></i>';box.append(wait);box.scrollTop=box.scrollHeight;
-  setTimeout(()=>{const a=answer(q);wait.remove();const src=[...new Map(a.secs.flatMap(s=>s.src||[]).map(x=>[x[0],x])).values()],tasks=a.secs.map(s=>s.task).filter(Boolean);lastTasks=tasks;const id='a'+Date.now();
+  const loc=(warn)=>{const a=answer(q);wait.remove();if(warn)box.insertAdjacentHTML('beforeend',`<div class="ax-msg bot ax-warn">⚠️ ${esc(warn)}<br><small>Quyida panel ma’lumotlaridan qisqa xulosa (AI’siz, qoida asosida):</small></div>`);const src=[...new Map(a.secs.flatMap(s=>s.src||[]).map(x=>[x[0],x])).values()],tasks=a.secs.map(s=>s.task).filter(Boolean);lastTasks=tasks;const id='a'+Date.now();
    box.insertAdjacentHTML('beforeend',`<article class="ax-msg bot"><header><span class="ax-av">✦</span><b>${esc(a.title||'NEW ACTION AI')}</b><small>${esc(state.branch)} · ${esc(state.period)}</small></header>${a.lead?`<p>${esc(a.lead)}</p>`:''}${a.chips?`<div class="ax-chips">${QUICK.map(x=>`<button type="button" data-ai-prompt="${esc(x[1])}">${x[0]} ${esc(x[1])}</button>`).join('')}</div>`:''}${a.secs.map(secHtml).join('')}${src.length?`<footer><span>Manbalar:</span>${src.map(x=>`<button type="button" data-view="${x[0]}">${esc(x[1])} →</button>`).join('')}${tasks.length?`<button type="button" class="ax-mk" data-ai-task="${id}">📌 Topshiriq qilish</button>`:''}</footer>`:''}<small class="ax-stamp">Saqlangan yozuvlar asosida · ${now}</small></article>`);
-   const el=box.lastElementChild;el.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showDirectorView(b.dataset.view));el.querySelectorAll('[data-ai-prompt]').forEach(b=>b.onclick=()=>ask(b.dataset.aiPrompt));const mk=el.querySelector('[data-ai-task]');if(mk)mk.onclick=()=>taskDialog(tasks);box.scrollTop=box.scrollHeight},650);
+   const el=box.lastElementChild;el.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showDirectorView(b.dataset.view));el.querySelectorAll('[data-ai-prompt]').forEach(b=>b.onclick=()=>ask(b.dataset.aiPrompt));const mk=el.querySelector('[data-ai-task]');if(mk)mk.onclick=()=>taskDialog(tasks);box.scrollTop=box.scrollHeight};const sc2=()=>{box.scrollTop=box.scrollHeight;const b=view.querySelector('.ax-body');if(b)b.scrollTop=b.scrollHeight};if(window.NAStaffAI)NAStaffAI.go({q,box,wait,esc,branch:state.branch,period:state.period,local:loc,taskDialog,sc:sc2});else loc('AI moduli yuklanmadi.');
   state.history.unshift({time:now,question:q,branch:state.branch,period:state.period});state.history=state.history.slice(0,10);persist();drawHistory()}
  /* ---------- topshiriq loyihasi ---------- */
  function taskDialog(pre){const list=(()=>{try{return A.list().filter(p=>p.id!==A.me()?.id&&!['Direktor','Marketing menejer'].includes(p.role)&&(p.branch===B||p.branch==='Markaz'))}catch{return[]}})();const first=(pre&&pre[0])||{};let who=[];if(first.who){if(first.who.startsWith('mgr:')){const m=list.find(x=>x.role==='Filial menejeri'&&x.branch===first.who.slice(4));if(m)who=[m.id]}else if(first.who.startsWith('name:')){const m=list.find(x=>x.name===first.who.slice(5));if(m)who=[m.id]}else who=[first.who]}
@@ -3050,7 +3050,7 @@ const reasonList=()=>[...DEFAULT_REASONS,...state.reasons.filter(x=>!DEFAULT_REA
  const reportBtn=(k,l)=>`<button type="button" data-ai-now="${k}">${l}</button>`;
  function render(){const al=alerts();
   view.innerHTML=`<div class="ax-hero"><div><span class="ax-badge">✦ NEW ACTION AI</span><h2>AI yordamchi</h2><p>Filialingizdagi tushum, o‘quvchilar, qarzdorlar, vazifalar va davomatni tahlil qilib, qisqa xulosa va topshiriq loyihasi beradi.</p></div><label class="ax-switch"><input type="checkbox" data-ai-enabled ${state.enabled?'checked':''}><span class="ax-track"></span><b>${state.enabled?'Yoqilgan':'O‘chirilgan'}</b></label></div>
-  <div class="ax-banner"><span>ℹ️</span><p><b>Mahalliy tahlil rejimi:</b> javoblar shu brauzerdagi filial yozuvlaridan qoida asosida hisoblanadi (haqiqiy AI ulanmagan). Faqat ${esc(B)} ma’lumotlari ko‘rinadi; yordamchi yozuvlarni o‘zgartirmaydi, faqat topshiriq loyihasini siz tasdiqlab yuborasiz.</p></div>
+  <div class="ax-banner"><span>ℹ️</span><p><b>Haqiqiy AI ulangan.</b> Javoblar bulutdagi CRM ma’lumotlaridan, faqat ${esc(B)} filiali bo‘yicha tuziladi (filial serverda tekshiriladi); kuniga cheklangan miqdorda. Yordamchi yozuvlarni o‘zgartirmaydi — topshiriq loyihasini faqat siz tasdiqlab yuborasiz. AI ishlamasa, panel ma’lumotlaridan qisqa xulosa ko‘rsatiladi.</p></div>
   <div class="ax-layout"><section class="ax-chat"><div class="ax-chat-top"><div class="ax-id"><span class="ax-av big">✦</span><div><b>NEW ACTION AI</b><small>Faqat ${esc(B)} · o‘zbekcha</small></div></div><div class="ax-ctx"><label>Filial<span class="ax-chip">📍 ${esc(B)}</span></label><label>Davr<select data-ai-period>${['Joriy oy','O‘tgan oy'].map(x=>`<option ${x===state.period?'selected':''}>${x}</option>`).join('')}</select></label></div></div>
    <div class="ax-body"><div class="ax-welcome"><span class="ax-spark">✦</span><h3>Salom! Nimani tahlil qilamiz?</h3><p>Pastdagi mavzulardan birini tanlang yoki o‘z savolingizni yozing.</p><div class="ax-quick">${QUICK.map(x=>`<button type="button" data-ai-prompt="${esc(x[1])}"><span>${x[0]}</span>${esc(x[1])}</button>`).join('')}</div></div><div class="ax-messages" aria-live="polite"></div></div>
    <form class="ax-compose"><textarea rows="1" name="question" placeholder="Savolingizni yozing… (masalan: kim eng ko‘p kechikdi?)" ${state.enabled?'':'disabled'}></textarea><button class="ax-voice" type="button" disabled title="Ovozli AI ulanmagan">🎙</button><button class="primary" type="submit" ${state.enabled?'':'disabled'}>Yuborish ↑</button></form></section>
@@ -4829,6 +4829,28 @@ document.addEventListener('click',function(e){if(pop&&pop.style.display!=='none'
 function start(){paint();setInterval(paint,10000)}
 if(document.body)start();else document.addEventListener('DOMContentLoaded',start)
 }catch(e){}})();</script>
+<script>/* NEW ACTION: AI yordamchi — haqiqiy AI (server: ai-staff-assistant). Kalit faqat serverda; ma'lumot serverda rol/filial bo'yicha yig'iladi. */
+window.NAStaffAI=window.NAStaffAI||(function(){
+ const H=[];
+ const fmt=(s,esc)=>{const lines=String(s||'').split(/\n+/);let out='',ul=false;
+  const inl=t=>esc(t).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  lines.forEach(l=>{const t=l.trim();if(!t)return;const m=t.match(/^[-•*]\s+(.*)$/);
+   if(m){if(!ul){out+='<ul class="ax-ai-ul">';ul=true}out+='<li>'+inl(m[1])+'</li>'}else{if(ul){out+='</ul>';ul=false}out+='<p>'+inl(t)+'</p>'}});
+  return out+(ul?'</ul>':'')};
+ async function call(body){const sb=window.NACloud&&NACloud.client&&NACloud.client();if(!sb)throw new Error('Bulut ulanmagan — haqiqiy AI ishlamaydi.');
+  const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Haqiqiy AI uchun bulut hisobi bilan kiring (telefon + parol).');
+  const r=await sb.functions.invoke('ai-staff-assistant',{body});if(r.error){let m='';try{m=(await r.error.context.json()).error}catch(e){}throw new Error(m||'AI bilan bog‘lanib bo‘lmadi. Internetni tekshiring.')}
+  if(!r.data||typeof r.data.answer!=='string')throw new Error('AI javobi kelmadi.');return r.data}
+ function go(o){const esc=o.esc;
+  call({question:o.q,branch:o.branch,period:o.period,history:H.slice(-3)}).then(d=>{
+   o.wait.remove();H.push({q:o.q,a:d.answer});if(H.length>6)H.shift();
+   const now=new Date().toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',dateStyle:'short',timeStyle:'short'}),tasks=(d.tasks||[]);
+   o.box.insertAdjacentHTML('beforeend',`<article class="ax-msg bot ax-ai"><header><span class="ax-av">✦</span><b>${esc(d.title||'NEW ACTION AI')}</b><small>${esc(d.scope||o.branch)} · ${esc((d.period&&d.period.label)||o.period)}</small></header><div class="ax-ai-text">${fmt(d.answer,esc)}</div>${tasks.length?`<div class="ax-ai-tasks"><span>📌 Topshiriq loyihalari (siz tasdiqlaysiz):</span>${tasks.map((t,i)=>`<button type="button" data-ai-t="${i}"><b>${esc(t.title)}</b>${t.who?`<small>→ ${esc(t.who)}</small>`:''}</button>`).join('')}</div>`:''}<small class="ax-stamp">✦ Haqiqiy AI javobi — muhim qarordan oldin bo‘limdagi raqamlarni tekshiring · bugun ${esc(d.used)}/${esc(d.limit)} · ${now}</small></article>`);
+   const el=o.box.lastElementChild;el.querySelectorAll('[data-ai-t]').forEach(b=>b.onclick=()=>{const t=tasks[+b.dataset.aiT];o.taskDialog([{title:t.title,desc:t.desc,who:t.who?'name:'+t.who:''}])});o.sc()
+  }).catch(e=>{o.local(e&&e.message?e.message:'AI ishlamadi.');o.sc()})}
+ return {go,fmt,history:H};
+})();</script><style>.ax-ai-text p{margin:6px 0}.ax-ai-ul{margin:6px 0 6px 18px;padding:0}.ax-ai-ul li{margin:3px 0}.ax-ai-tasks{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed #dfe6ef}.ax-ai-tasks>span{font-size:12px;color:#64748b}.ax-ai-tasks button{text-align:left;border:1px solid #dfe6ef;background:#f8fafd;border-radius:8px;padding:7px 10px;cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.ax-ai-tasks button small{color:#64748b}.ax-msg.ax-warn{background:#fff7e6;border:1px solid #f5c26b;color:#8a5300;font-size:13px}.ax-msg.ax-warn small{color:#8a5300}</style>
+
 </body></html>
 
 
