@@ -13,6 +13,7 @@ Har fayl bitta katta HTML (inline <script>). O'zgartirgach: <script> bloklarini 
 - Bayramlar: `newActionDirectorSettingsDemoV1.holidays` (+ `newActionHolidaysV1`)
 - student.html: darslar banki (`newActionContentV1`) va Speaking audio (`newActionSpeakAudioV1`) localStorage'da emas, IndexedDB `newActionStudentDB`da (`window.NAStore`). Asosiy skriptlar `type="text/na-defer"` — `NAStore.ready`dan keyin ishga tushadi. Sinxron versiyalar: `newActionStuSyncVerV2`, yuborilmagan kalitlar: `newActionStuSyncDirtyV1`.
 - student.html testlari: `tests/student/run.sh` (soxta Supabase, Playwright).
+- director.html testlari: `tests/director/run.sh` (prototip rejimi + soxta Supabase, Playwright; hozircha "O‘quv kontenti" Writing saqlash).
 - director.html darslar banki: standart darslar `content-seed.js`da (faqat "O‘quv kontenti" ochilganda yuklanadi, hammasi bitta o‘qish/yozish bilan qo‘llanadi). Yangi standart dars qo‘shilsa — `content-seed.js` va `student.html`. Direktor NASync darslar bankini (`newActionContentV1`) panel ochilganda tortmaydi, bo‘lim ochilganda `NASync.want()` bilan oladi; `newActionSpeakAudioV1` direktorga yuklanmaydi. Bank bulutdan olinmasa standart darslar qo‘llanmaydi (xato + "Qayta urinish"). Standart darslardagi tuzatishlar serverdagi bankka direktor shu bo‘limni ochganda yoziladi (o‘quvchilar student.html'dagi o‘z nusxasini ishlatadi).
 
 ## Yo'nalishlar
