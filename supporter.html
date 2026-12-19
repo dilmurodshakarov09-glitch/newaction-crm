@@ -378,7 +378,7 @@ setTimeout(run,5000);setInterval(run,60000);document.addEventListener('visibilit
   const came=new Set(real?dates.filter(d=>{const r=(S.records||{})[id+'|'+d]||{};return r.in1||r.in2}):dates.filter(d=>d<=lim));
   const rows=[];let k=0;const workedN=Math.min(days,came.size);let earned=0;
   dates.forEach(d=>{const was=came.has(d)&&k<days,amt=was?amounts[k++]:0;earned+=amt;rows.push({date:d,came:was,amount:amt,future:d>now.date&&month===now.date.slice(0,7)})});
-  const subs=(person(id).subs||[]).filter(x=>String(x.date).startsWith(month)),subsTotal=subs.reduce((a,x)=>a+Number(x.amount||0),0);
+  const subs=(person(id).subs||[]).filter(x=>String(x.date).startsWith(month)).reverse().sort((a,b)=>String(b.date).localeCompare(String(a.date))),subsTotal=subs.reduce((a,x)=>a+Number(x.amount||0),0);
   const F=J(FIN,{}),row=((F.payroll)||[]).find(x=>x.name===p.name&&(!x.month||x.month===month))||{},exps=((F.expenses)||[]).filter(x=>x.payrollWorker===p.name&&x.payrollMonth===month);
   const payAdv=exps.filter(x=>x.payrollKind!=='salary').reduce((a,x)=>a+Number(x.amount||0),0),paySal=exps.filter(x=>x.payrollKind==='salary').reduce((a,x)=>a+Number(x.amount||0),0),closed=exps.some(x=>x.payrollKind==='salary');
   const demoPast=isApproved(month)&&!row.name&&!exps.length&&!(F.payroll||[]).length;
@@ -398,9 +398,9 @@ setTimeout(run,5000);setInterval(run,60000);document.addEventListener('visibilit
  function setWork(id,d,mh,v){edit(id,p=>{p.works=p.works||{};const w=p.works[d]||(p.works[d]={m1:{},m2:{}});w[mh]={hw:Math.max(0,Number(v.hw)||0),sp:Math.max(0,Number(v.sp)||0),note:String(v.note||'').trim(),at:nowInfo().iso}})}
  function workTotals(id,month){let hw=0,sp=0,days=0;const w=person(id).works||{};for(const [d,x] of Object.entries(w)){if(!d.startsWith(month))continue;const a=(x.m1&&x.m1.hw||0)+(x.m2&&x.m2.hw||0),b=(x.m1&&x.m1.sp||0)+(x.m2&&x.m2.sp||0);hw+=a;sp+=b;if(a||b)days++}return{hw,sp,days}}
  const POINTS=15,NEED=2,SUBAMOUNT=60000;
- const obsOf=(id,m)=>(person(id).obs||[]).filter(x=>String(x.date).startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));
+ const obsOf=(id,m)=>(person(id).obs||[]).filter(x=>String(x.date).startsWith(m)).reverse().sort((a,b)=>b.date.localeCompare(a.date));
  function addObs(id,o){edit(id,p=>{p.obs=p.obs||[];p.obs.push({id:'o'+Date.now().toString(36),teacher:o.teacher,group:o.group,note:o.note||'',date:o.date,points:POINTS})})}
- const subsOf=(id,m)=>(person(id).subs||[]).filter(x=>String(x.date).startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));
+ const subsOf=(id,m)=>(person(id).subs||[]).filter(x=>String(x.date).startsWith(m)).reverse().sort((a,b)=>b.date.localeCompare(a.date));
  function addSub(id,o){edit(id,p=>{p.subs=p.subs||[];p.subs.push({id:'s'+Date.now().toString(36),teacher:o.teacher,group:o.group,date:o.date,amount:SUBAMOUNT,edited:false})})}
  function setSubAmount(id,subId,amount,by){edit(id,p=>{const s=(p.subs||[]).find(x=>x.id===subId);if(s){s.amount=Math.max(0,Number(amount)||0);s.edited=true;s.editedBy=by||''}})}
  /* ---- vazifalar (umumiy newActionTasksV2) ---- */
