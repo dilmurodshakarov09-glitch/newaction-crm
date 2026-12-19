@@ -1,0 +1,31 @@
+{
+ "id": "/staff",
+ "name": "NEW ACTION · Xodim",
+ "short_name": "NA Xodim",
+ "description": "NEW ACTION Learning Centre xodimlar ilovasi",
+ "lang": "uz",
+ "start_url": "/staff?source=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#16233b",
+ "icons": [
+  {
+   "src": "/pwa/staff-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/pwa/staff-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/pwa/staff-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
