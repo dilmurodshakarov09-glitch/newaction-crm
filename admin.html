@@ -3268,7 +3268,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
   const shared=(expenses.filter(e=>e.sharedMarketing&&e.date.startsWith(m)).reduce((n,e)=>n+(S.allocate(Number(e.amount),m)?.[branch()]||0),0)),local=expenses.filter(e=>!e.sharedMarketing&&e.branch===branch()&&e.date.startsWith(m)).reduce((n,e)=>n+Number(e.amount),0);
   const closedOf=r=>{const s=accountFor(r);return s.remaining===0},hv=hist==='open'||hist==='closed'?hist:'all',shown=period==='year'?rows:rows.filter(r=>hv==='closed'?closedOf(r):hv==='open'?!closedOf(r):true),revOf=r=>Number(r.studentsRevenue)||payments.filter(p=>p.teacher===r.name&&p.date.slice(0,7)>=revFrom(r)&&p.date.slice(0,7)<=revTo(r)).reduce((n,p)=>n+Number(p.amount),0),pct=(a,b)=>b>0?Math.round(a/b*100)+'%':'—',teachers=shown.filter(r=>r.role==='O‘qituvchi'),others=shown.filter(r=>r.role!=='O‘qituvchi'),teacherRevenue=teachers.reduce((n,r)=>n+revOf(r),0),teacherSalary=teachers.reduce((n,r)=>n+accountFor(r).total,0),teacherRemaining=teacherRevenue-teacherSalary;
   const rowHTML=(r,_i,teacher)=>{const i=shown.indexOf(r);const stB=period==='year'?'':closedOf(r)?'<span class="fin-kind-badge payment">To‘liq yopildi</span> ':`<span class="fin-kind-badge" style="background:#fff4e5;color:#a15c00">Yopilmagan · qoldiq ${money(accountFor(r).remaining)}</span> `;return `<tr><td><button type="button" data-worker="${i}">${esc(r.name)}</button>${period!=='year'&&r.month&&r.month!==pm?`<br><small style="color:#a15c00">${esc(mLbl(r.month))} oyligi · hali yopilmagan</small>`:''}</td><td>${esc(r.role)}</td>${teacher?(adminView?`<td>${money(accountFor(r).total)}</td>`:`<td>${money(Number(r.studentsRevenue)||payments.filter(p=>p.teacher===r.name&&p.date.slice(0,7)>=start&&p.date.slice(0,7)<=m).reduce((n,p)=>n+Number(p.amount),0))}</td><td>${money(accountFor(r).total)}</td><td class="${revOf(r)-accountFor(r).total<0?'fin-negative':''}"><b>${money(revOf(r)-accountFor(r).total)}</b></td><td>${pct(revOf(r)-accountFor(r).total,revOf(r))}</td>`):`<td>${money(accountFor(r).total)}</td>`}<td>${stB}<button type="button" data-worker="${i}">Batafsil</button></td></tr>`};
-  body.innerHTML=`<div id="approved-monthly" class="view-panel"><h3>Oylik moliya · ${esc(monthName)}</h3><div class="fin-filters"><label>Oy<select data-approved-month>${options}</select></label><button data-approved-period="year" class="${period==='year'?'selected':''}">O‘quv yili · 1-sentabrdan</button><span>${period==='year'?esc(start)+' — '+esc(pm)+' oyliklari':esc(pmName)+' oyligi · '+esc(monthName)+'da beriladi'}</span></div>${period==='year'?`<p class="fin-note">O‘quv yili ${esc(start)} dan ${esc(m)} gacha: tasdiqlangan ${new Set(source.map(a=>a.month)).size} oy (${esc(start)} — ${esc(pm)} oyliklari) bo‘yicha jami tushum, oyliklar va qolgan summa. Xodim nomini bosib oylar kesimini ko‘ring.</p>`:''}<div class="fin-filters" ${period==='year'?'hidden':''}><button data-monthly-hist="all" class="${hv==='all'?'selected':''}">Hammasi · ${rows.length}</button><button data-monthly-hist="open" class="${hv==='open'?'selected':''}">Yopilmagan · ${rows.filter(r=>!closedOf(r)).length}</button><button data-monthly-hist="closed" class="${hv==='closed'?'selected':''}">To‘liq yopilgan · ${rows.filter(closedOf).length}</button></div><p class="fin-note">${esc(monthName)} oynasida <b>${esc(pmName)} oyligi</b> ko‘rinadi: oy oxirida tasdiqlangan oylik keyingi oyda (odatda 10-sanagacha) beriladi. Oldingi oylardan to‘liq yopilmagan oyliklar ham yopilguncha shu yerda turadi. Oylik to‘liq yopilmaguncha berilgan summa avans hisoblanadi; to‘liq yopilganda “To‘liq yopildi” deb belgilanadi. Bu oylik yopilmaguncha xodimga Joriy ish haqidan yangi avans berilmaydi.</p><div class="fin-metrics">${[['total','Umumiy oyliklar',rows.reduce((n,r)=>n+accountFor(r).total,0)],['advance','Avanslar',rows.reduce((n,r)=>n+accountFor(r).advance,0)],['reward','Mukofot pullari',sum('reward')],['penalty','Jarimalar',sum('penalty')]].map(([k,t,v])=>`<article><small>${t}</small><strong>${money(v)}</strong></article>`).join('')}</div><p>Filial xarajatlari: ${money(local)} · taqsimlangan umumiy marketing xarajati: ${money(shared)}.</p>${useDemo?'<p>Ko‘rgazmali namuna</p>':''}<h3>O‘qituvchilar</h3><div class="table-scroll"><table class="data-table"><thead>${adminView?'<tr><th>Xodim</th><th>Lavozim</th><th>Umumiy oylik</th><th>Batafsil</th></tr>':'<tr><th>Xodim</th><th>Lavozim</th><th>O‘quvchilardan tushgan summa</th><th>O‘qituvchi oyligi</th><th>Qolgan summa (foyda)</th><th>Foyda %</th><th>Batafsil</th></tr>'}</thead><tbody>${teachers.map((r,i)=>rowHTML(r,i,true)).join('')||`<tr><td colspan="${adminView?4:6}">O‘qituvchi yozuvi yo‘q</td></tr>`}${adminView?`<tr class="payroll-subtotal"><th colspan="2">O‘qituvchilar jami</th><th>${money(teacherSalary)}</th><th></th></tr>`:`<tr class="payroll-subtotal"><th colspan="2">O‘qituvchilar jami</th><th>${money(teacherRevenue)}</th><th>${money(teacherSalary)}</th><th>${money(teacherRemaining)}</th><th>${pct(teacherRemaining,teacherRevenue)}</th><th></th></tr>`}</tbody></table></div><h3>Boshqa xodimlar</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Xodim</th><th>Lavozim</th><th>Umumiy oylik</th><th>Batafsil</th></tr></thead><tbody>${others.map((r,i)=>rowHTML(r,i,false)).join('')||'<tr><td colspan="4">Boshqa xodim yozuvi yo‘q</td></tr>'}</tbody></table></div></div>`;
+  body.innerHTML=`<div id="approved-monthly" class="view-panel"><h3>Oylik moliya · ${esc(monthName)}</h3><div class="fin-filters"><label>Oy<select data-approved-month>${options}</select></label><button data-approved-period="year" class="${period==='year'?'selected':''}">O‘quv yili · 1-sentabrdan</button><span>${period==='year'?esc(start)+' — '+esc(pm)+' oyliklari':esc(pmName)+' oyligi · '+esc(monthName)+'da beriladi'}</span></div>${period==='year'?`<p class="fin-note">O‘quv yili ${esc(start)} dan ${esc(m)} gacha: tasdiqlangan ${new Set(source.map(a=>a.month)).size} oy (${esc(start)} — ${esc(pm)} oyliklari) bo‘yicha jami tushum, oyliklar va qolgan summa. Xodim nomini bosib oylar kesimini ko‘ring.</p>`:''}<div class="fin-filters" ${period==='year'?'hidden':''}><button data-monthly-hist="all" class="${hv==='all'?'selected':''}">Hammasi · ${rows.length}</button><button data-monthly-hist="open" class="${hv==='open'?'selected':''}">Yopilmagan · ${rows.filter(r=>!closedOf(r)).length}</button><button data-monthly-hist="closed" class="${hv==='closed'?'selected':''}">To‘liq yopilgan · ${rows.filter(closedOf).length}</button></div><p class="fin-note">${esc(monthName)} oynasida <b>${esc(pmName)} oyligi</b> ko‘rinadi: oy oxirida tasdiqlangan oylik keyingi oyda (odatda 10-sanagacha) beriladi. Oldingi oylardan to‘liq yopilmagan oyliklar ham yopilguncha shu yerda turadi. Oylik to‘liq yopilmaguncha berilgan summa avans hisoblanadi; to‘liq yopilganda “To‘liq yopildi” deb belgilanadi. Bu oylik yopilmaguncha xodimga Joriy ish haqidan yangi avans berilmaydi.</p><div class="fin-metrics">${[['total','Umumiy oyliklar',rows.reduce((n,r)=>n+accountFor(r).total,0)],['advance','Avanslar',rows.reduce((n,r)=>n+accountFor(r).advance,0)],['reward','Mukofot pullari',sum('reward')],['penalty','Jarimalar',sum('penalty')]].map(([k,t,v])=>`<article><small>${t}</small><strong>${money(v)}</strong></article>`).join('')}</div><p>Filial xarajatlari: ${money(local)} · taqsimlangan umumiy marketing xarajati: ${money(shared)}.</p>${useDemo?'<p>Ko‘rgazmali namuna</p>':''}<h3>O‘qituvchilar</h3><div class="table-scroll"><table class="data-table"><thead>${adminView?'<tr><th>Xodim</th><th>Lavozim</th><th>Umumiy oylik</th><th>Batafsil</th></tr>':'<tr><th>Xodim</th><th>Lavozim</th><th>O‘quvchilardan tushgan summa</th><th>O‘qituvchi oyligi</th><th>Qolgan summa (foyda)</th><th>Foyda %</th><th>Batafsil</th></tr>'}</thead><tbody>${teachers.map((r,i)=>rowHTML(r,i,true)).join('')||`<tr><td colspan="${adminView?4:6}">O‘qituvchi yozuvi yo‘q</td></tr>`}${adminView?`<tr class="payroll-subtotal"><th colspan="2">O‘qituvchilar jami</th><th>${money(teacherSalary)}</th><th></th></tr>`:`<tr class="payroll-subtotal"><th colspan="2">O‘qituvchilar jami</th><th>${money(teacherRevenue)}</th><th>${money(teacherSalary)}</th><th>${money(teacherRemaining)}</th><th>${pct(teacherRemaining,teacherRevenue)}</th><th></th></tr>`}</tbody></table></div><h3>Boshqa xodimlar</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Xodim</th><th>Lavozim</th><th>Umumiy oylik</th><th>Batafsil</th></tr></thead><tbody>${others.map((r,i)=>rowHTML(r,i,false)).join('')||'<tr><td colspan="4">Boshqa xodim yozuvi yo‘q</td></tr>'}</tbody></table></div>${(window.NewActionRent&&window.NewActionRent.html({m,start,year:period==='year',branch:branch(),others:others.reduce((n,r)=>n+accountFor(r).total,0),money}))||''}</div>`;
   window.DirectorMonthlyRows=shown;
  }
  function breakdown(r){const tbl=g=>`<h5 style="margin:10px 0 4px">${esc(g.name)} · ${money(g.accrued)}</h5><table class="data-table"><thead><tr><th>O‘quvchi</th><th>Qatnashgan</th><th>Haq</th></tr></thead><tbody>${(g.studentsDetail||[]).map(s=>`<tr><td>${esc(s.name)}</td><td>${s.attended!=null?s.attended+'/'+s.held:(s.lessons??'—')}</td><td>${money(s.amount)}</td></tr>`).join('')||'<tr><td colspan="3">O‘quvchi yo‘q</td></tr>'}</tbody></table>`;return `<details class="fp-breakdown" open><summary>Oylik nimadan hisoblangan</summary><p>Hisoblangan: <b>${money(r.accrued)}</b> + mukofot <b>${money(r.reward)}</b> − jarima <b>${money(r.penalty)}</b></p><p>${esc(r.detail||(r.demo?'Ko‘rgazmali namuna: hisob tafsiloti oy tasdiqlanganda saqlanadi.':'—'))}</p>${r.role==='Administrator'&&r.reward?'<p>Mukofot — admin KPI hodisalari uchun.</p>':''}${(r.groups||[]).map(tbl).join('')}${(r.edits||[]).length?`<p><b>Direktor tahrirlari:</b></p>${r.edits.map(x=>`<p class="fin-note">${new Date(x.at).toLocaleString('uz-UZ')} · ${esc(x.actor)} · ${esc(x.reason)} · ${money(x.before.accrued)} → ${money(x.after.accrued)}, mukofot ${money(x.before.reward)} → ${money(x.after.reward)}, jarima ${money(x.before.penalty)} → ${money(x.after.penalty)}</p>`).join('')}`:''}</details>`}
@@ -3304,10 +3304,166 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
  view.addEventListener('submit',e=>{if(e.target.id==='marketing-share-form'){e.preventDefault();e.stopImmediatePropagation();try{S.shares(month(),Object.fromEntries(new FormData(e.target)));body.querySelector('#marketing-allocation').remove();document.dispatchEvent(new CustomEvent('director:marketing-updated'));allocation()}catch(err){e.target.querySelector('[role=status]').textContent=err.message}}},true);
  view.addEventListener('change',e=>{if(e.target.matches('[data-approved-month]')){view.querySelector('#fin-month').value=e.target.value;monthly()}});
  view.addEventListener('click',e=>{const wb=e.target.closest('[data-worker]');if(wb){const rows=window.DirectorMonthlyRows||[];selectedWorker=rows[Number(wb.dataset.worker)];if(selectedWorker)workerDialog(selectedWorker);return}const hb=e.target.closest('[data-monthly-hist]');if(hb){hist=hb.dataset.monthlyHist;monthly();return}const b=e.target.closest('[data-approved-period]');if(b){period=b.dataset.approvedPeriod;monthly()}});
- window.addEventListener('storage',event=>{if(!['newActionFinanceMockV1','newActionPayrollDemoV1','newActionDirectorSharedV1'].includes(event.key))return;if(tab()==='monthly')monthly();if(tab()==='payroll')allocation()});
+ window.addEventListener('storage',event=>{if(!['newActionFinanceMockV1','newActionPayrollDemoV1','newActionDirectorSharedV1','newActionRentPlanV1','newActionRentV1'].includes(event.key))return;if(tab()==='monthly')monthly();if(tab()==='payroll')allocation()});
  enhance();
 })();
-</script><script>document.dispatchEvent(new Event("manager-leads-ready"));</script><style>.crm-date-field{display:inline-flex;position:relative;align-items:stretch;width:100%;min-width:0}
+</script><script>/*NA-RENT-BEGIN*/
+/* NA-RENT: filial ijarasi (Moliya → Oylik moliya). Direktor oyiga summani belgilaydi, to‘lovni direktor/menejer/admin kiritadi,
+   tahrirlaydi va o‘chiradi. Ko‘rsatiladi: berilishi kerak / berildi / qoldi.
+   MANBA FAYL: tools/rent-module.js. director.html, manager.html, admin.html ichiga `python3 tools/gen_rent_module.py` bilan ko‘chiriladi —
+   HTMLdagi nusxani qo‘lda o‘zgartirmang.
+   Ma’lumot:
+   - newActionRentPlanV1 = [{id,branch,from:'YYYY-MM',amount,only?,by,byName,at,edits?:[…]}]  (kerak bo‘lgan oylik ijara summasi; faqat direktor yozadi)
+   - To‘lovlar newActionFinanceMockV1.expenses ichida, category:'Ijara' (Xarajatlar bo‘limi bilan bir xil yozuv):
+     {id:'rent-…',rentId,rentMonth:'YYYY-MM',date,branch,amount,method,reason,staff,staffName,edits?:[…]}
+     Qo‘lda Xarajatlarga kiritilgan “Ijara” yozuvlari ham (oyi sanasidan olinadi) “berildi”ga kiradi.
+   - newActionRentV1 — eski “ijarani tasdiqlash” yozuvlari: faqat o‘qiladi (oyini aniqlash uchun), yangi kodda yozilmaydi. */
+(()=>{
+ const view=document.querySelector('#view-finance');if(!view)return;
+ const body=view.querySelector('#fin-body');if(!body)return;
+ const PK='newActionRentPlanV1',RK='newActionRentV1',FK='newActionFinanceMockV1';
+ const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+ const wr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=n=>Number(n||0).toLocaleString('uz-UZ')+' so‘m';
+ const fmtN=n=>Number(n||0).toLocaleString('en-US').replace(/,/g,' ');
+ const digits=s=>Number(String(s||'').replace(/\D/g,''))||0;
+ const today=()=>window.DirectorStore&&DirectorStore.today?DirectorStore.today():new Date().toISOString().slice(0,10);
+ const curM=()=>today().slice(0,7);
+ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const toast=m=>{if(typeof directorToast==='function')directorToast(m)};
+ const changed=()=>document.dispatchEvent(new CustomEvent('director:finance-changed'));
+ const mName=m=>new Date(Number(m.slice(0,4)),Number(m.slice(5))-1,1).toLocaleDateString('uz-UZ',{month:'long',year:'numeric'});
+ const shiftM=(m,n)=>{const d=new Date(Number(m.slice(0,4)),Number(m.slice(5))-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+ const monthsBetween=(a,b)=>{const out=[];let m=a;while(m<=b&&out.length<60){out.push(m);m=shiftM(m,1)}return out};
+ const WHO={director:'Direktor',manager:'Filial menejeri',admin:'Administrator'};
+ const role=()=>{try{return (window.NewActionStaff&&NewActionStaff.panel&&NewActionStaff.panel())||'director'}catch(e){return 'director'}};
+ const who=()=>WHO[role()]||'Direktor';
+ const isDir=()=>role()==='director';
+ const meName=()=>{try{const m=window.NewActionStaff&&NewActionStaff.me&&NewActionStaff.me();return (m&&m.name)||''}catch(e){return ''}};
+ const thousands=f=>{const p=f.selectionStart||0,d=f.value.slice(0,p).replace(/\D/g,'').length;f.value=f.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,' ');let c=0,n=0;while(c<f.value.length&&n<d){if(/\d/.test(f.value[c]))n++;c++}try{f.setSelectionRange(c,c)}catch(e){}};
+ const css=document.createElement('style');css.textContent='.rent-plan{align-items:flex-end}#view-finance .fin-filters label.rent-only{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;min-height:40px;color:#52647a;font-size:13px;font-weight:600;cursor:pointer}#view-finance .fin-filters label.rent-only input[type=checkbox]{width:18px!important;height:18px!important;min-width:18px;min-height:0!important;padding:0!important;margin:0;accent-color:#123ea5;flex:none}.rent-h{margin:20px 0 8px;color:#17365d}.rent-act{white-space:nowrap}.rent-act button{margin-left:4px}.rent-edited{color:#8a6d1d;cursor:help}.rent-src{color:#7a889c}.rent-over{color:#a15c00}';document.head.append(css);
+
+ /* ---- ma’lumot ---- */
+ function snap(){
+  const lm={};rd(RK,[]).forEach(r=>{if(r&&r.id)lm[r.id]=r.month});
+  return{lm,
+   exp:(rd(FK,{}).expenses||[]).filter(x=>x&&x.category==='Ijara'),
+   plans:rd(PK,[]).filter(p=>p&&p.branch&&/^\d{4}-\d{2}$/.test(String(p.from))&&Number(p.amount)>=1000)};
+ }
+ const monthOf=(x,S)=>x.rentMonth||(x.rentId&&S.lm[x.rentId])||String(x.date||'').slice(0,7);
+ function dueOf(S,b,m){
+  const l=S.plans.filter(p=>p.branch===b),exact=l.find(p=>p.from===m);if(exact)return exact;
+  return l.filter(p=>!p.only&&p.from<m).sort((a,c)=>c.from.localeCompare(a.from))[0]||null;
+ }
+ function sumry(S,b,m){
+  const plan=dueOf(S,b,m),pay=S.exp.filter(x=>x.branch===b&&monthOf(x,S)===m),paid=pay.reduce((n,x)=>n+Number(x.amount||0),0),due=plan?Number(plan.amount):null;
+  return{plan,pay,paid,due,remaining:due==null?null:Math.max(0,due-paid),over:due==null?0:Math.max(0,paid-due)};
+ }
+ const badge=s=>s.due==null?'<span class="fin-kind-badge" style="background:#eef1f6;color:#5a6b85">Summa belgilanmagan</span>':s.remaining===0?'<span class="fin-kind-badge payment">To‘liq yopildi</span>':'<span class="fin-kind-badge" style="background:#fff4e5;color:#a15c00">Yopilmagan · qoldiq '+money(s.remaining)+'</span>';
+
+ /* ---- ko‘rinish ---- */
+ function payRow(x){
+  const ed=Array.isArray(x.edits)?x.edits:[],last=ed[ed.length-1],tip=ed.map(e=>String(e.at||'').slice(0,10)+' · '+(e.by||'')+(e.byName?' '+e.byName:'')+': '+money(e.before&&e.before.amount)+' → '+money(e.after&&e.after.amount)).join(' | ');
+  return `<tr><td>${esc(x.date)}</td><td><b>${money(x.amount)}</b>${last?`<br><small class="rent-edited" title="${esc(tip)}">✎ tahrirlangan · ${esc(last.by||'')}${last.byName?' '+esc(last.byName):''} · ${esc(String(last.at||'').slice(0,10))}</small>`:''}</td><td>${esc(x.method||'')}</td><td>${esc(x.staff||'')}${x.staffName?' · '+esc(x.staffName):''}${x.rentId?'':'<br><small class="rent-src">Xarajatlar bo‘limidan</small>'}</td><td>${esc(x.reason||'')}</td><td class="rent-act"><button type="button" data-rentpay-edit="${esc(x.id)}">Tahrirlash</button><button type="button" class="danger" data-rentpay-del="${esc(x.id)}">O‘chirish</button></td></tr>`;
+ }
+ function monthHTML(o,S){
+  const b=o.branch,m=o.m,s=sumry(S,b,m),dir=isDir(),money=o.money,cur=curM();
+  const strip=`<div class="fin-metrics"><article><small>Boshqa xodimlar jami</small><strong>${money(o.others)}</strong></article><article><small>Ijara · berilishi kerak</small><strong>${s.due==null?'Belgilanmagan':money(s.due)}</strong></article><article><small>Ijara · berildi</small><strong>${money(s.paid)}</strong></article><article><small>Ijara · qoldi</small><strong>${s.due==null?'—':money(s.remaining)}</strong></article><article><small>Boshqa xodimlar + ijara (kerak)</small><strong>${money(o.others+(s.due||0))}</strong></article></div>`;
+  const status=`<p>${badge(s)}${s.over?` <span class="rent-over">Ortiqcha berilgan: ${money(s.over)}</span>`:''}</p>`;
+  const own=s.plan?`Amaldagi summa: <b>${money(s.plan.amount)}</b> · ${esc(mName(s.plan.from))} dan${s.plan.only?' (faqat shu oy uchun)':''}.`:'Ijara summasi hali belgilanmagan.';
+  const planArea=dir
+   ?`<form id="rent-plan-form" class="fin-filters rent-plan" data-branch="${esc(b)}" data-month="${esc(m)}"><label>Filial ijarasi · oyiga<input name="amount" type="text" inputmode="numeric" data-rent-money required placeholder="1 800 000" value="${s.plan?fmtN(s.plan.amount):''}"></label><label class="rent-only"><input type="checkbox" name="only" ${s.plan&&s.plan.from===m&&s.plan.only?'checked':''}><span>Faqat shu oy uchun</span></label><button class="primary" type="submit">${s.plan&&s.plan.from===m?'Summani yangilash':'Summani belgilash'}</button><p role="alert"></p></form><p class="fin-note">${own} Siz kiritgan summa <b>${esc(mName(m))}</b> oyidan boshlab keyingi oylarga ham qo‘llanadi, oldingi oylar o‘zgarmaydi. Faqat bitta oy boshqacha bo‘lsa, “Faqat shu oy uchun”ni belgilang.</p>`
+   :`<p class="fin-note">${own} Filial ijarasi summasini direktor belgilaydi va o‘zgartiradi; to‘lovni esa siz kiritishingiz mumkin.</p>`;
+  const plist=S.plans.filter(p=>p.branch===b).sort((x,y)=>y.from.localeCompare(x.from));
+  const hist=dir&&plist.length?`<details class="fp-breakdown"><summary>Ijara summasi tarixi · ${plist.length}</summary><div class="table-scroll"><table class="data-table"><thead><tr><th>Boshlanish oyi</th><th>Summa</th><th>Amal qilishi</th><th>Kim kiritdi</th><th></th></tr></thead><tbody>${plist.map(p=>`<tr><td>${esc(mName(p.from))}</td><td>${money(p.amount)}</td><td>${p.only?'Faqat shu oy':'Keyingi oylarga ham'}</td><td>${esc(p.by||'')}${p.byName?' · '+esc(p.byName):''}${(p.edits||[]).length?`<br><small class="rent-edited">tahrirlangan · ${p.edits.length} marta</small>`:''}</td><td class="rent-act"><button type="button" data-rentplan-go="${esc(p.from)}">Tahrirlash</button><button type="button" class="danger" data-rentplan-del="${esc(p.id)}">Olib tashlash</button></td></tr>`).join('')}</tbody></table></div></details>`:'';
+  const rows=window.NA_NEWEST?window.NA_NEWEST(s.pay):s.pay.slice().reverse();
+  const table=`<h4 class="rent-h">To‘lovlar · ${esc(mName(m))}</h4><div class="table-scroll"><table class="data-table"><thead><tr><th>Sana</th><th>Summa</th><th>To‘lov usuli</th><th>Kim kiritdi</th><th>Izoh</th><th></th></tr></thead><tbody>${rows.map(payRow).join('')||'<tr><td colspan="6">Bu oyda ijara to‘lovi kiritilmagan.</td></tr>'}</tbody><tfoot><tr><th>Jami berildi</th><th>${money(s.paid)}</th><th colspan="4"></th></tr></tfoot></table></div>`;
+  let form;
+  if(s.due==null)form=`<p class="fin-note">To‘lov kiritish uchun avval ${dir?'yuqorida ijara summasini belgilang':'direktor shu filial ijara summasini belgilashi kerak'}.</p>`;
+  else if(m>cur)form='<p class="fin-note">Kelajak oyi ijarasi uchun to‘lov kiritib bo‘lmaydi.</p>';
+  else if(s.remaining===0)form=`<p class="fin-note">Bu oy ijarasi to‘liq yopilgan${s.over?`, ${money(s.over)} ortiqcha berilgan`:''}.</p>`;
+  else form=`<h4 class="rent-h">Ijara to‘lovini kiritish</h4><form id="rent-pay-form" class="fin-filters rent-plan" data-branch="${esc(b)}" data-month="${esc(m)}"><label>Beriladigan summa<input name="amount" type="text" inputmode="numeric" data-rent-money required value="${fmtN(s.remaining)}"></label><label>To‘lov usuli<select name="method"><option>Naqd</option><option>Click</option><option>Terminal</option></select></label><label>Sana<input name="date" type="date" value="${esc(today())}" max="${esc(today())}" required></label><label style="flex:1 1 220px">Izoh (ixtiyoriy)<input name="note" type="text" maxlength="200" placeholder="Masalan: 1-qism"></label><button class="primary" type="submit">To‘lovni kiritish</button><p role="alert"></p></form>`;
+  return `<h3>Ijara · ${esc(mName(m))}</h3><p class="fin-note">Filial ijarasi oyiga belgilangan summa bo‘yicha hisoblanadi. To‘lov bir necha qismda berilishi mumkin: har biri shu yerda va Xarajatlar bo‘limida “Ijara” sifatida ko‘rinadi. To‘lovni direktor, menejer va administrator kiritadi, tahrirlaydi va o‘chiradi.</p>${strip}${status}${planArea}${hist}${form}${table}`;
+ }
+ function yearHTML(o,S){
+  const b=o.branch,money=o.money,months=monthsBetween(o.start,o.m);let td=0,tp=0,tr=0;
+  const rows=months.map(mm=>{const s=sumry(S,b,mm);if(s.due!=null){td+=s.due;tr+=s.remaining}tp+=s.paid;return `<tr><td>${esc(mName(mm))}</td><td>${s.due==null?'—':money(s.due)}</td><td>${money(s.paid)}</td><td>${s.due==null?'—':money(s.remaining)}</td><td>${badge(s)}</td><td><button type="button" data-rent-go="${esc(mm)}">Batafsil</button></td></tr>`}).join('');
+  const strip=`<div class="fin-metrics"><article><small>Boshqa xodimlar jami</small><strong>${money(o.others)}</strong></article><article><small>Ijara · berilishi kerak</small><strong>${money(td)}</strong></article><article><small>Ijara · berildi</small><strong>${money(tp)}</strong></article><article><small>Ijara · qoldi</small><strong>${money(tr)}</strong></article><article><small>Boshqa xodimlar + ijara (kerak)</small><strong>${money(o.others+td)}</strong></article></div>`;
+  return `<h3>Ijara · o‘quv yili</h3>${strip}<div class="table-scroll"><table class="data-table"><thead><tr><th>Oy</th><th>Berilishi kerak</th><th>Berildi</th><th>Qoldi</th><th>Holat</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="6">Oy yo‘q.</td></tr>'}</tbody><tfoot><tr><th>Jami</th><th>${money(td)}</th><th>${money(tp)}</th><th>${money(tr)}</th><th></th><th></th></tr></tfoot></table></div>`;
+ }
+ window.NewActionRent={html(o){const S=snap();return o.year?yearHTML(o,S):monthHTML(o,S)}};
+
+ /* ---- amallar ---- */
+ const err=(form,t)=>{const p=form.querySelector('[role=alert]');if(p)p.textContent=t};
+ function savePlan(form){
+  if(!isDir()){err(form,'Ijara summasini faqat direktor belgilaydi.');return}
+  const f=new FormData(form),b=form.dataset.branch,m=form.dataset.month,amount=digits(f.get('amount')),only=f.get('only')==='on';
+  if(!amount||amount<1000||amount%1000){err(form,'Ijara summasini 1 000 so‘m birliklarida kiriting.');return}
+  const l=rd(PK,[]),i=l.findIndex(p=>p.branch===b&&p.from===m),now=new Date().toISOString();
+  if(i>=0){const p=l[i];if(Number(p.amount)!==amount||!!p.only!==only){(p.edits=Array.isArray(p.edits)?p.edits:[]).push({at:now,by:who(),byName:meName(),before:{amount:Number(p.amount),only:!!p.only},after:{amount,only}});p.amount=amount;p.only=only}}
+  else l.push({id:uid(),branch:b,from:m,amount,only,by:who(),byName:meName(),at:now});
+  wr(PK,l);changed();toast('Ijara summasi saqlandi: '+money(amount));
+ }
+ function addPayment(form){
+  const f=new FormData(form),b=form.dataset.branch,m=form.dataset.month,amount=digits(f.get('amount')),date=String(f.get('date')||''),method=String(f.get('method')||'Naqd'),note=String(f.get('note')||'').trim();
+  const S=snap(),s=sumry(S,b,m);
+  if(s.due==null){err(form,'Avval direktor ijara summasini belgilashi kerak.');return}
+  if(m>curM()){err(form,'Kelajak oyi ijarasi uchun to‘lov kiritib bo‘lmaydi.');return}
+  if(!amount||amount<1000||amount%1000){err(form,'Summani 1 000 so‘m birliklarida kiriting.');return}
+  if(amount>s.remaining){err(form,'Summa qolgan ijaradan oshmasin (qoldi: '+money(s.remaining)+').');return}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()){err(form,'Sanani to‘g‘ri kiriting (kelajak sanasi bo‘lmaydi).');return}
+  const id=uid(),fin=rd(FK,{});fin.expenses=Array.isArray(fin.expenses)?fin.expenses:[];
+  fin.expenses.push({id:'rent-'+id,rentId:id,rentMonth:m,createdAt:new Date().toISOString(),date,branch:b,name:'Ijara · '+mName(m),category:'Ijara',recipient:'Bino egasi',amount,method,reason:note||(m+' oyi ijarasi'),staff:who(),staffName:meName()});
+  wr(FK,fin);changed();toast('Ijara to‘lovi kiritildi: '+money(amount));
+ }
+ function delPayment(id){
+  const fin=rd(FK,{}),x=(fin.expenses||[]).find(e=>e&&e.id===id&&e.category==='Ijara');if(!x){toast('Yozuv topilmadi.');return}
+  fin.expenses=fin.expenses.filter(e=>e!==x&&e.id!==id);wr(FK,fin);changed();toast('Ijara to‘lovi o‘chirildi.');
+ }
+ function editDialog(id){
+  const x=(rd(FK,{}).expenses||[]).find(e=>e&&e.id===id&&e.category==='Ijara');if(!x){toast('Yozuv topilmadi.');return}
+  const S=snap(),oldM=monthOf(x,S),cur=curM(),ms=[...new Set([...monthsBetween(shiftM(cur,-23),cur),oldM])].sort().reverse();
+  const d=document.createElement('dialog');d.className='fin-record-dialog';
+  d.innerHTML=`<form><header><h3>Ijara to‘lovi · tahrirlash</h3><button type="button" data-close aria-label="Yopish">×</button></header><div class="fin-record-fields"><label>Sana<input type="date" name="date" value="${esc(x.date)}" max="${esc(today())}" required></label><label>Summa<input type="text" name="amount" inputmode="numeric" data-rent-money value="${fmtN(x.amount)}" required></label><label>To‘lov usuli<select name="method">${[...new Set([x.method,'Naqd','Click','Terminal'].filter(Boolean))].map(v=>`<option ${v===x.method?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label>Qaysi oy ijarasi<select name="month">${ms.map(v=>`<option value="${esc(v)}" ${v===oldM?'selected':''}>${esc(mName(v))}</option>`).join('')}</select></label><label>Izoh <small>(ixtiyoriy)</small><textarea name="reason">${esc(x.reason||'')}</textarea></label><p class="fin-record-hint">Summani 1 000 so‘m birliklarida kiriting. O‘zgarish Xarajatlar bo‘limida ham yangilanadi, tahrir tarixi saqlanadi.</p><p role="alert"></p><div class="fin-record-footer"><button type="button" data-close>Bekor qilish</button><button class="primary" type="submit">Saqlash</button></div></div></form>`;
+  document.body.append(d);d.showModal();
+  d.addEventListener('close',()=>d.remove());
+  d.addEventListener('click',e=>{if(e.target.closest('[data-close]'))d.close()});
+  d.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-rent-money]'))thousands(e.target)});
+  d.querySelector('form').addEventListener('submit',e=>{
+   e.preventDefault();const form=e.target,f=new FormData(form),amount=digits(f.get('amount')),date=String(f.get('date')||''),method=String(f.get('method')||x.method||'Naqd'),newM=String(f.get('month')||oldM),reason=String(f.get('reason')||'').trim();
+   if(!amount||amount<1000||amount%1000){err(form,'Summani 1 000 so‘m birliklarida kiriting.');return}
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()){err(form,'Sanani to‘g‘ri kiriting (kelajak sanasi bo‘lmaydi).');return}
+   if(newM>cur){err(form,'Kelajak oyi ijarasi uchun to‘lov bo‘lmaydi.');return}
+   const fin=rd(FK,{}),row=(fin.expenses||[]).find(r=>r&&r.id===id);if(!row){err(form,'Yozuv o‘zgargan yoki topilmadi.');return}
+   const S2=snap(),sm=sumry(S2,row.branch,newM),others=sm.pay.filter(p=>p.id!==id).reduce((n,p)=>n+Number(p.amount||0),0);
+   if(sm.due!=null&&others+amount>sm.due&&!(newM===oldM&&amount<=Number(row.amount))){err(form,'Summa qolgan ijaradan oshmasin (eng ko‘pi: '+money(Math.max(0,sm.due-others))+').');return}
+   const before={amount:Number(row.amount),date:row.date,method:row.method,month:oldM,reason:row.reason||''},after={amount,date,method,month:newM,reason};
+   if(JSON.stringify(before)===JSON.stringify(after)){d.close();return}
+   (row.edits=Array.isArray(row.edits)?row.edits:[]).push({at:new Date().toISOString(),by:who(),byName:meName(),before,after});
+   Object.assign(row,{amount,date,method,reason,rentMonth:newM});if(row.rentId)row.name='Ijara · '+mName(newM);
+   wr(FK,fin);d.close();changed();toast('Ijara to‘lovi yangilandi.');
+  });
+ }
+ const arm=(btn,txt)=>{if(!btn.dataset.sure){btn.dataset.sure='1';btn.dataset.txt=btn.textContent;btn.textContent=txt;setTimeout(()=>{if(btn.isConnected){delete btn.dataset.sure;btn.textContent=btn.dataset.txt}},4000);return false}return true};
+ view.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('[data-rent-money]'))thousands(e.target)});
+ view.addEventListener('submit',e=>{
+  if(e.target.id==='rent-plan-form'){e.preventDefault();savePlan(e.target)}
+  else if(e.target.id==='rent-pay-form'){e.preventDefault();addPayment(e.target)}
+ });
+ view.addEventListener('click',e=>{
+  const t=e.target.closest&&e.target.closest('[data-rentpay-edit],[data-rentpay-del],[data-rentplan-del],[data-rentplan-go],[data-rent-go]');if(!t)return;
+  if(t.dataset.rentpayEdit){editDialog(t.dataset.rentpayEdit);return}
+  if(t.dataset.rentpayDel){if(arm(t,'Ha, o‘chirish'))delPayment(t.dataset.rentpayDel);return}
+  if(t.dataset.rentplanDel){
+   if(!isDir()){toast('Ijara summasini faqat direktor o‘zgartiradi.');return}
+   if(arm(t,'Ha, olib tashlash')){wr(PK,rd(PK,[]).filter(p=>p.id!==t.dataset.rentplanDel));changed();toast('Ijara summasi olib tashlandi.')}
+   return}
+  const go=t.dataset.rentplanGo||t.dataset.rentGo;
+  if(go){const sel=view.querySelector('[data-approved-month]');if(sel&&[...sel.options].some(o=>o.value===go)){sel.value=go;sel.dispatchEvent(new Event('change',{bubbles:true}))}else toast('Bu oy ro‘yxatda yo‘q.')}
+ });
+})();
+/*NA-RENT-END*/</script><script>document.dispatchEvent(new Event("manager-leads-ready"));</script><style>.crm-date-field{display:inline-flex;position:relative;align-items:stretch;width:100%;min-width:0}
 .crm-date-field .crm-date-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:0;bottom:0;padding:0!important;border:0!important}
 .crm-date-field .crm-date-visible{width:100%;min-width:0;box-sizing:border-box;padding-right:2.45rem!important;font:inherit;letter-spacing:.01em}
 .crm-date-field .crm-date-visible::placeholder{color:#9aa8ba}
