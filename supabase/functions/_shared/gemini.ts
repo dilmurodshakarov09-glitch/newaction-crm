@@ -1,5 +1,7 @@
 // Google Gemini (AI Studio) — umumiy yordamchi. Kalit faqat serverda: GEMINI_API_KEY (Supabase → Edge Functions → Secrets).
 // Provayder: AI_PROVIDER=gemini|anthropic. Berilmasa: GEMINI_API_KEY bo'lsa Gemini, bo'lmasa eski yo'l (Anthropic/OpenAI).
+// O'quvchi funksiyalari (ai-writing-check, ai-evaluate) faqat STUDENT_AI_PROVIDER=gemini bo'lsa Gemini'ga o'tadi:
+// Gemini API shartlari 18 yoshgacha foydalanuvchilar uchun xizmatlarni cheklaydi — qarorni egasi qiladi.
 // Model: <FUNKSIYA>_GEMINI_MODEL → GEMINI_MODEL → gemini-3.5-flash-lite → gemini-2.5-flash-lite
 // (model topilmasa, limiti tugasa yoki band bo'lsa keyingisi sinaladi; bepul limit har model uchun alohida).
 
@@ -12,6 +14,18 @@ export function aiProvider(): Provider {
   if (p === "anthropic" || p === "claude" || p === "openai") return "anthropic";
   if (p === "gemini" || p === "google") return "gemini";
   return Deno.env.get("GEMINI_API_KEY") ? "gemini" : "anthropic";
+}
+
+export function studentAiProvider(): Provider {
+  const p = (Deno.env.get("STUDENT_AI_PROVIDER") ?? "").trim().toLowerCase();
+  return p === "gemini" || p === "google" ? "gemini" : "anthropic";
+}
+
+// Kalit yo'q bo'lsa xabar (bor bo'lsa null). Eski yo'l aniq tanlangan bo'lsa — eski kalit nomi, aks holda GEMINI_API_KEY
+export function missingKeyMsg(provider: Provider, oldKey: string | undefined, oldName: string, oldChosen = !!(Deno.env.get("AI_PROVIDER") ?? "").trim()): string | null {
+  if (provider === "gemini") return Deno.env.get("GEMINI_API_KEY") ? null : NO_KEY_MSG;
+  if (oldKey) return null;
+  return oldChosen ? `${oldName} server sirlarida sozlanmagan.` : NO_KEY_MSG;
 }
 
 export function geminiModels(...preferred: Array<string | undefined | null>): string[] {
@@ -50,7 +64,8 @@ export async function geminiGenerate(o: {
       if (left < 5_000) throw last ?? new GeminiError("conn", 504, "vaqt tugadi");
       const system = schema || !o.schema ? o.system : `${o.system}\nReturn ONLY valid JSON matching this JSON schema: ${JSON.stringify(slim(o.schema))}`;
       const gen: Record<string, unknown> = { responseMimeType: "application/json", maxOutputTokens: o.maxTokens };
-      if (o.temperature != null) gen.temperature = o.temperature;
+      // Gemini 3+: Google temperature'ni standart (1.0) qoldirishni tavsiya qiladi — past qiymat takrorlanib qolishga olib kelishi mumkin
+      if (o.temperature != null && !/^gemini-([3-9]|\d{2})/.test(model)) gen.temperature = o.temperature;
       if (schema) gen.responseJsonSchema = schema;
       let res: Response;
       try {
@@ -112,40 +127,92 @@ export function geminiFailure(e: unknown, generic = "AI vaqtincha ishlamadi."): 
 const PHONE = /(?:\+?998[\s-]?)?\(?\d{2}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}(?!\d)/g;
 export const scrubPhones = (s: string) => String(s ?? "").replace(PHONE, "[tel]");
 
-// Ismlarni kod bilan almashtirish ([X1] — xodim, [O1] — o'quvchi) va javobda qaytarish
+// O'zbekcha qo'shimchalar: Nodiraning, Karimovaga, Akmaljonga, o'quvchilarning …
+const HON = ["", "xon", "jon", "opa", "aka"], PL = ["", "lar"], POS = ["", "i", "si", "im", "ing", "imiz", "ingiz"];
+const CASE = ["", "ning", "ni", "ga", "ka", "qa", "da", "dan", "dagi", "niki", "cha", "dek", "day", "mi", "chi", "ku", "dir", "ham"];
+const SUFFIXES = [...new Set(HON.flatMap((h) => PL.flatMap((l) => POS.flatMap((p) => CASE.map((c) => h + l + p + c)))))]
+  .filter(Boolean).sort((a, b) => b.length - a.length);
+// Ism bo'lishi mumkin bo'lgan oddiy so'zlar: alohida kelganda kodlanmaydi (to'liq ism baribir kodlanadi)
+const STOP = new Set(["umid", "bahor", "nur", "gul", "lola", "shirin", "baxt", "oydin", "erkin", "sabr", "ozod", "olim", "tolib", "shodlik", "quvonch", "iqbol", "zafar", "ilhom", "orzu", "sevgi", "hayot", "dildora", "bek", "ali", "oy", "kun", "yulduz", "tong", "nodir", "omad", "barno", "lochin", "sardor", "jahon", "dunyo", "olmos", "zumrad", "marjon", "durdona", "gulbahor", "dilshod", "shahzoda", "ustoz", "opa", "aka", "xon", "jon"]);
+const norm = (s: string) => String(s ?? "").toLowerCase().replace(/[‘’ʻʼ`´]/g, "'").replace(/\s+/g, " ").trim();
+const WORD = /[\p{L}\p{N}'‘’ʻʼ`´]+/gu;
+
+// Ismlarni kod bilan almashtirish ([X1] — xodim/ustoz, [O1] — o'quvchi/lid) va javobda qaytarish.
+// Matnda: to'liq ism (qo'shimchasi bilan) → kod; yolg'iz ism yoki familiya — bitta odamga tegishli bo'lsa kod,
+// bir nechta odamda bo'lsa [ism] (kimligi yuborilmaydi).
 export class Pseudonyms {
-  private code = new Map<string, string>(); // ism → kod
-  private name = new Map<string, string>(); // kod → ism
+  private kind = new Map<string, "X" | "O">(); // normallangan to'liq ism → tur
+  private orig = new Map<string, string>(); // normallangan → asl yozilishi
+  private code = new Map<string, string>(); // normallangan → kod
+  private name = new Map<string, string>(); // kod → asl ism
+  private alias: Map<string, string | null> | null = null; // ism qismi → to'liq ism (null — noaniq)
+  private maxWords = 1;
   private n = { X: 0, O: 0 };
-  private rx: Array<[RegExp, string]> | null = null;
+  // Faqat ro'yxatga olish (kod matnda uchrasagina beriladi)
+  known(full: unknown, kind: "X" | "O"): void {
+    const k = norm(String(full ?? ""));
+    if (k.replace(/[^\p{L}]/gu, "").length < 3) return;
+    if (this.kind.get(k) === "X") return; // xodim ustun
+    if (!this.kind.has(k)) this.orig.set(k, String(full).trim());
+    this.kind.set(k, kind); this.alias = null;
+    this.maxWords = Math.max(this.maxWords, k.split(" ").length);
+  }
+  private codeOf(k: string): string {
+    let c = this.code.get(k);
+    if (!c) { const t = this.kind.get(k) ?? "O"; c = `[${t}${++this.n[t]}]`; this.code.set(k, c); this.name.set(c, this.orig.get(k) ?? k); }
+    return c;
+  }
+  // Ma'lumotdagi ism maydoni: butunlay kodga
   add(full: unknown, kind: "X" | "O"): string {
     const s = String(full ?? "").trim();
     if (!s || s === "—" || s === "?") return s;
-    let c = this.code.get(s);
-    if (!c) { c = `[${kind}${++this.n[kind]}]`; this.code.set(s, c); this.name.set(c, s); this.rx = null; }
-    return c;
+    const k = norm(s);
+    if (!this.kind.has(k)) { this.known(s, kind); if (!this.kind.has(k)) { this.kind.set(k, kind); this.orig.set(k, s); this.alias = null; } }
+    return this.codeOf(k);
   }
-  private rules(): Array<[RegExp, string]> {
-    if (this.rx) return this.rx;
-    const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const pairs: Array<[string, string]> = [...this.code.entries()];
-    const parts = new Map<string, string | null>();
-    pairs.forEach(([full, c]) => full.split(/\s+/).filter((w) => w.length >= 3).forEach((w) => {
-      const k = w.toLowerCase(); parts.set(k, parts.has(k) && parts.get(k) !== c ? null : c);
+  private aliases(): Map<string, string | null> {
+    if (this.alias) return this.alias;
+    const by = new Map<string, { X: Set<string>; O: Set<string> }>();
+    this.kind.forEach((t, full) => full.split(" ").forEach((w) => {
+      if (w.replace(/[^\p{L}]/gu, "").length < 3 || STOP.has(w)) return;
+      const e = by.get(w) ?? { X: new Set(), O: new Set() }; e[t].add(full); by.set(w, e);
     }));
-    const all: Array<[string, string]> = [...pairs];
-    parts.forEach((c, w) => { if (c) all.push([w, c]); });
-    this.rx = all.sort((a, b) => b[0].length - a[0].length)
-      .map(([w, c]) => [new RegExp(`(?<![\\p{L}\\p{N}])${esc(w)}(?![\\p{L}\\p{N}])`, "giu"), c] as [RegExp, string]);
-    return this.rx;
+    const a = new Map<string, string | null>();
+    by.forEach((e, w) => a.set(w, e.X.size === 1 ? [...e.X][0] : e.X.size > 1 ? null : e.O.size === 1 ? [...e.O][0] : null));
+    return (this.alias = a);
   }
-  // Erkin matnda: telefonlar, to'liq ism, so'ng (yagona bo'lsa) ism yoki familiyaning o'zi
+  // so'z (qo'shimchasi bilan) → [asosiy qism uzunligi, kalit]
+  private split(w: string, test: (k: string) => boolean): [number, string] | null {
+    if (test(w)) return [w.length, w];
+    for (const suf of SUFFIXES) {
+      if (w.length - suf.length >= 3 && w.endsWith(suf)) { const b = w.slice(0, -suf.length).replace(/'$/, ""); if (test(b)) return [b.length, b]; }
+    }
+    return null;
+  }
   mask(text: unknown): string {
-    let t = scrubPhones(String(text ?? ""));
-    for (const [re, c] of this.rules()) t = t.replace(re, c);
-    return t;
+    const t = scrubPhones(String(text ?? ""));
+    if (!this.kind.size) return t;
+    const words = [...t.matchAll(WORD)].map((m) => ({ s: m.index!, e: m.index! + m[0].length, w: m[0] }));
+    const al = this.aliases();
+    let out = "", pos = 0;
+    for (let i = 0; i < words.length; i++) {
+      let hit: { end: number; rep: string; next: number } | null = null;
+      for (let n = Math.min(this.maxWords, words.length - i); n >= 1 && !hit; n--) {
+        const ws = words.slice(i, i + n);
+        if (ws.some((x, j) => j > 0 && !/^\s+$/.test(t.slice(ws[j - 1].e, x.s)))) continue;
+        const head = ws.slice(0, -1).map((x) => norm(x.w)).join(" "), last = norm(ws[n - 1].w);
+        const r = this.split(last, (b) => this.kind.has(head ? `${head} ${b}` : b));
+        if (r) hit = { end: ws[n - 1].s + r[0], rep: this.codeOf(head ? `${head} ${r[1]}` : r[1]), next: i + n - 1 };
+        else if (n === 1) {
+          const a = this.split(last, (b) => al.has(b));
+          if (a) hit = { end: ws[0].s + a[0], rep: al.get(a[1]) ? this.codeOf(al.get(a[1])!) : "[ism]", next: i };
+        }
+      }
+      if (hit) { out += t.slice(pos, words[i].s) + hit.rep; pos = hit.end; i = hit.next; }
+    }
+    return out + t.slice(pos);
   }
   unmask(text: unknown): string {
-    return String(text ?? "").replace(/\[?\b([XO])(\d{1,4})\b\]?/g, (m, k, d) => this.name.get(`[${k}${d}]`) ?? m);
+    return String(text ?? "").replace(/\[?\b([XO])(\d{1,5})\b\]?/g, (m, k, d) => this.name.get(`[${k}${d}]`) ?? m);
   }
 }

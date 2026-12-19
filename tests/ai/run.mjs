@@ -35,7 +35,7 @@ await withFn('ai-staff-assistant', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY:
   st.gem = () => gemOk(staffAns(), { model: 'gemini-3.5-flash-lite', thought: true, thoughts: 40 });
   let r = await call('dir', { question: 'Nodira qaysi guruhlarda? Umida ham. Tel 90 664 33 77', branch: 'Barcha filiallar', period: 'Joriy oy', history: [{ q: 'Svetlana Petrova qanday?', a: 'Yaxshi' }] });
   ok('staff: gemini used when GEMINI_API_KEY set', r[0] === 200 && st.gemReqs.length === 1 && st.anthReqs.length === 0, S(r) + log().slice(-800));
-  const q = lastGem();
+  let q = lastGem();
   ok('staff: default model gemini-3.5-flash-lite + key header', q?.model === 'gemini-3.5-flash-lite' && q?.key === 'g-key', S(q?.model));
   ok('staff: JSON schema requested', q?.body?.generationConfig?.responseMimeType === 'application/json' && !!q?.body?.generationConfig?.responseJsonSchema?.properties?.tasks, S(q?.body?.generationConfig));
   ok('staff: system rules sent', /NEW ACTION AI/.test(S(q?.body?.systemInstruction)), '');
@@ -50,6 +50,10 @@ await withFn('ai-staff-assistant', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY:
   ok('staff: task who mapped back to staff name', r[1]?.tasks?.[0]?.who && /Rasulova|Karimova|Petrova/.test(r[1].tasks[0].who) && /Hoshim Aliyev/.test(r[1].tasks[0].desc), S(r[1]?.tasks));
   ok('staff: ai_usage logged with gemini model + tokens', st.logs.at(-1)?.kind === 'staff-assistant' && st.logs.at(-1)?.model === 'gemini-3.5-flash-lite' && st.logs.at(-1)?.tokens_in === 1200 && st.logs.at(-1)?.tokens_out === 340, S(st.logs.at(-1)));
   ok('staff: response model is gemini', /gemini/.test(r[1]?.model || ''), S(r[1]?.model));
+  st.gem = () => gemOk(staffAns(), {});
+  r = await call('dir', { question: 'Nodiraning va Umidaning guruhlari? Madinaning qarzi? Jasur Toshmatov davomati? Karimovaga ayting. Svetlanaxonga ham. Ali Valiyevning holati?', period: 'Joriy oy', history: [{ q: 'Kim kechikdi?', a: 'Nodira Karimovaga va Hoshim Aliyevning qarzi bor. Umida Rasulovadan so‘rang.' }] });
+  { const t2 = gemText(lastGem()); ok('staff: suffixed names, other students, leads and history surnames all masked', r[0] === 200 && !/Nodira|Umida|Madina|Jasur|Toshmatov|Karimova|Svetlana|Hoshim|Aliyev|Rasulova|Valiyev/.test(t2), t2.match(/.{60}(Nodira|Umida|Madina|Jasur|Toshmatov|Karimova|Svetlana|Hoshim|Aliyev|Rasulova|Valiyev).{60}/)?.[0]);
+    ok('staff: suffix kept after code', /\[X\d+\]ga ayting/.test(t2) && /\[O\d+\]ning qarzi|\[ism\]ning qarzi/.test(t2), t2.match(/Savol:.{0,300}/)?.[0]); }
   // model 404 -> next model
   st.gem = (m) => (m === 'gemini-3.5-flash-lite' ? gemErr(404, 'models/gemini-3.5-flash-lite is not found', { status: 'NOT_FOUND' }) : gemOk(staffAns(), {}));
   r = await call('dir', { question: 'Umumiy holat', period: 'Joriy oy' });
@@ -99,6 +103,10 @@ await withFn('ai-staff-assistant', { GEMINI_API_KEY: undefined, ANTHROPIC_API_KE
 await withFn('ai-staff-assistant', { GEMINI_API_KEY: undefined, ANTHROPIC_API_KEY: undefined }, async (call) => {
   const r = await call('dir', { question: 'Umumiy holat' });
   ok('staff: no keys -> 503 tells to add GEMINI_API_KEY', r[0] === 503 && /GEMINI_API_KEY/.test(r[1]?.error || ''), S(r));
+});
+await withFn('ai-staff-assistant', { GEMINI_API_KEY: undefined, ANTHROPIC_API_KEY: undefined, AI_PROVIDER: 'anthropic' }, async (call) => {
+  const r = await call('dir', { question: 'Umumiy holat' });
+  ok('staff: AI_PROVIDER=anthropic + no key -> ANTHROPIC_API_KEY message', r[0] === 503 && /ANTHROPIC_API_KEY/.test(r[1]?.error || ''), S(r));
 });
 await withFn('ai-staff-assistant', { GEMINI_API_KEY: 'g-key', GEMINI_MODEL: 'gemini-9-test', STAFF_AI_GEMINI_MODEL: undefined }, async (call) => {
   st.gem = () => gemOk(staffAns(), {});
@@ -152,7 +160,7 @@ await withFn('ai-content-plan', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY: 's
 // ---------------- ai-writing-check ----------------
 const wr = { score: 7.3, criteria: [2, 2, 1.5, 2], feedback: 'Yaxshi', strengths: ['a'], improvements: ['b'], corrected_sentences: [{ from: 'x', to: 'y' }] };
 const longText = 'My family is big. I have two brothers and one sister. We live in Tashkent. My father is a doctor and my mother is a teacher.';
-await withFn('ai-writing-check', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY: undefined }, async (call, log) => {
+await withFn('ai-writing-check', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY: undefined, STUDENT_AI_PROVIDER: 'gemini' }, async (call, log) => {
   st.gem = () => gemOk(wr, { model: 'gemini-3.5-flash-lite' });
   let r = await call('stu', { kind: 'writing', text: longText, level: 'Elementary', title: 'Family', topic: 'Write about your family', minWords: 20 });
   ok('wcheck: writing via gemini without Anthropic key', r[0] === 200 && r[1].score === 7.5 && r[1].engine === 'gemini' && r[1].audio !== true && st.gemReqs.length === 1, S(r) + log().slice(-600));
@@ -171,28 +179,41 @@ await withFn('ai-writing-check', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY: u
   st.gem = (m) => (m === 'gemini-3.5-flash-lite' ? gemErr(404, 'not found', { status: 'NOT_FOUND' }) : gemOk(wr, {}));
   r = await call('stu', { kind: 'writing', text: longText });
   ok('wcheck: model fallback works', r[0] === 200 && st.gemReqs.at(-1).model === 'gemini-2.5-flash-lite', S(r));
+  ok('wcheck: temperature only for gemini-2.x (Gemini 3 keeps default 1.0)', st.gemReqs.at(-2).body.generationConfig.temperature === undefined && st.gemReqs.at(-1).body.generationConfig.temperature === 0.2, S(st.gemReqs.slice(-2).map((x) => [x.model, x.body.generationConfig.temperature])));
   st.gem = () => gemErr(429, 'exhausted', { status: 'RESOURCE_EXHAUSTED' });
   r = await call('stu', { kind: 'writing', text: longText });
   ok('wcheck: 429 -> 503 busy (no Claude fallback needed)', r[0] === 503 && /band/.test(r[1]?.error || ''), S(r));
   r = await call('stu', { kind: 'writing', text: 'short' }); ok('wcheck: short text 400 kept', r[0] === 400, S(r));
   st.usage = 30; r = await call('stu', { kind: 'writing', text: longText }); ok('wcheck: limit kept', r[0] === 429, S(r)); st.usage = 0;
 });
-await withFn('ai-writing-check', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY: 'sk-old', AI_PROVIDER: 'anthropic' }, async (call) => {
+await withFn('ai-writing-check', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY: 'sk-old', STUDENT_AI_PROVIDER: undefined }, async (call) => {
   st.gem = () => gemOk(wr, {});
   const r = await call('stu', { kind: 'writing', text: longText });
-  ok('wcheck: AI_PROVIDER=anthropic -> text not sent to Gemini', st.gemReqs.length === 0 && r[0] === 502, S(r));
+  ok('wcheck: students NOT on Gemini by default (no STUDENT_AI_PROVIDER) -> old path', st.gemReqs.length === 0 && r[0] === 502, S(r));
+  const audio = 'data:audio/webm;base64,' + 'A'.repeat(400);
+  st.gem = () => gemOk({ heard: ['hi'], score: 7, criteria: [2, 2, 1, 1, 1], feedback: 'ok', strengths: [], improvements: [], better_answers: [] }, {});
+  const r2 = await call('stu', { kind: 'speaking', qs: ['Q1'], answers: [{ t: 'hello there my friend', dur: 10, audio }] });
+  ok('wcheck: audio speaking keeps its old Gemini path when the key exists', r2[0] === 200 && r2[1].audio === true && st.gemReqs.length === 1, S(r2));
 });
-await withFn('ai-writing-check', { GEMINI_API_KEY: undefined, ANTHROPIC_API_KEY: undefined }, async (call) => {
+await withFn('ai-writing-check', { GEMINI_API_KEY: 'g-key', ANTHROPIC_API_KEY: undefined, STUDENT_AI_PROVIDER: undefined }, async (call) => {
   const r = await call('stu', { kind: 'writing', text: longText });
-  ok('wcheck: no keys -> 503 GEMINI_API_KEY hint', r[0] === 503 && /GEMINI_API_KEY/.test(r[1]?.error || ''), S(r));
+  ok('wcheck: default + no Anthropic key -> old 503 message', r[0] === 503 && /ANTHROPIC_API_KEY/.test(r[1]?.error || '') && st.gemReqs.length === 0, S(r));
+});
+await withFn('ai-writing-check', { GEMINI_API_KEY: undefined, ANTHROPIC_API_KEY: undefined, STUDENT_AI_PROVIDER: 'gemini' }, async (call) => {
+  const r = await call('stu', { kind: 'writing', text: longText });
+  ok('wcheck: opted in but no Gemini key -> 503 GEMINI_API_KEY hint', r[0] === 503 && /GEMINI_API_KEY/.test(r[1]?.error || ''), S(r));
 });
 
 // ---------------- ai-evaluate ----------------
-await withFn('ai-evaluate', { GEMINI_API_KEY: 'g-key', OPENAI_API_KEY: undefined }, async (call, log) => {
+await withFn('ai-evaluate', { GEMINI_API_KEY: 'g-key', OPENAI_API_KEY: undefined, STUDENT_AI_PROVIDER: 'gemini' }, async (call, log) => {
   st.gem = () => gemOk({ score: 14, feedback: 'Good', strengths: ['a'], improvements: ['b'] }, { model: 'gemini-3.5-flash-lite' });
   const r = await call('stu', { taskId: TASK.id, groupId: GROUP, submission: { text: 'My family' } });
   ok('eval: gemini path saves attempt with clamped score', r[0] === 200 && st.attempts.at(-1)?.score === 10 && st.attempts.at(-1)?.feedback?.feedback === 'Good' && st.gemReqs.length === 1, S(r) + log().slice(-600));
   ok('eval: json output requested', lastGem()?.body?.generationConfig?.responseMimeType === 'application/json', '');
+});
+await withFn('ai-evaluate', { GEMINI_API_KEY: 'g-key', OPENAI_API_KEY: undefined, STUDENT_AI_PROVIDER: undefined }, async (call) => {
+  const r = await call('stu', { taskId: TASK.id, groupId: GROUP, submission: { text: 'x' } });
+  ok('eval: not on Gemini by default -> old OPENAI message', r[0] === 503 && /OPENAI_API_KEY/.test(r[1]?.error || '') && st.gemReqs.length === 0, S(r));
 });
 await withFn('ai-evaluate', { GEMINI_API_KEY: undefined, OPENAI_API_KEY: undefined }, async (call) => {
   const r = await call('stu', { taskId: TASK.id, groupId: GROUP, submission: { text: 'x' } });

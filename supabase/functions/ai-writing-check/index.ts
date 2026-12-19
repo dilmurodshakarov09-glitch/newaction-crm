@@ -1,9 +1,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { aiProvider, geminiFailure, geminiGenerate, geminiModels, NO_KEY_MSG } from "../_shared/gemini.ts";
+import { geminiFailure, geminiGenerate, geminiModels, missingKeyMsg, studentAiProvider } from "../_shared/gemini.ts";
 
 // Bitta funksiya 3 xil tekshiruv: writing | speaking | exercises
 // Speaking: audio bo'lsa Gemini (eshitadi, talaffuzni ham baholaydi), bo'lmasa/xato bo'lsa matn bo'yicha.
-// Matn: GEMINI_API_KEY bo'lsa Gemini, AI_PROVIDER=anthropic (yoki Gemini kaliti yo'q) — Claude.
+// Matn: STUDENT_AI_PROVIDER=gemini bo'lsa Gemini (GEMINI_API_KEY), aks holda Claude (eski yo'l).
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
@@ -161,8 +161,9 @@ Deno.serve(async (req: Request) => {
   const anthropicKey = Deno.env.get("ANTHROPIC_API_KEY");
   const geminiKey = Deno.env.get("GEMINI_API_KEY");
   if (!auth || !supabaseUrl || !publicKey || !serviceKey) return json({ error: "Server sozlamasi to‘liq emas." }, 503);
-  const provider = aiProvider();
-  if (provider === "gemini" ? !geminiKey : !anthropicKey) return json({ error: provider === "anthropic" && geminiKey ? "ANTHROPIC_API_KEY server sirlarida sozlanmagan." : NO_KEY_MSG }, 503);
+  const provider = studentAiProvider();
+  const keyErr = missingKeyMsg(provider, anthropicKey, "ANTHROPIC_API_KEY", true);
+  if (keyErr) return json({ error: keyErr }, 503);
 
   const authRes = await fetch(`${supabaseUrl}/auth/v1/user`, { headers: { apikey: publicKey, Authorization: auth } });
   if (!authRes.ok) return json({ error: "Kirish muddati tugagan. Qayta kiring." }, 401);

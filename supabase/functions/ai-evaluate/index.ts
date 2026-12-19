@@ -1,7 +1,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { aiProvider, geminiFailure, geminiGenerate, geminiModels, NO_KEY_MSG } from "../_shared/gemini.ts";
+import { geminiFailure, geminiGenerate, geminiModels, missingKeyMsg, studentAiProvider } from "../_shared/gemini.ts";
 
-// AI: GEMINI_API_KEY bo'lsa Gemini, AI_PROVIDER=openai|anthropic (yoki Gemini kaliti yo'q) — eski OpenAI yo'li.
+// AI: STUDENT_AI_PROVIDER=gemini bo'lsa Gemini (GEMINI_API_KEY), aks holda eski OpenAI yo'li.
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -25,8 +25,9 @@ Deno.serve(async (req: Request) => {
 
   if (!auth || !supabaseUrl || !publicKey || !serviceKey) return json({ error: "Server sozlamasi to‘liq emas." }, 503);
   const geminiKey = Deno.env.get("GEMINI_API_KEY");
-  const useGemini = aiProvider() === "gemini";
-  if (useGemini ? !geminiKey : !openAiKey) return json({ error: !useGemini && geminiKey ? "OPENAI_API_KEY server sirlarida sozlanmagan." : NO_KEY_MSG }, 503);
+  const useGemini = studentAiProvider() === "gemini";
+  const keyErr = missingKeyMsg(useGemini ? "gemini" : "anthropic", openAiKey, "OPENAI_API_KEY", true);
+  if (keyErr) return json({ error: keyErr }, 503);
 
   const authRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
     headers: { apikey: publicKey, Authorization: auth },

@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Anthropic from "npm:@anthropic-ai/sdk@1.22.0";
-import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModels, NO_KEY_MSG } from "../_shared/gemini.ts";
+import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModels, missingKeyMsg } from "../_shared/gemini.ts";
 
 // Direktor: haftalik kontent reja uchun AI.
 //  analyze — CRM tahlili (talab, bo'sh joylar, videolar natijasi) va direktorga 2–3 savol;
@@ -202,7 +202,8 @@ Deno.serve(async (req: Request) => {
 
   const provider = aiProvider();
   const geminiKey = Deno.env.get("GEMINI_API_KEY");
-  if (provider === "gemini" ? !geminiKey : !anthropicKey) return json({ error: provider === "anthropic" && geminiKey ? "ANTHROPIC_API_KEY server sirlarida sozlanmagan." : NO_KEY_MSG }, 503);
+  const keyErr = missingKeyMsg(provider, anthropicKey, "ANTHROPIC_API_KEY");
+  if (keyErr) return json({ error: keyErr }, 503);
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const cr = await fetch(`${url}/rest/v1/ai_usage?user_id=eq.${user.id}&kind=eq.${KIND}&created_at=gte.${encodeURIComponent(since)}&select=id`, { headers: { ...svc, Prefer: "count=exact", Range: "0-0" } });
   const used = Number((cr.headers.get("content-range") ?? "").split("/")[1] ?? 0) || 0;

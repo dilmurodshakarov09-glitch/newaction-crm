@@ -14,7 +14,7 @@ export const DATA = {
   newActionDirectorSharedV1: { groups: [
       { name: 'A 101', branch: '21-mikrorayon', teacher: 'Nodira Karimova', direction: 'Ingliz tili', capacity: 12, days: 'Du-Chor-Ju', time: '14:00' },
       { name: 'R 1', branch: '26-mikrorayon', teacher: 'Svetlana Petrova', direction: 'Rus tili', capacity: 10 }],
-    people: [{ id: 1, name: 'Hoshim Aliyev', phone: '+998901234567', pin: '1234' }, { id: 2, name: 'Madina Yusupova', phone: '+998907778899', pin: '4321' }],
+    people: [{ id: 1, name: 'Hoshim Aliyev', phone: '+998901234567', pin: '1234' }, { id: 2, name: 'Madina Yusupova', phone: '+998907778899', pin: '4321' }, { id: 3, name: 'Jasur Toshmatov', phone: '+998905551212' }, { id: 4, name: 'Nodira Rahimova' }],
     enrollments: [{ group: 'A 101', personId: 1, status: 'Faol', balance: -350000 }, { group: 'A 101', personId: 2, status: 'Faol', balance: -120000 }, { group: 'R 1', personId: 2, status: 'Sinov' }] },
   newActionStaffRegistryV1: { list: [
       { id: 'T-1', name: 'Nodira Karimova', role: 'O‘qituvchi', branch: '21-mikrorayon', phone: '+998 90 100 20 30', pin: '1010', status: 'Faol' },

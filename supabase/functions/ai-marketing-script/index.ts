@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Anthropic from "npm:@anthropic-ai/sdk@1.22.0";
-import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModels, NO_KEY_MSG } from "../_shared/gemini.ts";
+import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModels, missingKeyMsg } from "../_shared/gemini.ts";
 
 // Marketing: AI video skript yordamchisi.
 // Kalit faqat serverda: GEMINI_API_KEY bo'lsa Gemini, AI_PROVIDER=anthropic (yoki Gemini kaliti yo'q) — ANTHROPIC_API_KEY. Faqat marketing / direktor / menejer.
@@ -166,7 +166,8 @@ Deno.serve(async (req: Request) => {
 
   const provider = aiProvider();
   const geminiKey = Deno.env.get("GEMINI_API_KEY");
-  if (provider === "gemini" ? !geminiKey : !anthropicKey) return json({ error: provider === "anthropic" && geminiKey ? "ANTHROPIC_API_KEY server sirlarida sozlanmagan." : NO_KEY_MSG }, 503);
+  const keyErr = missingKeyMsg(provider, anthropicKey, "ANTHROPIC_API_KEY");
+  if (keyErr) return json({ error: keyErr }, 503);
   if (used >= DAILY_LIMIT) return json({ error: `Kunlik AI skript limiti (${DAILY_LIMIT}) tugadi. Ertaga yana urinib ko‘ring.`, used, limit: DAILY_LIMIT }, 429);
 
   const p = buildPrompt(body);

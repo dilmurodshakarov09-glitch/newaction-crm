@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Anthropic from "npm:@anthropic-ai/sdk@1.22.0";
-import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModels, NO_KEY_MSG, Pseudonyms } from "../_shared/gemini.ts";
+import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModels, missingKeyMsg, Pseudonyms } from "../_shared/gemini.ts";
 
 // Direktor / menejer paneli: "AI yordamchi".
 // Kontekst serverda yig'iladi: ma'lumot foydalanuvchining o'z JWT'i bilan app_state ko'rinishidan o'qiladi
@@ -130,7 +130,12 @@ export function buildContext(S: Record<string, any>, scope: { all: boolean; bran
 }
 
 // Gemini (bepul tarif) uchun: odamlar ismi kod bilan ([X1] xodim, [O1] o'quvchi), erkin matnda telefonlar [tel]
-export function maskContext(ctx: any, p: Pseudonyms) {
+export function maskContext(ctx: any, p: Pseudonyms, S: Record<string, any> = {}) {
+  // Matnda uchrashi mumkin bo'lgan barcha odamlar (filialidan qat'i nazar) — faqat niqoblash uchun, AI'ga yuborilmaydi
+  arr(S.newActionStaffRegistryV1?.list).forEach((x) => p.known(x?.name, "X"));
+  arr(S.newActionDirectorSharedV1?.groups).forEach((g) => p.known(g?.teacher, "X"));
+  arr(S.newActionDirectorSharedV1?.people).forEach((x) => p.known(x?.name, "O"));
+  [...arr(S.newActionDirectorLeadsDemoV1?.leads), ...arr(S.newActionDirectorLeadsDemoV1?.deleted)].forEach((x) => p.known(x?.name, "O"));
   const c = structuredClone(ctx);
   const tk = [...arr(c.tasks?.overdue), ...arr(c.tasks?.open)];
   arr(c.staff).forEach((s) => { s.name = p.add(s.name, "X"); });
@@ -145,7 +150,7 @@ export function maskContext(ctx: any, p: Pseudonyms) {
   if (c.leads?.deleted_reasons) c.leads.deleted_reasons = Object.fromEntries(Object.entries(c.leads.deleted_reasons).map(([k, v]) => [p.mask(k), v]));
   return c;
 }
-const PSEUDO_NOTE = "Privacy: people's names in the data, the question and the history are replaced with codes in square brackets: [X1], [X2]... for staff and teachers, [O1], [O2]... for students; phone numbers are shown as [tel]. Refer to people ONLY by these codes, written exactly with the brackets (also in `who`). Never guess real names.";
+const PSEUDO_NOTE = "Privacy: people's names in the data, the question and the history are replaced with codes in square brackets: [X1], [X2]... for staff and teachers, [O1], [O2]... for students and leads; a code may carry an Uzbek suffix (e.g. [X1]ning). [ism] is a name that could not be identified, and phone numbers are shown as [tel]. Refer to people ONLY by these codes, written exactly with the brackets (also in `who`). Never guess real names."
 
 const SCHEMA = {
   type: "object", additionalProperties: false, required: ["title", "answer", "tasks"],
@@ -215,7 +220,8 @@ Deno.serve(async (req: Request) => {
   if (body.action === "usage") return json({ used, limit: DAILY_LIMIT });
   const provider = aiProvider();
   const geminiKey = Deno.env.get("GEMINI_API_KEY");
-  if (provider === "gemini" ? !geminiKey : !anthropicKey) return json({ error: provider === "anthropic" && geminiKey ? "ANTHROPIC_API_KEY server sirlarida sozlanmagan." : NO_KEY_MSG }, 503);
+  const keyErr = missingKeyMsg(provider, anthropicKey, "ANTHROPIC_API_KEY");
+  if (keyErr) return json({ error: keyErr }, 503);
   if (used >= DAILY_LIMIT) return json({ error: `Bugungi AI so‘rovlar limiti (${DAILY_LIMIT} ta) tugadi. Ertaga yana foydalanishingiz mumkin.`, used, limit: DAILY_LIMIT }, 429);
   const q = clip(body.question, 1500).trim();
   if (q.length < 2) return json({ error: "Savolni yozing." }, 400);
@@ -251,7 +257,7 @@ Deno.serve(async (req: Request) => {
   let pz: Pseudonyms | null = null;
   if (provider === "gemini") {
     const p = (pz = new Pseudonyms());
-    const safe = maskContext(ctx, p);
+    const safe = maskContext(ctx, p, S);
     const contents: any[] = [];
     for (let i = 0; i < hist.length; i += 2) contents.push({ role: "user", parts: [{ text: p.mask(hist[i].content) }] }, { role: "model", parts: [{ text: p.mask(hist[i + 1].content) }] });
     contents.push({ role: "user", parts: [{ text: `<crm_data>\n${JSON.stringify(safe)}\n</crm_data>\n\nSavol: ${p.mask(q)}` }] });
