@@ -144,21 +144,31 @@ window.NASync=(function(){
   x.style.cssText='background:#fff;color:#12233f;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer';
   x.onclick=function(){location.reload()};b.appendChild(x);document.body.appendChild(b)}
  var staffDir=null;
+ /* Bulutga ulanib bo'lmasa (masalan baza vaqtincha ishlamasa) panel jim oflayn qolmasin: qizil holat + banner.
+    Aloqa qaytganda «Yangilash» taklif qilinadi (sahifa o'zi yangilanmaydi — ochiq oynadagi kiritilayotgan ma'lumot yo'qolmasin). */
+ var dEl=null,dT=null,dBusy=false;
+ function downBar(back){if(!document.body){document.addEventListener('DOMContentLoaded',function(){downBar(back)});return}
+  if(!dEl){dEl=document.createElement('div');dEl.id='naSyncDown';document.body.appendChild(dEl)}
+  dEl.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:10002;max-width:min(680px,94vw);background:'+(back?'#16794c':'#b42318')+';color:#fff;border-radius:12px;padding:9px 14px;font:600 13px/1.4 system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center';
+  dEl.textContent='';var t=document.createElement('span');t.textContent=back?'✓ Bulut bilan aloqa tiklandi — kiritganlaringiz bulutga saqlanishi uchun sahifani yangilang.':'⚠ Bulut bilan aloqa yo‘q — kiritgan o‘zgarishlaringiz hozircha faqat shu brauzerda saqlanmoqda. Aloqa tiklanishini kutyapmiz…';dEl.appendChild(t);
+  if(back){var x=document.createElement('button');x.type='button';x.textContent='Yangilash';x.style.cssText='background:#fff;color:#16794c;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;flex:none';x.onclick=function(){location.reload()};dEl.appendChild(x)}}
+ async function upCheck(){if(dBusy||!dT)return;dBusy=true;try{var pr=await NACloud.profile();if(pr){var t=await NACloud.client().rpc('state_acl');if(!t.error&&dT){clearInterval(dT);dT=null;window.removeEventListener('online',upCheck);downBar(true)}}}catch(e){}finally{dBusy=false}}
+ function down(){setSt('error');if(uid||dT)return;downBar(false);dT=setInterval(upCheck,20000);window.addEventListener('online',upCheck)}
  async function boot(){
   if(!window.NACloud||!NACloud.available())return;sb=NACloud.client();
-  var s=await sb.auth.getSession();if(!s.data||!s.data.session)return;
-  var p=await NACloud.profile();if(!p||p.role==='student')return;
-  var a=await sb.rpc('state_acl');if(a.error){setSt('error');return}acl=a.data;
+  var s=await sb.auth.getSession();if(!s.data||!s.data.session){if(s.error)down();return}
+  var p=await NACloud.profile();if(!p){down();return}if(p.role==='student')return;
+  var a=await sb.rpc('state_acl');if(a.error){down();return}acl=a.data;
   if(!acl.all||(acl.deny||[]).indexOf('newActionStaffRegistryV1')>=0){var sd=await sb.rpc('staff_directory');if(!sd.error&&sd.data){staffDir=sd.data;try{var lr=JSON.parse(ls.getItem('newActionStaffRegistryV1')||'null');var str0=JSON.stringify(sd.data);if(!lr||JSON.stringify(lr.list)!==JSON.stringify(sd.data.list)){rawSet.call(ls,'newActionStaffRegistryV1',str0)}}catch(e){}}}
   setSt('loading');
-  var q=await sb.from('app_state').select('key,version');if(q.error){setSt('error');return}
+  var q=await sb.from('app_state').select('key,version');if(q.error){down();return}
   var prev=ls.getItem(READY),ready=!!prev;if(!ready){dirty.clear();saveDirty();sbase={};saveBase()}if(prev&&prev!==p.id){ready=false;dirty.clear();saveDirty();sbase={};saveBase();for(var j=ls.length-1;j>=0;j--){var kk=ls.key(j);if(kk&&track(kk)&&kk!=='newActionDemoOffV1'){try{rawRm.call(ls,kk)}catch(e){}}}}
   var cache={};try{cache=ready?JSON.parse(ls.getItem(VER)||'{}'):{}}catch(e){}
   var keys=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(track(k))keys.push(k)}
   var changed=false,remote=new Set(),need=[];
   q.data.forEach(function(r){remote.add(r.key);if(!track(r.key))return;if(LAZY[r.key]&&!wanted[r.key]&&!dirty.has(r.key)){deferred[r.key]=r.version;var cv=cache[r.key];if(cv!=null&&has(r.key))ver[r.key]=cv;else delete ver[r.key];return}ver[r.key]=r.version;var cur=ls.getItem(r.key);
    if(cache[r.key]===r.version&&cur!=null){base[r.key]=dirty.has(r.key)&&(r.key in sbase)?sbase[r.key]:toVal(cur);return}need.push(r.key)});
-  if(need.length){var d=await sb.from('app_state').select('key,data,version').in('key',need);if(d.error){setSt('error');return}
+  if(need.length){var d=await sb.from('app_state').select('key,data,version').in('key',need);if(d.error){down();return}
    d.data.forEach(function(r){ver[r.key]=r.version;base[r.key]=r.data;
     var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){var sb0=r.key in sbase&&sbase[r.key]!=null?sbase[r.key]:undefined,mm=m3(sb0,toVal(cur),r.data);if(sb0!==undefined&&eq(mm,r.data)){dirty.delete(r.key);delete sbase[r.key]}try{rawSet.call(ls,r.key,toStr(mm));if(!eq(mm,toVal(cur)))changed=true}catch(e){}}return}var str=toStr(r.data);
     if(cur!==str&&!(cur!=null&&eq(toVal(cur),r.data))){try{rawSet.call(ls,r.key,str);changed=true}catch(e){}}})}
@@ -200,7 +210,7 @@ window.NASync=(function(){
  async function guard(){try{if(!window.NACloud||!NACloud.available())return;var rl=false;try{rl=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}if(!rl||!marker()){guardHide();return}
   var s=await NACloud.client().auth.getSession(),u=s&&s.data&&s.data.session&&s.data.session.user&&s.data.session.user.id;
   if(!u){guardShow('out');return}if(uid&&u!==uid){guardShow('changed');return}if(!uid&&!sessionStorage.getItem('naGuardRl')){var pr=await NACloud.profile();if(pr&&pr.role!=='student'){sessionStorage.setItem('naGuardRl','1');location.reload();return}}guardHide()}catch(e){}}
- var started=boot().catch(function(e){console.warn('NASync boot',e);setSt('error')});
+ var started=boot().catch(function(e){console.warn('NASync boot',e);down()});
  started.then(function(){if(!window.NACloud||!NACloud.available())return;var c=NACloud.client();try{c.auth.onAuthStateChange(function(){setTimeout(guard,300)})}catch(e){}setTimeout(guard,500);setInterval(guard,4000)});
  return{status:function(){return st},onStatus:function(f){listeners.push(f);f(st)},flush:flush,ready:started,want:want,_m3:m3};
 })();
@@ -5218,14 +5228,36 @@ localStorage.setItem(KK,JSON.stringify(k));localStorage.setItem('newActionLedger
  var RM={'Direktor':null,'Filial menejeri':'manager','Administrator':'admin','Supporter':'supporter','Marketing menejer':'marketing','Marketing xodimi':'marketing','O‘qituvchi':'teacher'};
  var snap=null,skip={};window.NA_STU_PIN_CLOUD=async function(name,phone,pin){try{if(!window.NACloud||!NACloud.available())return;var sb=NACloud.client();if(!sb)return;var r=await sb.functions.invoke('set-student-pin',{body:{phone:String(phone),password:String(pin)}});if(r.error){var m='';try{m=(await r.error.context.json()).error}catch(x){}toast('☁ '+name+': '+(m||'parol bulutga yetmadi'),true)}else if(r.data&&r.data.updated)toast('☁ '+name+': yangi parol kuchga kirdi')}catch(e){toast('☁ '+name+': aloqa xatosi',true)}};var take=function(){try{return new Map((window.NewActionStaff.read().list||[]).map(function(x){return[String(x.id),JSON.stringify(x)]}))}catch(e){return new Map()}};
  function toast(t,bad){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;right:16px;bottom:16px;z-index:10001;max-width:360px;background:'+(bad?'#b42318':'#16794c')+';color:#fff;border-radius:12px;padding:10px 14px;font:600 13px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.2)';document.body.appendChild(d);setTimeout(function(){d.remove()},5000)}
- async function send(e){var sb=NACloud.client(),role=RM[e.role];if(!role||!sb)return;
-  var r=await sb.functions.invoke('create-staff',{body:{phone:e.phone,fullName:e.name,password:e.pin?String(e.pin):null,role:role,branchName:e.branch&&e.branch!=='Markaz'?e.branch:null,position:e.position||'',directions:e.directions||[],active:e.status==='Faol'}});
-  if(r.error){var msg='';try{msg=(await r.error.context.json()).error}catch(x){}toast('☁ '+e.name+': '+(msg||'bulut hisobi saqlanmadi'),true)}else{toast('☁ '+e.name+': '+((r.data&&r.data.message)||'saqlandi'));if(e.pin){try{var reg=window.NewActionStaff.read(),x=reg.list.find(function(q){return String(q.id)===String(e.id)});if(x&&x.pin){x.pin=null;skip[String(x.id)]=1;window.NewActionStaff.write(reg)}}catch(z){}setTimeout(function(){try{window.NA_PINS_REFRESH&&window.NA_PINS_REFRESH()}catch(z){}},800)}}}
+ /* Aloqa yo'q paytda (yoki tarmoq/server xatosida) bulutga yetmagan xodimlar shu brauzerda navbatda turadi va keyin o'zi qayta yuboriladi
+    (sahifa ochilganda, har 60 soniyada, internet qaytganda). Kalit newActionCloud* bo'lgani uchun NASync uni bulutga sinxronlamaydi.
+    Server rad etsa (400/403) xodim navbatdan chiqadi va sababi ko'rsatiladi. */
+ var PK='newActionCloudStaffPendingV1',busy={},rt=false,OKR=['super_admin','manager','branch_admin','admin'];
+ function pend(){try{var a=JSON.parse(localStorage.getItem(PK)||'[]');return Array.isArray(a)?a.map(String):[]}catch(e){return[]}}
+ function pendSet(id,on){var a=pend(),i=a.indexOf(id);if(on&&i<0)a.push(id);else if(!on&&i>=0)a.splice(i,1);else return;try{if(a.length)localStorage.setItem(PK,JSON.stringify(a));else localStorage.removeItem(PK)}catch(e){}}
+ function cloudOn(){try{return!!localStorage.getItem('newActionCloudAuthV1')}catch(e){return false}}
+ async function who(){var me=NACloud.me();if(me||!cloudOn())return me;try{return await NACloud.profile()}catch(e){return null}}
+ /* natija: 'ok' | 'drop' (rad etildi yoki bulut hisobi kerak bo'lmagan rol) | 'retry' (aloqa/server xatosi) */
+ async function send(e){var sb=NACloud.client(),role=RM[e.role];if(!role||!sb)return 'drop';
+  var r;try{r=await sb.functions.invoke('create-staff',{body:{phone:e.phone,fullName:e.name,password:e.pin?String(e.pin):null,role:role,branchName:e.branch&&e.branch!=='Markaz'?e.branch:null,position:e.position||'',directions:e.directions||[],active:e.status==='Faol'}})}catch(x){return 'retry'}
+  if(r.error){var st=r.error.context&&r.error.context.status;if(st!==400&&st!==403)return 'retry';var msg='';try{msg=(await r.error.context.json()).error}catch(x){}toast('☁ '+e.name+': '+(msg||'bulut hisobi saqlanmadi'),true);return 'drop'}
+  toast('☁ '+e.name+': '+((r.data&&r.data.message)||'saqlandi'));if(e.pin){try{var reg=window.NewActionStaff.read(),x=reg.list.find(function(q){return String(q.id)===String(e.id)});if(x&&x.pin){x.pin=null;skip[String(x.id)]=1;window.NewActionStaff.write(reg)}}catch(z){}setTimeout(function(){try{window.NA_PINS_REFRESH&&window.NA_PINS_REFRESH()}catch(z){}},800)}return 'ok'}
+ async function push(ids,first){if(!ids.length||!window.NACloud)return;var me=await who();
+  if(!me&&!cloudOn())return;
+  if(me&&OKR.indexOf(me.role)<0){ids.forEach(function(id){pendSet(id,false)});return}
+  for(var n=0;n<ids.length;n++){var id=ids[n];if(busy[id]){busy[id]=2;continue}busy[id]=1;
+   try{for(;;){var e=null;try{e=(window.NewActionStaff.read().list||[]).find(function(q){return String(q.id)===id})}catch(z){}
+    if(!e||!RM[e.role]){pendSet(id,false);break}
+    pendSet(id,true);var res=me?await send(e):'retry';
+    if(res==='retry'){if(first)toast('☁ '+e.name+': bulut hisobi hozir saqlanmadi — aloqa yo‘q. Aloqa tiklangach o‘zi qayta yuboriladi.',true);break}
+    if(busy[id]===2){busy[id]=1;first=false;continue}
+    pendSet(id,false);break}}catch(z){}finally{delete busy[id]}}}
+ async function retry(){if(rt||!pend().length)return;rt=true;try{await push(pend(),false)}catch(e){}finally{rt=false}}
  function init(){if(!window.NewActionStaff||!window.NACloud)return;snap=take();
-  document.addEventListener('newaction:staff-changed',function(){var me=NACloud.me(),now=take(),list=[];
-   if(me&&['super_admin','manager','branch_admin','admin'].indexOf(me.role)>=0){now.forEach(function(v,k){if(snap.get(k)!==v){var e=JSON.parse(v),o=snap.get(k)?JSON.parse(snap.get(k)):null;
-    if(skip[k]){delete skip[k];return}if(!o||o.phone!==e.phone||(e.pin&&o.pin!==e.pin)||o.role!==e.role||o.status!==e.status||o.name!==e.name||o.branch!==e.branch||(o.position||'')!==(e.position||''))list.push(e)}})}
-   snap=now;list.forEach(function(e){send(e).catch(function(){toast('☁ '+e.name+': aloqa xatosi',true)})})})}
+  document.addEventListener('newaction:staff-changed',function(){var now=take(),list=[];
+   now.forEach(function(v,k){if(snap.get(k)!==v){var e=JSON.parse(v),o=snap.get(k)?JSON.parse(snap.get(k)):null;
+    if(skip[k]){delete skip[k];return}if(!o||o.phone!==e.phone||(e.pin&&o.pin!==e.pin)||o.role!==e.role||o.status!==e.status||o.name!==e.name||o.branch!==e.branch||(o.position||'')!==(e.position||''))list.push(String(k))}});
+   snap=now;if(list.length)push(list,true).catch(function(){})});
+  setTimeout(retry,3000);setInterval(retry,60000);window.addEventListener('online',retry)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
