@@ -213,3 +213,9 @@ Kalit: `newActionContentPlanV1` (`app_state` orqali sinxronlanadi, direktor yoza
 - **Ulushlar belgilanmagan oyda** avans ham bloklanadi (mavjud marketing xarajati qoidasidagidek).
 - **Yangi to'lov yozuvlari:** `payrollWorkerId` (registry id) ham saqlanadi. Ism keyin o'zgarsa ham pul yo'qolmaydi.
 - **Eski `'Mobilograf'` yozuvlari:** hozirgi mobilografga birlashtiriladi (hozirgacha bitta mobilograf). Registrda ishga kirgan sana bo'lsa, undan oldingi yozuvlar qo'shilmaydi.
+- **Reja keyingi hafta uchun (direktor qarori):**
+  - Dushanba yozilgan reja `weekStart` = keyingi dushanba.
+  - Joylash keyingi haftaning dushanbasidan yakshanbasigacha tekis taqsimlanadi.
+  - `dueDate` joriy haftaning payshanbasidan shanbasigacha (joylashdan kamida 2 kun oldin).
+  - Dushanba eslatmasi: keyingi hafta uchun reja bo'lmasa chiqadi.
+- **Video soni butun markaz uchun** (javob kelmadi, taklif qilingan standart): AI ikkala filial talabi va bo'sh joylarini ko'rib, har senariyga filial yozadi.
