@@ -106,6 +106,7 @@ window.NASync=(function(){
  Storage.prototype.removeItem=function(k){var tr=this===ls&&track(k),old=tr?this.getItem(k):null;rawRm.call(this,k);if(tr&&old!=null)mark(k,old)};
  function schedule(){setSt('saving');clearTimeout(timer);timer=setTimeout(flush,1200)}
  async function pushKey(k){
+  if(k in deferred)return;
   var cur=ls.getItem(k);
   if(cur==null&&k==='newActionContentV1')return;
    if(cur==null){var d=await sb.rpc('state_del',{p_key:k});if(d.error)throw d.error;delete ver[k];delete base[k];if(k in sbase){delete sbase[k];saveBase()}return}
@@ -166,7 +167,7 @@ window.NASync=(function(){
    if(rk)try{rawSet.call(ls,'newActionSyncRecoverV1','1')}catch(e){}}
   saveVer();
   var demoOff=remote.has('newActionDemoOffV1')&&!wasOff;keys.forEach(function(k){if(k==='newActionStaffRegistryV1'&&staffDir)return;if(remote.has(k))return;if(!dirty.has(k)&&(demoOff||!canW(k)||(ready&&cache[k]!=null))){try{rawRm.call(ls,k);changed=true}catch(e){}return}if(!canW(k))return;dirty.add(k)});if(demoOff&&ls.getItem('newActionDemoOffV1')==null){try{rawSet.call(ls,'newActionDemoOffV1','1');changed=true}catch(e){}}
-  Array.from(dirty).forEach(function(k){if(!canW(k))dirty.delete(k)});Object.keys(sbase).forEach(function(k){if(!dirty.has(k))delete sbase[k]});saveBase();
+  Array.from(dirty).forEach(function(k){if(!canW(k)||!track(k))dirty.delete(k)});Object.keys(sbase).forEach(function(k){if(!dirty.has(k))delete sbase[k]});saveBase();
   saveDirty();uid=p.id;try{sessionStorage.removeItem('naGuardRl')}catch(e){}try{rawSet.call(ls,READY,p.id)}catch(e){}
   if(staffDir){try{var lr2=JSON.parse(ls.getItem('newActionStaffRegistryV1')||'null');if(!lr2||JSON.stringify(lr2.list)!==JSON.stringify(staffDir.list))rawSet.call(ls,'newActionStaffRegistryV1',JSON.stringify(staffDir))}catch(e){}}
   on=true;
@@ -176,14 +177,15 @@ window.NASync=(function(){
   setInterval(poll,15000);
   window.addEventListener('beforeunload',function(e){if(dirty.size){e.preventDefault();e.returnValue=''}});
  }
- async function want(k){wanted[k]=1;await started;if(!on||!(k in deferred))return;
-  if(dirty.has(k)){delete deferred[k];return}
-  var q=await sb.from('app_state').select('key,version').eq('key',k);if(q.error||!q.data)return;var r=q.data[0];if(!r){delete deferred[k];return}
-  if(ver[k]===r.version&&has(k)){base[k]=toVal(ls.getItem(k));delete deferred[k];return}
-  var d=await sb.from('app_state').select('key,data,version').eq('key',k);if(d.error||!d.data||!d.data[0])return;r=d.data[0];
-  if(dirty.has(k)){delete deferred[k];return}
-  var str=toStr(r.data);try{if(ls.getItem(k)!==str)rawSet.call(ls,k,str)}catch(e){setSt('error');return}
-  ver[k]=r.version;base[k]=r.data;saveVer();delete deferred[k]}
+ /* true: darslar banki serverdagi bilan bir xil (yoki qurilma bulut rejimida emas); false: yuklanmadi — standart darslar qo'llanmasin */
+ async function want(k){wanted[k]=1;await started;if(!on)return !synced();if(!(k in deferred))return true;
+  if(dirty.has(k)){dirty.delete(k);saveDirty()}
+  var q=await sb.from('app_state').select('key,version').eq('key',k);if(q.error||!q.data)return false;var r=q.data[0];if(!r){delete deferred[k];return true}
+  var cur=ls.getItem(k);if(ver[k]===r.version&&cur!=null){base[k]=toVal(cur);delete deferred[k];return true}
+  var d=await sb.from('app_state').select('key,data,version').eq('key',k);if(d.error||!d.data||!d.data[0])return false;r=d.data[0];
+  var str=toStr(r.data);try{if(ls.getItem(k)!==str)rawSet.call(ls,k,str)}catch(e){setSt('error');return false}
+  if(dirty.has(k)){dirty.delete(k);saveDirty()}
+  ver[k]=r.version;base[k]=r.data;saveVer();delete deferred[k];return true}
  var uid=null,gEl=null;
  function marker(){try{if(ls.getItem('newActionAuthSessionV1'))return true;var ss=window.sessionStorage;return['newActionAuthSessionV1','naTeacherSession','naSupporterSession','naMarketingManagerDemoSession'].some(function(k){return ss.getItem(k)})}catch(e){return false}}
  function guardHide(){if(gEl){gEl.remove();gEl=null}}
@@ -4852,12 +4854,15 @@ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest
   view.querySelector('#ct-l').onchange=e=>{F.l=+e.target.value;F.m=1;draw()};view.querySelector('#ct-m').onchange=e=>{F.m=+e.target.value;draw()};view.querySelector('#ct-s').onchange=e=>{F.s=e.target.value;draw()};
   view.querySelector('#ct-save').onclick=()=>{try{const o=parse(F.s,(view.querySelector('#ct-a')||{value:''}).value,(view.querySelector('#ct-b')||{value:''}).value,(view.querySelector('#ct-min')||{}).value,view.querySelector('#ct-t').value),d2=J();try{const old=d2.items[key];if(old){if(old.sec&&/^Speaking/.test(F.s)){o.sec=old.sec;['secs','prep'].forEach(k=>{if(old[k])o[k]=old[k]})};['lesson_uz','lesson_ru'].forEach(k=>{if(old[k]&&o.lesson)o[k]=old[k]});if(old.qs&&o.qs&&old.qs.length===o.qs.length)o.qs.forEach((qq,ii)=>{['e_uz','e_ru','gi','pi','fx','x','mk','mt','cl','ct','kw'].forEach(k=>{if(old.qs[ii][k]&&qq[k]==null)qq[k]=old.qs[ii][k]})})}}catch(e){}try{const old2=d2.items[key];if(old2&&(/^(Listening|Speaking|Writing)/.test(F.s))){['img','box','tree','qi','sec','topic','title','max','form'].forEach(k=>{if(old2[k]&&o[k]==null)o[k]=old2[k]})}}catch(e){}if(/^Listening/.test(F.s)||/^Reading/.test(F.s)){const au=(view.querySelector('#ct-au')||{value:''}).value.trim();if(au)o.audio=au}if(/^Writing/.test(F.s)){o.rubric=view.querySelector('#ct-rb').value;o.rules=view.querySelector('#ct-r').value.split('\n').map(x=>x.trim()).filter(Boolean)}d2.items[key]=Object.assign(o,{updatedAt:new Date().toISOString().slice(0,16),by:'Direktor'});W(d2);draw('✓ Saqlandi. O‘quvchilar kabinetida ko‘rinadi.')}catch(x){view.querySelector('#ct-msg').style.color='#d6334f';view.querySelector('#ct-msg').textContent=x.message}};
   view.querySelector('#ct-del').onclick=()=>{const d2=J();(window.__naCtDel=window.__naCtDel||new Set()).add(key);delete d2.items[key];W(d2);draw('Standart kontentga qaytarildi.')}}
- /* Darslar banki (≈5 MB) va standart darslar faqat shu bo‘lim ochilganda yuklanadi */
- let loading=null;const wait=m=>{view.innerHTML='<div class="view-head"><div><h2>O‘quv kontenti</h2><p>'+m+'</p></div></div>'};
- const load=()=>loading||(loading=(async()=>{wait('⏳ Darslar banki yuklanmoqda…');let okS=true;
-  try{if(window.NASync&&NASync.want)await NASync.want(CT)}catch(e){console.warn('content want',e)}
-  try{if(!window.NAContentSeed)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='content-seed.js';s.onload=ok;s.onerror=()=>no(new Error('content-seed.js yuklanmadi'));document.head.append(s)});window.NAContentSeed()}catch(e){okS=false;console.warn('content-seed',e)}
-  draw(okS?'':'⚠ Standart darslar yuklanmadi (internet?). Bo‘limni qayta ochib ko‘ring.');if(!okS)loading=null})());
+ /* Darslar banki (≈5 MB) va standart darslar faqat shu bo‘lim ochilganda yuklanadi.
+    Bank bulutdan olinmasa standart darslar qo‘llanmaydi va tahrir ochilmaydi (aks holda faqat standart darslardan iborat bank serverdagi darslar ustidan yozilardi). */
+ let loading=null,sp=null;const head='<div class="view-head"><div><h2>O‘quv kontenti</h2>',wait=m=>{view.innerHTML=head+'<p>'+m+'</p></div></div>'};
+ const fail=m=>{view.innerHTML=head+'</div></div><div class="ct-box"><div class="ct-msg" style="color:#d6334f">⚠ '+esc(m)+'</div><div class="ct-act"><button class="p" id="ct-retry">Qayta urinish</button></div></div>';view.querySelector('#ct-retry').onclick=()=>load()};
+ const seedJs=()=>window.NAContentSeed?Promise.resolve():(sp||(sp=new Promise((ok,no)=>{const s=document.createElement('script');s.src='content-seed.js';s.onload=ok;s.onerror=()=>{s.remove();sp=null;no(new Error('content-seed.js'))};document.head.append(s)})));
+ const load=()=>loading||(loading=(async()=>{wait('⏳ Darslar banki yuklanmoqda…');let err='';
+  try{if(window.NASync&&NASync.want&&!(await NASync.want(CT)))err='Darslar banki bulutdan yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}catch(e){console.warn('content want',e);err='Darslar banki bulutdan yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}
+  if(!err){try{await seedJs();window.NAContentSeed()}catch(e){console.warn('content-seed',e);err='Standart darslar fayli yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}}
+  if(err){fail(err);loading=null;return}draw()})());
  new MutationObserver(()=>{if(view.classList.contains('active'))load()}).observe(view,{attributes:true,attributeFilter:['class']});
  if(view.classList.contains('active'))load();else wait('Bo‘lim ochilganda darslar banki yuklanadi.');
 })();
