@@ -4332,11 +4332,13 @@ h2.dd-trial::after{content:"Sinov darsida";margin-left:10px;padding:3px 10px;bor
  /* ---- oylik ---- */
  function dailyAmounts(fixed,days){if(!days||days<1)return[];const base=Math.floor(fixed/days/1000)*1000,extra=Math.floor((fixed-base*days)/1000),rest=fixed-base*days-extra*1000;return Array.from({length:days},(_,i)=>base+(i<extra?1000:0)+(i===days-1?rest:0))}
  function approvals(){return (J(PAY,{}).approvals)||[]}
- function isApproved(m){if(m>=curMonth())return false;if(approvals().some(a=>a.month===m))return true;return prevMonths(3).slice(1).includes(m)}
+ const REALMODE=()=>Boolean(window.NA_DEMO_OFF&&NA_DEMO_OFF());
+ const myAdj=(name,month)=>{let l=[];try{l=(JSON.parse(localStorage.getItem('newActionPayAdjustV1')||'[]')||[]).filter(a=>a&&a.worker===name&&(!month||a.month===month))}catch(e){}let b=0,fi=0;l.forEach(a=>{if(a.kind==='bonus')b+=Number(a.amount)||0;else fi+=Number(a.amount)||0});return{l,bonus:b,fine:fi}};
+ function isApproved(m){if(m>=curMonth())return false;if(approvals().some(a=>a.month===m))return true;return !REALMODE()&&prevMonths(3).slice(1).includes(m)}
  function payroll(id,month){
-  const p=findStaff(id)||{name:'',id},now=nowInfo(),pay=J(PAY,{}),fixed=Number(((pay.staff||{})[p.name]||{}).fixed)||1500000,days=Number(((pay.staff||{})[p.name]||{}).days)||26,amounts=dailyAmounts(fixed,days);
+  const p=findStaff(id)||{name:'',id},now=nowInfo(),pay=J(PAY,{}),fixed=Number(((pay.staff||{})[p.name]||{}).fixed)||(REALMODE()?0:1500000),days=Number(((pay.staff||{})[p.name]||{}).days)||26,amounts=dailyAmounts(fixed,days);
   const S=attStore(),sc={...DEF,...((S.schedules||{})[id]||{})},hol=holidays(),dates=monthDates(month).filter(d=>sc.days.includes(wd(d))&&!hol.includes(d));
-  const real=Object.keys(S.records||{}).some(k=>k.startsWith(id+'|'+month)&&(S.records[k].in1||S.records[k].in2));
+  const real=REALMODE()||Object.keys(S.records||{}).some(k=>k.startsWith(id+'|'+month)&&(S.records[k].in1||S.records[k].in2));
   const lim=month===now.date.slice(0,7)?now.date:(month<now.date.slice(0,7)?'9999':'0000');
   const came=new Set(real?dates.filter(d=>{const r=(S.records||{})[id+'|'+d]||{};return r.in1||r.in2}):dates.filter(d=>d<=lim));
   const rows=[];let k=0;const workedN=Math.min(days,came.size);let earned=0;
@@ -4344,10 +4346,10 @@ h2.dd-trial::after{content:"Sinov darsida";margin-left:10px;padding:3px 10px;bor
   const subs=(person(id).subs||[]).filter(x=>String(x.date).startsWith(month)).reverse().sort((a,b)=>String(b.date).localeCompare(String(a.date))),subsTotal=subs.reduce((a,x)=>a+Number(x.amount||0),0);
   const F=J(FIN,{}),row=((F.payroll)||[]).find(x=>x.name===p.name&&(!x.month||x.month===month))||{},exps=((F.expenses)||[]).filter(x=>(window.NAMktPay?NAMktPay.matcher(p.name)(x):x.payrollWorker===p.name)&&x.payrollMonth===month);
   const payAdv=exps.filter(x=>x.payrollKind!=='salary').reduce((a,x)=>a+Number(x.amount||0),0),paySal=exps.filter(x=>x.payrollKind==='salary').reduce((a,x)=>a+Number(x.amount||0),0),closed=exps.some(x=>x.payrollKind==='salary');
-  const demoPast=isApproved(month)&&!row.name&&!exps.length&&!(F.payroll||[]).length;
-  const reward=Number(row.reward||0),penalty=Number(row.penalty||0),advance=Number(row.advance||0)+payAdv+(demoPast?300000:0),paid=Number(row.paid||0)+paySal;
+  const demoPast=!REALMODE()&&isApproved(month)&&!row.name&&!exps.length&&!(F.payroll||[]).length;
+  const adjL=myAdj(p.name,month),adjS={bonus:adjL.bonus,fine:adjL.fine},reward=Number(row.reward||0)+adjS.bonus,penalty=Number(row.penalty||0)+adjS.fine,advance=Number(row.advance||0)+payAdv+(demoPast?300000:0),paid=Number(row.paid||0)+paySal;
   const total=earned+subsTotal+reward-penalty;const remaining=closed?0:Math.max(0,total-advance-paid);
-  return{month,fixed,days,worked:workedN,earned,subs,subsTotal,reward,penalty,advance,paid,total,remaining,rows,approved:isApproved(month),closed,real}}
+  return{month,fixed,days,worked:workedN,earned,subs,subsTotal,reward,penalty,advance,paid,total,remaining,rows,adjL:adjL.l,approved:isApproved(month),closed,real,noFix:REALMODE()&&!fixed}}
  /* ---- roadmap ---- */
  const STAGES=['A1','A1+','A2','B1','B1+','B2','C1','Multilevel','IELTS B2','IELTS C1'];
  function roadmap(name){const d=J(RM,{}),r=((d.assignments)||{})['supporter|'+name]||{};
@@ -4407,7 +4409,7 @@ h2.dd-trial::after{content:"Sinov darsida";margin-left:10px;padding:3px 10px;bor
   d.innerHTML=`<div class="spf-h"><span class="av">${esc(ini(p.name))}</span><div><h3>${esc(p.name)}</h3><small>Supporter · ${esc(p.branch)} · ${esc(p.phone)}</small></div><button class="x" data-x aria-label="Yopish">×</button></div><div class="spf-b">
   <section class="spf-s"><h4>🕘 Ish vaqti <em>${esc(L.dlong(now.date))}</em></h4><div class="spf-r"><span><i class="spf-lamp ${w.open?'on':'off'}"></i>${w.open?'Hozir ishda':'Ishda emas'}<small>Reja: ${esc((s=>[s.s1&&s.e1?s.s1+'–'+s.e1:'',s.s2&&s.e2?s.s2+'–'+s.e2:''].filter(Boolean).join(' · ')||'—')(L.sched(p.id)))}</small></span><b>${esc(L.fmtDur(w.t))}</b></div><div class="spf-st">${steps.map(([k,t])=>`<div class="${r[k]?'on':''}">${t}<b>${esc(r[k]||'—')}</b></div>`).join('')}</div></section>
   <section class="spf-s"><h4>💰 Oylik</h4><div class="spf-g"><div class="spf-c"><small>Joriy oylik · ${esc(L.monthLabel(m))}</small><b>${so(pay.total)}</b><small>${pay.worked}/${pay.days} ish kuni · qolgan ${so(pay.remaining)}</small></div><div class="spf-c"><small>Tasdiqlangan · ${esc(L.monthLabel(pm))}</small><b>${so(pp.total)}</b><small>${pp.approved?'Tasdiqlangan':'Tasdiqlanmagan'} · qolgan ${so(pp.remaining)}</small></div></div>
-   <div class="spf-r"><span>FIX ${so(pay.fixed)} ÷ ${pay.days}</span><b>${so(pay.earned)}</b></div><div class="spf-r"><span>Boshqa o‘qituvchi darslari<small>${pay.subs.length} ta</small></span><b>${so(pay.subsTotal)}</b></div><div class="spf-r"><span>Avans · Jarima · To‘langan</span><b>${so(pay.advance)} · ${so(pay.penalty)} · ${so(pay.paid)}</b></div></section>
+   <div class="spf-r"><span>FIX ${so(pay.fixed)} ÷ ${pay.days}${pay.noFix?'<small>FIX belgilanmagan: Moliya → Ish haqi bo‘limida kiriting</small>':''}</span><b>${so(pay.earned)}</b></div><div class="spf-r"><span>Boshqa o‘qituvchi darslari<small>${pay.subs.length} ta</small></span><b>${so(pay.subsTotal)}</b></div><div class="spf-r"><span>Avans · Jarima · To‘langan</span><b>${so(pay.advance)} · ${so(pay.penalty)} · ${so(pay.paid)}</b></div></section>
   <section class="spf-s"><h4>✅ Bajarilgan ishlar <em>${esc(L.monthLabel(m))}</em></h4><div class="spf-g"><div class="spf-c"><small>Tekshirilgan homework</small><b>${tot.hw}</b></div><div class="spf-c"><small>Olingan speaking</small><b>${tot.sp}</b></div><div class="spf-c"><small>Ish kunlari</small><b>${tot.days}</b></div></div>
    ${days.length?`<table class="spf-t"><thead><tr><th>Sana</th><th>1-mahal (HW / Sp)</th><th>2-mahal (HW / Sp)</th><th>Izoh</th></tr></thead><tbody>${days.map(x=>{const q=pr.works[x];return `<tr><td>${esc(L.shortDate(x))}</td><td>${(q.m1&&q.m1.hw)||0} / ${(q.m1&&q.m1.sp)||0}</td><td>${(q.m2&&q.m2.hw)||0} / ${(q.m2&&q.m2.sp)||0}</td><td>${esc([(q.m1&&q.m1.note),(q.m2&&q.m2.note)].filter(Boolean).join(' · '))}</td></tr>`}).join('')}</tbody></table>`:'<p class="spf-ro">Bu oy hali kiritilmagan.</p>'}</section>
   <section class="spf-s"><h4>🧭 Roadmap va sertifikat</h4><div class="spf-g"><div class="spf-c"><small>Joriy bosqich</small><b>${esc(rm.stage||'—')}</b></div><div class="spf-c"><small>Toifa</small><b>${esc(rm.cat||'—')}</b></div></div>
