@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14295c">
+<title>Mobilograf · NEW ACTION</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#f2f5fb;color:#172b45;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:10px;margin:6px 0 16px}
+.brand b{font-size:18px;letter-spacing:.3px;color:#a51a3b}
+.brand small{display:block;color:#6a7b90;font-size:11px;letter-spacing:1.4px}
+.card{background:#fff;border:1px solid #e3e9f2;border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(20,41,92,.04)}
+.login h1{font-size:20px;margin:0 0 4px}.login p{margin:0 0 14px;color:#6a7b90;font-size:13.5px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#33445c;margin-bottom:12px}
+input,select,textarea{width:100%;border:1px solid #cfd9e6;border-radius:11px;padding:11px 12px;background:#fff;color:#172b45;min-height:46px}
+input:focus,select:focus,textarea:focus{outline:2px solid #2a56d3;outline-offset:1px;border-color:#2a56d3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d5dcea;background:#fff;color:#172b45;border-radius:12px;padding:11px 14px;font-weight:700;min-height:46px}
+.btn.primary{background:#2a56d3;border-color:#2a56d3;color:#fff}.btn.good{background:#16794a;border-color:#16794a;color:#fff}.btn.block{width:100%}
+.btn:disabled{opacity:.6}
+.err{color:#c43636;font-size:13.5px;margin:8px 0 0;min-height:0}.err:empty{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.top h1{font-size:19px;margin:0}.top small{color:#6a7b90}
+.out{border:0;background:none;color:#6a7b90;font-weight:600;padding:8px;min-height:40px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e4eaf4;border-radius:13px;padding:4px;margin-bottom:12px;position:sticky;top:0;z-index:5}
+.tabs button{border:0;border-radius:10px;padding:10px;background:transparent;font-weight:700;color:#4b5b70;min-height:42px}
+.tabs button.on{background:#fff;color:#14295c;box-shadow:0 1px 3px rgba(20,41,92,.1)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sum div{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:20px}.sum small{color:#6a7b90;font-size:11.5px}
+.sec{margin:14px 0 6px}.sec h2{font-size:14.5px;margin:0 0 8px;display:flex;justify-content:space-between}
+.item{display:grid;gap:4px;width:100%;text-align:left;background:#fff;border:1px solid #e3e9f2;border-radius:13px;padding:12px;margin-bottom:8px;color:inherit}
+.item:active{background:#f5f8ff}
+.item b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#6a7b90}
+.note{background:#fdecec;color:#8c2a2a;border-radius:9px;padding:7px 9px;font-size:13px;overflow-wrap:anywhere}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;background:#eef1f5;color:#4b5b70}
+.p-b{background:#eef3ff;color:#2a56d3}.p-w{background:#fff4e0;color:#a86a00}.p-bad{background:#fdecec;color:#c43636}.p-good{background:#e6f6ee;color:#16794a}
+.late{color:#c43636;font-weight:700}
+.empty{color:#8a97a8;font-size:13px;margin:0 0 8px}
+details.done summary{cursor:pointer;color:#6a7b90;font-weight:600;padding:8px 0}
+dialog#mb-card{border:0;padding:0;width:100%;max-width:560px;max-height:100%;height:100%;margin:0 auto;background:#f2f5fb}
+dialog#mb-card::backdrop{background:rgba(15,25,45,.4)}
+.cd{padding:14px 14px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.cd header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;position:sticky;top:0;background:#f2f5fb;padding:4px 0 8px;z-index:2}
+.cd header h2{margin:0;font-size:17px;overflow-wrap:anywhere}
+.x{border:0;background:#fff;border-radius:10px;width:42px;height:42px;font-size:22px;flex:0 0 auto}
+.scenes{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.scenes li{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:10px;display:grid;gap:4px;font-size:14px;overflow-wrap:anywhere}
+.scenes li span{color:#6a7b90;font-size:12px;font-weight:700}
+.box{background:#fff;border:1px solid #e3e9f2;border-radius:12px;padding:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.k{color:#6a7b90;font-size:12px;font-weight:700;display:block;margin-bottom:2px;white-space:normal}
+.acts{display:grid;gap:8px}
+.money{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #eef1f5}
+.money:first-child{border-top:0}.money b{white-space:nowrap}
+.money.big b{font-size:19px;color:#14295c}
+.adv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:8px 0;border-top:1px dashed #e3e9f2}
+.adv small{display:block;color:#6a7b90}
+.loading{color:#6a7b90;text-align:center;padding:24px 0}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* NEW ACTION bulut ulanishi (Supabase) — boshqa panellar bilan bir xil sessiya kaliti */
+window.NACloud=(function(){
+ const URL='https://qbpvspxipqzdlhviurmm.supabase.co',KEY='sb_publishable_793GQv-g3HWQGtXAuzd5eg_DroxcJYS';
+ let sb=null;try{if(window.supabase)sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storageKey:'newActionCloudAuthV1'}})}catch(e){sb=null}
+ const mail=p=>String(p).replace(/\D/g,'').replace(/^(\d{9})$/,'998$1')+'@accounts.newaction.invalid';
+ let prof=null;
+ async function profile(){if(!sb)return null;const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data}=await sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',user.id).maybeSingle();prof=data;return data}
+ async function signIn(phone,pass){if(!sb)return{ok:false,offline:true};try{const {error}=await sb.auth.signInWithPassword({email:mail(phone),password:pass});if(error)return{ok:false,error:error.message};const p=await profile();if(!p||!p.active){await sb.auth.signOut();return{ok:false,error:'Hisob faol emas'}}return{ok:true,profile:p}}catch(e){return{ok:false,offline:true}}}
+ async function signOut(){try{sb&&await sb.auth.signOut({scope:'local'})}catch(e){}prof=null}
+ return{client:()=>sb,signIn,signOut,profile,me:()=>prof,available:()=>!!sb};
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+ <div class="brand"><div><b>NEW ACTION</b><small>LEARNING CENTRE · MOBILOGRAF</small></div></div>
+
+ <form id="mb-login" class="card login" autocomplete="on" hidden>
+  <h1>🎬 Mobilograf paneli</h1>
+  <p>Telefon raqamingiz va bulut parolingiz bilan kiring.</p>
+  <label>Telefon raqam<input id="mb-phone" type="tel" inputmode="tel" autocomplete="username" placeholder="90 123 45 67" required></label>
+  <label>Parol<input id="mb-pass" type="password" autocomplete="current-password" required></label>
+  <button class="btn primary block" type="submit">Kirish</button>
+  <p class="err" id="mb-login-err" role="alert"></p>
+ </form>
+
+ <main id="mb-app" hidden>
+  <div class="top"><div><h1 id="mb-hello"></h1><small id="mb-sub"></small></div><button type="button" class="out" id="mb-logout">Chiqish</button></div>
+  <div class="tabs" role="tablist"><button type="button" data-tab="week" class="on" role="tab">🎬 Bu hafta</button><button type="button" data-tab="salary" role="tab">💰 Oylik</button></div>
+  <section id="mb-week"><p class="loading">Yuklanmoqda…</p></section>
+  <section id="mb-sal" hidden>
+   <label>Oy<select id="mb-month"></select></label>
+   <div id="mb-salary" class="card"><p class="loading">Yuklanmoqda…</p></div>
+  </section>
+  <p class="err" id="mb-err" role="alert"></p>
+ </main>
+ <p class="loading" id="mb-boot">Yuklanmoqda…</p>
+</div>
+<dialog id="mb-card"></dialog>
+
+<script>
+(function(){
+ const $=s=>document.querySelector(s);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=n=>Number(n||0).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' so‘m';
+ const dm=s=>s?String(s).slice(8,10)+'.'+String(s).slice(5,7):'—';
+ const WD=['Ya','Du','Se','Ch','Pa','Ju','Sh'];const wd=s=>s?WD[new Date(s+'T00:00:00Z').getUTCDay()]:'';
+ const PILL={Yuborildi:'b','Suratga olinmoqda':'b',Tekshiruvda:'w',Qaytarildi:'bad','Qabul qilindi':'good',Joylandi:'good'};
+ const pill=s=>`<span class="pill p-${PILL[s]||'n'}">${esc(s)}</span>`;
+ const kind=i=>(i.kind==='post'?'📹 Post video':'🎞 Reels')+' #'+esc(i.n);
+ const isDrive=u=>{try{const x=new URL(String(u||'').trim());return x.protocol==='https:'&&(x.hostname==='drive.google.com'||x.hostname==='docs.google.com')}catch(e){return false}};
+ const MONTHS=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+ let ME=null,TODAY=null,ITEMS=[],busy=false;
+
+ async function call(body){const sb=NACloud.client();if(!sb)throw new Error('Internet yoki bulut ulanmagan. Sahifani yangilang.');
+  const r=await sb.functions.invoke('content-plan',{body});if(r.error){let m='';try{m=(await r.error.context.json()).error}catch(e){}throw new Error(m||'Server bilan bog‘lanib bo‘lmadi. Internetni tekshiring.')}return r.data}
+ const showErr=m=>{$('#mb-err').textContent=m||''};
+
+ // ---- kirish ----
+ function showLogin(msg){$('#mb-boot').hidden=true;$('#mb-app').hidden=true;$('#mb-login').hidden=false;$('#mb-login-err').textContent=msg||''}
+ async function enter(p){if(!p||p.role!=='marketing'||String(p.position||'').trim().toLowerCase()!=='mobilograf'){await NACloud.signOut();showLogin('Bu panel faqat mobilograf uchun. Boshqa xodimlar o‘z panelidan kirsin.');return}
+  $('#mb-boot').hidden=true;$('#mb-login').hidden=true;$('#mb-app').hidden=false;$('#mb-hello').textContent='Salom, '+String(p.full_name||'').split(' ')[0]+' 👋';await loadWeek()}
+ $('#mb-phone').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').replace(/^998/,'').slice(0,9);e.target.value=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' ')});
+ $('#mb-login').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button');const ph=$('#mb-phone').value.replace(/\D/g,''),pw=$('#mb-pass').value;
+  if(ph.length!==9){$('#mb-login-err').textContent='Telefon raqamni to‘liq kiriting (9 ta raqam).';return}btn.disabled=true;btn.textContent='Tekshirilmoqda…';$('#mb-login-err').textContent='';
+  const r=await NACloud.signIn(ph,pw);btn.disabled=false;btn.textContent='Kirish';
+  if(r.ok)return enter(r.profile);$('#mb-login-err').textContent=r.offline?'Bulutga ulanib bo‘lmadi. Internetni tekshiring.':/invalid/i.test(r.error||'')?'Telefon raqam yoki parol noto‘g‘ri.':(r.error||'Kirib bo‘lmadi.')});
+ $('#mb-logout').onclick=async()=>{await NACloud.signOut();ME=null;ITEMS=[];$('#mb-pass').value='';showLogin('')};
+
+ // ---- tablar ----
+ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.tab==='salary';$('#mb-week').hidden=s;$('#mb-sal').hidden=!s;showErr('');if(s)loadSalary()});
+
+ // ---- bu hafta ----
+ async function loadWeek(){try{const r=await call({action:'list'});ME=r.me;TODAY=r.today;ITEMS=r.items||[];$('#mb-sub').textContent=ME?ME.name:'';showErr('');renderWeek()}catch(e){$('#mb-week').innerHTML='';showErr(e.message)}}
+ function row(i,extra){const late=['Yuborildi','Suratga olinmoqda','Qaytarildi'].includes(i.status)&&i.dueDate<TODAY;
+  return `<button type="button" class="item" data-open="${esc(i.id)}"><span class="meta"><span>${kind(i)}</span>${pill(i.status)}</span><b>${esc(i.title)}</b><span class="meta"><span>📥 Topshirish: <span class="${late?'late':''}">${wd(i.dueDate)} ${dm(i.dueDate)}${late?' (kechikdi)':''}</span></span><span>📤 Joylash: ${wd(i.publishDate)} ${dm(i.publishDate)}</span><span>${esc(i.platform||'')}</span></span>${extra||''}</button>`}
+ function renderWeek(){const T=TODAY,by=f=>ITEMS.filter(f);
+  const due=by(i=>['Yuborildi','Suratga olinmoqda'].includes(i.status)&&i.dueDate<=T),ret=by(i=>i.status==='Qaytarildi'),post=by(i=>i.status==='Qabul qilindi'&&i.publishDate<=T),
+   next=by(i=>['Yuborildi','Suratga olinmoqda'].includes(i.status)&&i.dueDate>T),rev=by(i=>i.status==='Tekshiruvda'),acc=by(i=>i.status==='Qabul qilindi'&&i.publishDate>T),done=by(i=>i.status==='Joylandi');
+  const ready=rev.length+acc.length+post.length+done.length,left=due.length+ret.length+next.length;
+  const sec=(k,t,a,extra)=>`<div class="sec" data-sec="${k}"><h2><span>${t}</span><span>${a.length}</span></h2>${a.length?a.map(i=>row(i,extra&&extra(i))).join(''):'<p class="empty">Hozircha yo‘q.</p>'}</div>`;
+  $('#mb-week').innerHTML=`<div class="sum"><div><b>${ITEMS.length}</b><small>jami video</small></div><div><b>${ready}</b><small>✅ topshirilgan</small></div><div><b>${left}</b><small>⏳ qoldi</small></div></div>
+   ${sec('due','🔴 Bugun topshirish',due)}${sec('ret','↩️ Qaytarilgan',ret,i=>i.returnNote?`<span class="note">Direktor: ${esc(i.returnNote)}</span>`:'')}${sec('post','📤 Bugun joylash',post)}${sec('next','🟡 Keyingi topshirishlar',next)}${sec('rev','🔍 Direktor tekshiruvida',rev)}${acc.length?sec('acc','✅ Qabul qilingan, joylash kuni kutilmoqda',acc):''}
+   ${done.length?`<details class="done"><summary>Joylanganlar (${done.length})</summary><div data-sec="done">${done.map(i=>row(i)).join('')}</div></details>`:''}`}
+ $('#mb-week').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openCard(b.dataset.open)});
+
+ // ---- senariy kartasi ----
+ const dlg=$('#mb-card');
+ function openCard(id){const i=ITEMS.find(x=>x.id===id);if(!i)return;dlg.dataset.id=id;const T=TODAY;const canStart=['Yuborildi','Qaytarildi'].includes(i.status),canSubmit=['Suratga olinmoqda','Qaytarildi'].includes(i.status),canPost=i.status==='Qabul qilindi'&&i.publishDate<=T,showText=['Qabul qilindi','Joylandi'].includes(i.status)||canSubmit;
+  const text=[i.caption,(i.hashtags||[]).join(' ')].filter(Boolean).join('\n\n');
+  dlg.innerHTML=`<div class="cd"><header><div><span class="meta"><span>${kind(i)}</span>${pill(i.status)}</span><h2>${esc(i.title)}</h2></div><button type="button" class="x" data-close aria-label="Yopish">×</button></header>
+   ${i.status==='Qaytarildi'&&i.returnNote?`<div class="note">↩️ Direktor izohi: ${esc(i.returnNote)}</div>`:''}
+   <div class="box"><span class="k">Sanalar</span>📥 Topshirish: <b>${wd(i.dueDate)} ${dm(i.dueDate)}</b> · 📤 Joylash: <b>${wd(i.publishDate)} ${dm(i.publishDate)}</b> · ${esc(i.platform||'')}${i.durationSec?` · ⏱ ${esc(i.durationSec)} s`:''}${i.course?` · 📚 ${esc(i.course)}`:''}${i.branch?` · 📍 ${esc(i.branch)}`:''}</div>
+   ${i.goal?`<div class="box"><span class="k">Maqsad</span>${esc(i.goal)}</div>`:''}
+   ${i.hook?`<div class="box"><span class="k">Boshlanishi (dastlabki 2 soniya)</span>${esc(i.hook)}</div>`:''}
+   ${(i.scenes||[]).length?`<div><span class="k">Kadrlar</span><ol class="scenes">${i.scenes.map((s,n)=>`<li><span>${n+1}-kadr</span>${s.shot?`🎥 ${esc(s.shot)}`:''}${s.say?`<div>🗣 “${esc(s.say)}”</div>`:''}${s.onscreen?`<div>🔤 Ekranda: ${esc(s.onscreen)}</div>`:''}</li>`).join('')}</ol></div>`:''}
+   ${i.cta?`<div class="box"><span class="k">Oxirida chaqiriq</span>${esc(i.cta)}</div>`:''}
+   ${showText&&text?`<div class="box"><span class="k">Post matni va heshteglar</span>${esc(text)}</div>`:''}
+   ${i.drive?`<a class="btn block" href="${esc(i.drive)}" target="_blank" rel="noopener noreferrer">▶ Yuborilgan video (Drive)</a>`:''}
+   <div class="acts">
+    ${canStart&&i.status==='Yuborildi'?'<button type="button" class="btn block" data-act="start">▶ Suratga olishni boshladim</button>':''}
+    ${canSubmit?`<label>Google Drive havolasi<input name="drive" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/…" value=""></label><button type="button" class="btn primary block" data-act="submit">📤 Videoni direktorga yuborish</button>`:''}
+    ${showText&&text&&['Qabul qilindi','Joylandi'].includes(i.status)?'<button type="button" class="btn block" data-act="copy">📋 Matnni nusxa olish</button>':''}
+    ${canPost?'<button type="button" class="btn good block" data-act="posted">✅ Joylandi</button>':i.status==='Qabul qilindi'?`<p class="empty">Joylash kuni: ${wd(i.publishDate)} ${dm(i.publishDate)}. O‘sha kuni “Joylandi” tugmasi chiqadi.</p>`:''}
+    <p class="err" data-err role="alert"></p>
+   </div></div>`;
+  if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+ dlg.addEventListener('click',async e=>{if(e.target.closest('[data-close]'))return dlg.close();const b=e.target.closest('[data-act]');if(!b||busy)return;const it=ITEMS.find(x=>x.id===dlg.dataset.id);if(!it)return;const E=m=>{dlg.querySelector('[data-err]').textContent=m||''};const act=b.dataset.act;
+  if(act==='copy'){const t=[it.caption,(it.hashtags||[]).join(' ')].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);b.textContent='✅ Nusxa olindi'}catch(x){E('Nusxa olib bo‘lmadi — matnni qo‘lda belgilab oling.')}return}
+  const body={action:act,id:it.id};if(act==='submit'){const u=dlg.querySelector('[name=drive]').value.trim();if(!isDrive(u)){E('Faqat Google Drive havolasini yuboring (https://drive.google.com/…). Videoni Drive’ga yuklab, “Ulashish → havolani nusxalash” qiling.');return}body.drive=u}
+  if(act==='posted'&&!confirm('Video ijtimoiy tarmoqqa joylandimi?'))return;
+  busy=true;b.disabled=true;E('');try{await call(body);await loadWeek();const again=ITEMS.find(x=>x.id===it.id);if(again&&act==='start'){openCard(it.id)}else dlg.close()}catch(x){E(x.message)}busy=false;b.disabled=false});
+
+ // ---- oylik ----
+ (function(){const s=$('#mb-month');const now=new Date(Date.now()+5*36e5);for(let k=0;k<6;k++){const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-k,1));const v=d.toISOString().slice(0,7);s.insertAdjacentHTML('beforeend',`<option value="${v}">${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</option>`)}s.onchange=loadSalary})();
+ async function loadSalary(){const box=$('#mb-salary');box.innerHTML='<p class="loading">Yuklanmoqda…</p>';try{const r=await call({action:'salary',month:$('#mb-month').value});
+  if(r.hidden){box.innerHTML='<p class="empty">Direktor bu oy uchun oylik ko‘rinishini yopgan. Savol bo‘lsa, direktorga murojaat qiling.</p>';return}
+  const ST={ochiq:'Oy hali yopilmagan (taxminiy hisob)',tasdiqlangan:'Oy tasdiqlangan, oylik to‘lanishi kutilmoqda',yopilgan:'Oylik to‘langan'};
+  box.innerHTML=`<div class="money"><span>Oylik (FIX)</span><b>${r.fixed!=null?money(r.fixed):'—'}</b></div>
+   <div class="money"><span>Hisoblangan</span><b>${r.accrued!=null?money(r.accrued):'Oy tasdiqlanmagan'}</b></div>
+   <div class="money"><span>Olingan avanslar</span><b>−${money(r.advanceTotal||0)}</b></div>
+   ${(r.advances||[]).map(a=>`<div class="adv" data-adv><span>${dm(a.date)}<small>${esc(a.by||'')}${a.branch?' · '+esc(a.branch):''}</small></span><b>${money(a.amount)}</b></div>`).join('')}
+   <div class="money"><span>To‘langan oylik</span><b>${money(r.paid||0)}</b></div>
+   <div class="money big"><span>Qoldiq</span><b>${money(r.remaining||0)}</b></div>
+   <p class="empty">${esc(ST[r.state]||'')}</p>`}catch(e){box.innerHTML='';showErr(e.message)}}
+
+ // ---- ishga tushirish ----
+ (async()=>{if(!NACloud.available()){showLogin('Bulutga ulanib bo‘lmadi. Internetni tekshirib, sahifani yangilang.');return}try{const p=await NACloud.profile();if(p)return enter(p)}catch(e){}showLogin('')})();
+})();
+</script>
+</body>
+</html>
