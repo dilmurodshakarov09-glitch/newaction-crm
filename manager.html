@@ -3850,7 +3850,13 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
   const leads=(st&&Array.isArray(st.leads)?st.leads:[]).filter(l=>l.branch===branch&&l.created);
   const DS=window.DirectorStore&&DirectorStore.data||{people:[],enrollments:[]},p9=v=>String(v||'').replace(/\D/g,'').slice(-9),pidByPh={};(DS.people||[]).forEach(p=>{if(p9(p.phone))pidByPh[p9(p.phone)]=p.id});
   const enrOf=l=>{const pid=pidByPh[p9(l.phone)];return pid?(DS.enrollments||[]).filter(e=>e.personId===pid):[]};
-  return leads.map(l=>{let stage=MAP[l.status]||'lead';const en=enrOf(l);if(['in_trial','lead'].includes(stage)&&en.some(e=>['Faol','Muzlatilgan'].includes(e.status)||e.activatedAt))stage='active';const placed=!['lead','deleted_lead'].includes(stage);return{id:'r'+l.id,name:l.name,phone:l.phone,created:l.created,source:l.source||'—',admin:l.creator||'—',teacher:placed?(l.teacher||''):'',stage,reason:['deleted_lead','noshow','after_trial_deleted','exited'].includes(stage)?(l.reason||''):'',attended:['after_trial_deleted','active','exited'].includes(stage),frozen:false,days:7,branch,demo:false,tiklash:(l.history||[]).filter(h=>h.action==='Tiklash').map(h=>String(h.at).slice(0,7))}});
+  const fromLeads=leads.map(l=>{let stage=MAP[l.status]||'lead';const en=enrOf(l);if(['in_trial','lead'].includes(stage)&&en.some(e=>['Faol','Muzlatilgan'].includes(e.status)||e.activatedAt))stage='active';const placed=!['lead','deleted_lead'].includes(stage);return{id:'r'+l.id,name:l.name,phone:l.phone,created:l.created,source:l.source||'—',admin:l.creator||'—',teacher:placed?(l.teacher||''):'',stage,reason:['deleted_lead','noshow','after_trial_deleted','exited'].includes(stage)?(l.reason||''):'',attended:['after_trial_deleted','active','exited'].includes(stage),frozen:false,days:7,branch,demo:false,tiklash:(l.history||[]).filter(h=>h.action==='Tiklash').map(h=>String(h.at).slice(0,7))}});
+  // Lidsiz, to‘g‘ridan-to‘g‘ri guruhga (sinov bilan) qo‘shilgan o‘quvchilar ham «Yozildi»ga kiradi. Eski import qilinganlar (sinov sanasi yo‘q) sanalmaydi.
+  const allPh=new Set((st&&Array.isArray(st.leads)?st.leads:[]).map(l=>p9(l.phone)).filter(Boolean)),gBy={};(DS.groups||[]).forEach(g=>{gBy[g.name]=g});
+  const RANK={Faol:3,Muzlatilgan:3,Sinov:2},best={};
+  (DS.enrollments||[]).forEach(e=>{const g=gBy[e.group];if(!g||g.branch!==branch||!e.trialDate||!RANK[e.status])return;const cur=best[e.personId];if(!cur||RANK[e.status]>RANK[cur.status])best[e.personId]=e});
+  const direct=[];(DS.people||[]).forEach(pe=>{const e=best[pe.id];if(!e||allPh.has(p9(pe.phone)))return;const g=gBy[e.group],act=e.status!=='Sinov';direct.push({id:'d'+pe.id,name:pe.name,phone:pe.phone||'',created:String(e.joined||e.trialDate).slice(0,10),source:'To‘g‘ridan-to‘g‘ri',admin:'—',teacher:g.teacher||'',stage:act?'active':'in_trial',reason:'',attended:act,frozen:e.status==='Muzlatilgan',days:7,branch,demo:false,direct:true,tiklash:[]})});
+  return [...fromLeads,...direct];
   return leads.map(l=>{const stage=MAP[l.status]||'lead',placed=!['lead','deleted_lead'].includes(stage);return{id:'r'+l.id,name:l.name,phone:l.phone,created:l.created,source:l.source||'—',admin:l.creator||'—',teacher:placed?(l.teacher||''):'',stage,reason:['deleted_lead','noshow','after_trial_deleted','exited'].includes(stage)?(l.reason||''):'',attended:['after_trial_deleted','active','exited'].includes(stage),frozen:false,days:7,branch,demo:false,tiklash:(l.history||[]).filter(h=>h.action==='Tiklash').map(h=>String(h.at).slice(0,7))}});
  }
  const hasTrial=r=>!['lead','deleted_lead'].includes(r.stage);
@@ -3862,7 +3868,7 @@ const addDays=(iso,n)=>{const [y,m,d]=iso.split('-').map(Number);return new Date
  const exitDateOf=r=>{let d=placedOf(r)||r.created;if(r.demo){d=addDays(d,7+Math.floor(rng('x'+r.id)()*70));if(rng('s'+r.id)()<.45){const me=monthEnd(r.created.slice(0,7));if(d>me)d=me;const pd=placedOf(r);if(d<pd)d=pd}}return d>today?today:d};
  const exitSame=r=>r.stage==='exited'&&exitDateOf(r).slice(0,7)===r.created.slice(0,7);
  const KPI=[
-  ['all','Yozildi','Shu oyda birinchi marta kiritilgan',r=>true,'neutral'],
+  ['all','Yozildi','Shu oyda kiritilgan: lid + to‘g‘ridan-to‘g‘ri qo‘shilgan',r=>true,'neutral'],
   ['lead','Hozir lidda','Hali sinovga qo‘yilmagan',r=>r.stage==='lead','blue'],
   ['dl','Liddan o‘chdi','Sinovga qo‘yilmasdan',r=>r.stage==='deleted_lead','red'],
   ['trial','Sinovga qo‘yildi','Sinov sanasi belgilangan',hasTrial,'violet'],
