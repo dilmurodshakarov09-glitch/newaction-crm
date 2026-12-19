@@ -1,11 +1,13 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Anthropic from "npm:@anthropic-ai/sdk@1.22.0";
+import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModels, missingKeyMsg } from "../_shared/gemini.ts";
 
 // Direktor: haftalik kontent reja uchun AI.
 //  analyze — CRM tahlili (talab, bo'sh joylar, videolar natijasi) va direktorga 2–3 savol;
 //  write   — buyurtma bo'yicha senariylar (6 tadan bo'lak). Sanalarni server o'zi belgilaydi:
 //            keyingi hafta Du–Ya, bayramlar chetlanadi, reels kuniga ≤3, post videolar alohida kunlarda,
 //            topshirish = joylashdan kamida 2 kun oldin.
+// AI: GEMINI_API_KEY bo'lsa Gemini (kontekstda ism/telefon yo'q), AI_PROVIDER=anthropic — eski Claude yo'li.
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
@@ -198,7 +200,10 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Bo‘lak noto‘g‘ri (bir so‘rovda 1–6 ta senariy)." }, 400);
   }
 
-  if (!anthropicKey) return json({ error: "ANTHROPIC_API_KEY server sirlarida sozlanmagan." }, 503);
+  const provider = aiProvider();
+  const geminiKey = Deno.env.get("GEMINI_API_KEY");
+  const keyErr = missingKeyMsg(provider, anthropicKey, "ANTHROPIC_API_KEY");
+  if (keyErr) return json({ error: keyErr }, 503);
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const cr = await fetch(`${url}/rest/v1/ai_usage?user_id=eq.${user.id}&kind=eq.${KIND}&created_at=gte.${encodeURIComponent(since)}&select=id`, { headers: { ...svc, Prefer: "count=exact", Range: "0-0" } });
   const used = Number((cr.headers.get("content-range") ?? "").split("/")[1] ?? 0) || 0;
@@ -219,13 +224,20 @@ Deno.serve(async (req: Request) => {
       `Hozir ${batch.kind === "post" ? "post video" : "reels"} №${batch.from}–${batch.from + batch.count - 1} (${batch.count} ta) ni yozing.`;
   }
   // Edge funksiya 150 s da to'xtatiladi: SDK qayta urinmaydi, bitta so'rov 120 s gacha
-  const client = new Anthropic({ apiKey: anthropicKey, maxRetries: 0, timeout: 120_000, baseURL: Deno.env.get("CONTENT_AI_BASE_URL") || undefined });
   let msg: any;
-  try { msg = await callClaude(client, sys, userText, schema); } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return json({ error: "AI xizmati hozir band. Bir daqiqadan keyin urinib ko‘ring." }, 503);
-    if (e instanceof Anthropic.APIConnectionError) return json({ error: "AI xizmatiga ulanib bo‘lmadi." }, 502);
-    console.error("anthropic", e instanceof Anthropic.APIError ? `${e.status} ${e.message.slice(0, 600)}` : e);
-    return json({ error: "AI vaqtincha ishlamadi." }, 502);
+  if (provider === "gemini") {
+    // Gemini: model zanjiri bo'yicha qayta urinishlar ham 120 s ichida
+    try {
+      msg = asClaudeMessage(await geminiGenerate({ key: geminiKey!, system: sys, user: userText, schema, maxTokens: 16000, models: geminiModels(Deno.env.get("CONTENT_AI_GEMINI_MODEL")), budgetMs: 120_000 }));
+    } catch (e) { const f = geminiFailure(e); return json({ error: f.error }, f.status); }
+  } else {
+    const client = new Anthropic({ apiKey: anthropicKey, maxRetries: 0, timeout: 120_000, baseURL: Deno.env.get("CONTENT_AI_BASE_URL") || undefined });
+    try { msg = await callClaude(client, sys, userText, schema); } catch (e) {
+      if (e instanceof Anthropic.RateLimitError) return json({ error: "AI xizmati hozir band. Bir daqiqadan keyin urinib ko‘ring." }, 503);
+      if (e instanceof Anthropic.APIConnectionError) return json({ error: "AI xizmatiga ulanib bo‘lmadi." }, 502);
+      console.error("anthropic", e instanceof Anthropic.APIError ? `${e.status} ${e.message.slice(0, 600)}` : e);
+      return json({ error: "AI vaqtincha ishlamadi." }, 502);
+    }
   }
   await fetch(`${url}/rest/v1/ai_usage`, { method: "POST", headers: { ...svc, Prefer: "return=minimal" }, body: JSON.stringify({ user_id: user.id, kind: KIND, model: String(msg?.model || MODEL), tokens_in: msg?.usage?.input_tokens ?? null, tokens_out: msg?.usage?.output_tokens ?? null }) }).catch((e) => console.error("usage log", e));
   if (msg?.stop_reason === "refusal") return json({ error: "AI bu so‘rovga javob bermadi. Yangiliklar matnini boshqacha yozib ko‘ring." }, 422);

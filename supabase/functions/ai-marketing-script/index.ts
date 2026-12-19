@@ -1,8 +1,9 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Anthropic from "npm:@anthropic-ai/sdk@1.22.0";
+import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModels, missingKeyMsg } from "../_shared/gemini.ts";
 
 // Marketing: AI video skript yordamchisi.
-// Kalit faqat serverda (ANTHROPIC_API_KEY). Faqat marketing / direktor / menejer.
+// Kalit faqat serverda: GEMINI_API_KEY bo'lsa Gemini, AI_PROVIDER=anthropic (yoki Gemini kaliti yo'q) — ANTHROPIC_API_KEY. Faqat marketing / direktor / menejer.
 // Kunlik limit (MKT_AI_DAILY_LIMIT, default 30) va ai_usage jurnali (kind = 'mkt-script').
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -163,17 +164,26 @@ Deno.serve(async (req: Request) => {
     return json(out);
   }
 
-  if (!anthropicKey) return json({ error: "ANTHROPIC_API_KEY server sirlarida sozlanmagan." }, 503);
+  const provider = aiProvider();
+  const geminiKey = Deno.env.get("GEMINI_API_KEY");
+  const keyErr = missingKeyMsg(provider, anthropicKey, "ANTHROPIC_API_KEY");
+  if (keyErr) return json({ error: keyErr }, 503);
   if (used >= DAILY_LIMIT) return json({ error: `Kunlik AI skript limiti (${DAILY_LIMIT}) tugadi. Ertaga yana urinib ko‘ring.`, used, limit: DAILY_LIMIT }, 429);
 
   const p = buildPrompt(body);
-  const client = new Anthropic({ apiKey: anthropicKey, maxRetries: 1, timeout: 140_000, baseURL: Deno.env.get("MKT_AI_BASE_URL") || undefined });
   let msg: any;
-  try { msg = await generate(client, p); } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return json({ error: "AI xizmati hozir band. Bir daqiqadan keyin urinib ko‘ring." }, 503);
-    if (e instanceof Anthropic.APIConnectionError) return json({ error: "AI xizmatiga ulanib bo‘lmadi." }, 502);
-    console.error("anthropic", e instanceof Anthropic.APIError ? `${e.status} ${e.message.slice(0, 600)}` : e);
-    return json({ error: "AI vaqtincha ishlamadi." }, 502);
+  if (provider === "gemini") {
+    try {
+      msg = asClaudeMessage(await geminiGenerate({ key: geminiKey!, system: p.system, user: p.user, schema: SCHEMA, maxTokens: 16000, models: geminiModels(Deno.env.get("MKT_AI_GEMINI_MODEL")), budgetMs: 130_000 }));
+    } catch (e) { const f = geminiFailure(e); return json({ error: f.error }, f.status); }
+  } else {
+    const client = new Anthropic({ apiKey: anthropicKey, maxRetries: 1, timeout: 140_000, baseURL: Deno.env.get("MKT_AI_BASE_URL") || undefined });
+    try { msg = await generate(client, p); } catch (e) {
+      if (e instanceof Anthropic.RateLimitError) return json({ error: "AI xizmati hozir band. Bir daqiqadan keyin urinib ko‘ring." }, 503);
+      if (e instanceof Anthropic.APIConnectionError) return json({ error: "AI xizmatiga ulanib bo‘lmadi." }, 502);
+      console.error("anthropic", e instanceof Anthropic.APIError ? `${e.status} ${e.message.slice(0, 600)}` : e);
+      return json({ error: "AI vaqtincha ishlamadi." }, 502);
+    }
   }
   const logUsage = () => fetch(`${supabaseUrl}/rest/v1/ai_usage`, {
     method: "POST", headers: { ...svc, Prefer: "return=minimal" },
