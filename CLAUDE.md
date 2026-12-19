@@ -29,6 +29,7 @@ o'quvchilar (PIN 1234): Hoshim 90 123 45 67 (Ingliz), Madina 90 777 88 99 (Kids)
 ## Qoidalar
 - Reading/Listening savollari matn tartibiga mos bo'lsin (1-savol boshidan, oxirgisi oxiridan).
 - Bayram kunlari davomat bloklanadi, narx/muddat hisobiga kirmaydi.
+- Admin reytingi (Xodimlar reytingi) haqiqiy ma'lumotdan onlayn: Davomat 30 (`newActionAttendanceV2`, kechikkan mahal −1, kelmagan kun −2), Sinovga kelish 30 (shu oyda admin kiritgan lidlar, `creator`), Birinchi to'lov 20 (sinovga qo'yilganlardan Kurs to'lovi qilganlar), Ma'lumotlar tartibi 20 (faqat menejer/direktor jarima kiritadi, `adminPenalties`).
 
 ## Keyingi qadam
 Supabase'ga o'tish: jadvallar (people, groups, enrollments, payments, attendance, grades, staff), Auth + rollar (RLS), localStorage o'rniga API, namuna ma'lumotlarni ko'chirish.
