@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/(sw\\.js|pwa\\.js|offline\\.html|content-seed\\.js)",
+      "source": "/(sw\\.js|pwa\\.js|offline\\.html|content-seed\\.js|supbook\\.js)",
       "headers": [
         {
           "key": "Cache-Control",
