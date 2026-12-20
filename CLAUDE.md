@@ -36,6 +36,7 @@ Har fayl bitta katta HTML (inline <script>). O'zgartirgach: <script> bloklarini 
 - Kids: Go Getter / Family and Friends, ustoz qo'lda ball qo'yadi.
 - Rus tili: A1(22 modul)/A2(16)/B1(15)/B2(6), 6 rus skill, ustoz har darsda reyting ball (0–30), o'quvchi skillni o'zi sinaydi (reytingga kirmaydi). Словарь A1 yuklangan.
 - Turk tili: A1–B2, har biri 18 modul (1A,1B,1C…6C), 6 turk skill. Sözlük bo'sh.
+- Rus va Turk tili davomati (teacher.html): ingliz tilidagidek **har dars sanasi uchun modul tanlash majburiy** — `krPick`/`krSet` (`#kr-sel`, qiymat `daraja-modul`), tanlov `group-module` hodisasi (`topic` = «A1 · 1B» / «A2 · 2.1», CRM kodlari; mavzu nomlari yo‘q — egasi shunday qoldirishni aytgan), oxirgi tanlov `g.klevel`/`g.kmod` ni yangilaydi; `markAtt` tanlovsiz davomatni rad etadi. Kids o‘zgarmagan (faqat darslik). Test: `python3 tests/teachers/rt_topic_test.py`.
 
 ## Namuna akkauntlar
 Direktor Dilmurod 90 123 45 67 / 4826; menejer Gulnur 90 555 44 33 / 2026; admin Umida 90 664 33 77 / 1357; supporter Manzura 91 273 84 84 / 1470; marketing Aziza 90 210 11 22 / 1234;
