@@ -34,9 +34,10 @@ Har fayl bitta katta HTML (inline <script>). O'zgartirgach: <script> bloklarini 
 ## Yo'nalishlar
 - Ingliz tili: 5 daraja (Beginner..Upper-Intermediate), modul 1..12, har modul **a/b (Part 1)** va **c/d (Part 2)**; skilllar Grammar/Exercises/Speaking/Listening/Reading/Writing; o'tish 42/60. Ustoz skilllarni 3 tadan ochadi: `g.skills[m]` (a/b), `g.skills[m+'cd']` (c/d); `g.part`. Urinish sec: 'Grammar 1'/'Grammar 2'.
 - Kids: Go Getter / Family and Friends, ustoz qo'lda ball qo'yadi.
-- Rus tili: A1(22 modul)/A2(16)/B1(15)/B2(6), 6 rus skill, ustoz har darsda reyting ball (0–30), o'quvchi skillni o'zi sinaydi (reytingga kirmaydi). Словарь A1 yuklangan.
+- Rus tili: A1(22 modul)/A2(16)/B1(15)/B2(6), 6 rus skill, ustoz har darsda reyting ball (0–35), o'quvchi skillni o'zi sinaydi (reytingga kirmaydi). Словарь A1 yuklangan.
 - Turk tili: A1–B2, har biri 18 modul (1A,1B,1C…6C), 6 turk skill. Sözlük bo'sh.
 - Rus va Turk tili davomati (teacher.html): ingliz tilidagidek **har dars sanasi uchun modul tanlash majburiy** — `krPick`/`krSet` (`#kr-sel`, qiymat `daraja-modul`), tanlov `group-module` hodisasi (`topic` = «A1 · 1B» / «A2 · 2.1», CRM kodlari; mavzu nomlari yo‘q — egasi shunday qoldirishni aytgan), oxirgi tanlov `g.klevel`/`g.kmod` ni yangilaydi; `markAtt` tanlovsiz davomatni rad etadi. Kids o‘zgarmagan (faqat darslik). Test: `python3 tests/teachers/rt_topic_test.py`.
+- Kids/Rus/Turk kunlik reyting bali (`newActionKidsV1.daily[personId][sana]`): har darsda **0–35** (`K_MAX` teacher.html; director/manager/admin va student.html matnlari ham 35). Dars tugagach (`lessonEnded`) so‘nggi 14 kun ichidagi darsda kelmagan (`absent`) bo‘lmagan biror o‘quvchiga ball qo‘yilmagan bo‘lsa, ustoz bildirishnomasida «<guruh> — reyting bali qo‘yilmagan» (sanalar bilan) chiqadi (`kMissing`), bosilsa guruhning «Reyting ballari» bo‘limi ochiladi. Test: `python3 tests/teachers/kids_points_test.py`.
 
 ## Namuna akkauntlar
 Direktor Dilmurod 90 123 45 67 / 4826; menejer Gulnur 90 555 44 33 / 2026; admin Umida 90 664 33 77 / 1357; supporter Manzura 91 273 84 84 / 1470; marketing Aziza 90 210 11 22 / 1234;
