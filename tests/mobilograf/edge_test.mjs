@@ -16,7 +16,7 @@ const addD = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.ge
 const dow = (s) => (new Date(s + 'T00:00:00Z').getUTCDay() + 6) % 7;
 const thisMon = addD(today, -dow(today)), nextMon = addD(thisMon, 7), oldMon = addD(thisMon, -21);
 const M = today.slice(0, 7);
-const st = { puts: [], conflictOnce: false, hide: false };
+const st = { puts: [], conflictOnce: false, hide: false, libFail: false };
 const U = {
   mob: { id: 'u-mob', role: 'marketing', position: 'Mobilograf', phone: '+998911112233', full_name: 'Shahlo Karimova' },
   mkt2: { id: 'u-mkt2', role: 'marketing', position: 'Brandface', phone: '+998911119999', full_name: 'Brand Face' },
@@ -31,7 +31,9 @@ const DATA = {
     it('i5', { status: 'Qabul qilindi', submittedAt: '2026-12-21T05:00:00.000Z' }), it('i6', { status: 'Tekshiruvda', drive: 'https://drive.google.com/x', submittedAt: '2026-12-23T07:00:00.000Z' }),
     it('i7', { status: 'Joylandi', publishDate: addD(oldMon, 2) }), it('i8', { status: 'Qaytarildi', returnNote: 'Ovoz past', submittedAt: '2026-12-20T09:00:00.000Z' }),
     // 3 hafta oldingi joylanmagan videolar: yangi hafta kelsa ham ko'rinib turadi (faqat «Joylandi» lar chiqadi)
-    it('i9', { status: 'Yuborildi', dueDate: addD(oldMon, -2), publishDate: addD(oldMon, 3) }), it('ia', { status: 'Qabul qilindi', dueDate: addD(oldMon, -4), publishDate: addD(oldMon, 1) })] } },
+    it('ib', { status: 'Yuborildi', dueDate: addD(oldMon, -2), publishDate: addD(oldMon, 3) }), it('ia', { status: 'Qabul qilindi', dueDate: addD(oldMon, -4), publishDate: addD(oldMon, 1), videoId: 'vX' })] } },
+  // video kutubxona: eski qoida bilan qabul qilinganda qo'shilgan yozuv (ia) + qo'lda qo'shilgan video
+  newActionVideoLibV1: { version: 4, data: { list: [{ id: 'vX', title: 'T ia', date: addD(oldMon, 1), platform: 'Instagram', contentItemId: 'ia' }, { id: 'vM', title: 'Qo‘lda', date: '2026-01-01' }] } },
   newActionStaffRegistryV1: { version: 3, data: { list: [
     { id: 'MK-01', name: 'Shahlo Karimova', role: 'Marketing xodimi', position: 'Mobilograf', branch: 'Markaz', phone: '+998 91 111 22 33', status: 'Faol', pin: '1122' },
     { id: 'MK-03', name: 'Brand Face', role: 'Marketing xodimi', position: 'Brandface', branch: 'Markaz', phone: '+998 91 111 99 99', status: 'Faol', pin: '7' },
@@ -63,6 +65,7 @@ const server = http.createServer((q, r) => { let b = ''; q.on('data', (c) => (b 
     return J(keys.filter((k) => DATA[k]).map((k) => ({ key: k, data: structuredClone(DATA[k].data), version: DATA[k].version }))); }
   if (u.startsWith('/rest/v1/rpc/state_put')) { const p = JSON.parse(b); st.puts.push({ tok, key: p.p_key, ver: p.p_version }); const cur = DATA[p.p_key];
     if (!U[tok]) return J({ message: 'jwt' }, 401);
+    if (st.libFail && p.p_key === 'newActionVideoLibV1') return J({ message: 'boom' }, 500);
     if (st.conflictOnce) { st.conflictOnce = false; cur.data.items.push(it('i9', { title: 'Direktor qo‘shdi' })); cur.version++; }
     if (p.p_version !== cur.version) return J({ code: '40001', message: 'conflict' }, 409);
     cur.data = p.p_data; cur.version++; return J(cur.version); }
@@ -85,7 +88,7 @@ try {
   r = await call('nobody', { action: 'list' }); ok('401 no auth', r[0] === 401, S(r));
   r = await call('mob', { action: 'list' });
   const ids = (r[1]?.items || []).map((x) => x.id).sort();
-  ok('list: own non-draft current items + old unposted (old posted hidden)', r[0] === 200 && S(ids) === S(['i1', 'i4', 'i5', 'i6', 'i8', 'i9', 'ia']), S([r[0], ids]));
+  ok('list: own non-draft current items + old unposted (old posted hidden)', r[0] === 200 && S(ids) === S(['i1', 'i4', 'i5', 'i6', 'i8', 'ia', 'ib']), S([r[0], ids]));
   ok('list: today and me', r[1]?.today === today && r[1]?.me?.id === 'MK-01', S(r[1]?.me));
   const i6 = (r[1]?.items || []).find((x) => x.id === 'i6');
   ok('list: submittedAt returned for submitted video', i6?.submittedAt === '2026-12-23T07:00:00.000Z', S(i6));
@@ -97,7 +100,20 @@ try {
   ok('submit → Tekshiruvda (after version conflict retry), submittedAt set', r[0] === 200 && item('i1').status === 'Tekshiruvda' && /^\d{4}-\d{2}-\d{2}T/.test(item('i1').submittedAt || '') && !!item('i9'), S(r));
   ok('submit: response item has submittedAt', /^\d{4}-\d{2}-\d{2}T/.test(r[1]?.item?.submittedAt || ''), S(r[1]?.item));
   r = await call('mob', { action: 'submit', id: 'i5', drive: 'https://evil.com/x' }); ok('submit bad url 400', r[0] === 400, S(r));
+  const lib = () => DATA.newActionVideoLibV1.data.list;
+  const vbefore = DATA.newActionVideoLibV1.version;
   r = await call('mob', { action: 'posted', id: 'i4' }); ok('posted today ok', r[0] === 200 && item('i4').status === 'Joylandi', S(r));
+  // video kutubxonaga faqat joylanganda tushadi: sana = haqiqiy joylangan kun (Dilmurod, 2026-12-20)
+  const v4 = lib().find((v) => v.contentItemId === 'i4');
+  ok('posted: video added to library with real post date', !!v4 && v4.date === today && v4.title === 'T i4' && v4.platform === 'Instagram' && /^v/.test(v4.id || ''), S(lib()));
+  ok('posted: plan item linked to library video (videoId, postedBy)', !!v4 && item('i4').videoId === v4.id && item('i4').postedBy === 'Shahlo Karimova', S(item('i4')));
+  ok('posted: library written with mobilograf JWT and version lock', st.puts.some((x) => x.key === 'newActionVideoLibV1' && x.tok === 'mob' && x.ver === vbefore) && DATA.newActionVideoLibV1.version === vbefore + 1, S(st.puts.slice(-2)));
+  r = await call('mob', { action: 'posted', id: 'ia' });
+  const vx = lib().filter((v) => v.contentItemId === 'ia');
+  ok('posted old-rule video: existing library entry date updated, no duplicate', r[0] === 200 && vx.length === 1 && vx[0].id === 'vX' && vx[0].date === today && lib().length === 3 && lib().some((v) => v.id === 'vM'), S(lib()));
+  st.libFail = true; item('i5').publishDate = today;
+  r = await call('mob', { action: 'posted', id: 'i5' }); st.libFail = false;
+  ok('posted: library write failure does not block posting (director panel adds it later)', r[0] === 200 && item('i5').status === 'Joylandi' && !lib().some((v) => v.contentItemId === 'i5'), S([r, lib().length]));
   // ---- oylik
   r = await call('mob', { action: 'salary', month: M }); const s = r[1] || {};
   ok('salary: approved month = sum of branch shares', r[0] === 200 && s.approved === 4000000 && s.state === 'tasdiqlangan' && s.hidden === false, S(r));

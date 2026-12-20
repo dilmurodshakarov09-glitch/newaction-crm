@@ -16,6 +16,7 @@ const REG = "newActionStaffRegistryV1";
 const PAY = "newActionPayrollDemoV1";
 const FIN = "newActionFinanceMockV1";
 const ADJ = "newActionPayAdjustV1"; // mukofot/jarima yozuvlari (direktor/menejer Moliya → Ish haqi)
+const LIB = "newActionVideoLibV1"; // video kutubxona (operator lid formasidagi «Qaysi video?»)
 const POSITION = "Mobilograf";
 // Videolar yuklanadigan Drive papkasi («NEW ACTION videolar», Dilmurod Drive'i). Sahifa kodida emas,
 // faqat kirgan mobilografga shu server orqali beriladi.
@@ -55,6 +56,21 @@ export function visibleItems(plan: any, meId: string, today: string) {
       submittedAt: x.submittedAt || "", postedAt: x.postedAt || "",
     }))
     .sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)) || String(a.publishDate).localeCompare(String(b.publishDate)));
+}
+
+// Video kutubxonaga faqat joylangan video tushadi (Dilmurod, 2026-12-20): sana = haqiqiy joylangan kun.
+// Eski qoida bilan (qabul qilinganda) qo'shilgan yozuv bo'lsa — dublikat emas, sanasi yangilanadi.
+export const vidId = () => "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+export function libUpsert(lib: any, item: any, date: string, at: string) {
+  const data = lib && typeof lib === "object" && Array.isArray(lib.list) ? lib : { ...(lib && typeof lib === "object" ? lib : {}), list: [] };
+  const v = data.list.find((x: any) => x && (x.contentItemId === item.id || (item.videoId && x.id === item.videoId)));
+  if (v) { v.date = date; if (!v.contentItemId) v.contentItemId = item.id; return { data, id: String(v.id) }; }
+  const e = {
+    id: String(item.videoId || vidId()), title: String(item.title || "").slice(0, 120), date, platform: item.platform || "Instagram", drive: item.drive || "",
+    notes: [item.hook, item.caption].filter(Boolean).join("\n\n").slice(0, 3000), topic: item.course || "", contentItemId: item.id, createdAt: at,
+  };
+  data.list.push(e);
+  return { data, id: e.id };
 }
 
 // Oylik: lavozim nomi ('Mobilograf') ostidagi eski yozuvlar va odam ismi/ID'si ostidagi yangi yozuvlar birlashtiriladi.
@@ -147,6 +163,27 @@ Deno.serve(async (req: Request) => {
   const drive = String(body.drive || "").trim();
   if (action === "submit" && (!isDriveUrl(drive) || drive.length > 500)) return json({ error: "Faqat Google Drive havolasini yuboring (https://drive.google.com/…)." }, 400);
 
+  // Joylangan videoni kutubxonaga yozish (mobilograf JWT bilan, versiya qulfi). Bo'lmasa reja baribir «Joylandi»:
+  // direktor paneli ochilganda kutubxonaga o'zi qo'shadi (NAContentPlan syncLib).
+  const addToLibrary = async (item: any, date: string, at: string) => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const cur = (await readKeys([LIB]))[LIB];
+        const { data } = libUpsert(structuredClone(cur?.data ?? { list: [] }), item, date, at);
+        const wr = await fetch(`${url}/rest/v1/rpc/state_put`, {
+          method: "POST", headers: { apikey: publicKey, Authorization: auth, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_key: LIB, p_data: data, p_version: cur?.version ?? 0 }),
+        });
+        if (wr.ok) return true;
+        const err = await wr.json().catch(() => ({}));
+        if (err?.code === "40001" || /conflict/i.test(String(err?.message || ""))) continue;
+        console.error("library state_put", wr.status, JSON.stringify(err).slice(0, 300));
+        return false;
+      } catch (e) { console.error("library", e); return false; }
+    }
+    return false;
+  };
+
   // O'qish → tekshirish → yozish; versiya to'qnashuvida qayta o'qib, 3 martagacha urinamiz
   let plan = S[PLAN];
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -159,13 +196,16 @@ Deno.serve(async (req: Request) => {
     const at = new Date().toISOString();
     item.status = move.to;
     if (action === "submit") { item.drive = drive; item.submittedAt = at; }
-    if (action === "posted") { item.postedAt = at; item.postedBy = P.name; }
+    if (action === "posted") { item.postedAt = at; item.postedBy = P.name; item.videoId = item.videoId || vidId(); }
     item.log = [...arr(item.log), { at, by: P.name, text: move.text }].slice(-40);
     const wr = await fetch(`${url}/rest/v1/rpc/state_put`, {
       method: "POST", headers: { apikey: publicKey, Authorization: auth, "Content-Type": "application/json" },
       body: JSON.stringify({ p_key: PLAN, p_data: data, p_version: plan?.version ?? 0 }),
     });
-    if (wr.ok) return json({ ok: true, item: visibleItems(data, P.id, today).find((x) => x.id === id) ?? null });
+    if (wr.ok) {
+      if (action === "posted") await addToLibrary(item, today, at);
+      return json({ ok: true, item: visibleItems(data, P.id, today).find((x) => x.id === id) ?? null });
+    }
     const err = await wr.json().catch(() => ({}));
     if (err?.code === "40001" || /conflict/i.test(String(err?.message || ""))) continue;
     console.error("state_put", wr.status, JSON.stringify(err).slice(0, 300));

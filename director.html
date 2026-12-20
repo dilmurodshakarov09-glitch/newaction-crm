@@ -5719,7 +5719,7 @@ window.NAStaffAI=window.NAStaffAI||(function(){
  const shootDefault=ws=>[-6,-4,-2].map(o=>addD(ws,o)); // joylash haftasidan oldingi Se/Pa/Sh
  // Bulutdagi reja boshqa rollar tomonidan ham yozilishi mumkin: sanalar va havolalarni tozalab o'qiymiz
  function read(){try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d&&typeof d==='object'){const items=(Array.isArray(d.items)?d.items:[]).filter(i=>i&&typeof i==='object');items.forEach(i=>{['publishDate','dueDate'].forEach(f=>{if(i[f]!=null&&!isDay(i[f]))i[f]=''})});return {...d,v:1,weeks:(Array.isArray(d.weeks)?d.weeks:[]).filter(w=>w&&isDay(w.weekStart)),items}}}catch(e){}return {v:1,weeks:[],items:[]}}
- const KEEP=['id','weekId','kind','n','title','course','branch','platform','publishDate','dueDate','status','drive','videoId','who','postedAt','postedBy'];
+ const KEEP=['id','weekId','kind','n','title','course','branch','platform','publishDate','dueDate','status','drive','videoId','who','postedAt','postedBy','libAt'];
  // 8 haftadan eski joylangan senariylar va haftalar ixchamlanadi: kalit cheksiz o'smasin (brauzer xotirasi umumiy)
  function save(d){const old=addD(monOf(today()),-56);
   d.items=d.items.map(i=>{if(i&&i.status==='Joylandi'&&String(i.publishDate||'')<old){const c={};KEEP.forEach(k=>{if(i[k]!==undefined)c[k]=i[k]});return c}return i});
@@ -5811,10 +5811,19 @@ window.NAStaffAI=window.NAStaffAI||(function(){
  function approve(weekId){at=weekId;const mob=mobilograf();if(!mob){err='Xodimlar ro‘yxatida faol mobilograf yo‘q (Marketing xodimi, lavozimi “Mobilograf”).';render();return}
   const D=read(),w=D.weeks.find(x=>x.id===weekId);if(!w)return;let n=0;D.items.forEach(i=>{if(i.weekId===weekId&&i.status==='Qoralama'){i.status='Yuborildi';i.who=mob.id;logIt(i,'Tasdiqlandi va mobilografga yuborildi');n++}});
   w.status='Tasdiqlandi';w.approvedAt=new Date().toISOString();w.approvedBy=me();save(D);err='';toast(n+' ta senariy mobilografga yuborildi: '+mob.name)}
- function accept(id){const i=upd(id,(i)=>{if(i.status!=='Tekshiruvda')return;let vid=i.videoId;
-   try{if(window.NAVideos&&NAVideos.upsert)vid=NAVideos.upsert({id:vid||undefined,title:i.title,date:i.publishDate,platform:i.platform||'Instagram',drive:i.drive,notes:[i.hook,i.caption].filter(Boolean).join('\n\n').slice(0,3000),topic:i.course||'',contentItemId:i.id})}catch(e){}
-   i.videoId=vid;i.status='Qabul qilindi';i.acceptedAt=new Date().toISOString();logIt(i,'Direktor qabul qildi')});if(i)toast('Video qabul qilindi va kutubxonaga qo‘shildi.')}
- function posted(id){upd(id,(i)=>{if(i.status!=='Qabul qilindi')return;i.status='Joylandi';i.postedAt=new Date().toISOString();i.postedBy=me();logIt(i,'Joylandi (direktor belgiladi)')})}
+ function accept(id){const i=upd(id,(i)=>{if(i.status!=='Tekshiruvda')return;i.status='Qabul qilindi';i.acceptedAt=new Date().toISOString();logIt(i,'Direktor qabul qildi')});if(i)toast('Video qabul qilindi. «📤 Joylash» bosilganda u video kutubxonaga tushadi.')}
+ // Video kutubxonaga (operatorning «Qaysi video?» ro'yxati) faqat joylangan video tushadi, sana = haqiqiy joylangan kun (Dilmurod, 2026-12-20).
+ // Eski qoida bilan (qabulda) qo'shilgan yozuv bo'lsa — dublikat emas, sanasi yangilanadi. Mobilograf joylaganini server (content-plan) yozadi.
+ function toLib(i){if(!window.NAVideos||!NAVideos.upsert||!NAVideos.lib)return false;const day=tashDay(i.postedAt);let id;
+  try{const v=(NAVideos.lib().list||[]).find(x=>x&&(x.contentItemId===i.id||(i.videoId&&x.id===i.videoId)));
+   if(v){id=v.id;if((day&&v.date!==day)||!v.contentItemId)NAVideos.upsert({id:v.id,...(day?{date:day}:{}),contentItemId:v.contentItemId||i.id})}
+   else id=NAVideos.upsert({id:i.videoId||undefined,title:i.title,date:day||i.publishDate||today(),platform:i.platform||'Instagram',drive:i.drive,notes:[i.hook,i.caption].filter(Boolean).join('\n\n').slice(0,3000),topic:i.course||'',contentItemId:i.id})}catch(e){console.warn('video kutubxona',e);return false}
+  i.videoId=id;i.libAt=new Date().toISOString();return true}
+ function posted(id){upd(id,(i)=>{if(i.status!=='Qabul qilindi')return;i.status='Joylandi';i.postedAt=new Date().toISOString();i.postedBy=me();logIt(i,'Joylandi (direktor belgiladi)');toLib(i)})}
+ // Joylangan, lekin kutubxonaga yetmagan videolar (mobilograf joylagan, server yoza olmagan) — bulut ma'lumoti kelgandan keyin qo'shiladi
+ let libOk=false;
+ function syncLib(){if(!libOk)return;try{if(window.NASync&&NASync.status&&/^(loading|error)$/.test(String(NASync.status())))return}catch(e){}
+  const D=read();let n=0;D.items.forEach(i=>{if(i&&i.status==='Joylandi'&&!i.libAt&&toLib(i))n++});if(n)save(D)}
  function dialog(html,bind){const d=document.createElement('dialog');d.className='mk-dialog cp-dialog';d.innerHTML=`<form method="dialog">${html}<p class="cp-err" data-cp-derr role="alert"></p></form>`;document.body.append(d);d.showModal();d.addEventListener('close',()=>d.remove());d.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>d.close());bind(d,m=>{d.querySelector('[data-cp-derr]').textContent=m});return d}
  function retDlg(id){const i=read().items.find(x=>x.id===id);if(!i)return;dialog(`<header><b>↩️ Qaytarish: ${esc(i.title)}</b></header><label>Mobilografga izoh (majburiy)<textarea name="note" rows="3" maxlength="500" placeholder="Masalan: ovoz past, 2-kadrni qayta oling"></textarea></label><footer><button type="button" data-x>Bekor qilish</button><button type="button" class="cp-primary" data-cp-ret-ok>Qaytarish</button></footer>`,(d,E)=>{
   d.querySelector('[data-cp-ret-ok]').onclick=()=>{const note=d.querySelector('[name=note]').value.trim();if(!note){E('Qaytarish sababini izohda yozing.');return}upd(id,(x)=>{if(x.status!=='Tekshiruvda')return;x.status='Qaytarildi';x.returnNote=note;logIt(x,'Qaytarildi: '+note)});d.close();toast('Video izoh bilan qaytarildi.')}})}
@@ -5860,11 +5869,12 @@ window.NAStaffAI=window.NAStaffAI||(function(){
   b.innerHTML=`<span>🗓 Bugun dushanba: keyingi hafta (${dm(nextWeek())} – ${dm(addD(nextWeek(),6))}) uchun video senariylarni AI’ga yozdiring.</span><button type="button" data-cp-goplan>Haftalik rejani ochish</button>`}
  function goPlan(){view='open';const a=document.querySelector('nav a[data-view="marketing"]');a&&a.click();setTimeout(()=>{const t=document.querySelector('[data-marketing-tab="plan"]');t&&t.click();setTimeout(()=>{const x=document.getElementById('cp-w-'+nextWeek())||document.querySelector('[data-cp-form]');x&&x.scrollIntoView({block:'start'})},60)},0)}
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-cp-goplan]'))goPlan()});
- const refresh=()=>{badge();banner();if(root&&root.isConnected&&!busy&&!(document.activeElement&&root.contains(document.activeElement)&&document.activeElement.matches('input,textarea')))render()};
+ const refresh=()=>{syncLib();badge();banner();if(root&&root.isConnected&&!busy&&!(document.activeElement&&root.contains(document.activeElement)&&document.activeElement.matches('input,textarea')))render()};
  window.addEventListener('storage',e=>{if(!e.key||e.key===K)refresh()});window.addEventListener('na:content-plan-changed',refresh);
  window.NAContentPlan={K,read,save,weekStartFor:d=>addD(monOf(d),7),mobilograf,badge,banner};
- window.NAContentPlanUI={mount(el){if(!el)return;root=el;bind(el);render()}};
- const boot=()=>{badge();banner()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);setInterval(()=>{badge();banner()},60000);
+ window.NAContentPlanUI={mount(el){if(!el)return;root=el;bind(el);syncLib();render()}};
+ Promise.resolve(window.NASync&&NASync.ready).catch(()=>{}).then(()=>{libOk=true;syncLib()});
+ const boot=()=>{badge();banner()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);setInterval(()=>{syncLib();badge();banner()},60000);
 })();</script>
 <style id="na-content-plan-css">
 .cp-wrap{display:grid;gap:14px}.cp-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap}.cp-head h3{margin:0 0 4px}.cp-head p{margin:0;color:var(--mut,#6a7b90);font-size:13px;max-width:720px}.cp-head label{display:grid;gap:4px;font-size:12px;color:#64748b}.cp-head select{min-height:36px;border:1px solid #d8e1eb;border-radius:8px;padding:0 8px}
