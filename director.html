@@ -5703,16 +5703,23 @@ window.NAStaffAI=window.NAStaffAI||(function(){
  const dm=s=>s?s.slice(8,10)+'.'+s.slice(5,7):'—';
  const DAYS=['Du','Se','Ch','Pa','Ju','Sh','Ya'];
  const PL=['Instagram','Telegram','YouTube','TikTok','Facebook'];
- const PILL={Qoralama:'n',Yuborildi:'b','Suratga olinmoqda':'b',Tekshiruvda:'w',Qaytarildi:'bad','Qabul qilindi':'good',Joylandi:'good'};
+ const PILL={Qoralama:'n',Yuborildi:'b','Suratga olinmoqda':'b',Tekshiruvda:'w',Qaytarildi:'bad','Qabul qilindi':'good',Joylandi:'done'};
  const EDITABLE=['Qoralama','Yuborildi','Suratga olinmoqda','Qaytarildi'];
  const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  const me=()=>{try{const m=window.NewActionStaff&&NewActionStaff.me&&NewActionStaff.me();return m&&m.name||'Direktor'}catch(e){return 'Direktor'}};
  const toast=m=>{try{window.directorToast?directorToast(m):0}catch(e){}};
  const isDay=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T00:00:00Z'));
  const safeUrl=u=>/^https:\/\/(drive|docs)\.google\.com\//.test(String(u||''))?String(u):'';
+ const wd=s=>isDay(s)?DAYS[dow(s)]:'';
+ const tashDay=s=>{const x=Date.parse(s||'');return isNaN(x)?'':new Date(x+5*36e5).toISOString().slice(0,10)};
+ const SHOOT_ST=['Yuborildi','Suratga olinmoqda','Qaytarildi'];
+ // Hafta faqat tasdiqlangan va hamma videosi joylangandan keyin arxivga tushadi; qolganlari (eski haftalar ham) ochiq ro'yxatda turadi
+ const itemsOf=(D,w)=>D.items.filter(i=>i.weekId===w.id);
+ const isArch=(D,w)=>{const a=itemsOf(D,w);return w.status==='Tasdiqlandi'&&a.length>0&&a.every(i=>i.status==='Joylandi')};
+ const shootDefault=ws=>[-6,-4,-2].map(o=>addD(ws,o)); // joylash haftasidan oldingi Se/Pa/Sh
  // Bulutdagi reja boshqa rollar tomonidan ham yozilishi mumkin: sanalar va havolalarni tozalab o'qiymiz
  function read(){try{const d=JSON.parse(localStorage.getItem(K)||'null');if(d&&typeof d==='object'){const items=(Array.isArray(d.items)?d.items:[]).filter(i=>i&&typeof i==='object');items.forEach(i=>{['publishDate','dueDate'].forEach(f=>{if(i[f]!=null&&!isDay(i[f]))i[f]=''})});return {...d,v:1,weeks:(Array.isArray(d.weeks)?d.weeks:[]).filter(w=>w&&isDay(w.weekStart)),items}}}catch(e){}return {v:1,weeks:[],items:[]}}
- const KEEP=['id','weekId','kind','n','title','course','branch','platform','publishDate','dueDate','status','drive','videoId','who'];
+ const KEEP=['id','weekId','kind','n','title','course','branch','platform','publishDate','dueDate','status','drive','videoId','who','postedAt','postedBy'];
  // 8 haftadan eski joylangan senariylar va haftalar ixchamlanadi: kalit cheksiz o'smasin (brauzer xotirasi umumiy)
  function save(d){const old=addD(monOf(today()),-56);
   d.items=d.items.map(i=>{if(i&&i.status==='Joylandi'&&String(i.publishDate||'')<old){const c={};KEEP.forEach(k=>{if(i[k]!==undefined)c[k]=i[k]});return c}return i});
@@ -5726,7 +5733,7 @@ window.NAStaffAI=window.NAStaffAI||(function(){
   const r=await sb.functions.invoke('ai-content-plan',{body});if(r.error){let m='';try{m=(await r.error.context.json()).error}catch(e){}throw new Error(m||'AI vaqtincha ishlamadi. Keyinroq urinib ko‘ring.')}return r.data}
 
  // ---- holat (modul ichida) ----
- let root=null,sel=null,busy=false,err='',prog='',ana=null;
+ let root=null,view='open',at='form',busy=false,err='',prog='',ana=null; // view: 'open' yoki arxivdagi hafta; at: xato/jarayon qaysi joyga tegishli ('form' yoki hafta id)
  const fs={posts:3,postSec:60,reels:15,reelSec:'20-30',plat:['Instagram','Telegram'],news:''};
  const totalOf=w=>Number(w.order?.posts||0)+Number(w.order?.reels||0);
  const statusCounts=items=>items.reduce((o,i)=>(o[i.status]=(o[i.status]||0)+1,o),{});
@@ -5742,37 +5749,52 @@ window.NAStaffAI=window.NAStaffAI||(function(){
   <div class="cp-grid4"><label>Post videolar soni<input name="posts" type="number" min="0" max="7" value="${esc(fs.posts)}"></label><label>Post davomiyligi (soniya)<input name="postSec" type="number" min="15" max="180" value="${esc(fs.postSec)}"></label><label>Reels soni<input name="reels" type="number" min="0" max="21" value="${esc(fs.reels)}"></label><label>Reels davomiyligi<input name="reelSec" value="${esc(fs.reelSec)}" maxlength="10"></label></div>
   <div class="cp-plat">Tarmoqlar: ${PL.map(x=>`<label><input type="checkbox" name="plat" value="${x}" ${p.includes(x)?'checked':''}> ${x}</label>`).join('')}</div>
   <label>Bu hafta yangiliklar va takliflar <small>(AI shularni senariylarga kiritadi)</small><textarea name="news" rows="3" maxlength="3000" placeholder="Masalan: 5-yanvardan yangi IELTS guruh; Madina IELTS 7.5 oldi; qishki chegirma 10%">${esc(fs.news)}</textarea></label>
-  <div class="cp-row"><button type="button" data-cp-analyze ${busy?'disabled':''}>🔎 CRM’ni tahlil qilish</button><button type="button" class="cp-primary" data-cp-write ${busy?'disabled':''}>✍️ Senariylarni yozish</button><span class="cp-prog">${esc(prog)}</span></div>
+  <div class="cp-row"><button type="button" data-cp-analyze ${busy?'disabled':''}>🔎 CRM’ni tahlil qilish</button><button type="button" class="cp-primary" data-cp-write ${busy?'disabled':''}>✍️ Senariylarni yozish</button><span class="cp-prog">${at==='form'?esc(prog):''}</span></div>
   ${ana?`<div class="cp-ana"><h4>2. AI tahlili</h4><ul>${ana.insights.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${ana.questions.length?`<h4>AI savollari</h4>${ana.questions.map((q,i)=>`<label>${esc(q)}<input data-cp-answer="${i}" value="${esc(ana.answers[i]||'')}" maxlength="800"></label>`).join('')}`:''}</div>`:''}
-  <p class="cp-err" data-cp-err role="alert">${esc(err)}</p></form>`}
+  <p class="cp-err" data-cp-err role="alert">${at==='form'?esc(err):''}</p></form>`}
 
- function weekView(D,w){const items=D.items.filter(i=>i.weekId===w.id),tot=totalOf(w),c=statusCounts(items),days=Array.from({length:7},(_,k)=>addD(w.weekStart,k));
-  const other=items.filter(i=>!days.includes(i.publishDate));const card=i=>`<button type="button" class="cp-card" data-cp-open="${esc(i.id)}"><span class="cp-k">${kindL(i)}</span><b>${esc(i.title)}</b><small>Topshirish: ${dm(i.dueDate)}</small>${pill(i.status)}</button>`;
-  const sorted=a=>a.slice().sort((x,y)=>(x.kind===y.kind?0:x.kind==='post'?-1:1)||x.n-y.n);
-  return `<div class="cp-week"><div class="cp-wsum"><div><b>${dm(w.weekStart)} – ${dm(addD(w.weekStart,6))}</b> · ${pill(w.status==='Tasdiqlandi'?'Tasdiqlandi':'Qoralama')} · ${esc(w.order?.posts||0)} post + ${esc(w.order?.reels||0)} reels · tayyor ${items.length}/${tot}</div><div class="cp-counts">${Object.entries(c).map(([k,v])=>`${pill(k)} ${v}`).join(' ')}</div></div>
-   ${w.status!=='Tasdiqlandi'?`<div class="cp-row">${items.length<tot?`<button type="button" data-cp-continue ${busy?'disabled':''}>▶ Qolganini yozish (${tot-items.length} ta)</button>`:''}<button type="button" class="cp-primary" data-cp-approve="${esc(w.id)}" ${busy||!items.length?'disabled':''}>✅ Tasdiqlash va mobilografga yuborish</button><button type="button" class="cp-danger" data-cp-delweek="${esc(w.id)}" ${busy?'disabled':''}>Qoralamani o‘chirish</button><span class="cp-prog">${esc(prog)}</span></div>`:''}
-   <p class="cp-err" data-cp-err role="alert">${esc(err)}</p>
+ function weekView(D,w){const items=itemsOf(D,w),tot=totalOf(w),c=statusCounts(items),t=today(),cur=monOf(t),arch=isArch(D,w),mine=at===w.id;
+  const posted=items.filter(i=>i.status==='Joylandi').length,old=!arch&&w.weekStart<cur,leftN=items.filter(i=>i.status!=='Joylandi').length;
+  const tag=arch?'🗄 Arxiv — hammasi joylangan':w.weekStart===nextWeek()?'Keyingi hafta':w.weekStart===cur?'Shu hafta':old?`⚠ O‘tgan hafta — ${leftN} ta video joylanmagan`:'';
+  // ustunlar = suratga olish (topshirish) kunlari; joylash sanasi kartada
+  const dues=[...new Set(items.map(i=>isDay(i.dueDate)?i.dueDate:''))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
+  const cols=items.length?dues:shootDefault(w.weekStart);
+  const late=i=>SHOOT_ST.includes(i.status)&&isDay(i.dueDate)&&i.dueDate<t;
+  const card=i=>`<button type="button" class="cp-card${i.status==='Joylandi'?' cp-posted':''}" data-cp-open="${esc(i.id)}"><span class="cp-k">${kindL(i)}</span><b>${esc(i.title)}</b><small>📤 Joylash: ${isDay(i.publishDate)?wd(i.publishDate)+' '+dm(i.publishDate):'—'}${i.platform?' · '+esc(i.platform):''}</small>${pill(i.status)}${i.status==='Joylandi'?`<small class="cp-ok-t">✅ Joylandi${tashDay(i.postedAt)?' '+dm(tashDay(i.postedAt)):''}</small>`:''}${late(i)?'<small class="cp-late">⚠ suratga olish kechikdi</small>':''}</button>`;
+  const sorted=a=>a.slice().sort((x,y)=>String(x.publishDate||'').localeCompare(String(y.publishDate||''))||(x.kind===y.kind?0:x.kind==='post'?-1:1)||x.n-y.n);
+  const pct=items.length?Math.round(posted/items.length*100):0;
+  return `<div class="cp-week${old?' cp-old':''}${arch?' cp-arch':''}" data-cp-weekview="${esc(w.weekStart)}" id="cp-w-${esc(w.weekStart)}"><div class="cp-wsum"><div><b>${dm(w.weekStart)} – ${dm(addD(w.weekStart,6))}</b>${tag?` · <span class="cp-tag">${esc(tag)}</span>`:''} · ${pill(w.status==='Tasdiqlandi'?'Tasdiqlandi':'Qoralama')} · ${esc(w.order?.posts||0)} post + ${esc(w.order?.reels||0)} reels · tayyor ${items.length}/${tot}</div>
+    <div class="cp-pstat"><b>📤 Joylandi ${posted}/${items.length}</b><i class="cp-pbar"><em style="width:${pct}%"></em></i></div><div class="cp-counts">${Object.entries(c).map(([k,v])=>`${pill(k)} ${v}`).join(' ')}</div></div>
+   ${w.status!=='Tasdiqlandi'?`<div class="cp-row">${items.length<tot?`<button type="button" data-cp-continue="${esc(w.id)}" ${busy?'disabled':''}>▶ Qolganini yozish (${tot-items.length} ta)</button>`:''}<button type="button" class="cp-primary" data-cp-approve="${esc(w.id)}" ${busy||!items.length?'disabled':''}>✅ Tasdiqlash va mobilografga yuborish</button><button type="button" class="cp-danger" data-cp-delweek="${esc(w.id)}" ${busy?'disabled':''}>Qoralamani o‘chirish</button><span class="cp-prog">${mine?esc(prog):''}</span></div>`:''}
+   <p class="cp-err" data-cp-err role="alert">${mine?esc(err):''}</p>
    ${w.news?`<details><summary>Yangiliklar va AI tahlili</summary><p>${esc(w.news)}</p>${(w.insights||[]).length?`<ul>${w.insights.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}
-   <div class="cp-days">${days.map((d,k)=>`<div class="cp-day ${d===today()?'cp-today':''}"><h5>${DAYS[k]} <small>${dm(d)}</small></h5>${sorted(items.filter(i=>i.publishDate===d)).map(card).join('')||'<p class="cp-empty">—</p>'}</div>`).join('')}${other.length?`<div class="cp-day"><h5>Boshqa sanalar</h5>${sorted(other).map(card).join('')}</div>`:''}</div></div>`}
+   <div class="cp-days">${cols.map(d=>{const a=sorted(items.filter(i=>(isDay(i.dueDate)?i.dueDate:'')===d));return `<div class="cp-day ${d&&d===t?'cp-today':''}"><h5>${d?`🎬 ${wd(d)} <small>${dm(d)} · suratga olish</small>`:'📁 Sanasiz'} <span class="cp-n">${a.length}</span></h5>${a.map(card).join('')||'<p class="cp-empty">—</p>'}</div>`}).join('')}</div></div>`}
 
- function render(){if(!root||!root.isConnected)return;const D=read(),NW=nextWeek();const weeks=D.weeks.slice().sort((a,b)=>b.weekStart.localeCompare(a.weekStart));sel=sel||NW;
-  const w=D.weeks.find(x=>x.weekStart===sel);const opts=[...new Set([NW,...weeks.map(x=>x.weekStart)])].sort().reverse();
-  root.innerHTML=`<section class="cp-wrap"><div class="cp-head"><div><h3>🗓 Haftalik kontent reja</h3><p>Har dushanba AI keyingi hafta uchun senariylarni yozadi → siz tasdiqlaysiz → mobilograf suratga olib Drive havolasini yuboradi → siz tekshirasiz → belgilangan kuni joylanadi.</p></div><label>Hafta<select data-cp-week>${opts.map(s=>`<option value="${esc(s)}" ${s===sel?'selected':''}>${dm(s)} – ${dm(addD(s,6))}${s===NW?' · keyingi hafta':''}${s===monOf(today())?' · shu hafta':''}</option>`).join('')}</select></label></div>
-   ${queues(D)}${w?weekView(D,w):sel===NW?orderForm():'<p class="cp-empty">Bu haftaga reja yo‘q.</p>'}</section>`}
+ function render(){if(!root||!root.isConnected)return;const D=read(),NW=nextWeek(),cur=monOf(today());
+  const arch=D.weeks.filter(w=>isArch(D,w)).sort((a,b)=>b.weekStart.localeCompare(a.weekStart));
+  const open=D.weeks.filter(w=>!isArch(D,w)).sort((a,b)=>b.weekStart.localeCompare(a.weekStart));
+  if(view!=='open'&&!arch.some(w=>w.weekStart===view))view='open';
+  const hasNW=D.weeks.some(w=>w.weekStart===NW);
+  // o'tgan haftalardan qolgan (joylanmagan) videolar — yangi hafta kelsa ham ko'rinib turadi
+  const pastIds=new Set(open.filter(w=>w.weekStart<cur).map(w=>w.id)),left=D.items.filter(i=>pastIds.has(i.weekId)&&i.status!=='Joylandi'&&i.status!=='Qoralama'),noShot=left.filter(i=>SHOOT_ST.includes(i.status)).length;
+  const sel=`<label>Ko‘rinish<select data-cp-week><option value="open" ${view==='open'?'selected':''}>📋 Ochiq haftalar (${open.length+(hasNW?0:1)})</option>${arch.length?`<optgroup label="🗄 Arxiv — hammasi joylangan">${arch.map(w=>`<option value="${esc(w.weekStart)}" ${w.weekStart===view?'selected':''}>${dm(w.weekStart)} – ${dm(addD(w.weekStart,6))} · ${itemsOf(D,w).length} ta video</option>`).join('')}</optgroup>`:''}</select></label>`;
+  const body=view==='open'?(hasNW?'':orderForm())+open.map(w=>weekView(D,w)).join(''):weekView(D,arch.find(w=>w.weekStart===view));
+  root.innerHTML=`<section class="cp-wrap"><div class="cp-head"><div><h3>🗓 Haftalik kontent reja</h3><p>Har dushanba AI keyingi hafta uchun senariylarni yozadi → siz tasdiqlaysiz → mobilograf suratga olish kunlari (Se/Pa/Sh) olib Drive havolasini yuboradi → siz tekshirasiz → belgilangan kuni joylanadi. Hafta hamma videosi joylangandan keyin arxivga tushadi.</p></div>${sel}</div>
+   ${queues(D)}${view==='open'&&left.length?`<div class="cp-leftover" data-cp-leftover role="status">⚠ O‘tgan haftalardan ${left.length} ta video hali joylanmagan${noShot?` (${noShot} tasi suratga olinmagan)`:''}. Ular o‘z haftasida pastda turibdi — hammasi joylangach hafta arxivga tushadi.</div>`:''}${body}</section>`}
 
  // ---- AI oqimi ----
  function readForm(){const f=root.querySelector('[data-cp-form]');if(!f)return;const g=n=>f.querySelector(`[name=${n}]`);fs.posts=g('posts').value;fs.postSec=g('postSec').value;fs.reels=g('reels').value;fs.reelSec=g('reelSec').value;fs.news=g('news').value;fs.plat=[...f.querySelectorAll('[name=plat]:checked')].map(x=>x.value);
   if(ana)f.querySelectorAll('[data-cp-answer]').forEach(x=>{ana.answers[Number(x.dataset.cpAnswer)]=x.value})}
  function order(){const o={posts:Math.trunc(Number(fs.posts)||0),postSec:Math.trunc(Number(fs.postSec)||60),reels:Math.trunc(Number(fs.reels)||0),reelSec:String(fs.reelSec||'20-30').slice(0,10),platforms:fs.plat.length?fs.plat:['Instagram']};
   if(o.posts<0||o.posts>7)throw new Error('Post videolar soni 0–7 oralig‘ida bo‘lsin.');if(o.reels<0||o.reels>21)throw new Error('Reels soni 0–21 oralig‘ida bo‘lsin (kuniga ko‘pi bilan 3 ta).');if(!o.posts&&!o.reels)throw new Error('Kamida bitta video sonini kiriting.');return o}
- async function analyze(){readForm();err='';busy=true;prog='Tahlil qilinmoqda…';render();try{const r=await ai({action:'analyze'});ana={insights:r.insights||[],questions:r.questions||[],answers:[]};prog=''}catch(e){err=e.message;prog=''}busy=false;render()}
- async function startWrite(){readForm();err='';let o;try{o=order()}catch(e){err=e.message;render();return}
+ async function analyze(){readForm();err='';at='form';busy=true;prog='Tahlil qilinmoqda…';render();try{const r=await ai({action:'analyze'});ana={insights:r.insights||[],questions:r.questions||[],answers:[]};prog=''}catch(e){err=e.message;prog=''}busy=false;render()}
+ async function startWrite(){readForm();err='';at='form';let o;try{o=order()}catch(e){err=e.message;render();return}
   const D=read();let w=D.weeks.find(x=>x.weekStart===nextWeek());
   if(!w){w={id:uid('w'),weekStart:nextWeek(),createdAt:new Date().toISOString(),by:me(),order:o,news:String(fs.news||'').trim(),insights:ana?ana.insights:[],qa:ana?ana.questions.map((q,i)=>({q,a:String(ana.answers[i]||'').trim()})).filter(x=>x.a):[],status:'Qoralama'};D.weeks.push(w);save(D)}
-  sel=w.weekStart;await fill(w.id)}
+  view='open';await fill(w.id)}
  async function fill(weekId){const D=read(),w=D.weeks.find(x=>x.id===weekId);if(!w||busy)return;const tot=totalOf(w);const jobs=[];
   [['post',Number(w.order.posts||0)],['reels',Number(w.order.reels||0)]].forEach(([k,total])=>{const have=new Set(D.items.filter(i=>i.weekId===weekId&&i.kind===k).map(i=>i.n));let n=1;while(n<=total){if(have.has(n)){n++;continue}let c=0;while(n+c<=total&&!have.has(n+c)&&c<6)c++;jobs.push({kind:k,from:n,count:c});n+=c}});
-  busy=true;err='';const mob=mobilograf();
+  busy=true;err='';at=weekId;const mob=mobilograf();
   for(const j of jobs){const now=read();prog=`Yozilmoqda… ${now.items.filter(i=>i.weekId===weekId).length}/${tot} tayyor`;render();
    try{const r=await ai({action:'write',order:w.order,news:w.news||'',qa:w.qa||[],batch:j,prevTitles:now.items.filter(i=>i.weekId===weekId).map(i=>i.title).slice(-60)});
     const D2=read();const have=new Set(D2.items.filter(i=>i.weekId===weekId).map(i=>i.kind+'#'+i.n));
@@ -5786,18 +5808,19 @@ window.NAStaffAI=window.NAStaffAI||(function(){
 
  // ---- holat o'zgarishlari ----
  function upd(id,fn){const D=read(),i=D.items.find(x=>x.id===id);if(!i)return null;fn(i,D);save(D);return i}
- function approve(weekId){const mob=mobilograf();if(!mob){err='Xodimlar ro‘yxatida faol mobilograf yo‘q (Marketing xodimi, lavozimi “Mobilograf”).';render();return}
+ function approve(weekId){at=weekId;const mob=mobilograf();if(!mob){err='Xodimlar ro‘yxatida faol mobilograf yo‘q (Marketing xodimi, lavozimi “Mobilograf”).';render();return}
   const D=read(),w=D.weeks.find(x=>x.id===weekId);if(!w)return;let n=0;D.items.forEach(i=>{if(i.weekId===weekId&&i.status==='Qoralama'){i.status='Yuborildi';i.who=mob.id;logIt(i,'Tasdiqlandi va mobilografga yuborildi');n++}});
   w.status='Tasdiqlandi';w.approvedAt=new Date().toISOString();w.approvedBy=me();save(D);err='';toast(n+' ta senariy mobilografga yuborildi: '+mob.name)}
  function accept(id){const i=upd(id,(i)=>{if(i.status!=='Tekshiruvda')return;let vid=i.videoId;
    try{if(window.NAVideos&&NAVideos.upsert)vid=NAVideos.upsert({id:vid||undefined,title:i.title,date:i.publishDate,platform:i.platform||'Instagram',drive:i.drive,notes:[i.hook,i.caption].filter(Boolean).join('\n\n').slice(0,3000),topic:i.course||'',contentItemId:i.id})}catch(e){}
    i.videoId=vid;i.status='Qabul qilindi';i.acceptedAt=new Date().toISOString();logIt(i,'Direktor qabul qildi')});if(i)toast('Video qabul qilindi va kutubxonaga qo‘shildi.')}
- function posted(id){upd(id,(i)=>{if(i.status!=='Qabul qilindi')return;i.status='Joylandi';i.postedAt=new Date().toISOString();logIt(i,'Joylandi (direktor belgiladi)')})}
+ function posted(id){upd(id,(i)=>{if(i.status!=='Qabul qilindi')return;i.status='Joylandi';i.postedAt=new Date().toISOString();i.postedBy=me();logIt(i,'Joylandi (direktor belgiladi)')})}
  function dialog(html,bind){const d=document.createElement('dialog');d.className='mk-dialog cp-dialog';d.innerHTML=`<form method="dialog">${html}<p class="cp-err" data-cp-derr role="alert"></p></form>`;document.body.append(d);d.showModal();d.addEventListener('close',()=>d.remove());d.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>d.close());bind(d,m=>{d.querySelector('[data-cp-derr]').textContent=m});return d}
  function retDlg(id){const i=read().items.find(x=>x.id===id);if(!i)return;dialog(`<header><b>↩️ Qaytarish: ${esc(i.title)}</b></header><label>Mobilografga izoh (majburiy)<textarea name="note" rows="3" maxlength="500" placeholder="Masalan: ovoz past, 2-kadrni qayta oling"></textarea></label><footer><button type="button" data-x>Bekor qilish</button><button type="button" class="cp-primary" data-cp-ret-ok>Qaytarish</button></footer>`,(d,E)=>{
   d.querySelector('[data-cp-ret-ok]').onclick=()=>{const note=d.querySelector('[name=note]').value.trim();if(!note){E('Qaytarish sababini izohda yozing.');return}upd(id,(x)=>{if(x.status!=='Tekshiruvda')return;x.status='Qaytarildi';x.returnNote=note;logIt(x,'Qaytarildi: '+note)});d.close();toast('Video izoh bilan qaytarildi.')}})}
  function cardDlg(id){const i=read().items.find(x=>x.id===id);if(!i)return;const ed=EDITABLE.includes(i.status),dis=ed?'':'disabled';const sc=(i.scenes||[]).map(s=>[s.shot,s.say,s.onscreen].join(' | ')).join('\n');
   dialog(`<header><b>${kindL(i)} · ${pill(i.status)}</b><button type="button" data-x aria-label="Yopish">×</button></header>
+   ${i.status==='Joylandi'?`<p class="cp-posted-info">✅ Joylandi${tashDay(i.postedAt)?': '+dm(tashDay(i.postedAt))+' '+esc(new Date(Date.parse(i.postedAt)+5*36e5).toISOString().slice(11,16)):''}${i.postedBy?' · '+esc(i.postedBy):''}</p>`:''}${i.status==='Qabul qilindi'?`<p class="cp-posted-info cp-wait">Video qabul qilingan. Ijtimoiy tarmoqqa joylagach «📤 Joylash» tugmasini bosing.</p>`:''}
    ${i.status==='Qaytarildi'&&i.returnNote?`<p class="cp-note">↩️ Qaytarilgan: ${esc(i.returnNote)}</p>`:''}${safeUrl(i.drive)?`<p><a href="${esc(safeUrl(i.drive))}" target="_blank" rel="noopener noreferrer">▶ Drive’dagi video</a></p>`:''}
    <label>Sarlavha<input name="title" maxlength="120" value="${esc(i.title)}" ${dis}></label><label>Maqsad<input name="goal" maxlength="300" value="${esc(i.goal)}" ${dis}></label>
    <div class="cp-grid4"><label>Kurs<input name="course" maxlength="60" value="${esc(i.course)}" ${dis}></label><label>Filial<input name="branch" maxlength="40" value="${esc(i.branch)}" ${dis}></label><label>Davomiyligi (s)<input name="durationSec" type="number" min="5" max="180" value="${esc(i.durationSec)}" ${dis}></label><label>Tarmoq<select name="platform" ${dis}>${PL.map(p=>`<option ${p===i.platform?'selected':''}>${p}</option>`).join('')}</select></label></div>
@@ -5807,23 +5830,25 @@ window.NAStaffAI=window.NAStaffAI||(function(){
    <div class="cp-grid4"><label>Heshteglar<input name="hashtags" value="${esc((i.hashtags||[]).join(' '))}" ${dis}></label><label>Chaqiriq (CTA)<input name="cta" maxlength="200" value="${esc(i.cta)}" ${dis}></label><label>Topshirish sanasi<input name="dueDate" type="date" value="${esc(i.dueDate)}" ${dis}></label><label>Joylash sanasi<input name="publishDate" type="date" value="${esc(i.publishDate)}" ${dis}></label></div>
    ${ed&&['Qoralama','Yuborildi'].includes(i.status)?`<details class="cp-re"><summary>✨ AI qayta yozsin</summary><label>Nimani o‘zgartirish kerak?<input name="renote" maxlength="400" placeholder="Masalan: Kids kursiga moslashtiring"></label><button type="button" data-cp-rewrite>Qayta yozish</button></details>`:''}
    ${(i.log||[]).length?`<details><summary>Tarix (${i.log.length})</summary><ul class="cp-log">${i.log.map(l=>`<li>${esc(String(l.at||'').slice(0,16).replace('T',' '))} · ${esc(l.by)} — ${esc(l.text)}</li>`).join('')}</ul></details>`:''}
-   <footer>${i.status==='Qoralama'?'<button type="button" class="cp-danger" data-cp-del>O‘chirish</button>':''}<button type="button" data-x>Yopish</button>${ed?'<button type="button" class="cp-primary" data-cp-save>Saqlash</button>':''}</footer>`,(d,E)=>{
+   <footer>${i.status==='Qoralama'?'<button type="button" class="cp-danger" data-cp-del>O‘chirish</button>':''}${i.status==='Qabul qilindi'?'<button type="button" data-cp-dcopy>📋 Matnni nusxalash</button><button type="button" class="cp-ok" data-cp-post>📤 Joylash</button>':''}<button type="button" data-x>Yopish</button>${ed?'<button type="button" class="cp-primary" data-cp-save>Saqlash</button>':''}</footer>`,(d,E)=>{
    const v=n=>d.querySelector(`[name=${n}]`).value;
    const sv=d.querySelector('[data-cp-save]');if(sv)sv.onclick=()=>{const due=v('dueDate'),pub=v('publishDate');if(!/^\d{4}-\d{2}-\d{2}$/.test(due)||!/^\d{4}-\d{2}-\d{2}$/.test(pub)){E('Sanalarni to‘liq kiriting.');return}if(due>pub){E('Topshirish sanasi joylash sanasidan keyin bo‘lmasin.');return}if(!v('title').trim()){E('Sarlavha bo‘sh bo‘lmasin.');return}
     upd(id,(x)=>{x.title=v('title').trim();x.goal=v('goal');x.course=v('course');x.branch=v('branch');x.durationSec=Math.trunc(Number(v('durationSec'))||x.durationSec);x.platform=v('platform');x.hook=v('hook');
      x.scenes=v('scenes').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(s=>s.trim());return {shot:p[0]||'',say:p[1]||'',onscreen:p.slice(2).join(' | ')}});x.caption=v('caption');x.hashtags=v('hashtags').split(/\s+/).filter(Boolean).slice(0,15);x.cta=v('cta');x.dueDate=due;x.publishDate=pub;logIt(x,'Direktor tahrirladi')});d.close();toast('Senariy saqlandi.')};
+   const pb=d.querySelector('[data-cp-post]');if(pb)pb.onclick=()=>{if(!confirm('«'+i.title+'» ijtimoiy tarmoqqa joylandimi?\nVideo «Joylandi» deb belgilanadi.'))return;posted(id);d.close();toast('Video «Joylandi» deb belgilandi.')};
+   const dc=d.querySelector('[data-cp-dcopy]');if(dc)dc.onclick=async()=>{const t=[i.caption,(i.hashtags||[]).join(' ')].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Matn nusxalandi.')}catch(x){prompt('Matnni nusxalang:',t)}};
    const rw=d.querySelector('[data-cp-rewrite]');if(rw)rw.onclick=async()=>{rw.disabled=true;rw.textContent='Yozilmoqda…';try{await rewrite(id,v('renote').trim());d.close();toast('AI senariyni qayta yozdi.')}catch(e){E(e.message);rw.disabled=false;rw.textContent='Qayta yozish'}};
    const dl=d.querySelector('[data-cp-del]');if(dl)dl.onclick=()=>{if(!confirm('Bu senariy qoralamadan o‘chirilsinmi?'))return;const D=read();D.items=D.items.filter(x=>!(x.id===id&&x.status==='Qoralama'));save(D);d.close()}})}
 
  // ---- hodisalar ----
  function bind(r){if(r.__cp)return;r.__cp=1;
   r.addEventListener('input',e=>{if(e.target.closest('[data-cp-form]'))readForm()});
-  r.addEventListener('change',e=>{if(e.target.matches('[data-cp-week]')){sel=e.target.value;err='';render()}else if(e.target.closest('[data-cp-form]'))readForm()});
+  r.addEventListener('change',e=>{if(e.target.matches('[data-cp-week]')){view=e.target.value;err='';render()}else if(e.target.closest('[data-cp-form]'))readForm()});
   r.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const ds=b.dataset;
    if('cpAnalyze' in ds)return analyze();if('cpWrite' in ds)return startWrite();
-   if('cpContinue' in ds){const w=read().weeks.find(x=>x.weekStart===sel);return w&&fill(w.id)}
+   if(ds.cpContinue)return fill(ds.cpContinue);
    if(ds.cpApprove){approve(ds.cpApprove);return render()}
-   if(ds.cpDelweek){if(!confirm('Shu haftaning qoralama senariylari o‘chirilsinmi? (Tasdiqlanganlarga tegilmaydi)'))return;const D=read();D.items=D.items.filter(i=>!(i.weekId===ds.cpDelweek&&i.status==='Qoralama'));if(!D.items.some(i=>i.weekId===ds.cpDelweek))D.weeks=D.weeks.filter(w=>w.id!==ds.cpDelweek);save(D);return render()}
+   if(ds.cpDelweek){at=ds.cpDelweek;if(!confirm('Shu haftaning qoralama senariylari o‘chirilsinmi? (Tasdiqlanganlarga tegilmaydi)'))return;const D=read();D.items=D.items.filter(i=>!(i.weekId===ds.cpDelweek&&i.status==='Qoralama'));if(!D.items.some(i=>i.weekId===ds.cpDelweek))D.weeks=D.weeks.filter(w=>w.id!==ds.cpDelweek);save(D);return render()}
    if(ds.cpOpen)return cardDlg(ds.cpOpen);if(ds.cpAccept)return accept(ds.cpAccept);if(ds.cpReturn)return retDlg(ds.cpReturn);if(ds.cpPosted)return posted(ds.cpPosted);
    if(ds.cpCopy){const i=read().items.find(x=>x.id===ds.cpCopy);if(!i)return;const t=[i.caption,(i.hashtags||[]).join(' ')].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Matn nusxalandi.')}catch(x){prompt('Matnni nusxalang:',t)}}})}
 
@@ -5833,7 +5858,7 @@ window.NAStaffAI=window.NAStaffAI||(function(){
  function banner(){const host=document.getElementById('director-home');let b=document.getElementById('cp-monday');const need=dow(today())===0&&!read().weeks.some(w=>w.weekStart===nextWeek());
   if(!host||!need){b&&b.remove();return}if(!b){b=document.createElement('div');b.id='cp-monday';host.before(b)}
   b.innerHTML=`<span>🗓 Bugun dushanba: keyingi hafta (${dm(nextWeek())} – ${dm(addD(nextWeek(),6))}) uchun video senariylarni AI’ga yozdiring.</span><button type="button" data-cp-goplan>Haftalik rejani ochish</button>`}
- function goPlan(){sel=nextWeek();const a=document.querySelector('nav a[data-view="marketing"]');a&&a.click();setTimeout(()=>{const t=document.querySelector('[data-marketing-tab="plan"]');t&&t.click()},0)}
+ function goPlan(){view='open';const a=document.querySelector('nav a[data-view="marketing"]');a&&a.click();setTimeout(()=>{const t=document.querySelector('[data-marketing-tab="plan"]');t&&t.click();setTimeout(()=>{const x=document.getElementById('cp-w-'+nextWeek())||document.querySelector('[data-cp-form]');x&&x.scrollIntoView({block:'start'})},60)},0)}
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-cp-goplan]'))goPlan()});
  const refresh=()=>{badge();banner();if(root&&root.isConnected&&!busy&&!(document.activeElement&&root.contains(document.activeElement)&&document.activeElement.matches('input,textarea')))render()};
  window.addEventListener('storage',e=>{if(!e.key||e.key===K)refresh()});window.addEventListener('na:content-plan-changed',refresh);
@@ -5850,14 +5875,16 @@ window.NAStaffAI=window.NAStaffAI||(function(){
 .cp-primary{background:#2a56d3!important;color:#fff!important;border-color:#2a56d3!important}.cp-danger{color:#c43636!important;border-color:#f1c4c4!important}.cp-ok{border-color:#9bd3b2!important;color:#16794a!important}
 .cp-prog{color:#2a56d3;font-weight:600;font-size:13px}.cp-err{color:#c43636;margin:0;font-size:13px;min-height:0}.cp-err:empty{display:none}.cp-ana{background:#f5f8ff;border-radius:10px;padding:10px 12px;display:grid;gap:8px}.cp-ana ul{margin:0;padding-left:18px}
 .cp-wsum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.cp-counts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
-.cp-days{display:grid;grid-template-columns:repeat(7,minmax(140px,1fr));gap:8px;overflow-x:auto}.cp-day{background:#f7f9fc;border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;min-width:140px}.cp-day h5{margin:0;font-size:13px}.cp-day h5 small{color:#8a97a8;font-weight:500}.cp-today{outline:2px solid #2a56d3}
+.cp-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.cp-day{background:#f7f9fc;border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;min-width:140px}.cp-day h5{margin:0;font-size:13px;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}.cp-day h5 .cp-n{margin-left:auto;background:#e3e9f2;border-radius:999px;padding:0 7px;font-size:11px}.cp-day h5 small{color:#8a97a8;font-weight:500}.cp-today{outline:2px solid #2a56d3}
 .cp-card{display:grid;gap:3px;text-align:left;background:#fff;border:1px solid #e3e9f2;border-radius:9px;padding:8px;cursor:pointer;font:inherit}.cp-card:hover{border-color:#2a56d3}.cp-card b{font-size:12.5px;line-height:1.25}.cp-card small,.cp-k{font-size:11px;color:#6a7b90}
-.cp-pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;background:#eef1f5;color:#4b5b70;width:max-content}.cp-b{background:#eef3ff;color:#2a56d3}.cp-w{background:#fff4e0;color:#a86a00}.cp-bad{background:#fdecec;color:#c43636}.cp-good{background:#e6f6ee;color:#16794a}
+.cp-pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;background:#eef1f5;color:#4b5b70;width:max-content}.cp-b{background:#eef3ff;color:#2a56d3}.cp-w{background:#fff4e0;color:#a86a00}.cp-bad{background:#fdecec;color:#c43636}.cp-good{background:#e6f6ee;color:#16794a}.cp-done{background:#16794a;color:#fff}.cp-posted{background:#f3fbf6;border-color:#bfe6cf}.cp-ok-t{color:#16794a!important;font-weight:700}
+.cp-tag{font-weight:700}.cp-old{border-color:#f3c77a;background:#fffdf6}.cp-old .cp-tag{color:#a86a00}.cp-arch .cp-tag{color:#16794a}.cp-pstat{display:flex;align-items:center;gap:8px;font-size:13px}.cp-pstat b{color:#16794a}.cp-pbar{display:inline-block;width:140px;height:8px;border-radius:99px;background:#e6ebf2;overflow:hidden}.cp-pbar em{display:block;height:100%;background:#16a05d}
+.cp-leftover{background:#fff4e0;border:1px solid #f3c77a;color:#7a4a00;border-radius:12px;padding:10px 14px;font-weight:600}.cp-posted-info{margin:0;background:#e6f6ee;color:#16794a;border-radius:8px;padding:8px 10px;font-weight:600}.cp-posted-info.cp-wait{background:#eef3ff;color:#2a56d3}
 .cp-queues{display:grid;gap:10px}.cp-qrow{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #eef1f5;padding-top:8px}.cp-qrow small{display:block;color:#6a7b90}.cp-qact{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cp-qact a{font-weight:600}.cp-late{color:#c43636}.cp-empty{color:#9aa7b8;margin:0;font-size:12px}
-.cp-dialog{width:min(760px,94vw);max-height:92vh;border:0;border-radius:14px;padding:0}.cp-dialog form{padding:18px;display:grid;gap:10px}.cp-dialog header{display:flex;justify-content:space-between;align-items:center;gap:8px}.cp-dialog header button{border:0;background:none;font-size:22px;cursor:pointer}.cp-dialog footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.cp-note{background:#fdecec;color:#8c2a2a;border-radius:8px;padding:8px 10px;margin:0}.cp-log{margin:0;padding-left:18px;font-size:12px;color:#4b5b70}
+.cp-dialog{width:min(760px,94vw);max-height:92vh;border:0;border-radius:14px;padding:0}.cp-dialog form{padding:18px;display:grid;gap:10px}.cp-dialog header{display:flex;justify-content:space-between;align-items:center;gap:8px}.cp-dialog header button{border:0;background:none;font-size:22px;cursor:pointer}.cp-dialog footer{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;position:sticky;bottom:-18px;background:#fff;padding:10px 0 18px;margin-bottom:-18px;border-top:1px solid #eef1f5;z-index:1}.cp-note{background:#fdecec;color:#8c2a2a;border-radius:8px;padding:8px 10px;margin:0}.cp-log{margin:0;padding-left:18px;font-size:12px;color:#4b5b70}
 .cp-badge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;font-size:11px;font-weight:800;margin-left:6px;line-height:1}
 #cp-monday{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#eef3ff;border:1px solid #c9d7ff;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:600;color:#14295c}
-@media(max-width:700px){.cp-days{grid-template-columns:repeat(7,150px)}}
+@media(max-width:700px){.cp-days{grid-template-columns:1fr}}
 </style>
 </body>
 </html>

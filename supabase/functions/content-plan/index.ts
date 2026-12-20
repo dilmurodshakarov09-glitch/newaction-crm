@@ -43,10 +43,11 @@ const MOVES: Record<string, { from: string[]; to: string; text: string }> = {
   posted: { from: ["Qabul qilindi"], to: "Joylandi", text: "Ijtimoiy tarmoqqa joylandi" },
 };
 
-// Mobilografga ko'rinadigan senariylar: o'ziniki, qoralama emas, o'tgan haftadan beri
+// Mobilografga ko'rinadigan senariylar: o'ziniki, qoralama emas; o'tgan haftadan beri yoki hali joylanmagan
+// (eski haftaning suratga olinmagan / joylanmagan videolari yangi hafta kelsa ham yo'qolmaydi)
 export function visibleItems(plan: any, meId: string, today: string) {
   const from = addDays(mondayOf(today), -7);
-  return arr(plan?.items).filter((x) => x && x.who === meId && x.status && x.status !== "Qoralama" && String(x.publishDate || "") >= from)
+  return arr(plan?.items).filter((x) => x && x.who === meId && x.status && x.status !== "Qoralama" && (x.status !== "Joylandi" || String(x.publishDate || "") >= from))
     .map((x) => ({
       id: x.id, kind: x.kind, n: x.n, title: x.title, goal: x.goal, course: x.course, branch: x.branch,
       hook: x.hook, scenes: arr(x.scenes), caption: x.caption, hashtags: arr(x.hashtags), cta: x.cta, durationSec: x.durationSec,
@@ -158,7 +159,7 @@ Deno.serve(async (req: Request) => {
     const at = new Date().toISOString();
     item.status = move.to;
     if (action === "submit") { item.drive = drive; item.submittedAt = at; }
-    if (action === "posted") item.postedAt = at;
+    if (action === "posted") { item.postedAt = at; item.postedBy = P.name; }
     item.log = [...arr(item.log), { at, by: P.name, text: move.text }].slice(-40);
     const wr = await fetch(`${url}/rest/v1/rpc/state_put`, {
       method: "POST", headers: { apikey: publicKey, Authorization: auth, "Content-Type": "application/json" },

@@ -29,7 +29,9 @@ const DATA = {
   newActionContentPlanV1: { version: 5, data: { v: 1, weeks: [{ id: 'w1', weekStart: nextMon, status: 'Tasdiqlandi' }], items: [
     it('i1'), it('i2', { status: 'Qoralama' }), it('i3', { who: 'MK-03' }), it('i4', { status: 'Qabul qilindi', publishDate: today, submittedAt: '2026-12-22T20:30:00.000Z' }),
     it('i5', { status: 'Qabul qilindi', submittedAt: '2026-12-21T05:00:00.000Z' }), it('i6', { status: 'Tekshiruvda', drive: 'https://drive.google.com/x', submittedAt: '2026-12-23T07:00:00.000Z' }),
-    it('i7', { status: 'Joylandi', publishDate: addD(oldMon, 2) }), it('i8', { status: 'Qaytarildi', returnNote: 'Ovoz past', submittedAt: '2026-12-20T09:00:00.000Z' })] } },
+    it('i7', { status: 'Joylandi', publishDate: addD(oldMon, 2) }), it('i8', { status: 'Qaytarildi', returnNote: 'Ovoz past', submittedAt: '2026-12-20T09:00:00.000Z' }),
+    // 3 hafta oldingi joylanmagan videolar: yangi hafta kelsa ham ko'rinib turadi (faqat «Joylandi» lar chiqadi)
+    it('i9', { status: 'Yuborildi', dueDate: addD(oldMon, -2), publishDate: addD(oldMon, 3) }), it('ia', { status: 'Qabul qilindi', dueDate: addD(oldMon, -4), publishDate: addD(oldMon, 1) })] } },
   newActionStaffRegistryV1: { version: 3, data: { list: [
     { id: 'MK-01', name: 'Shahlo Karimova', role: 'Marketing xodimi', position: 'Mobilograf', branch: 'Markaz', phone: '+998 91 111 22 33', status: 'Faol', pin: '1122' },
     { id: 'MK-03', name: 'Brand Face', role: 'Marketing xodimi', position: 'Brandface', branch: 'Markaz', phone: '+998 91 111 99 99', status: 'Faol', pin: '7' },
@@ -83,7 +85,7 @@ try {
   r = await call('nobody', { action: 'list' }); ok('401 no auth', r[0] === 401, S(r));
   r = await call('mob', { action: 'list' });
   const ids = (r[1]?.items || []).map((x) => x.id).sort();
-  ok('list: own non-draft current items', r[0] === 200 && S(ids) === S(['i1', 'i4', 'i5', 'i6', 'i8']), S([r[0], ids]));
+  ok('list: own non-draft current items + old unposted (old posted hidden)', r[0] === 200 && S(ids) === S(['i1', 'i4', 'i5', 'i6', 'i8', 'i9', 'ia']), S([r[0], ids]));
   ok('list: today and me', r[1]?.today === today && r[1]?.me?.id === 'MK-01', S(r[1]?.me));
   const i6 = (r[1]?.items || []).find((x) => x.id === 'i6');
   ok('list: submittedAt returned for submitted video', i6?.submittedAt === '2026-12-23T07:00:00.000Z', S(i6));
