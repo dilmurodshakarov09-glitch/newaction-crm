@@ -23,6 +23,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #2a56d3;outline-offset
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #d5dcea;background:#fff;color:#172b45;border-radius:12px;padding:11px 14px;font-weight:700;min-height:46px}
 .btn.primary{background:#2a56d3;border-color:#2a56d3;color:#fff}.btn.good{background:#16794a;border-color:#16794a;color:#fff}.btn.block{width:100%}
 .btn:disabled{opacity:.6}
+/* Drive papka (videolarni yuklash) */
+.btn.drv{flex-direction:column;gap:2px;margin:0 0 12px;text-decoration:none;background:#e9f6ee;border-color:#b6dfc5;color:#14552f}
+.btn.drv small{font-weight:600;font-size:12px;opacity:.85}
 .err{color:#c43636;font-size:13.5px;margin:8px 0 0;min-height:0}.err:empty{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .top h1{font-size:19px;margin:0}.top small{color:#6a7b90}
@@ -148,7 +151,7 @@ window.NACloud=(function(){
  const kind=i=>(i.kind==='post'?'📹 Post video':'🎞 Reels')+' #'+esc(i.n);
  const isDrive=u=>{try{const x=new URL(String(u||'').trim());return x.protocol==='https:'&&(x.hostname==='drive.google.com'||x.hostname==='docs.google.com')}catch(e){return false}};
  const MONTHS=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
- let ME=null,TODAY=null,ITEMS=[],busy=false;
+ let ME=null,TODAY=null,ITEMS=[],FOLDER='',busy=false;
 
  async function call(body){const sb=NACloud.client();if(!sb)throw new Error('Internet yoki bulut ulanmagan. Sahifani yangilang.');
   const r=await sb.functions.invoke('content-plan',{body});if(r.error){let m='';try{m=(await r.error.context.json()).error}catch(e){}throw new Error(m||'Server bilan bog‘lanib bo‘lmadi. Internetni tekshiring.')}return r.data}
@@ -164,13 +167,13 @@ window.NACloud=(function(){
   if(ph.length!==9){$('#mb-login-err').textContent='Telefon raqamni to‘liq kiriting (9 ta raqam).';return}btn.disabled=true;btn.textContent='Tekshirilmoqda…';$('#mb-login-err').textContent='';
   const r=await NACloud.signIn(ph,pw);btn.disabled=false;btn.textContent='Kirish';
   if(r.ok)return enter(r.profile,true);$('#mb-login-err').textContent=r.offline?'Bulutga ulanib bo‘lmadi. Internetni tekshiring.':/invalid/i.test(r.error||'')?'Telefon raqam yoki parol noto‘g‘ri.':(r.error||'Kirib bo‘lmadi.')});
- $('#mb-logout').onclick=async()=>{await NACloud.signOut();ME=null;ITEMS=[];$('#mb-pass').value='';showLogin('')};
+ $('#mb-logout').onclick=async()=>{await NACloud.signOut();ME=null;ITEMS=[];FOLDER='';$('#mb-pass').value='';showLogin('')};
 
  // ---- tablar ----
  document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.tab==='salary';$('#mb-week').hidden=s;$('#mb-sal').hidden=!s;showErr('');if(s)loadSalary()});
 
  // ---- bu hafta ----
- async function loadWeek(){try{const r=await call({action:'list'});ME=r.me;TODAY=r.today;ITEMS=r.items||[];$('#mb-sub').textContent=ME?ME.name:'';showErr('');renderWeek()}catch(e){$('#mb-week').innerHTML='';showErr(e.message)}}
+ async function loadWeek(){try{const r=await call({action:'list'});ME=r.me;TODAY=r.today;ITEMS=r.items||[];FOLDER=isDrive(r.folder)?String(r.folder).trim():'';$('#mb-sub').textContent=ME?ME.name:'';showErr('');renderWeek()}catch(e){$('#mb-week').innerHTML='';showErr(e.message)}}
  const LEFT=['Yuborildi','Suratga olinmoqda','Qaytarildi'],SHOOT=['Yuborildi','Suratga olinmoqda'],DONE=['Tekshiruvda','Qabul qilindi','Joylandi'];
  function row(i,extra){const late=LEFT.includes(i.status)&&i.dueDate<TODAY,n=late?dayDiff(i.dueDate,TODAY):0;
   return `<button type="button" class="item" data-open="${esc(i.id)}"><span class="meta"><span>${kind(i)}</span>${pill(i.status)}</span><b>${esc(i.title)}</b><span class="meta"><span>📥 Topshirish: <span class="${late?'late':''}">${wd(i.dueDate)} ${dm(i.dueDate)}${late?` (${n} kun kechikdi)`:''}</span></span><span>📤 Joylash: ${wd(i.publishDate)} ${dm(i.publishDate)}</span><span>${esc(i.platform||'')}</span></span>${extra||''}</button>`}
@@ -193,6 +196,7 @@ window.NACloud=(function(){
   const when=i=>{const t=tash(i.submittedAt);return t?`<span class="meta"><span>✅ Topshirildi: ${dm(t.slice(0,10))} ${t.slice(11,16)}</span></span>`:''};
   const go=(k,label,a)=>a.length?`<button type="button" class="lft" data-go="${esc(k)}"><span>${label}</span><b>${a.length}</b></button>`:'';
   box.innerHTML=(late.length?`<button type="button" class="alert" id="mb-late-alert" data-go="sec:late" role="alert">⚠ ${late.length} ta video vaqtida olinmadi!<small>Kechikayotgan videolarni bugun suratga olib, direktorga yuboring.</small></button>`:'')
+   +(FOLDER?`<a class="btn block drv" id="mb-drive" href="${esc(FOLDER)}" target="_blank" rel="noopener noreferrer">📁 Videolarni yuklash (Drive)<small>NEW ACTION videolar papkasi</small></a>`:'')
    +`<div class="sum"><div><b>${ITEMS.length}</b><small>jami video</small></div><div><b>${done.length}</b><small>✅ topshirilgan</small></div><div><b>${left.length}</b><small>⏳ qoldi</small></div></div>`
    +folder('sec:late','data-sec="late"',late.length?'red':'','🔴 Kechikayotgan videolar','Suratga olish kuni o‘tib ketgan',late.length,list(late,null,'✅ Kechikayotgan video yo‘q — hammasi o‘z vaqtida.'))
    +folder('sec:today','data-sec="today"','now',`🎬 Bugun · ${wdf(T)} ${dm(T)}`,'Bugun suratga olinadigan videolar',today.length,list(today,null,days.length?`Bugun suratga olinadigan video yo‘q. Keyingi suratga olish: ${wdf(days[0])} ${dm(days[0])}.`:'Bugun suratga olinadigan video yo‘q.'))
@@ -219,6 +223,7 @@ window.NACloud=(function(){
    ${i.drive?`<a class="btn block" href="${esc(i.drive)}" target="_blank" rel="noopener noreferrer">▶ Yuborilgan video (Drive)</a>`:''}
    <div class="acts">
     ${canStart&&i.status==='Yuborildi'?'<button type="button" class="btn block" data-act="start">▶ Suratga olishni boshladim</button>':''}
+    ${canSubmit&&FOLDER?`<a class="btn block drv" data-folder href="${esc(FOLDER)}" target="_blank" rel="noopener noreferrer">📁 Drive papkasini ochish<small>Videoni shu yerga yuklang, keyin havolasini pastga qo‘ying</small></a>`:''}
     ${canSubmit?`<label>Google Drive havolasi<input name="drive" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/…" value=""></label><button type="button" class="btn primary block" data-act="submit">📤 Videoni direktorga yuborish</button>`:''}
     ${showText&&text&&['Qabul qilindi','Joylandi'].includes(i.status)?'<button type="button" class="btn block" data-act="copy">📋 Matnni nusxa olish</button>':''}
     ${canPost?'<button type="button" class="btn good block" data-act="posted">✅ Joylandi</button>':i.status==='Qabul qilindi'?`<p class="empty">Joylash kuni: ${wd(i.publishDate)} ${dm(i.publishDate)}. O‘sha kuni “Joylandi” tugmasi chiqadi.</p>`:''}

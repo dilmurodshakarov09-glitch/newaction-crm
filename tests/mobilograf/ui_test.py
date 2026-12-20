@@ -64,7 +64,7 @@ SAL = {
 }
 
 FAKE = r"""
-(()=>{const S=window.__S={user:'mob',calls:[],items:__ITEMS__,sal:__SAL__,today:'__T__'};
+(()=>{const S=window.__S={user:'mob',calls:[],items:__ITEMS__,sal:__SAL__,today:'__T__',folder:__FOLDER__};
  const P={mob:{id:'u-mob',full_name:'Shahlo Karimova',phone:'+998931112030',role:'marketing',position:'Mobilograf',active:true}};
  const MOVES={start:[['Yuborildi','Qaytarildi'],'Suratga olinmoqda'],submit:[['Suratga olinmoqda','Qaytarildi'],'Tekshiruvda'],posted:[['Qabul qilindi'],'Joylandi']};
  const E=(m)=>({data:null,error:{message:'x',context:{json:async()=>({error:m})}}});
@@ -72,7 +72,7 @@ FAKE = r"""
    signInWithPassword:async()=>({error:{message:'Invalid login credentials'}}),signOut:async()=>{S.user=null;return {}}},
   from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:S.user?P[S.user]:null})})})}),
   functions:{invoke:async(name,{body})=>{S.calls.push([name,body]);if(name!=='content-plan')return E('wrong fn');
-   if(body.action==='list')return {data:{me:{id:'MK-01',name:'Shahlo Karimova'},today:S.today,items:JSON.parse(JSON.stringify(S.items))}};
+   if(body.action==='list')return {data:{me:{id:'MK-01',name:'Shahlo Karimova'},today:S.today,folder:S.folder,items:JSON.parse(JSON.stringify(S.items))}};
    if(body.action==='salary'){const r=S.sal[body.month];return {data:r||{month:body.month,hidden:false,fixed:4000000,approved:null,reward:0,penalty:0,adjustments:[],advances:[],advanceTotal:0,paid:0,remaining:4000000,state:'ochiq'}}}
    const mv=MOVES[body.action];const it=S.items.find(i=>i.id===body.id);if(!mv||!it)return E('Senariy topilmadi.');if(!mv[0].includes(it.status))return E('Bu amal holatida mumkin emas.');
    if(body.action==='submit'){it.drive=body.drive;it.submittedAt='2026-12-24T06:00:00.000Z'}it.status=mv[1];return {data:{ok:true,item:it}}}}};
@@ -81,8 +81,11 @@ FAKE = r"""
 """
 
 
-def fake(items=ITEMS):
-    return FAKE.replace('__ITEMS__', json.dumps(items)).replace('__SAL__', json.dumps(SAL)).replace('__T__', T)
+FOLDER = 'https://drive.google.com/drive/folders/TEST-FOLDER-1'
+
+
+def fake(items=ITEMS, folder=FOLDER):
+    return FAKE.replace('__ITEMS__', json.dumps(items)).replace('__SAL__', json.dumps(SAL)).replace('__T__', T).replace('__FOLDER__', json.dumps(folder))
 
 
 def txt(pg, sel):
@@ -99,7 +102,7 @@ def shot(pg, name):  # SHOT_DIR=/yo'l berilsa skrinshot saqlanadi
         pg.screenshot(path=os.path.join(os.environ['SHOT_DIR'], 'mobilograf_' + name + '.png'), full_page=True)
 
 
-def page(br, items=ITEMS):
+def page(br, items=ITEMS, folder=FOLDER):
     ctx = br.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
     pg = ctx.new_page()
     errs = []
@@ -107,7 +110,7 @@ def page(br, items=ITEMS):
     pg.on('dialog', lambda d: d.accept())
     pg.route(lambda u: not u.startswith('http://127.0.0.1'), lambda r: r.abort())
     pg.clock.set_fixed_time(datetime(2026, 12, 24, 6, 0, tzinfo=timezone.utc))  # oy ro'yxati shu sanadan
-    pg.add_init_script(fake(items))
+    pg.add_init_script(fake(items, folder))
     pg.goto(f'http://127.0.0.1:{PORT}/mobilograf.html')
     pg.wait_for_selector('#mb-app:not([hidden])', timeout=8000)
     pg.wait_for_timeout(400)
@@ -118,6 +121,9 @@ def run_week(br):
     print('--- Videolar')
     ctx, pg, errs = page(br)
     sm = txt(pg, '.sum')
+    dv = pg.locator('#mb-week #mb-drive')
+    ck('Drive papka tugmasi ko‘rinadi', dv.count() == 1 and dv.is_visible() and 'Drive' in txt(pg, '#mb-drive'), txt(pg, '#mb-drive'))
+    ck('Drive tugmasi serverdan kelgan havolani yangi oynada ochadi', dv.count() == 1 and dv.get_attribute('href') == FOLDER and dv.get_attribute('target') == '_blank' and 'noopener' in (dv.get_attribute('rel') or ''), str(dv.count() and [dv.get_attribute('href'), dv.get_attribute('target'), dv.get_attribute('rel')]))
     ck('xulosa: jami 13, topshirilgan 5, qoldi 8', '13' in sm and '5' in sm and '8' in sm and 'qoldi' in sm.lower(), sm)
     # kechikayotganlar
     al = pg.locator('#mb-late-alert')
@@ -170,6 +176,9 @@ def run_week(br):
     ck('a5 holati yangilandi', 'Suratga olinmoqda' in txt(pg, '[data-day="2026-12-25"]'), txt(pg, '[data-day="2026-12-25"]'))
     # topshirish: Bugungi reels B -> topshirilganlarga o'tadi
     pg.locator('[data-sec=today] [data-open="a4"]').click(); pg.wait_for_timeout(250)
+    cf = pg.locator('#mb-card [data-folder]')
+    ck('topshirish kartasida Drive papka havolasi', cf.count() == 1 and cf.get_attribute('href') == FOLDER and cf.get_attribute('target') == '_blank', str(cf.count()))
+    shot(pg, 'card_submit')
     pg.locator('#mb-card [name=drive]').fill('https://drive.google.com/file/d/zz/view')
     pg.locator('#mb-card [data-act=submit]').click(); pg.wait_for_timeout(700)
     ck('topshirilgach «Bugun»dan chiqdi', titles(pg, '[data-sec=today]') == ['Bugungi reels A'], titles(pg, '[data-sec=today]'))
@@ -187,6 +196,12 @@ def run_week(br):
     ck('kechikkan yo‘q: papka soni 0, «Kechikayotgan video yo‘q» yozuvi', txt(pg, '[data-sec=late] .cnt').strip() == '0' and 'Kechikayotgan video yo‘q' in txt(pg, '[data-sec=late]'), txt(pg, '[data-sec=late]'))
     ck('kechikkan yo‘q: papka qizil emas', not pg.evaluate("()=>document.querySelector('[data-sec=late]')?.classList.contains('red')"))
     shot(pg, 'week_nolate')
+    ctx.close()
+    ctx, pg, errs = page(br, folder=None)
+    ck('server havola bermasa Drive tugmasi chiqmaydi', pg.locator('#mb-drive').count() == 0)
+    ctx.close()
+    ctx, pg, errs = page(br, folder='javascript:alert(1)')
+    ck('Drive bo‘lmagan havola ko‘rsatilmaydi', pg.locator('#mb-drive').count() == 0 and pg.locator('a[href^="javascript"]').count() == 0)
     ck('JS xato yo‘q (kechikishsiz)', not errs, errs)
     ctx.close()
 

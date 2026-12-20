@@ -87,6 +87,7 @@ try {
   ok('list: today and me', r[1]?.today === today && r[1]?.me?.id === 'MK-01', S(r[1]?.me));
   const i6 = (r[1]?.items || []).find((x) => x.id === 'i6');
   ok('list: submittedAt returned for submitted video', i6?.submittedAt === '2026-12-23T07:00:00.000Z', S(i6));
+  ok('list: Drive folder link (NEW ACTION videolar) for mobilograf', r[1]?.folder === 'https://drive.google.com/drive/folders/1u94fv99j6yVR7RQ2CRPjeIYQB2CyDXCX', S(r[1]?.folder));
   ok('list: no other person / pin data', !S(r[1]).includes('MK-03') && !S(r[1]).includes('pin') && !S(r[1]).includes('1122'), '');
   r = await call('mob', { action: 'start', id: 'i1' }); ok('start Yuborildi → Suratga olinmoqda', r[0] === 200 && item('i1').status === 'Suratga olinmoqda', S(r));
   st.conflictOnce = true;

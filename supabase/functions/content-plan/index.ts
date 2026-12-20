@@ -17,6 +17,9 @@ const PAY = "newActionPayrollDemoV1";
 const FIN = "newActionFinanceMockV1";
 const ADJ = "newActionPayAdjustV1"; // mukofot/jarima yozuvlari (direktor/menejer Moliya → Ish haqi)
 const POSITION = "Mobilograf";
+// Videolar yuklanadigan Drive papkasi («NEW ACTION videolar», Dilmurod Drive'i). Sahifa kodida emas,
+// faqat kirgan mobilografga shu server orqali beriladi.
+export const DRIVE_FOLDER = "https://drive.google.com/drive/folders/1u94fv99j6yVR7RQ2CRPjeIYQB2CyDXCX";
 const arr = (v: unknown): any[] => (Array.isArray(v) ? v : []);
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 const d9 = (s: unknown) => String(s ?? "").replace(/\D/g, "").slice(-9);
@@ -130,7 +133,7 @@ Deno.serve(async (req: Request) => {
   const action = String(body.action || "");
 
   if (action === "list") {
-    return json({ me: P, today, items: visibleItems(S[PLAN]?.data, P.id, today) });
+    return json({ me: P, today, folder: DRIVE_FOLDER, items: visibleItems(S[PLAN]?.data, P.id, today) });
   }
   if (action === "salary") {
     const month = String(body.month || "");
