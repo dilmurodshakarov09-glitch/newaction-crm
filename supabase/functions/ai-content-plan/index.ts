@@ -23,6 +23,9 @@ const MODEL = Deno.env.get("CONTENT_AI_MODEL") ?? "claude-opus-5-5";
 const KEYS = ["newActionDirectorSharedV1", "newActionDirectorLeadsDemoV1", "newActionVideoLibV1", "newActionContentPlanV1", "newActionDirectorSettingsDemoV1", "newActionHolidaysV1"];
 const TRIAL = ["Sinov darsida", "Faol", "Sinov darsidan keyin o‘chirildi", "Faol o‘quvchi o‘chirildi"];
 const ACT = ["Faol", "Faol o‘quvchi o‘chirildi"];
+// Marketing (videolar) faqat shu 3 manba lidlari bilan ishlaydi (Dilmurod qoidasi); qolganlari sarafan marketing
+const MK_SOURCES = ["instagram", "telegram", "telefon"];
+export const isMkSource = (s: unknown) => MK_SOURCES.includes(String(s ?? "").trim().toLowerCase());
 const PLATFORMS = ["Instagram", "Telegram", "YouTube", "TikTok", "Facebook"];
 const MAX_BATCH = 6;
 const clip = (v: unknown, n: number) => String(v ?? "").slice(0, n);
@@ -75,7 +78,7 @@ export function slotDates(kind: "post" | "reels", n: number, total: number, week
 export function buildContext(S: Record<string, any>, today: string) {
   const ds = S.newActionDirectorSharedV1 || {}, ld = S.newActionDirectorLeadsDemoV1 || {};
   const from30 = addDays(today, -30), from90 = addDays(today, -90);
-  const leads = [...arr(ld.leads), ...arr(ld.deleted)].filter(Boolean);
+  const leads = [...arr(ld.leads), ...arr(ld.deleted)].filter((l) => l && isMkSource(l.source));
   const inR = (l: any, from: string) => { const d = String(l.created || "").slice(0, 10); return !!d && d >= from && d <= today; };
   const demand: Record<string, { leads: number; trial: number; active: number; by_branch: Record<string, number> }> = {};
   leads.filter((l) => inR(l, from30)).forEach((l) => {

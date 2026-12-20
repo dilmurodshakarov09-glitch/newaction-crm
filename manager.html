@@ -5024,6 +5024,8 @@ window.NAVideos=window.NAVideos||(function(){
  const K='newActionVideoLibV1',LK='newActionDirectorLeadsDemoV1';
  const TRIAL=['Sinov darsida','Faol','Sinov darsidan keyin o‘chirildi','Faol o‘quvchi o‘chirildi'],ACT=['Faol','Faol o‘quvchi o‘chirildi'];
  const PLAT=['Instagram','Telegram','YouTube','TikTok','Facebook'];
+ /* Videolardan keladigan lidlar faqat shu 3 manbadan (Dilmurod qoidasi); qolganlari sarafan marketing — video va marketing hisobiga kirmaydi */
+ const MK=['Instagram','Telegram','Telefon'],isMk=s=>MK.some(x=>x.toLowerCase()===String(s??'').trim().toLowerCase());
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
  const lib=()=>{const v=rd(K);return v&&typeof v==='object'&&Array.isArray(v.list)?v:{list:[]}};
@@ -5035,10 +5037,11 @@ window.NAVideos=window.NAVideos||(function(){
  const uid=()=>'v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  function upsert(v){const L=lib();if(!v.id)v.id=uid();const i=L.list.findIndex(x=>x&&x.id===v.id);if(i>=0)L.list[i]=Object.assign({},L.list[i],v);else L.list.push(Object.assign({createdAt:new Date().toISOString()},v));write(L);return v.id}
  const allLeads=()=>{const s=rd(LK)||{};return [...(Array.isArray(s.leads)?s.leads:[]),...(Array.isArray(s.deleted)?s.deleted:[])]};
+ const mkLeads=()=>allLeads().filter(l=>l&&isMk(l.source));
  const inRange=(l,from,to)=>{const d=String(l.created||'').slice(0,10);return (!from||d>=from)&&(!to||d<=to)};
- function stats(from,to,branch){const m={};allLeads().forEach(l=>{if(!l||!l.videoId||!inRange(l,from,to))return;if(branch&&l.branch&&l.branch!==branch)return;
+ function stats(from,to,branch){const m={};mkLeads().forEach(l=>{if(!l.videoId||!inRange(l,from,to))return;if(branch&&l.branch&&l.branch!==branch)return;
    const s=m[l.videoId]||(m[l.videoId]={leads:0,trial:0,active:0});s.leads++;if(TRIAL.includes(l.status)||l.trialDate)s.trial++;if(ACT.includes(l.status)||l.activatedAt)s.active++});return m}
- const noVideo=(from,to,branch)=>allLeads().filter(l=>l&&!l.videoId&&inRange(l,from,to)&&(!branch||!l.branch||l.branch===branch)).length;
+ const noVideo=(from,to,branch)=>mkLeads().filter(l=>!l.videoId&&inRange(l,from,to)&&(!branch||!l.branch||l.branch===branch)).length;
  const img=(v,cls)=>{const t=thumb(v);return t?`<img class="${cls||'nav-th'}" src="${esc(t)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls||'nav-th'} nav-th-ph',textContent:'🎬'}))">`:`<span class="${cls||'nav-th'} nav-th-ph">🎬</span>`};
  /* Lid formasidagi "Qaysi video?" tanlovi */
  function pickerHTML(cur){const L=list(false),c=cur&&!L.some(v=>v.id===cur)?get(cur):null,all=c?[c,...L]:L;
@@ -5047,15 +5050,17 @@ window.NAVideos=window.NAVideos||(function(){
    ${all.map(v=>`<label class="nav-pick-item" data-q="${esc(String(v.title||'').toLocaleLowerCase())}"><input type="radio" name="naVideo" value="${esc(v.id)}" ${cur===v.id?'checked':''}>${img(v)}<span><b>${esc(v.title||'Nomsiz video')}</b><small>${esc([v.date,(v.platforms||[]).join(', ')].filter(Boolean).join(' · '))}</small></span></label>`).join('')}</div>
    ${L.length?'':'<p class="nav-pick-empty">Video kutubxona hali bo‘sh — marketing menejeri videolarni qo‘shadi.</p>'}</div>`}
  function mount(dialog){if(!dialog||dialog.querySelector('[data-nav-pick]'))return;const form=dialog.querySelector('form');if(!form||!form.querySelector('input[name=name]'))return;
-  let cur='';const ph=String(form.querySelector('input[name=phone]')?.value||'').replace(/\D/g,'').slice(-9);
-  if(dialog.classList.contains('lead-edit-dialog')&&!dialog.classList.contains('lead-create-dialog')){const s=rd(LK)||{},l=(s.leads||[]).find(x=>x&&((dialog.__naLeadId!=null&&x.id===dialog.__naLeadId)||(ph&&String(x.phone||'').replace(/\D/g,'').slice(-9)===ph)));cur=(l&&l.videoId)||''}
+  let cur='',src=null;const ph=String(form.querySelector('input[name=phone]')?.value||'').replace(/\D/g,'').slice(-9);
+  if(dialog.classList.contains('lead-edit-dialog')&&!dialog.classList.contains('lead-create-dialog')){const s=rd(LK)||{},l=(s.leads||[]).find(x=>x&&((dialog.__naLeadId!=null&&x.id===dialog.__naLeadId)||(ph&&String(x.phone||'').replace(/\D/g,'').slice(-9)===ph)));cur=(l&&l.videoId)||'';src=l?l.source:null}
   const anchor=form.querySelector('select[name=source]')?.closest('label')||form.querySelector('select[name=assignedGroup]')?.closest('label')||form.querySelector('textarea[name=lastNote]')?.closest('label');
   const box=document.createElement('div');box.innerHTML=pickerHTML(cur);const el=box.firstElementChild;
   if(anchor)anchor.after(el);else (form.querySelector('footer')||form).before(el);
+  /* faqat Instagram/Telegram/Telefon tanlanganda ko'rinadi (tahrirlashda — lidning o'z manbasi bo'yicha) */
+  const sel=form.querySelector('select[name=source]'),sync=()=>{const s=sel?sel.value:src;el.hidden=s!=null&&!isMk(s)};if(sel)sel.addEventListener('change',sync);sync();
   const q=el.querySelector('.nav-pick-q');if(q)q.addEventListener('input',()=>{const t=q.value.trim().toLocaleLowerCase();el.querySelectorAll('.nav-pick-item[data-q]').forEach(x=>x.hidden=!!t&&!x.dataset.q.includes(t))});
   el.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===q)e.preventDefault()})}
  /* lid saqlanayotganda tanlangan videoni yozish (lid kodidan chaqiriladi) */
- function apply(lead,dialog){try{const el=dialog&&dialog.querySelector('[data-nav-pick]');if(!el||!lead)return;const r=el.querySelector('input[name=naVideo]:checked'),id=r?r.value:'';
+ function apply(lead,dialog){try{if(!lead)return;if(!isMk(lead.source)){delete lead.videoId;delete lead.videoTitle;return}const el=dialog&&dialog.querySelector('[data-nav-pick]');if(!el)return;const r=el.querySelector('input[name=naVideo]:checked'),id=r?r.value:'';
   if(id){const v=get(id);lead.videoId=id;lead.videoTitle=v?v.title:lead.videoTitle}else{delete lead.videoId;delete lead.videoTitle}}catch(e){}}
  let lastEdit=null;
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-edit-lead]');if(b){const n=Number(b.dataset.editLead);lastEdit=isNaN(n)?b.dataset.editLead:n}},true);
@@ -5066,10 +5071,10 @@ window.NAVideos=window.NAVideos||(function(){
   const pct=(a,b)=>b?Math.round(a*100/b)+'%':'—',nv=noVideo(from,to,branch);
   return `<div class="nav-stats"><table><thead><tr><th>Video</th><th class="r">Lidlar</th><th class="r">Sinov darsi</th><th class="r">O‘quvchi bo‘ldi</th><th class="r">Konversiya</th></tr></thead><tbody>
    ${rows.map(({v,s})=>`<tr><td><div class="nav-row">${img(v,'nav-th sm')}<span><b>${esc(v.title||'Nomsiz video')}</b><small>${esc([v.date,(v.platforms||[]).join(', ')].filter(Boolean).join(' · '))}${v.archived?' · arxiv':''}</small></span></div></td><td class="r"><b>${s.leads}</b></td><td class="r">${s.trial}</td><td class="r">${s.active}</td><td class="r">${pct(s.active,s.leads)}</td></tr>`).join('')||'<tr><td colspan="5" class="nav-empty">Hali video qo‘shilmagan.</td></tr>'}
-   <tr class="nav-novideo"><td>Video belgilanmagan lidlar</td><td class="r">${nv}</td><td colspan="3"></td></tr></tbody></table></div>`}
- const css=`.nav-pick{border:1px solid #dfe6f2;border-radius:10px;padding:10px;margin:8px 0;background:#f8fafd}.nav-pick-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}.nav-pick-head small{color:#6b7a90;font-size:12px}.nav-pick-q{width:100%;margin-bottom:6px}.nav-pick-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:230px;overflow:auto}.nav-pick-item{display:flex!important;flex-direction:column;gap:4px;border:1px solid #dfe6f2;border-radius:8px;padding:6px;background:#fff;cursor:pointer;font-size:12px;position:relative;margin:0!important}.nav-pick-item[hidden]{display:none!important}.nav-pick-item input{position:absolute;top:8px;left:8px;width:auto!important;margin:0}.nav-pick-item:has(input:checked){border-color:#2563eb;box-shadow:0 0 0 2px #2563eb33}.nav-pick-item small{display:block;color:#6b7a90}.nav-th{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#e9eef7;display:flex;align-items:center;justify-content:center;font-size:20px}.nav-th.sm{width:64px;flex:0 0 64px}.nav-pick-none .nav-th{font-size:16px;color:#6b7a90}.nav-pick-empty{margin:6px 0 0;color:#6b7a90;font-size:12px}.nav-stats{overflow:auto}.nav-stats table{width:100%;border-collapse:collapse;font-size:13px}.nav-stats th,.nav-stats td{padding:8px;border-bottom:1px solid #eef2f8;text-align:left;vertical-align:middle}.nav-stats .r{text-align:right}.nav-row{display:flex;gap:10px;align-items:center}.nav-row small{display:block;color:#6b7a90;font-size:11px}.nav-novideo td{color:#6b7a90}.nav-empty{color:#6b7a90;text-align:center}`;
+   <tr class="nav-novideo"><td>Video belgilanmagan lidlar</td><td class="r">${nv}</td><td colspan="3"></td></tr></tbody></table><p class="nav-src-note">Faqat Instagram, Telegram va Telefon manbali lidlar hisoblanadi — qolgan manbalar sarafan marketing.</p></div>`}
+ const css=`.nav-pick[hidden]{display:none!important}.nav-src-note{color:#6b7a90;font-size:12px;margin:6px 2px 0}.nav-pick{border:1px solid #dfe6f2;border-radius:10px;padding:10px;margin:8px 0;background:#f8fafd}.nav-pick-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}.nav-pick-head small{color:#6b7a90;font-size:12px}.nav-pick-q{width:100%;margin-bottom:6px}.nav-pick-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:230px;overflow:auto}.nav-pick-item{display:flex!important;flex-direction:column;gap:4px;border:1px solid #dfe6f2;border-radius:8px;padding:6px;background:#fff;cursor:pointer;font-size:12px;position:relative;margin:0!important}.nav-pick-item[hidden]{display:none!important}.nav-pick-item input{position:absolute;top:8px;left:8px;width:auto!important;margin:0}.nav-pick-item:has(input:checked){border-color:#2563eb;box-shadow:0 0 0 2px #2563eb33}.nav-pick-item small{display:block;color:#6b7a90}.nav-th{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#e9eef7;display:flex;align-items:center;justify-content:center;font-size:20px}.nav-th.sm{width:64px;flex:0 0 64px}.nav-pick-none .nav-th{font-size:16px;color:#6b7a90}.nav-pick-empty{margin:6px 0 0;color:#6b7a90;font-size:12px}.nav-stats{overflow:auto}.nav-stats table{width:100%;border-collapse:collapse;font-size:13px}.nav-stats th,.nav-stats td{padding:8px;border-bottom:1px solid #eef2f8;text-align:left;vertical-align:middle}.nav-stats .r{text-align:right}.nav-row{display:flex;gap:10px;align-items:center}.nav-row small{display:block;color:#6b7a90;font-size:11px}.nav-novideo td{color:#6b7a90}.nav-empty{color:#6b7a90;text-align:center}`;
  try{const st=document.createElement('style');st.id='nav-css';st.textContent=css;(document.head||document.documentElement).append(st)}catch(e){}
- return {K,PLAT,list,get,upsert,thumb,driveId,stats,noVideo,statsTable,pickerHTML,mount,apply,img,esc,lib};
+ return {K,PLAT,MK,isMk,list,get,upsert,thumb,driveId,stats,noVideo,statsTable,pickerHTML,mount,apply,img,esc,lib};
 })();</script>
 <script id="na-teacher-branch">(function(){
 /* Yangi guruh/tahrirlash oynasi: o'qituvchilar faqat tanlangan filial (va yo'nalish) bo'yicha chiqadi */
