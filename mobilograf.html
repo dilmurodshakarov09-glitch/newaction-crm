@@ -194,7 +194,7 @@ window.NACloud=(function(){
   const go=(k,label,a)=>a.length?`<button type="button" class="lft" data-go="${esc(k)}"><span>${label}</span><b>${a.length}</b></button>`:'';
   box.innerHTML=(late.length?`<button type="button" class="alert" id="mb-late-alert" data-go="sec:late" role="alert">⚠ ${late.length} ta video vaqtida olinmadi!<small>Kechikayotgan videolarni bugun suratga olib, direktorga yuboring.</small></button>`:'')
    +`<div class="sum"><div><b>${ITEMS.length}</b><small>jami video</small></div><div><b>${done.length}</b><small>✅ topshirilgan</small></div><div><b>${left.length}</b><small>⏳ qoldi</small></div></div>`
-   +(late.length?folder('sec:late','data-sec="late"','red','🔴 Kechikayotgan videolar','Suratga olish kuni o‘tib ketgan',late.length,list(late)):'')
+   +folder('sec:late','data-sec="late"',late.length?'red':'','🔴 Kechikayotgan videolar','Suratga olish kuni o‘tib ketgan',late.length,list(late,null,'✅ Kechikayotgan video yo‘q — hammasi o‘z vaqtida.'))
    +folder('sec:today','data-sec="today"','now',`🎬 Bugun · ${wdf(T)} ${dm(T)}`,'Bugun suratga olinadigan videolar',today.length,list(today,null,days.length?`Bugun suratga olinadigan video yo‘q. Keyingi suratga olish: ${wdf(days[0])} ${dm(days[0])}.`:'Bugun suratga olinadigan video yo‘q.'))
    +(ret.length?folder('sec:ret','data-sec="ret"','red','↩️ Qaytarilgan','Direktor izohini o‘qib, qayta suratga oling',ret.length,list(ret,i=>i.returnNote?`<span class="note">Direktor: ${esc(i.returnNote)}</span>`:'')):'')
    +(post.length?folder('sec:post','data-sec="post"','ok','📤 Bugun joylash','Qabul qilingan, joylash kuni keldi',post.length,list(post)):'')

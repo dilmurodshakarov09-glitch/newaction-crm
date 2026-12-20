@@ -182,7 +182,11 @@ def run_week(br):
     ctx.close()
     # kechikkan video yo'q holat
     ctx, pg, errs = page(br, [x for x in ITEMS if x['id'] not in ('a1', 'a2')])
-    ck('kechikkan yo‘q: ogohlantirish va papka chiqmaydi', pg.locator('#mb-late-alert').count() == 0 and pg.locator('[data-sec=late]').count() == 0)
+    ck('kechikkan yo‘q: qizil ogohlantirish va nuqta chiqmaydi', pg.locator('#mb-late-alert').count() == 0 and pg.evaluate("()=>document.getElementById('mb-late-dot').hidden===true"))
+    ck('kechikkan yo‘q: «Kechikayotgan videolar» papkasi baribir ko‘rinadi', pg.locator('[data-sec=late]').count() == 1 and pg.locator('[data-sec=late]').is_visible())
+    ck('kechikkan yo‘q: papka soni 0, «Kechikayotgan video yo‘q» yozuvi', txt(pg, '[data-sec=late] .cnt').strip() == '0' and 'Kechikayotgan video yo‘q' in txt(pg, '[data-sec=late]'), txt(pg, '[data-sec=late]'))
+    ck('kechikkan yo‘q: papka qizil emas', not pg.evaluate("()=>document.querySelector('[data-sec=late]')?.classList.contains('red')"))
+    shot(pg, 'week_nolate')
     ck('JS xato yo‘q (kechikishsiz)', not errs, errs)
     ctx.close()
 
