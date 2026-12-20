@@ -542,7 +542,7 @@ return{html,bind}})();
  const D=()=>{const d=L.J(DK,null)||{};d.groups=d.groups||[];d.people=d.people||[];d.enrollments=d.enrollments||[];d.events=d.events||[];return d};
  const saveD=d=>{L.W(DK,d)};
  const present=e=>!['Arxiv','Bitirdi','Ko‘chirildi'].includes(e.status);
- const myGroups=()=>D().groups.filter(g=>g.teacher===ME.name&&!['Arxiv','Yakunlangan'].includes(g.status));
+ const myGroups=()=>D().groups.filter(g=>(g.teacherId?g.teacherId===ME.id:g.teacher===ME.name)&&!['Arxiv','Yakunlangan'].includes(g.status));
  const studentsOf=(name,d)=>{d=d||D();return d.enrollments.filter(e=>e.group===name&&present(e)).map(e=>({...(d.people.find(p=>String(p.id)===String(e.personId))||{}),...e,personId:e.personId})).sort((a,b)=>String(a.name).localeCompare(String(b.name),'uz'))};
  const gDays=g=>Array.isArray(g.days)?g.days:[];
  const sched=g=>{const d=gDays(g);return d.length===3&&d.every((x,i)=>x===ODD[i])?'Toq kunlar':d.length===3&&d.every((x,i)=>x===EVEN[i])?'Juft kunlar':d.map(x=>DN[x]||x).join(', ')};
@@ -585,7 +585,7 @@ const lmTopic=(g,dt)=>{const ev=(D().events||[]).filter(e=>e.type==='group-modul
   const adj=window.NewActionMyAdj.list(ME.name,month),as=window.NewActionMyAdj.sums(adj);total+=as.net;
   return{total,groups:parts,rate:rt,adj}}
  const payD=()=>{const p=L.J(PAY,{});p.approvals=p.approvals||[];p.salaryVisibility=p.salaryVisibility||{};return p};
- function approvedRows(){const p=payD(),F=L.J(FIN,{}),cur=L.curMonth(),out=[],branches=[...new Set(D().groups.filter(g=>g.teacher===ME.name).map(g=>g.branch).concat(ME.branch).filter(Boolean))];
+ function approvedRows(){const p=payD(),F=L.J(FIN,{}),cur=L.curMonth(),out=[],branches=[...new Set(D().groups.filter(g=>(g.teacherId?g.teacherId===ME.id:g.teacher===ME.name)).map(g=>g.branch).concat(ME.branch).filter(Boolean))];
   for(const b of branches)for(const a of p.approvals.filter(x=>x.branch===b&&x.month<cur&&!(x.sample&&window.NA_DEMO_OFF&&NA_DEMO_OFF()))){const row=(a.rows||[]).find(r=>r.name===ME.name);if(!row)continue;const en=(F.expenses||[]).filter(e=>e.payrollWorker===ME.name&&e.branch===b&&String(e.payrollMonth||e.date||'').slice(0,7)===a.month),ap=Number(row.accrued??row.approved??0),rw=Number(row.reward||0),pn=Number(row.penalty||0),adv=Number(row.advance||0)+en.filter(e=>e.payrollKind==='advance').reduce((s,e)=>s+Number(e.amount||0),0),sal=en.filter(e=>e.payrollKind!=='advance').reduce((s,e)=>s+Number(e.amount||0),0),rem=Math.max(0,ap+rw-pn-adv-sal);out.push({month:a.month,branch:b,approved:ap,reward:rw,penalty:pn,advance:adv,salaryPaid:sal,groups:row.groups||[],remaining:rem,closed:ap+rw-pn-adv>0&&rem===0})}
   return out.sort((a,b)=>b.month.localeCompare(a.month))}
  const SAMPLE={month:L.prevMonths(2)[1],branch:'26-mikrorayon',approved:2800000,reward:100000,penalty:50000,advance:300000,salaryPaid:1500000,remaining:1050000,sample:true,groups:[{name:'A123',students:11,lessons:13,accrued:1700000},{name:'A201',students:8,lessons:12,accrued:1100000}]};
