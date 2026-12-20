@@ -15,6 +15,7 @@ const PLAN = "newActionContentPlanV1";
 const REG = "newActionStaffRegistryV1";
 const PAY = "newActionPayrollDemoV1";
 const FIN = "newActionFinanceMockV1";
+const ADJ = "newActionPayAdjustV1"; // mukofot/jarima yozuvlari (direktor/menejer Moliya → Ish haqi)
 const POSITION = "Mobilograf";
 const arr = (v: unknown): any[] => (Array.isArray(v) ? v : []);
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
@@ -47,12 +48,15 @@ export function visibleItems(plan: any, meId: string, today: string) {
       id: x.id, kind: x.kind, n: x.n, title: x.title, goal: x.goal, course: x.course, branch: x.branch,
       hook: x.hook, scenes: arr(x.scenes), caption: x.caption, hashtags: arr(x.hashtags), cta: x.cta, durationSec: x.durationSec,
       dueDate: x.dueDate, publishDate: x.publishDate, platform: x.platform, status: x.status, drive: x.drive || "", returnNote: x.returnNote || "",
+      submittedAt: x.submittedAt || "", postedAt: x.postedAt || "",
     }))
     .sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)) || String(a.publishDate).localeCompare(String(b.publishDate)));
 }
 
-// Oylik: lavozim nomi ('Mobilograf') ostidagi eski yozuvlar va odam ismi/ID'si ostidagi yangi yozuvlar birlashtiriladi
-export function salaryFor(payroll: any, finance: any, person: { id: string; name: string }, month: string) {
+// Oylik: lavozim nomi ('Mobilograf') ostidagi eski yozuvlar va odam ismi/ID'si ostidagi yangi yozuvlar birlashtiriladi.
+// Boshqa xodimlar (o'qituvchi) panelidagidek: Tasdiqlangan oylik, Mukofot, Jarima, Avans, (Oylik sifatida berilgan), Qoldi.
+// Tasdiqlangan oy qatoridagi mukofot/jarima + newActionPayAdjustV1 yozuvlari (direktor paneli ham ularni qator ustiga qo'shadi).
+export function salaryFor(payroll: any, finance: any, adjust: any, person: { id: string; name: string }, month: string) {
   const names = new Set([nm(person.name), nm(POSITION)]);
   const vis = payroll?.salaryVisibility && typeof payroll.salaryVisibility === "object" ? payroll.salaryVisibility : {};
   const hidden = Object.entries(vis).some(([k, v]) => v === false && names.has(nm(k.split("|").slice(1).join("|"))));
@@ -60,8 +64,13 @@ export function salaryFor(payroll: any, finance: any, person: { id: string; name
   const staff = payroll?.staff || {};
   const fixed = num(staff[person.name]?.fixed ?? staff[POSITION]?.fixed) || null;
   const rows = arr(payroll?.approvals).filter((a) => a?.month === month)
-    .flatMap((a) => arr(a.rows).filter((r) => names.has(nm(r?.name))).map((r) => ({ branch: a.branch, accrued: num(r.accrued) + num(r.reward) - num(r.penalty) })));
-  const accrued = rows.length ? rows.reduce((s, r) => s + r.accrued, 0) : null;
+    .flatMap((a) => arr(a.rows).filter((r) => names.has(nm(r?.name))).map((r) => ({ branch: a.branch, approved: num(r.accrued ?? r.approved), reward: num(r.reward), penalty: num(r.penalty) })));
+  const approved = rows.length ? rows.reduce((s, r) => s + r.approved, 0) : null;
+  const adjustments = arr(adjust).filter((a) => a && a.month === month && names.has(nm(a.worker)) && (a.kind === "bonus" || a.kind === "fine"))
+    .map((a) => ({ kind: a.kind, amount: num(a.amount), reason: String(a.reason ?? "").slice(0, 300), date: String(a.date || String(a.at || "").slice(0, 10)), by: String(a.by ?? "") }))
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const reward = rows.reduce((s, r) => s + r.reward, 0) + adjustments.filter((a) => a.kind === "bonus").reduce((s, a) => s + a.amount, 0);
+  const penalty = rows.reduce((s, r) => s + r.penalty, 0) + adjustments.filter((a) => a.kind === "fine").reduce((s, a) => s + a.amount, 0);
   const inMonth = arr(finance?.expenses).filter((x) => x && x.payrollMonth === month);
   // id bor yozuv faqat o'sha odamniki; id'siz (eski) yozuv ism yoki lavozim nomi bo'yicha
   const mine = inMonth.filter((x) => x.payrollWorkerId ? x.payrollWorkerId === person.id : names.has(nm(x.payrollWorker)));
@@ -73,8 +82,12 @@ export function salaryFor(payroll: any, finance: any, person: { id: string; name
   const paid = mine.filter((x) => x.payrollKind === "salary").reduce((s, x) => s + num(x.amount), 0);
   const advSum = advances.reduce((s, x) => s + x.amount, 0);
   const state = mine.some((x) => x.payrollKind === "salary") ? "yopilgan" : rows.length ? "tasdiqlangan" : "ochiq";
-  const base = accrued ?? fixed ?? 0;
-  return { month, hidden: false, fixed, accrued, advances, advanceTotal: advSum, paid, remaining: Math.max(0, base - advSum - paid), state, branches: rows };
+  const base = approved ?? fixed ?? 0;
+  return {
+    month, hidden: false, fixed, approved, reward, penalty, adjustments, advances, advanceTotal: advSum, paid,
+    remaining: Math.max(0, base + reward - penalty - advSum - paid), state, branches: rows,
+    accrued: approved == null ? null : approved + reward - penalty, // eski panel nusxasi uchun
+  };
 }
 
 Deno.serve(async (req: Request) => {
@@ -106,7 +119,7 @@ Deno.serve(async (req: Request) => {
     return out;
   };
   let S: Record<string, { data: any; version: number }>;
-  try { S = await readKeys([PLAN, REG, PAY, FIN]); } catch (e) { console.error(e); return json({ error: "Ma’lumotlarni o‘qib bo‘lmadi." }, 502); }
+  try { S = await readKeys([PLAN, REG, PAY, FIN, ADJ]); } catch (e) { console.error(e); return json({ error: "Ma’lumotlarni o‘qib bo‘lmadi." }, 502); }
 
   // Registrdagi odamni telefon (oxirgi 9 raqam), bo'lmasa ism bo'yicha topamiz
   const list = arr(S[REG]?.data?.list).filter((x) => x && x.status !== "Arxiv");
@@ -122,7 +135,7 @@ Deno.serve(async (req: Request) => {
   if (action === "salary") {
     const month = String(body.month || "");
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return json({ error: "Oy noto‘g‘ri." }, 400);
-    return json(salaryFor(S[PAY]?.data, S[FIN]?.data, P, month));
+    return json(salaryFor(S[PAY]?.data, S[FIN]?.data, S[ADJ]?.data, P, month));
   }
   const move = MOVES[action];
   if (!move) return json({ error: "Noma’lum amal." }, 400);
