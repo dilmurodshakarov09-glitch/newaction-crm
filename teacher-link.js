@@ -55,6 +55,44 @@
     if (g.teacherId) return g.teacherId === t.id;
     return nm(g.teacher) !== '' && nm(g.teacher) === nm(t.name);
   }
+  /* ---- Umumiy qoida: bir filial o'qituvchisi boshqa filial ro'yxatlarida ko'rinmaydi ---- */
+  function dirsOf(x) { return Array.isArray(x.directions) && x.directions.length ? x.directions : ['Ingliz tili']; }
+  // filialning faol o'qituvchilari (yo'nalish berilsa — shu yo'nalishdagilar); branch bo'sh bo'lsa — hammasi
+  function teachersFor(branch, direction, list) {
+    var b = nm(branch), seen = {};
+    return (list || reg()).filter(function (x) {
+      if (!isT(x) || !active(x) || !nm(x.name)) return false;
+      if (b && nm(x.branch) !== b) return false;
+      if (direction && dirsOf(x).indexOf(direction) < 0) return false;
+      if (seen[nm(x.name)]) return false; seen[nm(x.name)] = 1; return true;
+    }).map(function (x) { return nm(x.name); });
+  }
+  // ism shu filial o'qituvchisimi (reestrda yo'q nom — ma'lumotdan kelgan bo'lsa qoldiriladi)
+  function inBranch(name, branch) {
+    var b = nm(branch); if (!b) return true;
+    var c = reg().filter(function (x) { return isT(x) && nm(x.name) === nm(name); });
+    if (!c.length) return true;
+    return c.some(function (x) { return nm(x.branch) === b; });
+  }
+  function escH(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // <select> ni filial (+yo'nalish) o'qituvchilari bilan qayta to'ldirish; joriy o'qituvchi boshqa filialdan bo'lsa ham saqlanadi (belgi bilan)
+  function fillSelect(sel, o) {
+    if (!sel) return; o = o || {};
+    var cur = nm(o.current != null ? o.current : sel.value), names = teachersFor(o.branch, o.direction);
+    var empty = names.length ? 'O‘qituvchini tanlang' : (o.direction ? 'Bu filialda shu yo‘nalish o‘qituvchisi yo‘q' : 'Bu filialda o‘qituvchi yo‘q');
+    var html = '<option value="">' + empty + '</option>' + names.map(function (n) { return '<option value="' + escH(n) + '">' + escH(n) + '</option>'; }).join('');
+    if (cur && names.indexOf(cur) < 0) {
+      var r = byName(null, cur), why = r && nm(o.branch) && nm(r.branch) !== nm(o.branch) ? ' (boshqa filial: ' + r.branch + ')' : (r ? ' (boshqa yo‘nalish)' : '');
+      html += '<option value="' + escH(cur) + '">' + escH(cur + why) + '</option>';
+    }
+    sel.innerHTML = html; sel.value = cur || '';
+  }
+  // forma ichidagi o'qituvchi tanlovini forma filiali va yo'nalishi bo'yicha to'ldirish
+  function fillForm(form, current) {
+    if (!form) return; var sel = form.querySelector('select[name=teacher]'); if (!sel) return;
+    var E = form.elements, br = (E.branch && E.branch.value) || sel.getAttribute('data-branch') || '';
+    fillSelect(sel, { branch: br, direction: E.direction && E.direction.value, current: current });
+  }
   var busy = false;
   function sync() {
     if (busy) return 0;
@@ -68,7 +106,14 @@
       return n;
     } finally { busy = false; }
   }
-  window.NA_TLINK = { reg: reg, byName: byName, byId: byId, stamp: stamp, fix: fix, mine: mine, sync: sync };
+  window.NA_TLINK = { reg: reg, byName: byName, byId: byId, stamp: stamp, fix: fix, mine: mine, sync: sync,
+    teachersFor: teachersFor, inBranch: inBranch, fillSelect: fillSelect, fillForm: fillForm };
+  // guruh formasida filial yoki yo'nalish o'zgarsa — o'qituvchi ro'yxati qayta tuziladi
+  document.addEventListener('change', function (e) {
+    var t = e.target; if (!t || (t.name !== 'branch' && t.name !== 'direction')) return;
+    var f = t.form; if (!f || !f.querySelector('select[name=teacher]') || !f.classList.contains('group-create-form')) return;
+    fillForm(f);
+  });
   function later() { setTimeout(sync, 0); }
   document.addEventListener('newaction:staff-changed', later);
   document.addEventListener('manager:staff-changed', later);
