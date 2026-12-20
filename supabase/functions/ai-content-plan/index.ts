@@ -6,7 +6,7 @@ import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModel
 //  analyze — CRM tahlili (talab, bo'sh joylar, videolar natijasi) va direktorga 2–3 savol;
 //  write   — buyurtma bo'yicha senariylar (6 tadan bo'lak). Sanalarni server o'zi belgilaydi:
 //            keyingi hafta Du–Ya, bayramlar chetlanadi, reels kuniga ≤3, post videolar alohida kunlarda,
-//            topshirish (suratga olish) = joylash haftasidan oldingi Pa/Ju/Sh (mobilograf haftada 3 kun ishlaydi);
+//            topshirish (suratga olish) = joylash haftasidan oldingi Se/Pa/Sh (mobilograf haftada 3 kun ishlaydi);
 //            reja kech yozilsa (bu kunlar o'tgan) — joylashdan 2 kun oldin, kamida ertaga.
 // AI: GEMINI_API_KEY bo'lsa Gemini (kontekstda ism/telefon yo'q), AI_PROVIDER=anthropic — eski Claude yo'li.
 const cors = {
@@ -47,11 +47,11 @@ export function weekDays(weekStart: string, holidays: Set<string>) {
   const free = all.filter((d) => !holidays.has(d));
   return free.length ? free : all;
 }
-// Mobilograf haftada 3 kun suratga oladi: joylash haftasidan oldingi Payshanba, Juma, Shanba
+// Mobilograf haftada 3 kun suratga oladi: joylash haftasidan oldingi Seshanba, Payshanba, Shanba
 // (bayram va bugungacha bo'lgan kunlar chiqariladi).
 export function shootDays(weekStart: string, holidays: Set<string>, today: string) {
   const tomorrow = addDays(today, 1);
-  return [-4, -3, -2].map((o) => addDays(weekStart, o)).filter((d) => !holidays.has(d) && d >= tomorrow);
+  return [-6, -4, -2].map((o) => addDays(weekStart, o)).filter((d) => !holidays.has(d) && d >= tomorrow);
 }
 // n-chi (1 dan) video uchun joylash va topshirish (suratga olish) sanasi
 export function slotDates(kind: "post" | "reels", n: number, total: number, weekStart: string, holidays: Set<string>, today: string) {
@@ -64,7 +64,7 @@ export function slotDates(kind: "post" | "reels", n: number, total: number, week
     const d = Math.round((Date.parse(publishDate) - Date.parse(weekStart)) / 864e5);
     return { publishDate, dueDate: shoot[Math.min(shoot.length - 1, Math.max(0, Math.floor(((d + 0.5) * shoot.length) / 7)))] };
   }
-  // Reja kech yozilgan (Pa–Sh o'tib ketgan): joylashdan 2 kun oldin, kamida ertaga
+  // Reja kech yozilgan (Se/Pa/Sh o'tib ketgan): joylashdan 2 kun oldin, kamida ertaga
   let due = addDays(publishDate, -2);
   for (let i = 0; i < 7 && holidays.has(due); i++) due = addDays(due, -1);
   const tomorrow = addDays(today, 1);
