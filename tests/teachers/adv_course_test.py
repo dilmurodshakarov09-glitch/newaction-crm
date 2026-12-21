@@ -157,7 +157,7 @@ with sync_playwright() as pw:
 
         # ---------- Multilevel Turbo va boshqa kurslar o'zgarmagan
         pg = teacher(br, grp('G-Turb', {'course': 'Multilevel Turbo', 'module': '3-modul', 'part': 'a/b'}))
-        ck('Multilevel Turbo: eski modul tanlovi (o‘zgarmagan)', pg.locator('#lm-sel').count() == 1 and pg.locator('#adv-topic').count() == 0)
+        ck('Multilevel Turbo: mavzu qo‘lda emas, daraja + modul ro‘yxatdan (turbo_test)', pg.locator('#lm-sel').count() == 1 and pg.locator('#lm-lv').count() == 1 and pg.locator('#adv-topic').count() == 0)
         pg.context.close()
         pg = teacher(br, grp('G-Ele', {'course': 'Elementary', 'module': '12-modul', 'part': 'c/d'}))
         ck('Elementary 12 c/d: kurs so‘ralmaydi', pg.locator('[data-advc]').count() == 0 and pg.locator('#lm-sel').count() == 1)

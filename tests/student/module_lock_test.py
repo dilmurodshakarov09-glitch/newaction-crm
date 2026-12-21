@@ -170,7 +170,8 @@ with sync_playwright() as pw:
         s = mk(br, {**base, '__session': 'p4'})
         r = s.evaluate("""()=>{const g=JSON.parse(localStorage.getItem('newActionDirectorSharedV1')).groups.find(x=>x.name==='M1');
           return {g3:NaStu.isOpen(g,3,'Grammar','p4',1),w3:NaStu.isOpen(g,3,'Writing','p4',1),g2:NaStu.isOpen(g,2,'Grammar','p4',1),t2:NaStu.taught(g,2)}}""")
-        ck('Multilevel Turbo: 3-modulda ustoz ochgan skill ochiq, ochmagani yopiq', r['g3'] and not r['w3'], r)
+        # Turbo endi ustoz tanlagan daraja qoidasida (daraja belgilanmagan — Beginner): tanlangan modul Beginner guruhidagidek to'liq ochiq (turbo_test)
+        ck('Multilevel Turbo (Beginner darajasi): tanlangan 3-modul ochiq', r['g3'] and r['w3'], r)
         ck('Multilevel Turbo: ilgari ochilgan 2-modul endi yopiq', not r['g2'] and not r['t2'], r)
         ck('Multilevel Turbo: JS xato yo‘q', not s.errs, s.errs)
         s.context.close()
