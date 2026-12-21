@@ -113,6 +113,17 @@ with sync_playwright() as pw:
         ck('F&F: tanlovsiz davomat yo‘q', pg.locator('[data-mark]').count() == 0)
         ck('F&F: JS xato yo‘q', not pg.errs, pg.errs)
         pg.context.close()
+        # Kids: «Baholash» bo'limi yo'q, o'quvchi sahifasida modul baholari o'rniga reyting ballari
+        pg = open_att(br, grp('G-NOGR', 'Kids', {'book': 'Go Getter', 'klevel': 1, 'kmod': 2}))
+        tabs = pg.evaluate("()=>[...document.querySelectorAll('[data-gtab]')].map(b=>b.dataset.gtab)")
+        ck('Kids: «Baholash» bo‘limi yo‘q', 'Baholash' not in tabs and 'Reyting ballari' in tabs, tabs)
+        pg.evaluate("()=>{const k=JSON.parse(localStorage.getItem('newActionKidsV1')||'{}');k.daily=k.daily||{};k.daily.p1={['%s']:30};localStorage.setItem('newActionKidsV1',JSON.stringify(k))}" % (time.strftime('%Y-%m-') + '01'))
+        pg.locator('[data-gtab="O‘quvchilar"]').first.click(); pg.wait_for_timeout(500)
+        pg.locator('[data-stu="p1"]').first.click(); pg.wait_for_timeout(600)
+        body = pg.locator('#sp-view').inner_text()
+        ck('Kids o‘quvchi sahifasi: reyting ballari, modul bahosi yo‘q', pg.locator('[data-kstu-pts]').count() == 1 and '30/35' in body and 'SKILLLAR' not in body.upper().replace('SKILLLAR (', 'X'), body[:400])
+        ck('Kids o‘quvchi: JS xato yo‘q', not pg.errs, pg.errs)
+        pg.context.close()
         # Darslik tanlanmagan Kids guruhi: avval darslik
         pg = open_att(br, grp('G-NB', 'Kids', {}))
         ck('Darsliksiz: avval darslik so‘raladi', pg.locator('[data-gtab="Darslik"]').count() >= 1 and pg.locator('#kr-sel').count() == 0 and pg.locator('[data-mark]').count() == 0)

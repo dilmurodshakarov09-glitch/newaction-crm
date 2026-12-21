@@ -96,7 +96,7 @@ with sync_playwright() as pw:
         # Kids
         open_group('KD-1')
         tabs = t.evaluate("()=>[...document.querySelectorAll('[data-gtab]')].map(b=>b.dataset.gtab)")
-        ck('Kids: «Jurnal» qo‘shilgan, «Baholash» qolgan', 'Jurnal' in tabs and 'Baholash' in tabs, tabs)
+        ck('Kids: «Jurnal» bor, «Baholash» olib tashlangan', 'Jurnal' in tabs and 'Baholash' not in tabs, tabs)
         ck('o‘qituvchi: JS xato yo‘q', not t.errs, t.errs)
         t.context.close()
         # O'quvchi: «Mening guruhim» davomatida mavzu
