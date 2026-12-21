@@ -552,7 +552,9 @@ setTimeout(run,5000);setInterval(run,60000);document.addEventListener('visibilit
  const ATT_ANY_TIME=true;
 const lmTopic=(g,dt)=>{const ev=(D().events||[]).filter(e=>e.type==='group-module'&&e.group===g.name&&(e.lessonDate||e.date)===dt&&e.topic).pop();return ev?String(ev.topic):''};
  const hasMarks=(g,dt)=>D().enrollments.some(e=>e.group===g.name&&(e.marks||{})[dt]);
- const lmOk=(g,dt)=>!!lmTopic(g,dt)||hasMarks(g,dt);
+ /* Mavzu (modul) tanlanmagan dars uchun davomat yo'q. Admin/menejer/direktor davomatni avval belgilagan bo'lsa ham o'qituvchi modulni tanlaydi;
+    faqat qoida kiritilgunga qadar (LM_FROM dan oldin) belgilangan eski darslar mavzusiz ochiladi. */
+ const LM_FROM='2026-12-19',lmOk=(g,dt)=>!!lmTopic(g,dt)||(String(dt)<LM_FROM&&hasMarks(g,dt));
  /* Multilevel Turbo (Dilmurod, 2026-12-21): mavzu qo'lda yozilmaydi — ustoz avval Ingliz tili darajasini (Beginner…Intermediate), keyin modulni
     tanlaydi. Tanlov qiymati «modul-qism-daraja» (masalan 3-1-1 = Elementary 3 a/b); daraja guruhda `level`, almashganda oldingi daraja skillari
     tozalanadi (modul raqamlari darajalarda takrorlanadi). Beginner — 10 modul, qolganlari — 12. */
