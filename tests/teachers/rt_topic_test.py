@@ -90,9 +90,9 @@ with sync_playwright() as pw:
             ck(tag + ': davomat qo‘yildi', 'present' in (d['enrollments'][0].get('marks') or {}).values(), d['enrollments'][0])
             ck(tag + ': JS xato yo‘q', not pg.errs, pg.errs)
             pg.context.close()
-        # Kids o'zgarmagan: darslik bo'lsa tanlovsiz davomat
+        # Kids (2026-12-21): ham modul tanlash majburiy (batafsil: tests/teachers/kids_module_test.py)
         pg = open_att(br, grp('G-Kid', 'Kids', {'book': 'Go Getter', 'klevel': 1, 'kmod': 1}))
-        ck('Kids: modul tanlovi so‘ralmaydi', pg.locator('#kr-sel').count() == 0 and pg.locator('#lm-sel').count() == 0 and pg.locator('[data-mark]').count() == 3)
+        ck('Kids: modul tanlovi so‘raladi', pg.locator('#kr-sel').count() == 1 and pg.locator('[data-mark]').count() == 0)
         ck('Kids: JS xato yo‘q', not pg.errs, pg.errs)
         pg.context.close()
         # Ingliz tili o'zgarmagan
