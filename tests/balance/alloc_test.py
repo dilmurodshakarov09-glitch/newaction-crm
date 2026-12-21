@@ -128,6 +128,9 @@ with sync_playwright() as pw:
             s2 = st(pg)
             nd = [d for d in s2['debts'] if d['id'] != 'd1'][0]
             ck(panel + ' B: yangi 50 000 qarzga balansdagi 20 000 yechildi', nd['fc'] == 20000 and nd['bal'] == -30000 and s2['bal'] == -30000, s2)
+            pg.wait_for_timeout(600)
+            hist = pg.locator('.gp-profile-payments').first.inner_text().replace('\u00a0', ' ').replace(',', ' ')
+            ck(panel + ' B: tarixda qarzdorlik asl summada (−50 000), qolgani emas', '50 000' in hist and '30 000 so' not in hist.split('Forma')[1][:60], hist[:500])
             ck(panel + ' B: JS xato yo‘q', not pg.errs, pg.errs)
             pg.context.close()
             # C) avval to'lov (qarz yo'q, kurs 0) -> balansda; keyin qarz -> balansdan yopiladi (Turemuratov holati)
