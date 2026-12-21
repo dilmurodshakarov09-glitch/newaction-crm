@@ -40,7 +40,7 @@ REG = {'list': [{'id': 'T-2', 'name': 'Miss Alfiya', 'role': 'O‘qituvchi', 'ph
 SHARED = {'groups': [grp('I1', 'Intermediate', '5-modul', 'a', all_skills(12)),          # ustoz hamma modul skillarini ochgan
                      grp('B1', 'Beginner', '6-modul', 'c/d', all_skills(10)),
                      grp('B0', 'Beginner', '', '', None),                                  # modul tanlanmagan
-                     grp('M1', 'Multilevel', '3-modul', 'a/b', {'3': ['Grammar', 'Exercises', 'Speaking'], '2': ['Grammar']})],
+                     grp('M1', 'Multilevel Turbo', '3-modul', 'a/b', {'3': ['Grammar', 'Exercises', 'Speaking'], '2': ['Grammar']})],
           'people': [{'id': 'p1', 'name': 'Aziz Intermediate', 'phone': '+998 90 555 13 14', 'pin': '1234'},
                      {'id': 'p2', 'name': 'Bobur Beginner', 'phone': '+998 90 555 13 15', 'pin': '1234'},
                      {'id': 'p3', 'name': 'Sardor Yangi', 'phone': '+998 90 555 13 16', 'pin': '1234'},
@@ -166,13 +166,13 @@ with sync_playwright() as pw:
         ck('modul tanlanmagan: JS xato yo‘q', not s.errs, s.errs)
         s.context.close()
 
-        # ---------- Multilevel: tanlangan modul ichida ustoz ochgan skillar qoidasi saqlanadi
+        # ---------- tanlangan modul ichida ustoz ochgan skillar qoidasi saqlanadi (Multilevel/IELTS/Upper endi materialsiz — adv_course_test)
         s = mk(br, {**base, '__session': 'p4'})
         r = s.evaluate("""()=>{const g=JSON.parse(localStorage.getItem('newActionDirectorSharedV1')).groups.find(x=>x.name==='M1');
           return {g3:NaStu.isOpen(g,3,'Grammar','p4',1),w3:NaStu.isOpen(g,3,'Writing','p4',1),g2:NaStu.isOpen(g,2,'Grammar','p4',1),t2:NaStu.taught(g,2)}}""")
-        ck('Multilevel: 3-modulda ustoz ochgan skill ochiq, ochmagani yopiq', r['g3'] and not r['w3'], r)
-        ck('Multilevel: ilgari ochilgan 2-modul endi yopiq', not r['g2'] and not r['t2'], r)
-        ck('Multilevel: JS xato yo‘q', not s.errs, s.errs)
+        ck('Multilevel Turbo: 3-modulda ustoz ochgan skill ochiq, ochmagani yopiq', r['g3'] and not r['w3'], r)
+        ck('Multilevel Turbo: ilgari ochilgan 2-modul endi yopiq', not r['g2'] and not r['t2'], r)
+        ck('Multilevel Turbo: JS xato yo‘q', not s.errs, s.errs)
         s.context.close()
     finally:
         br.close()
