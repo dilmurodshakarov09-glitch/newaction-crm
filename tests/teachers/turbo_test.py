@@ -202,7 +202,7 @@ with sync_playwright() as pw:
         # ---------- O'quvchi: daraja bo'yicha materiallar, urinishlar, reyting
         app3 = {'v10': 1, 'u': {'p1': {'attempts': [att(3, 'Reading 1', 10, True), att(3, 'Reading 1', 10, False), att(3, 'Reading 1', 10, False),
                                                     att(3, 'Reading 1', 6, True, 1)]}}}
-        out = {'finalExams': [{'studentId': 'p1', 'score': 20, 'max': 30, 'month': MON}]}
+        out = {'examRating': [{'examId': 'x1', 'studentId': 'p1', 'group': 'TB', 'date': MON + '-02', 'pts': 20}]}   # imtihon kuni reyting bali
         s2 = {**seed([grp('TB', {'level': 'Elementary', 'module': '3-modul', 'part': 'a/b', 'skills': {'3': SN}})], app3, out), '__session': 'p1'}
         s = page(br, s2, 'student')
         r = js(s, """()=>{const T=window.__naStuT,g=T.grpOf('TB');return {lv:T.levelOf(g),left:T.left('TB',3,'Reading 1'),best:T.best('TB',3,'Reading'),
@@ -213,7 +213,7 @@ with sync_playwright() as pw:
         ck('O‘quvchi (Turbo Elementary): darajasi Elementary', r.get('lv') == 1, r)
         ck('O‘quvchi: Beginner 3-modul urinishlari Elementary 3-modul limitini yemaydi (3 − 1 = 2)', r.get('left') == 2, r)
         ck('O‘quvchi: modul natijasi to‘liq ball, faqat shu daraja (6)', r.get('best') == 6, r)
-        ck('O‘quvchi: reyting bali 2 ga bo‘lingan ((10 + 6 + final 20) / 2 = 18)', r.get('pts') == 18, r)
+        ck('O‘quvchi: reyting bali 2 ga bo‘lingan ((10 + 6 + imtihon kuni 20) / 2 = 18)', r.get('pts') == 18, r)
         ck('O‘quvchi: faqat tanlangan modul ochiq', r.get('open3') and not r.get('open4'), r)
         k = js(s, """()=>{const T=window.__naStuT;T.W(T.CT,{items:{'Elementary|3|Grammar 1':{topic:'ELEM-3-G1',qs:[{q:'x',o:['a','b'],a:0}]},'Beginner|3|Grammar 1':{topic:'BEG-3-G1',qs:[{q:'x',o:['a','b'],a:0}]}}});
             const b=T.BK0('Grammar 1',3,'TB');return b&&b.topic}""")
@@ -242,7 +242,7 @@ with sync_playwright() as pw:
 
         # oddiy guruh o'quvchisi: ball bo'linmaydi
         s3 = {**seed([grp('EL', {'course': 'Elementary', 'module': '3-modul', 'part': 'a/b'})],
-                     {'v10': 1, 'u': {'p1': {'attempts': [dict(att(3, 'Reading 1', 10, True), group='EL')]}}}, out), '__session': 'p1'}
+                     {'v10': 1, 'u': {'p1': {'attempts': [dict(att(3, 'Reading 1', 10, True), group='EL')]}}}, {'examRating': [dict(out['examRating'][0], group='EL')]}), '__session': 'p1'}
         s = page(br, s3, 'student')
         r = js(s, "()=>window.__naStuT.ptsFirst('p1','EL',window.__naStuT.curM())")
         ck('O‘quvchi (oddiy Elementary): reyting bo‘linmaydi (10 + 20 = 30)', r == 30, r)
