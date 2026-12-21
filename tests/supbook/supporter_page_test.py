@@ -20,6 +20,7 @@ SEED={
   'people':[],
   'enrollments':[{'group':'A101','status':'Faol'},{'group':'A101','status':'Faol'},{'group':'A101','status':'Arxiv'},{'group':'A201','status':'Faol'}]},
  'newActionDirectorSettingsDemoV1':{'rooms':[{'name':'1-xona','branch':'26-mikrorayon'},{'name':'2-xona','branch':'26-mikrorayon'},{'name':'9-xona','branch':'21-mikrorayon'}],'holidays':[{'date':'2026-12-23'}]},
+ 'newActionStaffRegistryV1':{'list':[{'id':'S-021','name':'Test Supporter','role':'Supporter','position':'Supporter','phone':'+998 91 000 00 21','branch':'26-mikrorayon','pin':None,'status':'Faol','v':1}],'history':[]},
  'newActionAttendanceV2':{'records':{},'schedules':{'S-021':{'days':[1,2,3,4,5,6],'s1':'','e1':'','s2':'14:00','e2':'19:00'}},'history':[],'seed':0},
 }
 INIT="""(()=>{const seed=%s;try{if(!sessionStorage.getItem('__seeded')){for(const k in seed)localStorage.setItem(k,JSON.stringify(seed[k]));sessionStorage.setItem('__seeded','1')}sessionStorage.setItem('naSupporterSession','S-021')}catch(e){}})()""" % json.dumps(SEED)

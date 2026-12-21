@@ -79,6 +79,15 @@ def guard_text(pg):
     return pg.evaluate("()=>{const g=document.getElementById('naSessGuard');return g?g.textContent:''}")
 
 
+def blocked(pg, guard_word):
+    """Foydalanuvchi panelni ko'rmaydi: ko'rinadigan himoya oynasi yoki kirish oynasi; namuna ism ko'rinmaydi."""
+    gv = pg.is_visible('#naSessGuard') and guard_word in guard_text(pg)
+    lv = pg.is_visible('#auth-phone')
+    txt = pg.inner_text('body')
+    demo = [n for n in ('Kamol Ergashev', 'Nodira Karimova', 'Miss Jansawle', 'Sunajon Turk tili') if n in txt]
+    return (gv or lv) and not demo
+
+
 def login_text(pg):
     return pg.evaluate("()=>{const o=document.querySelector('.auth-sub,.auth-msg');return Array.from(document.querySelectorAll('form p,.auth-msg,.auth-reset')).map(x=>x.textContent).join(' | ')}")
 
@@ -129,14 +138,14 @@ with sync_playwright() as p:
         ctx, pg, errs, req = ctx_page(br, seed=seed, block_lib=True)
         pg.goto(url); pg.wait_for_timeout(2500)
         g = guard_text(pg)
-        ck(f'{panel}: kutubxonasiz sessiya — demo oynasi', 'Panel bulutga ulanmagan' in g, g)
+        ck(f'{panel}: kutubxonasiz sessiya — panel ko‘rinmaydi (oyna yoki kirish)', blocked(pg, 'Panel bulutga ulanmagan'), g)
         ctx.close()
         # 5) bulut sessiyasi bor, lekin serverdan haqiqiy rejim kelmadi => «yuklanmadi» oynasi
         ctx, pg, errs, req = ctx_page(br, seed=seed, fake=True)
         pg.goto(url); pg.wait_for_timeout(3000)
         g = guard_text(pg)
-        ck(f'{panel}: sessiya bor, ma\'lumot yo\'q — sync oynasi', 'bulutdan yuklanmadi' in g, g)
-        if 'Qayta kirish' in g:
+        ck(f'{panel}: sessiya bor, ma\'lumot yo\'q — panel ko‘rinmaydi (oyna yoki kirish)', blocked(pg, 'bulutdan yuklanmadi'), g)
+        if 'Qayta kirish' in g and pg.is_visible('#naSessGuard button'):
             pg.click('#naSessGuard button'); pg.wait_for_timeout(1500)
             ck(f'{panel}: «Qayta kirish» kirish oynasiga qaytaradi', pg.query_selector('#auth-phone') is not None and not guard_text(pg))
         ctx.close()

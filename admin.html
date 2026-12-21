@@ -1287,33 +1287,11 @@ window.NAMktPay=window.NAMktPay||(function(){
 <script src="/teacher-link.js"></script></head><body><div class="shell"><aside><div class="brand">NEW ACTION<small>LEARNING CENTRE · CRM</small></div><nav><a class="active" href="#home" data-manager-view="home">Bosh sahifa</a><a href="#leads" data-manager-view="leads">Lidlar</a><a href="#groups" data-manager-view="groups">Guruhlar</a><a href="#students" data-manager-view="students">O‘quvchilar</a><a href="#finance" data-manager-view="finance">Moliya</a><a href="#staff" data-manager-view="staff">Xodimlar</a><a href="#reports" data-manager-view="reports">Vazifalar</a><a href="#settings" data-manager-view="settings">Sozlamalar</a></nav><div class="account">Gulparshin<small>Administrator · 26-mikrorayon</small></div></aside><script>/* Xodimlar reyestri: telefon + 4 xonali PIN (maket, xavfsizlik emas) */
 (()=>{
  const KEY='newActionStaffRegistryV1',SESS='newActionAuthSessionV1';
- const T=(id,name,pin,ph,branch,pos)=>[id,name,'O‘qituvchi',pos||'O‘qituvchi',ph,branch,pin];
- const seed=[
-  ['D-001','Dilmurod Shakarov','Direktor','Direktor','+998 90 123 45 67','Markaz','4826'],
-  ['FM-026','Gulnur Uzakbaeva','Filial menejeri','Filial menejeri','+998 90 555 44 33','26-mikrorayon','2026'],
-  ['F-026','Malika Usmonova','Filial menejeri','Filial menejeri','+998 91 555 21 21','21-mikrorayon','2121'],
-  ['A-026','Umida Admin','Administrator','Administrator','+998 90 664 33 77','26-mikrorayon','1357'],
-  ['A-027','Gulparshin','Administrator','Administrator','+998 93 700 11 22','26-mikrorayon','2468'],
-  ['A-021','Nafisa Admin','Administrator','Administrator','+998 94 321 21 21','21-mikrorayon','3579'],
-  ['S-021','Manzura Utegenova','Supporter','Supporter','+998 91 273 84 84','26-mikrorayon','1470'],
-  ['M-014','Aziza Xudoyberdiyeva','Marketing menejer','Marketing menejer','+998 90 210 11 22','Markaz','9081'],
-  ['MK-01','Shahlo Karimova','Marketing xodimi','Mobilograf','+998 93 111 20 30','Markaz','1122'],
-  ['MK-02','Jasur Tursunov','Marketing xodimi','Grafik dizayner','+998 95 333 10 10','Markaz','3344'],
-  ['MK-03','Madina Allabergenova','Marketing xodimi','Brandface','+998 99 444 22 11','Markaz','5566'],
-  ['X-026','Gulzira Mambetova','Xizmat xodimi','Uborshitsa','+998 93 222 44 66','26-mikrorayon','7788'],
-  T('t1','Nodira Karimova','1010','+998 90 100 20 30','26-mikrorayon','O‘qituvchi · C toifa'),
-  T('t2','Kamol Ergashev','1020','+998 91 100 20 31','26-mikrorayon','O‘qituvchi · B toifa'),
-  T('t3','Aziza Xudoyberdiyeva','1030','+998 93 100 20 32','26-mikrorayon','O‘qituvchi · B toifa'),
-  T('t4','Miss Jansawle','1040','+998 94 100 20 33','26-mikrorayon','O‘qituvchi · A toifa'),
-  T('t5','Shaxnoza Aliyeva','1050','+998 97 100 20 34','21-mikrorayon','O‘qituvchi · D toifa'),
-  T('t6','Dilnoza Xasanova','1060','+998 90 100 20 35','21-mikrorayon','O‘qituvchi · C toifa'),
-  T('t7','Gulayim Jumabayeva','1070','+998 91 100 20 36','21-mikrorayon','O‘qituvchi · C toifa'),
-  T('t8','Sunajon Turk tili','1080','+998 93 100 20 37','21-mikrorayon','O‘qituvchi · Turk tili')
- ].map(x=>({id:x[0],name:x[1],role:x[2],position:x[3],phone:x[4],branch:x[5],pin:x[6],status:'Faol',v:1}));
+ /* Namuna xodimlar olib tashlangan (2026-12-21): ro‘yxat faqat bulutdan (yoki testlar o‘zi yozadi) */
  const digits=s=>String(s||'').replace(/\D/g,'');
  const key9=p=>{let d=digits(p);if(d.startsWith('998')&&d.length>9)d=d.slice(3);return d.slice(0,9)};
  const pretty=p=>{const d=key9(p);return d.length===9?`+998 ${d.slice(0,2)} ${d.slice(2,5)} ${d.slice(5,7)} ${d.slice(7,9)}`:String(p||'')};
- const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.list))return v}catch{}try{if(localStorage.getItem('newActionDemoOffV1')==='1')return{list:[],history:[]}}catch{}const v={list:seed.map(x=>({...x})),history:[]};try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}return v};
+ const read=()=>{try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.list))return v}catch{}return{list:[],history:[]}};
  const write=v=>{try{if(v&&Array.isArray(v.list))v.list.forEach(x=>{if(x&&typeof x.name==='string')x.name=x.name.replace(/\s+/g,' ').trim()})}catch{}try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}document.dispatchEvent(new CustomEvent('newaction:staff-changed'))};
  const ROLES={director:['Direktor'],manager:['Filial menejeri'],admin:['Administrator','Supporter']};
  const isMgr=()=>!!(window.NewActionManagerStaffBranch||document.querySelector('.manager-top'));const panel=()=>isMgr()?(document.querySelector('.account small')?.textContent.includes('Administrator')?'admin':'manager'):'director';
@@ -1323,7 +1301,7 @@ window.NAMktPay=window.NAMktPay||(function(){
  const allowed=e=>ROLES[panel()].includes(e.role)&&(panel()==='director'||e.branch===branch());
  function login(ph,pin){const e=read().list.find(x=>key9(x.phone)===ph&&x.status==='Faol'&&x.pin===pin);if(!e)return null;if(!ROLES[panel()].includes(e.role)){const where={Direktor:'Direktor paneli','Filial menejeri':'Filial menejeri paneli',Administrator:'Administrator paneli',Supporter:'Administrator paneli'}[e.role];return {denied:`Bu akkaunt (${e.role}) shu panelga kira olmaydi.${where?' '+where+'ga kiring.':' Uning paneli alohida.'}`}}if(panel()!=='director'&&!e.branch)return {denied:'Bu xodim hech bir filialga biriktirilmagan.'};return {ok:true,entry:e}}
  const me=()=>{try{const s=JSON.parse(localStorage.getItem(SESS)||sessionStorage.getItem(SESS)||'null');if(s&&s.staffId)return find(s.staffId)||null}catch{}const nm=(document.querySelector('.account')?.childNodes[0]?.textContent||'').trim();return read().list.find(x=>x.name===nm&&ROLES[panel()].includes(x.role))||null};
- const sample=()=>{const p=panel(),e=read().list.find(x=>ROLES[p].includes(x.role)&&(p==='director'||x.branch===branch()));return e?`Namuna: ${e.phone} · PIN ${e.pin}`:''};
+ const sample=()=>'';
  const ownFirst=a=>{const b=branch();return b&&Array.isArray(a)&&a.includes(b)?[b,...a.filter(x=>x!==b)]:a};
  window.NewActionStaff={read,write,find,login,allowed,me,panel,branch,ownFirst,key9,pretty,sample,list:()=>read().list.filter(x=>x.status==='Faol'),roles:['O‘qituvchi','Administrator','Supporter','Filial menejeri','Marketing menejer','Marketing xodimi','Xizmat xodimi','Direktor']};
 
@@ -1873,12 +1851,7 @@ function topicEdit(date){const g=state.group,inter=g.course==='Intermediate',par
 </script><script>(()=>{
  const view=document.querySelector('#view-teachers');if(!view)return;
  const branch=((window.NA_DEMO_OFF&&NA_DEMO_OFF())&&window.NewActionStaff&&NewActionStaff.branch&&NewActionStaff.branch())||'26-mikrorayon',key='newActionManagerTeachersV1';
- const seed=[
-  {id:'t1',name:'Nodira Karimova',phone:'+998 90 651 50 45',groups:4,students:72,added:9,leftAfterTrial:2},
-  {id:'t2',name:'Kamol Ergashev',phone:'+998 93 722 13 71',groups:3,students:58,added:7,leftAfterTrial:1},
-  {id:'t3',name:'Aziza Xudoyberdiyeva',phone:'+998 99 214 11 20',groups:5,students:91,added:11,leftAfterTrial:3},
-  {id:'t4',name:'Miss Jansawle',phone:'+998 90 651 50 45',groups:0,students:0,added:0,leftAfterTrial:0}
- ];
+ const seed=[];
  const read=()=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch{return []}},save=v=>{localStorage.setItem(key,JSON.stringify(v));document.dispatchEvent(new CustomEvent('manager:staff-changed'))};
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  window.NA_TEACHER_NOMATCH=function(br){try{if(!(window.NA_DEMO_OFF&&NA_DEMO_OFF()))return'';const S=window.DirectorStore&&DirectorStore.data;if(!S||!S.groups)return'';let reg=[];try{reg=(JSON.parse(localStorage.getItem('newActionStaffRegistryV1')||'{}').list)||[]}catch(_){}const bad=['Arxiv','Nofaol','Bo‘shatilgan','O‘chirilgan'],act=reg.filter(x=>/o.qituvchi/i.test(x.role||'')&&!bad.includes(x.status)),names=new Set(act.map(x=>x.name)),ids=new Set(act.map(x=>x.id)),miss={};S.groups.filter(g=>!['Arxiv','Yakunlangan'].includes(g.status)&&(!br||g.branch===br)).forEach(g=>{const t=g.teacher;if(!t||(g.teacherId?ids.has(g.teacherId):names.has(t)))return;const o=miss[t]||(miss[t]={g:0,s:0});o.g++;o.s+=(S.enrollments||[]).filter(e=>e.group===g.name&&['Faol','Muzlatilgan'].includes(e.status)).length});const k=Object.keys(miss);if(!k.length)return'';const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));return `<div class="teacher-nomatch" style="margin:0 0 12px;padding:10px 13px;border:1px solid #f0c987;background:#fff8e8;color:#7a4a00;border-radius:12px;font-size:13px;line-height:1.5">⚠ <b>Ism mos kelmayapti.</b> Guruhlarda quyidagi o‘qituvchilar yozilgan, lekin «Xodimlar»da shu ismli faol o‘qituvchi yo‘q — shu sabab ularning guruhlari va o‘quvchilari bu ro‘yxatda ko‘rinmaydi: ${k.map(t=>'<b>'+esc(t)+'</b> ('+miss[t].g+' guruh, '+miss[t].s+' o‘quvchi)').join(', ')}. Xodim ismini guruhdagidek yozing (yoki guruhdagi o‘qituvchini almashtiring).</div>`}catch(_){return''}};
@@ -2315,7 +2288,7 @@ function topicEdit(date){const g=state.group,inter=g.course==='Intermediate',par
  function people(role){const want=role==='teacher'?'O‘qituvchi':'Supporter';let l=A.list().filter(x=>x.role===want&&(isDir||x.branch===B)).map(x=>({name:x.name,branch:x.branch}));
   if(role==='supporter'&&!l.some(x=>x.name==='Madina Bekmuratova')&&(isDir||B==='21-mikrorayon'))l.push({name:'Madina Bekmuratova',branch:'21-mikrorayon'});
   const seen=new Set();return l.filter(x=>!seen.has(x.name)&&seen.add(x.name)).sort((a,b)=>a.name.localeCompare(b.name,'uz'))}
- (function seed(){if(data.rm2Seeded)return;const S={teacher:{'Nodira Karimova':['Multilevel','C','Multilevel C1','7.5'],'Kamol Ergashev':['B2','B','Multilevel B2','7'],'Aziza Xudoyberdiyeva':['C1','A','Multilevel C1',''],'Miss Jansawle':['IELTS B2','D','IELTS 7.5','8'],'Shaxnoza Aliyeva':['B1','A','Multilevel C1',''],'Dilnoza Xasanova':['B1+','B','Multilevel C1','7.5'],'Gulayim Jumabayeva':['A2','A','Multilevel B2','7'],'Sunajon Turk tili':['C1','C','IELTS 7.5','8']},supporter:{'Manzura Utegenova':['B2','B','Multilevel B2',''],'Madina Bekmuratova':['B1','A','Multilevel B1','']}};
+ (function seed(){if(data.rm2Seeded)return;const S={teacher:{},supporter:{}};
   for(const role of ['teacher','supporter'])for(const [n,[st,g,c,ni]] of Object.entries(S[role])){const r=rec(role,n);if(!STAGES.includes(r.approvedStage)){r.draftStage=r.approvedStage=st;r.draftCertificate=r.approvedCertificate=c;r.draftNextIelts=r.approvedNextIelts=ni;r.stageApprovedAt=stamp()}if(!r.approvedCategory&&rate(role,g)!=null){r.draftGrade=g;r.approvedCategory={grade:g,rate:rate(role,g)};r.categoryApprovedAt=stamp()}
    if(!r.approvedTasks.length&&!r.draftTasks.length){const tk=[{id:n+'1',title:'Haftalik dars kuzatuvi hisoboti',due:'2026-12-12',note:''},{id:n+'2',title:'Yangi o‘quv materiallarini tayyorlash',due:'2026-12-26',note:'Keyingi oy rejasi uchun'}];r.draftTasks=tk.map(x=>({...x}));r.approvedTasks=tk.map(x=>({...x}));r.roadmapApprovedAt=stamp()}}
   data.rm2Seeded=1;try{localStorage.setItem(key,JSON.stringify(data))}catch{}})();
@@ -2375,17 +2348,6 @@ function topicEdit(date){const g=state.group,inter=g.course==='Intermediate',par
  const rec=n=>S.t[n]??(S.t[n]={ml:'',ielts:'',plan:[],since:today(),res:{r75:0,r90:0,sB2:0,sC1:0,sI6:0}});
  const catOf=n=>rmData().assignments?.['teacher|'+n]?.approvedCategory?.grade||S.cat[n]||'';
  const rateOf=g=>{const x=(rmData().teacher||[]).find(y=>y.grade===g);return x?x.rate:RATE[g]};
- (function seed(){if(S.seeded||(window.NA_DEMO_OFF&&NA_DEMO_OFF()))return;const d=(n,o)=>Object.assign(rec(n),o);
-  const R=(a,b,c=0,d2=0,e=0)=>({r75:a,r90:b,sB2:c,sC1:d2,sI6:e});
-  d('Nodira Karimova',{ml:'C1',ielts:'7',since:'2026-03-01',res:R(31,6),plan:[{id:'p1',type:'IELTS',date:'2027-01-18',note:'Maqsad: 7.5'}]});S.cat['Nodira Karimova']='C';
-  d('Kamol Ergashev',{ml:'C1',ielts:'6.5',since:'2026-02-10',res:R(40,10),plan:[{id:'p2',type:'IELTS',date:'2026-12-20',note:'Maqsad: 7'}]});S.cat['Kamol Ergashev']='B';
-  d('Aziza Xudoyberdiyeva',{ml:'C1',ielts:'',since:'2026-01-15',res:R(42,12)});S.cat['Aziza Xudoyberdiyeva']='A';
-  d('Miss Jansawle',{ml:'C1',ielts:'7.5',since:'2026-05-01',res:R(0,0,7,2,3),plan:[{id:'p3',type:'IELTS',date:'2027-02-08',note:'Maqsad: 8'}]});S.cat['Miss Jansawle']='D';
-  d('Shaxnoza Aliyeva',{ml:'C1',ielts:'',since:'2026-09-01',res:R(12,2)});S.cat['Shaxnoza Aliyeva']='A';
-  d('Dilnoza Xasanova',{ml:'C1',ielts:'7',since:'2026-04-01',res:R(40,8),plan:[]});S.cat['Dilnoza Xasanova']='B';
-  d('Gulayim Jumabayeva',{ml:'B2',ielts:'',since:'2026-10-01',res:R(5,0),plan:[{id:'p4',type:'Multilevel C1',date:'2027-01-25',note:''}]});S.cat['Gulayim Jumabayeva']='A';
-  d('Sunajon Turk tili',{ml:'C1',ielts:'7.5',since:'2026-06-01',res:R(22,3)});S.cat['Sunajon Turk tili']='C';
-  S.seeded=1;save()})();
  const teachers=()=>A.list().filter(x=>x.role==='O‘qituvchi'&&(isDir||x.branch===B));
  const num=v=>v===''||v==null?0:Number(v);
  function evalNext(n){const g=catOf(n),r=rec(n),top=g==='E',nx=g?(top?'E':GR[GR.indexOf(g)+1]):'A',gr=groups(nx,r,!top),all=[...gr.own,...gr.fin,...gr.cert].filter(c=>c.ok!==null);return{g,next:top?'':nx,gr,ready:!top&&all.every(c=>c.ok),top}}
@@ -2888,27 +2850,7 @@ const reasonList=()=>[...DEFAULT_REASONS,...state.reasons.filter(x=>!DEFAULT_REA
 </script><script>(()=>{
  const staffKey='newActionManagerStaffV1',teacherKey='newActionManagerTeachersV1';
  const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
- const seed=[
-  {id:'D-001',name:'Dilmurod Shakarov',role:'Direktor',branch:'Markaz'},
-  {id:'M-014',name:'Aziza Xudoyberdiyeva',role:'Marketing menejer',branch:'Ikki filial'},
-  {id:'S-021',name:'Manzura Utegenova',role:'Supporter',branch:'26-mikrorayon'},
-  {id:'A-026',name:'Umida Admin',role:'Administrator',branch:'26-mikrorayon'},
-  {id:'A-021',name:'Nafisa Admin',role:'Administrator',branch:'21-mikrorayon'},
-  {id:'FM-026',name:'Gulnur Uzakbaeva',role:'Filial menejeri',branch:'26-mikrorayon'},
-  {id:'F-026',name:'Malika Usmonova',role:'Filial menejeri',branch:'21-mikrorayon'},
-  {id:'MK-01',name:'Shahlo Karimova',role:'Marketing xodimi',branch:'Markaz'},
-  {id:'MK-02',name:'Jasur Tursunov',role:'Marketing xodimi',branch:'Markaz'},
-  {id:'MK-03',name:'Madina Allabergenova',role:'Marketing xodimi',branch:'Markaz'},
-  {id:'X-026',name:'Gulzira Mambetova',role:'Xizmat xodimi',branch:'26-mikrorayon'},
-  {id:'t1',name:'Nodira Karimova',role:'O‘qituvchi',branch:'26-mikrorayon'},
-  {id:'t2',name:'Kamol Ergashev',role:'O‘qituvchi',branch:'26-mikrorayon'},
-  {id:'t3',name:'Aziza Xudoyberdiyeva',role:'O‘qituvchi',branch:'26-mikrorayon'},
-  {id:'t4',name:'Miss Jansawle',role:'O‘qituvchi',branch:'26-mikrorayon'},
-  {id:'t5',name:'Shaxnoza Aliyeva',role:'O‘qituvchi',branch:'21-mikrorayon'},
-  {id:'t6',name:'Dilnoza Xasanova',role:'O‘qituvchi',branch:'21-mikrorayon'},
-  {id:'t7',name:'Gulayim Jumabayeva',role:'O‘qituvchi',branch:'21-mikrorayon'},
-  {id:'t8',name:'Sunajon Turk tili',role:'O‘qituvchi',branch:'21-mikrorayon'}
- ];
+ const seed=[];
  const read=key=>{try{const rows=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(rows)?rows:[]}catch{return []}};
  function employees(){
   const rows=new Map(seed.map(person=>[person.id,{...person}]));
@@ -4452,7 +4394,7 @@ S.putGroup(Object.assign({},S.group('KIDS1')),'KIDS1');
 var K=JSON.parse(localStorage.getItem('newActionKidsV1')||'null')||{grades:[]};var mo=new Date().toISOString().slice(0,7);
 [[1,[7,8,6,9,7]],[2,[8,9,7,9,8]]].forEach(function(r){var sk={Grammar:r[1][0],Speaking:r[1][1],Writing:r[1][2],Listening:r[1][3],Reading:r[1][4]};K.grades.push({id:'kd'+r[0],enrId:e&&e.id,personId:p.id,group:'KIDS1',book:'Go Getter',level:1,module:r[0],skills:sk,total:r[1].reduce(function(a,b){return a+b},0),counted:true,month:mo,at:mo+'-05',by:'Nodira Karimova'})});
 localStorage.setItem('newActionKidsV1',JSON.stringify(K));
-if(window.NewActionStaff){var reg=NewActionStaff.read(),t=reg.list.find(function(x){return x.name==='Nodira Karimova'});if(t&&!t.directions){t.directions=['Ingliz tili','Kids'];NewActionStaff.write(reg)}}
+
 }catch(x){console.warn('kids demo',x)}})();</script><script>(function(){if((window.NA_DEMO_OFF&&NA_DEMO_OFF()))return;try{var S=window.DirectorStore;if(!S||!S.data)return;var p=S.data.people.find(function(x){return x.name==='Madina Rahimova'});if(!p)return;var e=S.data.enrollments.find(function(x){return x.group==='KIDS1'&&x.personId===p.id});if(!e||Object.keys(e.marks||{}).length)return;e.marks={'2026-12-02':'present','2026-12-04':'present','2026-12-07':'late','2026-12-09':'absent'};S.putGroup(Object.assign({},S.group('KIDS1')),'KIDS1')}catch(x){}})();</script><script>(function(){if((window.NA_DEMO_OFF&&NA_DEMO_OFF()))return;try{var d=JSON.parse(localStorage.getItem('newActionDirectorSharedV1')||'null');if(!d||!d.enrollments)return;var es=d.enrollments.filter(function(e){return e.group==='KIDS1'});if(!es.length)return;var KK='newActionKidsV1',k=JSON.parse(localStorage.getItem(KK)||'null')||{grades:[]};k.daily=k.daily||{};var V=[[27,25,28,24],[29,30,25,23],[21,18,26,22]],ch=0;es.forEach(function(e,i){if(k.daily[e.personId])return;var dt=['2026-12-02','2026-12-04','2026-12-07','2026-12-09'],o={};dt.forEach(function(x,j){o[x]=V[i%3][j]});k.daily[e.personId]=o;ch=1});if(ch)localStorage.setItem(KK,JSON.stringify(k))}catch(x){}})();</script><script>(function(){if((window.NA_DEMO_OFF&&NA_DEMO_OFF()))return;try{var S=window.DirectorStore;if(!S||!S.data||!S.group('KIDS1'))return;if(S.data.people.some(function(p){return p.name==='Sardor Yusupov'}))return;var td=S.today(),OV={};try{OV=JSON.parse(localStorage.getItem('newActionLedgerEditsV1')||'{}')}catch(x){}
 function add(n){var d=new Date(td+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
 [['Sardor Yusupov','+998 90 111 22 33',null,''],['Dilfuza Ahmedova','+998 91 222 33 44',380000,add(3)]].forEach(function(a){var p=S.addPerson({name:a[0],phone:a[1],directions:['Kids']});S.join(p.id,'KIDS1','2026-12-01');var e=S.data.enrollments.find(function(x){return x.personId===p.id&&x.group==='KIDS1'});e.status='Faol';e.payPromise=a[3];if(a[3])e.payPromiseBy='Student App';var k='P|'+p.id+'|KIDS1|2026-12';OV[k]=a[2]==null?{del:true}:{amount:a[2]}});
@@ -4473,7 +4415,7 @@ var debts=[];recs.forEach(function(r){var inf=window.NewActionDebt&&window.NewAc
 out.by[pid]={debts:debts,balance:bal,price:(window.NAPriceAt?NAPriceAt(recs[0].enrollment,recs[0].group):(Number(recs[0].enrollment.price!=null?recs[0].enrollment.price:recs[0].group.price)||480000)),sched:demo.sch.filter(function(r){return !r.del}).slice().reverse().map(function(r){return{month:r.month,label:ml(r.month),group:r.group,dueDate:r.dueDate,due:r.due,paid:r.paid}}),ledger:led}});
 var prevL=null;try{prevL=JSON.parse(localStorage.getItem('newActionStudentLedgerV1')||'null')}catch(_){}if(prevL&&prevL.by){prevL.at=out.at}if(!prevL||JSON.stringify(prevL)!==JSON.stringify(out))localStorage.setItem('newActionStudentLedgerV1',JSON.stringify(out));try{localStorage.setItem('newActionHolidaysV1',JSON.stringify(((S.settings&&S.settings().holidays)||[]).map(function(h){return{date:h.date,note:h.note||h.name||''}})))}catch(y){}}catch(x){console.warn('ledger export',x)}}
 var tm=0;document.addEventListener('click',function(){clearTimeout(tm);tm=setTimeout(run,1200)});run()})();</script><script>(function(){if((window.NA_DEMO_OFF&&NA_DEMO_OFF()))return;try{var S=window.DirectorStore;if(!S||!S.data||!window.NewActionStaff||localStorage.getItem('newActionDemoKidsTeacherV1'))return;
-var reg=NewActionStaff.read();if(!reg.list.some(function(x){return x.name==='Zarina Qodirova'})){reg.list.push({id:'t9',name:'Zarina Qodirova',role:'O‘qituvchi',position:'O‘qituvchi · Kids',phone:'+998 90 100 20 38',branch:'26-mikrorayon',pin:'1090',status:'Faol',v:1,directions:['Kids']});NewActionStaff.write(reg)}
+
 if(!S.data.groups.some(function(g){return g.name==='KIDS2'}))S.putGroup({name:'KIDS2',direction:'Kids',course:'Go Getter 2',book:'Go Getter',klevel:2,kmod:1,branch:'26-mikrorayon',teacher:'Zarina Qodirova',days:['tue','thu','sat'],pattern:'even',time:'15:00',room:'A210',capacity:12,startDate:'2026-12-01',endDate:'2027-03-31',status:'Faol'});
 var K=JSON.parse(localStorage.getItem('newActionKidsV1')||'null')||{grades:[]};K.daily=K.daily||{};var mo=new Date().toISOString().slice(0,7);
 var ds=['2026-12-01','2026-12-03','2026-12-05','2026-12-08','2026-12-10'];
@@ -4496,16 +4438,16 @@ var e=S.data.enrollments.find(function(x){return x.group==='RUS1'&&x.personId===
 if(i===0)OV['P|'+p.id+'|RUS1|2026-12']={amount:200000};if(i===2)OV['P|'+p.id+'|RUS1|2026-12']={del:true};
 if(i<2&&e)[[1,[8,7,9,8,7]],[2,[7,8,8,9,6]]].forEach(function(g,q){var sk={Grammar:g[1][0],Speaking:g[1][1],Writing:g[1][2],Listening:g[1][3],Reading:g[1][4]};K.grades.push({id:'kr'+i+q,enrId:e.id,personId:p.id,group:'RUS1',book:'Rus tili A1',level:1,module:g[0],skills:sk,total:g[1].reduce(function(a,b){return a+b},0),counted:false,month:mo,at:mo+'-0'+(3+q*2),by:'Aziza Xudoyberdiyeva'})})});
 localStorage.setItem('newActionKidsV1',JSON.stringify(K));localStorage.setItem('newActionLedgerEditsV1',JSON.stringify(OV));
-if(window.NewActionStaff){var reg=NewActionStaff.read(),t=reg.list.find(function(x){return x.name==='Aziza Xudoyberdiyeva'&&x.role==='O‘qituvchi'});if(t&&!(t.directions&&t.directions.indexOf('Rus tili')>=0)){t.directions=['Ingliz tili','Rus tili'];NewActionStaff.write(reg)}}
+
 S.putGroup(Object.assign({},S.group('RUS1')),'RUS1');localStorage.setItem('newActionDemoRusV1','1')}catch(x){console.warn('rus demo',x)}})();</script><script>(function(){if((window.NA_DEMO_OFF&&NA_DEMO_OFF()))return;try{var S=window.DirectorStore;if(!S||!S.data||localStorage.getItem('newActionDemoRus2V1')||!S.data.groups.some(function(g){return g.name==='RUS1'}))return;var ds=['2026-12-02','2026-12-04','2026-12-07','2026-12-09'],DY={'Jasur Ismoilov':[27,25,22,28],'Kamila Nazarova':[29,0,26,30],'Timur Sobirov':[21,24,23,0]},GR=[['Jasur Ismoilov',[[1,[8,7,9,8,7,9]],[2,[7,8,8,9,6,8]],[3,[9,8,9,9,8,9]]]],['Kamila Nazarova',[[1,[7,6,8,7,7,6]],[2,[8,7,7,8,8,7]]]]],KK='newActionKidsV1',k=JSON.parse(localStorage.getItem(KK)||'null')||{grades:[]};k.daily=k.daily||{};var mo=new Date().toISOString().slice(0,7);
 k.grades=k.grades.filter(function(g){return g.book!=='Rus tili A1'});function getP(n){return S.data.people.find(function(x){return x.name===n})}function getE(p){return S.data.enrollments.find(function(x){return x.group==='RUS1'&&x.personId===p.id})}
 GR.forEach(function(r){var p=getP(r[0]);if(!p)return;var e=getE(p);r[1].forEach(function(x,q){if(k.grades.some(function(g){return g.id==='rr'+p.id+q}))return;var sk={},names=['Грамматика','Упражнения','Аудирование','Говорение','Чтение','Письмо'];names.forEach(function(n,i){sk[n]=x[1][i]});k.grades.push({id:'rr'+p.id+q,enrId:e&&e.id,personId:p.id,group:'RUS1',book:'Rus tili',level:1,module:x[0],skills:sk,total:x[1].reduce(function(a,b){return a+b},0),counted:false,month:mo,at:mo+'-0'+(2+q),by:'Aziza Xudoyberdiyeva'})})});
 Object.keys(DY).forEach(function(n){var p=getP(n);if(!p)return;k.daily[p.id]=k.daily[p.id]||{};ds.forEach(function(d,j){if(DY[n][j]>0)k.daily[p.id][d]=DY[n][j]})});
 localStorage.setItem(KK,JSON.stringify(k));var g=S.group('RUS1');S.putGroup(Object.assign({},g,{book:'Rus tili',klevel:1,kmod:4,course:'Rus tili A1',time:'14:30'}),'RUS1');localStorage.setItem('newActionDemoRus2V1','1')}catch(x){console.warn('rus2',x)}})();</script><script>(function(){if((window.NA_DEMO_OFF&&NA_DEMO_OFF()))return;try{var S=window.DirectorStore;if(!S||!S.data||!window.NewActionStaff||localStorage.getItem('newActionDemoRusTeacherV1')||!S.data.groups.some(function(g){return g.name==='RUS1'}))return;
-var reg=NewActionStaff.read();if(!reg.list.some(function(x){return x.name==='Svetlana Ivanova'})){reg.list.push({id:'t10',name:'Svetlana Ivanova',role:'O‘qituvchi',position:'O‘qituvchi · Rus tili',phone:'+998 90 100 20 39',branch:'26-mikrorayon',pin:'1100',status:'Faol',v:1,directions:['Rus tili']});NewActionStaff.write(reg)}
+
 var K=JSON.parse(localStorage.getItem('newActionKidsV1')||'null')||{grades:[]};K.grades.forEach(function(g){if(g.group==='RUS1')g.by='Svetlana Ivanova'});localStorage.setItem('newActionKidsV1',JSON.stringify(K));
 S.putGroup(Object.assign({},S.group('RUS1'),{teacher:'Svetlana Ivanova'}),'RUS1');localStorage.setItem('newActionDemoRusTeacherV1','1')}catch(x){console.warn('rus teacher',x)}})();</script><script>(function(){if((window.NA_DEMO_OFF&&NA_DEMO_OFF()))return;try{var S=window.DirectorStore;if(!S||!S.data||!window.NewActionStaff||localStorage.getItem('newActionDemoTurkV1'))return;
-var reg=NewActionStaff.read();if(!reg.list.some(function(x){return x.name==='Elif Yilmaz'})){reg.list.push({id:'t11',name:'Elif Yilmaz',role:'O‘qituvchi',position:'O‘qituvchi · Turk tili',phone:'+998 90 100 20 40',branch:'26-mikrorayon',pin:'1110',status:'Faol',v:1,directions:['Turk tili']});NewActionStaff.write(reg)}
+
 if(!S.data.groups.some(function(g){return g.name==='TUR1'}))S.putGroup({name:'TUR1',direction:'Turk tili',course:'Turk tili A1',book:'Turk tili',klevel:1,kmod:2,branch:'26-mikrorayon',teacher:'Elif Yilmaz',days:['tue','thu','sat'],pattern:'even',time:'16:00',room:'A121',capacity:14,startDate:'2026-12-01',endDate:'2027-04-30',status:'Faol'});
 var ds=['2026-12-01','2026-12-03','2026-12-05','2026-12-08'],L=[['Bekzod Rahmonov','+998 90 555 13 12',['present','present','late','present'],[26,28,22,27]],['Nilufar Tursunova','+998 91 555 13 13',['present','absent','present','present'],[29,0,25,30]],['Sherzod Aliyev','+998 93 555 13 14',['late','present','present','absent'],[20,24,23,0]]],GR=[['Bekzod Rahmonov',[[1,[8,7,9,8,7,9]],[2,[7,8,8,9,6,8]]]],['Nilufar Tursunova',[[1,[9,8,9,9,8,9]]]]],KK='newActionKidsV1',k=JSON.parse(localStorage.getItem(KK)||'null')||{grades:[]};k.daily=k.daily||{};var mo=new Date().toISOString().slice(0,7),OV={};try{OV=JSON.parse(localStorage.getItem('newActionLedgerEditsV1')||'{}')}catch(x){}
 function ymd(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}var pd=ymd(new Date(Date.now()+3*864e5));
