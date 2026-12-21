@@ -28,6 +28,11 @@ const MK_SOURCES = ["instagram", "telegram", "telefon"];
 export const isMkSource = (s: unknown) => MK_SOURCES.includes(String(s ?? "").trim().toLowerCase());
 const PLATFORMS = ["Instagram", "Telegram", "YouTube", "TikTok", "Facebook"];
 const MAX_BATCH = 6;
+// Kim ishlata oladi: direktor va marketing bo'limi ochilgan filial menejeri (Dilmurod, 2026-12-21: faqat 21-mikrorayon).
+// Ro'yxat manager.html dagi Marketing bo'limi qoidasi bilan bir xil (tools/gen_marketing_manager.py).
+export const MK_MANAGER_BRANCHES = ["21-mikrorayon"];
+export const canPlan = (role: unknown, active: unknown, branchName: unknown) =>
+  active === true && (role === "super_admin" || (role === "manager" && MK_MANAGER_BRANCHES.includes(String(branchName ?? "").trim().toLowerCase())));
 const clip = (v: unknown, n: number) => String(v ?? "").slice(0, n);
 const arr = (v: unknown): any[] => (Array.isArray(v) ? v : []);
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
@@ -182,9 +187,14 @@ Deno.serve(async (req: Request) => {
   if (!ar.ok) return json({ error: "Kirish muddati tugagan. Qayta kiring." }, 401);
   const user = await ar.json();
   const svc = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" };
-  const pr = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=role,active`, { headers: svc });
+  const pr = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=role,active,branch_id`, { headers: svc });
   const me = pr.ok ? (await pr.json())[0] : null;
-  if (!me?.active || me.role !== "super_admin") return json({ error: "Haftalik kontent rejasi faqat direktor uchun." }, 403);
+  let brName = "";
+  if (me?.active && me.role === "manager" && me.branch_id) {
+    const br = await fetch(`${url}/rest/v1/branches?id=eq.${encodeURIComponent(me.branch_id)}&select=name`, { headers: svc });
+    brName = br.ok ? String((await br.json())[0]?.name ?? "") : "";
+  }
+  if (!canPlan(me?.role, me?.active, brName)) return json({ error: "Haftalik kontent rejasi faqat direktor va 21-mikrorayon filial menejeri uchun." }, 403);
 
   if (Number(req.headers.get("content-length") ?? 0) > 60_000) return json({ error: "So‘rov hajmi juda katta." }, 413);
   let body: Record<string, any>;

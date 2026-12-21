@@ -5423,6 +5423,8 @@ window.NAStaffAI=window.NAStaffAI||(function(){
  const EDITABLE=['Qoralama','Yuborildi','Suratga olinmoqda','Qaytarildi'];
  const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  const me=()=>{try{const m=window.NewActionStaff&&NewActionStaff.me&&NewActionStaff.me();return m&&m.name||'Direktor'}catch(e){return 'Direktor'}};
+ /* Kim bajardi (tarix matni): director.html — «Direktor», manager.html (21-mikrorayon menejeri, tools/gen_marketing_manager.py) — «Menejer» */
+ const who=()=>{try{return window.NewActionStaff&&NewActionStaff.panel&&NewActionStaff.panel()==='manager'?'Menejer':'Direktor'}catch(e){return 'Direktor'}};
  const toast=m=>{try{window.directorToast?directorToast(m):0}catch(e){}};
  const isDay=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s+'T00:00:00Z'));
  const safeUrl=u=>/^https:\/\/(drive|docs)\.google\.com\//.test(String(u||''))?String(u):'';
@@ -5527,7 +5529,7 @@ window.NAStaffAI=window.NAStaffAI||(function(){
  function approve(weekId){at=weekId;const mob=mobilograf();if(!mob){err='Xodimlar ro‘yxatida faol mobilograf yo‘q (Marketing xodimi, lavozimi “Mobilograf”).';render();return}
   const D=read(),w=D.weeks.find(x=>x.id===weekId);if(!w)return;let n=0;D.items.forEach(i=>{if(i.weekId===weekId&&i.status==='Qoralama'){i.status='Yuborildi';i.who=mob.id;logIt(i,'Tasdiqlandi va mobilografga yuborildi');n++}});
   w.status='Tasdiqlandi';w.approvedAt=new Date().toISOString();w.approvedBy=me();save(D);err='';toast(n+' ta senariy mobilografga yuborildi: '+mob.name)}
- function accept(id){const i=upd(id,(i)=>{if(i.status!=='Tekshiruvda')return;i.status='Qabul qilindi';i.acceptedAt=new Date().toISOString();logIt(i,'Direktor qabul qildi')});if(i)toast('Video qabul qilindi. «📤 Joylash» bosilganda u video kutubxonaga tushadi.')}
+ function accept(id){const i=upd(id,(i)=>{if(i.status!=='Tekshiruvda')return;i.status='Qabul qilindi';i.acceptedAt=new Date().toISOString();logIt(i,who()+' qabul qildi')});if(i)toast('Video qabul qilindi. «📤 Joylash» bosilganda u video kutubxonaga tushadi.')}
  // Video kutubxonaga (operatorning «Qaysi video?» ro'yxati) faqat joylangan video tushadi, sana = haqiqiy joylangan kun (Dilmurod, 2026-12-20).
  // Eski qoida bilan (qabulda) qo'shilgan yozuv bo'lsa — dublikat emas, sanasi yangilanadi. Mobilograf joylaganini server (content-plan) yozadi.
  function toLib(i){if(!window.NAVideos||!NAVideos.upsert||!NAVideos.lib)return false;const day=tashDay(i.postedAt);let id;
@@ -5535,7 +5537,7 @@ window.NAStaffAI=window.NAStaffAI||(function(){
    if(v){id=v.id;if((day&&v.date!==day)||!v.contentItemId)NAVideos.upsert({id:v.id,...(day?{date:day}:{}),contentItemId:v.contentItemId||i.id})}
    else id=NAVideos.upsert({id:i.videoId||undefined,title:i.title,date:day||i.publishDate||today(),platform:i.platform||'Instagram',drive:i.drive,notes:[i.hook,i.caption].filter(Boolean).join('\n\n').slice(0,3000),topic:i.course||'',contentItemId:i.id})}catch(e){console.warn('video kutubxona',e);return false}
   i.videoId=id;i.libAt=new Date().toISOString();return true}
- function posted(id){upd(id,(i)=>{if(i.status!=='Qabul qilindi')return;i.status='Joylandi';i.postedAt=new Date().toISOString();i.postedBy=me();logIt(i,'Joylandi (direktor belgiladi)');toLib(i)})}
+ function posted(id){upd(id,(i)=>{if(i.status!=='Qabul qilindi')return;i.status='Joylandi';i.postedAt=new Date().toISOString();i.postedBy=me();logIt(i,'Joylandi ('+who().toLowerCase()+' belgiladi)');toLib(i)})}
  // Joylangan, lekin kutubxonaga yetmagan videolar (mobilograf joylagan, server yoza olmagan) — bulut ma'lumoti kelgandan keyin qo'shiladi
  let libOk=false;
  function syncLib(){if(!libOk)return;try{if(window.NASync&&NASync.status&&/^(loading|error)$/.test(String(NASync.status())))return}catch(e){}
@@ -5559,7 +5561,7 @@ window.NAStaffAI=window.NAStaffAI||(function(){
    const v=n=>d.querySelector(`[name=${n}]`).value;
    const sv=d.querySelector('[data-cp-save]');if(sv)sv.onclick=()=>{const due=v('dueDate'),pub=v('publishDate');if(!/^\d{4}-\d{2}-\d{2}$/.test(due)||!/^\d{4}-\d{2}-\d{2}$/.test(pub)){E('Sanalarni to‘liq kiriting.');return}if(due>pub){E('Topshirish sanasi joylash sanasidan keyin bo‘lmasin.');return}if(!v('title').trim()){E('Sarlavha bo‘sh bo‘lmasin.');return}
     upd(id,(x)=>{x.title=v('title').trim();x.goal=v('goal');x.course=v('course');x.branch=v('branch');x.durationSec=Math.trunc(Number(v('durationSec'))||x.durationSec);x.platform=v('platform');x.hook=v('hook');
-     x.scenes=v('scenes').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(s=>s.trim());return {shot:p[0]||'',say:p[1]||'',onscreen:p.slice(2).join(' | ')}});x.caption=v('caption');x.hashtags=v('hashtags').split(/\s+/).filter(Boolean).slice(0,15);x.cta=v('cta');x.dueDate=due;x.publishDate=pub;logIt(x,'Direktor tahrirladi')});d.close();toast('Senariy saqlandi.')};
+     x.scenes=v('scenes').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(s=>s.trim());return {shot:p[0]||'',say:p[1]||'',onscreen:p.slice(2).join(' | ')}});x.caption=v('caption');x.hashtags=v('hashtags').split(/\s+/).filter(Boolean).slice(0,15);x.cta=v('cta');x.dueDate=due;x.publishDate=pub;logIt(x,who()+' tahrirladi')});d.close();toast('Senariy saqlandi.')};
    const pb=d.querySelector('[data-cp-post]');if(pb)pb.onclick=()=>{if(!confirm('«'+i.title+'» ijtimoiy tarmoqqa joylandimi?\nVideo «Joylandi» deb belgilanadi.'))return;posted(id);d.close();toast('Video «Joylandi» deb belgilandi.')};
    const dc=d.querySelector('[data-cp-dcopy]');if(dc)dc.onclick=async()=>{const t=[i.caption,(i.hashtags||[]).join(' ')].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Matn nusxalandi.')}catch(x){prompt('Matnni nusxalang:',t)}};
    const rw=d.querySelector('[data-cp-rewrite]');if(rw)rw.onclick=async()=>{rw.disabled=true;rw.textContent='Yozilmoqda…';try{await rewrite(id,v('renote').trim());d.close();toast('AI senariyni qayta yozdi.')}catch(e){E(e.message);rw.disabled=false;rw.textContent='Qayta yozish'}};
