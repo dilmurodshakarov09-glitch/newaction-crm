@@ -31,7 +31,8 @@ window.__naLz={enc:enc,dec:dec,raw:function(k){return gi.call(ls,k)}};
 }catch(e){}
 })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>/* Bulut kutubxonasi o‘z saytimizdan (CDN yuklanmasa panel jim namuna rejimiga tushmasin). NA_PROD: haqiqiy sayt */(function(){var loc=/^(127\.0\.0\.1|localhost|)$/.test(location.hostname);window.NA_PROD=!loc;if(!window.supabase)document.write('<script src="'+(loc?'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js':'/vendor/supabase-2.45.4.js')+'"><\/script>')})()</script>
+<script>window.supabase||!window.NA_PROD||document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
 <script>
 /* NEW ACTION bulut ulanishi (Supabase) */
 window.NACloud=(function(){
@@ -179,16 +180,16 @@ window.NASync=(function(){
  function guardShow(kind){if(gEl)return;on=false;gEl=document.createElement('div');gEl.id='naSessGuard';
   gEl.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,40,.72);display:flex;align-items:center;justify-content:center;padding:16px;font:15px system-ui';
   var box=document.createElement('div');box.style.cssText='background:#fff;color:#12233f;border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center';
-  var h=document.createElement('b');h.style.cssText='display:block;font-size:18px;margin-bottom:8px';h.textContent=kind==='changed'?'Boshqa hisobga kirildi':'Bulutga ulanish tugagan';
-  var p=document.createElement('p');p.style.cssText='margin:0 0 16px;line-height:1.45;color:#3a4a66';p.textContent=(kind==='changed'?'Shu brauzerning boshqa oynasida boshqa hisob bilan kirildi. ':'Siz bulut hisobidan chiqqansiz. ')+'Kiritgan ma’lumotlaringiz saqlanib turibdi — ular yo‘qolmasligi uchun qayta kiring.';
+  var h=document.createElement('b');h.style.cssText='display:block;font-size:18px;margin-bottom:8px';h.textContent=kind==='changed'?'Boshqa hisobga kirildi':kind==='demo'?'Panel bulutga ulanmagan':kind==='sync'?'Ma’lumotlar bulutdan yuklanmadi':'Bulutga ulanish tugagan';
+  var p=document.createElement('p');p.style.cssText='margin:0 0 16px;line-height:1.45;color:#3a4a66';p.textContent=kind==='demo'?'Bu brauzerda panel bulutga ulanmagan, shuning uchun ko‘rinayotgan ma’lumotlar haqiqiy emas (namuna). Bu yerda hech narsa kiritmang — qayta kirib, bulut parolingiz bilan kiring.':kind==='sync'?'Haqiqiy ma’lumotlar bulutdan yuklab olinmadi, ko‘rinayotgan ma’lumotlar haqiqiy emas. Internetni tekshirib, qayta kiring.':(kind==='changed'?'Shu brauzerning boshqa oynasida boshqa hisob bilan kirildi. ':'Siz bulut hisobidan chiqqansiz. ')+'Kiritgan ma’lumotlaringiz saqlanib turibdi — ular yo‘qolmasligi uchun qayta kiring.';
   var b=document.createElement('button');b.textContent='Qayta kirish';b.style.cssText='background:#2357d9;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer';
   b.onclick=function(){try{rawRm.call(ls,'newActionAuthSessionV1');rawRm.call(ls,'newActionCloudUserV1');sessionStorage.clear()}catch(e){}location.reload()};
   box.appendChild(h);box.appendChild(p);box.appendChild(b);gEl.appendChild(box);(document.body||document.documentElement).appendChild(gEl)}
- async function guard(){try{if(!window.NACloud||!NACloud.available())return;var rl=false;try{rl=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}if(!rl||!marker()){guardHide();return}
+ async function guard(){try{if(!window.NACloud||!NACloud.available()){var rl0=false;try{rl0=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}if(window.NA_PROD&&marker()&&!rl0)guardShow('demo');return}var rl=false;try{rl=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}if(!marker()){guardHide();return}if(!rl){var s0=await NACloud.client().auth.getSession();guardShow(s0&&s0.data&&s0.data.session?'sync':'demo');return}
   var s=await NACloud.client().auth.getSession(),u=s&&s.data&&s.data.session&&s.data.session.user&&s.data.session.user.id;
   if(!u){guardShow('out');return}if(uid&&u!==uid){guardShow('changed');return}if(!uid&&!sessionStorage.getItem('naGuardRl')){var pr=await NACloud.profile();if(pr&&pr.role!=='student'){sessionStorage.setItem('naGuardRl','1');location.reload();return}}guardHide()}catch(e){}}
  var started=boot().catch(function(e){console.warn('NASync boot',e);down()});
- started.then(function(){if(!window.NACloud||!NACloud.available())return;var c=NACloud.client();try{c.auth.onAuthStateChange(function(){setTimeout(guard,300)})}catch(e){}setTimeout(guard,500);setInterval(guard,4000)});
+ started.then(function(){if(!window.NACloud||!NACloud.available()){if(window.NA_PROD){down();setTimeout(guard,500);setInterval(guard,4000)}return}var c=NACloud.client();try{c.auth.onAuthStateChange(function(){setTimeout(guard,300)})}catch(e){}setTimeout(guard,500);setInterval(guard,4000)});
  return{status:function(){return st},onStatus:function(f){listeners.push(f);f(st)},flush:flush,ready:started,_m3:m3};
 })();
 </script>
@@ -3837,7 +3838,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
    ${setup?'<label for="auth-pin2">PINni takrorlang</label><input id="auth-pin2" class="auth-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">':''}
    <div class="auth-msg" role="alert" aria-live="polite"></div>
    <button class="auth-submit" type="submit">${setup?'Saqlash va kirish':'Kirish'}</button>
-   ${setup?'':'<div class="auth-reset"><button type="button" id="auth-reset-open">PINni unutdingizmi? Qayta o‘rnatish</button></div>'}
+   ${setup||window.NA_PROD||(window.NACloud&&NACloud.available())?'':'<div class="auth-reset"><button type="button" id="auth-reset-open">PINni unutdingizmi? Qayta o‘rnatish</button></div>'}
   </form>`;
   const form=overlay.querySelector('form'),phone=form.querySelector('#auth-phone'),pin=form.querySelector('#auth-pin'),pin2=form.querySelector('#auth-pin2'),msg=form.querySelector('.auth-msg'),btn=form.querySelector('.auth-submit');
   const say=(t,ok)=>{msg.textContent=t||'';msg.classList.toggle('ok',!!ok)};
@@ -3859,7 +3860,8 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
     rm(LOCK);unlock('998'+ph);return;
    }
    btn.disabled=true;
-   if(window.NACloud&&NACloud.available()){say('Bulut orqali tekshirilmoqda…',true);const cr=await NACloud.signIn('998'+ph,p);if(cr.ok){const okR=['super_admin','admin','manager','branch_admin'];if(!okR.includes(cr.profile.role)){await NACloud.signOut();btn.disabled=false;pin.value='';return say('Bu hisob boshqa panel uchun.')}const a=SA(),id={director:'D-001',manager:'FM-026',admin:'A-027'}[a.panel()],e=a.list().find(x=>a.key9(x.phone)===a.key9(cr.profile.phone)&&x.status==='Faol'&&(okR.includes('super_admin')&&okR.length===1?x.role==='Direktor':x.role!=='Direktor'))||a.list().find(x=>x.id===id);try{localStorage.setItem('newActionCloudUserV1',JSON.stringify({name:cr.profile.full_name,role:cr.profile.role,phone:cr.profile.phone,at:Date.now()}))}catch(_){}if(e){rm(LOCK);enter(e);return}}else if(!cr.offline){say('')}}
+   if(window.NA_PROD&&!(window.NACloud&&NACloud.available())){btn.disabled=false;return say('Bulut bilan aloqa o‘rnatilmadi (kutubxona yuklanmadi). Internetni tekshirib, sahifani yangilang.')}
+   if(window.NACloud&&NACloud.available()){say('Bulut orqali tekshirilmoqda…',true);const cr=await NACloud.signIn('998'+ph,p);if(cr.ok){const okR=['super_admin','admin','manager','branch_admin'];if(!okR.includes(cr.profile.role)){await NACloud.signOut();btn.disabled=false;pin.value='';return say('Bu hisob boshqa panel uchun.')}const a=SA(),id={director:'D-001',manager:'FM-026',admin:'A-027'}[a.panel()],e=a.list().find(x=>a.key9(x.phone)===a.key9(cr.profile.phone)&&x.status==='Faol'&&(okR.includes('super_admin')&&okR.length===1?x.role==='Direktor':x.role!=='Direktor'))||a.list().find(x=>x.id===id);try{localStorage.setItem('newActionCloudUserV1',JSON.stringify({name:cr.profile.full_name,role:cr.profile.role,phone:cr.profile.phone,at:Date.now()}))}catch(_){}if(e){rm(LOCK);enter(e);return}btn.disabled=false;pin.value='';return say('Bulut hisobi xodimlar ro‘yxatida topilmadi. Direktorga murojaat qiling.')}btn.disabled=false;pin.value='';return say(cr.offline?'Bulut bilan aloqa yo‘q. Internetni tekshirib, qayta urinib ko‘ring.':'Telefon yoki parol noto‘g‘ri.')}
    const lg=SA()?.login(ph,p);
    if(lg&&lg.ok){rm(LOCK);enter(lg.entry);return}
    if(lg&&lg.denied){btn.disabled=false;pin.value='';say(lg.denied);return}
@@ -3880,7 +3882,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
  function init(){
   const out=document.querySelector('#auth-logout,#logout');if(out)out.addEventListener('click',logout);
   if(sessionOk()){root.classList.add('auth-ok');return}
-  build();render('login');const h=SA()?.sample?.();if(h){const n=document.createElement('p');n.className='auth-sub';n.style.cssText='margin-top:10px;font-size:12px;opacity:.75';n.textContent=h;overlay.querySelector('form').append(n)}
+  build();render('login');const h=(window.NA_PROD||(window.NACloud&&NACloud.available()))?'':SA()?.sample?.();if(h){const n=document.createElement('p');n.className='auth-sub';n.style.cssText='margin-top:10px;font-size:12px;opacity:.75';n.textContent=h;overlay.querySelector('form').append(n)}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
