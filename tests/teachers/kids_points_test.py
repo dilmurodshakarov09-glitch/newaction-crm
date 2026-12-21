@@ -69,7 +69,9 @@ with sync_playwright() as pw:
             pg.wait_for_timeout(800)
             body = pg.locator('#sp-view').inner_text()
             ck(direction + ': bosilganda Reyting ballari ochildi', 'Reyting ballari' in body and 'maksimum 35' in body, body[:300])
-            # 36 rad etiladi
+            # ball faqat ro'yxatdan: 0..35, 36 tanlovi yo'q
+            opts = pg.evaluate("()=>{const el=document.querySelector('[data-kd^=\"p1|\"]:not([disabled])');return {tag:el.tagName,vals:[...el.options].map(o=>o.value)}}")
+            ck(direction + ': ball tanlovi 0–35 (36 yo‘q)', opts['tag'] == 'SELECT' and opts['vals'] == [''] + [str(i) for i in range(36)], opts)
             pg.evaluate("()=>{const el=document.querySelector('[data-kd^=\"p1|\"]:not([disabled])');el.value='36'}")
             pg.locator('[data-kdsave]').click()
             pg.wait_for_timeout(500)
