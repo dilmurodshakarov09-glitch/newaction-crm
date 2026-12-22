@@ -1,6 +1,6 @@
 // director.html darslar banki (newActionContentV1) E2E testlari uchun yordamchi:
 // soxta Supabase (brauzerda) -> Node -> mahalliy Postgres'dagi haqiqiy state_put / st_content_merge.
-// Faqat soxta ma'lumot. Ishlatish: tests/director/run.sh
+// Faqat soxta ma'lumot. Ishlatish: tests/content-bank/run.sh
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const fs = require('fs');

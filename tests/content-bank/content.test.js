@@ -1,5 +1,5 @@
 // director.html + darslar banki: v301 hodisasini qayta hosil qilish va tuzatishni tekshirish (faqat soxta ma'lumot, mahalliy Postgres).
-// Ishlatish: tests/director/run.sh [ssenariy nomlari...]
+// Ishlatish: tests/content-bank/run.sh [ssenariy nomlari...]
 const { execSync } = require('child_process');
 const H = require('./harness');
 const { CT } = H;

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # director.html darslar banki E2E testlari: Playwright + soxta Supabase + mahalliy Postgres (haqiqiy state_put/st_content_merge).
 # Faqat soxta ma'lumot. Ishlatish:
-#   tests/director/run.sh                      (hamma ssenariylar)
-#   tests/director/run.sh B_fixed_oldsql ...   (tanlanganlari)
+#   tests/content-bank/run.sh                      (hamma ssenariylar)
+#   tests/content-bank/run.sh B_fixed_oldsql ...   (tanlanganlari)
 # Postgres buyrug'i: PSQL/CREATEDB/DROPDB (masalan PSQL="runuser -u postgres -- psql").
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -30,4 +30,4 @@ python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 &
 SRV=$!
 trap 'kill $SRV 2>/dev/null; $DROPDB "$NA_DB" >/dev/null 2>&1 || true' EXIT
 sleep 1
-BASE_URL="http://127.0.0.1:$PORT/" node tests/director/content.test.js "$@"
+BASE_URL="http://127.0.0.1:$PORT/" node tests/content-bank/content.test.js "$@"
