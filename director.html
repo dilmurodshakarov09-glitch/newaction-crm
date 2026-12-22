@@ -138,7 +138,9 @@ window.NASync=(function(){
  function ctGuard(oldS,newS){var n=JSON.parse(newS);if(!n||typeof n!=='object'||!n.items||typeof n.items!=='object')return newS;
   var o=null;try{o=oldS?JSON.parse(oldS):null}catch(e){}var oi=(o&&o.items)||{},now=Date.now(),D=window.__naCtDel||new Set(),ch=false;
   Object.keys(n.items).forEach(function(k){var a=n.items[k],b=oi[k];if(!a||typeof a!=='object')return;if(b&&J(a)===J(b))return;
-   if(b&&b._t!=null&&a._t!=null&&a._t<b._t){n.items[k]=b;ch=true;return}a._t=now;ch=true});
+   if(b&&b._t!=null&&a._t!=null&&a._t<b._t){n.items[k]=b;ch=true;return}
+   /* _b — tahrirlangan nusxaning _t si: server faqat joriy nusxadan qilingan tahrirni qabul qiladi (noldan qurilgan bank serverdagini bosmaydi) */
+   if(b&&typeof b._t==='number'){a._b=b._t;a._t=Math.max(now,b._t+1)}else{delete a._b;a._t=now}ch=true});
   Object.keys(oi).forEach(function(k){if(k in n.items)return;if(D.has(k)){n.deleted=n.deleted||{};n.deleted[k]=now;D.delete(k)}else n.items[k]=oi[k];ch=true});
   if(o&&o.deleted&&typeof o.deleted==='object'){n.deleted=Object.assign({},o.deleted,n.deleted||{});ch=true}
   return ch?JSON.stringify(n):newS}
@@ -257,7 +259,9 @@ window.NASync=(function(){
   window.addEventListener('beforeunload',function(e){if(mine().length){e.preventDefault();e.returnValue=''}});
  }
  /* true: darslar banki serverdagi bilan bir xil (yoki qurilma bulut rejimida emas); false: yuklanmadi — standart darslar qo'llanmasin */
- async function want(k){wanted[k]=1;await started;if(!on)return !synced();if(!(k in deferred))return true;
+ async function want(k){wanted[k]=1;await started;if(!on)return !synced();
+  /* boot paytida kechiktirilmagan (dirty edi), lekin brauzerda bank yo'q (boshqa panel o'chirgan) — serverdan olinadi; olinguncha yuborilmaydi */
+  if(!(k in deferred)){if(has(k))return true;deferred[k]=1}
   if(dirty.has(k)){dirty.delete(k);saveDirty()}
   var q=await sb.from('app_state').select('key,version').eq('key',k);if(q.error||!q.data)return false;var r=q.data[0];if(!r){delete deferred[k];return true}
   var cur=ls.getItem(k);if(ver[k]===r.version&&cur!=null){base[k]=toVal(cur);delete deferred[k];return true}
@@ -4813,8 +4817,8 @@ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest
  const fail=m=>{view.innerHTML=head+'</div></div><div class="ct-box"><div class="ct-msg" style="color:#d6334f">⚠ '+esc(m)+'</div><div class="ct-act"><button class="p" id="ct-retry">Qayta urinish</button></div></div>';view.querySelector('#ct-retry').onclick=()=>load()};
  const seedJs=()=>window.NAContentSeed?Promise.resolve():(sp||(sp=new Promise((ok,no)=>{const s=document.createElement('script');s.src='content-seed.js';s.onload=ok;s.onerror=()=>{s.remove();sp=null;no(new Error('content-seed.js'))};document.head.append(s)})));
  const load=()=>loading||(loading=(async()=>{wait('⏳ Darslar banki yuklanmoqda…');let err='';
-  try{if(window.NASync&&NASync.want&&!(await NASync.want(CT)))err='Darslar banki bulutdan yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}catch(e){console.warn('content want',e);err='Darslar banki bulutdan yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}
-  if(!err){try{await seedJs();window.NAContentSeed()}catch(e){console.warn('content-seed',e);err='Standart darslar fayli yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}}
+  let need=false;try{if(window.NASync&&NASync.want){if(!(await NASync.want(CT)))err='Darslar banki bulutdan yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.';else need=localStorage.getItem(CT)!=null}}catch(e){console.warn('content want',e);err='Darslar banki bulutdan yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}
+  if(!err){try{await seedJs();if(window.NAContentSeed({needBank:need})===null)err='Darslar banki brauzerda topilmadi (boshqa oynada tozalangan bo‘lishi mumkin). Qayta urinib ko‘ring.'}catch(e){console.warn('content-seed',e);err='Standart darslar fayli yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.'}}
   if(err){fail(err);loading=null;return}draw()})());
  new MutationObserver(()=>{if(view.classList.contains('active'))load()}).observe(view,{attributes:true,attributeFilter:['class']});
  if(view.classList.contains('active'))load();else wait('Bo‘lim ochilganda darslar banki yuklanadi.');
