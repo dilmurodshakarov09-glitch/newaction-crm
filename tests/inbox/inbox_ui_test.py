@@ -20,12 +20,12 @@ REG = {'history': [], 'list': [st('dddddddd', 'Dir', 'Direktor', 'Markaz', '+998
                                st('aaaaaaaa', 'Ali Teacher', 'O‘qituvchi', '26-mikrorayon', '+998901111111'), st('cccccccc', 'Sup One', 'Supporter', '26-mikrorayon', '+998903333333')]}
 F = time.strftime('%Y-%m-01')
 SH = {'groups': [{'days': ['mon'], 'name': 'G1', 'time': '10:30', 'room': '1', 'price': 1, 'branch': '26-mikrorayon', 'course': 'Elementary', 'status': 'Faol', 'endDate': '2027-10-06', 'teacher': 'Ali Teacher', 'teacherId': 'aaaaaaaa', 'capacity': 12, 'duration': 90, 'direction': 'Ingliz tili', 'startDate': F}],
-      'people': [{'id': 'p1', 'name': 'Aziz <b>Karimov</b>', 'phone': '+998 91 000 00 01', 'pin': '1', 'directions': ['Ingliz tili']}], 'enrollments': [{'id': 'e1', 'group': 'G1', 'joined': F, 'status': 'Faol', 'personId': 'p1', 'balance': 0, 'marks': {}}], 'events': [], 'marketingShares': {}, 'migs': {}}
+      'people': [{'id': 'p1', 'name': 'Aziz <b>Karimov</b>', 'phone': '+998 91 000 00 01', 'pin': '1', 'directions': ['Ingliz tili']}, {'id': 'p2', 'name': 'Hisobsiz Bola', 'phone': '+998 91 000 00 02', 'directions': ['Ingliz tili']}], 'enrollments': [{'id': 'e2', 'group': 'G1', 'joined': F, 'status': 'Faol', 'personId': 'p2', 'balance': 0, 'marks': {}}, {'id': 'e1', 'group': 'G1', 'joined': F, 'status': 'Faol', 'personId': 'p1', 'balance': 0, 'marks': {}}], 'events': [], 'marketingShares': {}, 'migs': {}}
 G = start('55475', {DS: SH, 'newActionStaffRegistryV1': REG, 'newActionDemoOffV1': 1, 'newActionFinanceMockV1': {'payments': [], 'expenses': [], 'debts': []}, 'newActionStudentAppV1': {'u': {}}, 'newActionKidsV1': {'daily': {}, 'grades': []}})
 psql = G['psql']; U = G['U']; U['adm'] = '99999999-9999-9999-9999-999999999999'; U['stu'] = '99999999-0000-0000-0000-000000000001'
 psql("create or replace function app_private.d9(t text) returns text language sql immutable as $$ select right(regexp_replace(coalesce(t,''),'\\D','','g'),9) $$;"
      f"insert into public.profiles(id,role,branch_id,full_name,phone) values('{U['adm']}','admin','{G['B26']}','Adm','+998908888888'),('{U['stu']}','student',null,'Aziz','+998910000001')")
-psql(f=os.path.join(R, 'tools/sql/2026-12-inbox.sql'))
+psql(f=os.path.join(R, 'tools/sql/2026-12-inbox.sql')); psql(f=os.path.join(R, 'tools/sql/2026-12-inbox-all-students.sql'))
 CL = PgCloud(G, REG, {'dddddddd': 'dir', 'ffffffff': 'mgr', '99999999': 'adm', 'aaaaaaaa': 'teacher', 'cccccccc': 'sup', 'p1': 'stu'})
 srv = subprocess.Popen(['python3', '-m', 'http.server', str(PORT), '--bind', '127.0.0.1', '--directory', R], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 PH = {'width': 390, 'height': 844}
@@ -68,7 +68,7 @@ with sync_playwright() as pw:
                 ck('aloqa uzilsa: matn va tanlov joyida', s.input_value('#nib-text').startswith('Salom dir') and s.locator('.nib-c[aria-pressed=true]').count() == 1)
             s.click('[data-n=send]'); s.wait_for_selector('.nib-m.me')
         ck('5 xabar yozildi, qayta yuborishda nusxa yo‘q', psql('select count(*) from app_private.inbox_threads') == '5', psql('select count(*) from app_private.inbox_threads'))
-        shot(s, 'stu-thread')
+        shot(s, 'stu-thread'); s.click('[data-n=close]')
         for w, a in P.items():
             size = PH if w in ('teacher', 'sup') else None; pg = open_panel(br, CL, PORT, *a, size=size)
             if size: pg.evaluate("([k,v])=>sessionStorage.setItem(k,v)", ['naTeacherSession' if w == 'teacher' else 'naSupporterSession', a[1]]); pg.reload()
@@ -86,13 +86,14 @@ with sync_playwright() as pw:
             pg.wait_for_timeout(500); ck(w + ': o‘qilgach son nol', pg.evaluate('()=>NAInbox.n') == 0)
             pg.click('[data-n=back]'); pg.click('[data-n=new]'); pg.wait_for_selector('.nib-c'); t = pg.inner_text('#nib-people')
             ck(w + ': o‘quvchi va xodimlarga yoza oladi', 'Aziz <b>Karimov</b>' in t and all(v in t for k, v in NAME.items() if k != w), t)
-            pg.fill('#nib-q', 'g1'); ck(w + ': guruh bo‘yicha qidiruv', pg.locator('.nib-c').count() == 1)
+            pg.fill('#nib-q', 'g1'); ck(w + ': guruh bo‘yicha qidiruv, panelga kirmagan o‘quvchi ham bor', pg.locator('.nib-c').count() == 2 and 'Hisobsiz Bola · G1 · panelga hali kirmagan' in pg.inner_text('#nib-people'), pg.inner_text('#nib-people'))
             bx = pg.evaluate("()=>{const r=document.querySelector('dialog.nib').getBoundingClientRect(),b=document.querySelector('.nib-b');return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&b.scrollWidth<=b.clientWidth+1}"); ck(w + ': oyna ekranga sig‘adi', bx)
             if w == 'teacher':
+                pg.locator('.nib-c', has_text='Hisobsiz').click(); pg.fill('#nib-text', 'Salom'); pg.click('[data-n=send]'); pg.wait_for_selector('.nib-m.me'); ck('hisobsizga yozildi, izohi bor', 'paneliga kirganda' in pg.inner_text('#nib-msgs')); pg.click('[data-n=back]'); pg.click('[data-n=new]'); pg.wait_for_selector('.nib-c')
                 pg.fill('#nib-q', 'mgr'); pg.locator('.nib-c', has_text='Mgr').click(); pg.click('[data-k=xabar][data-n=kind]'); pg.fill('#nib-text', 'Menejerga'); pg.click('[data-n=send]'); pg.wait_for_selector('.nib-m.me')
             pg.click('[data-n=close]'); pg.wait_for_timeout(300); ck(w + ': yopiladi, JS xato yo‘q', pg.locator('dialog.nib').count() == 0 and not pg.errs, pg.errs); pg.context.close()
         ck('xodim → xodim xabari menejerga yetdi', psql(f"select b_new from app_private.inbox_threads where a='{U['teacher']}' and b='{U['mgr']}'") == '1')
-        s.click('[data-n=close]'); poll(s); ck('o‘quvchi: 5 javob, menyuda son', s.evaluate('()=>NAInbox.n') == 5 and '(5)' in s.inner_text('#bnav'), s.inner_text('#bnav'))
+        poll(s); ck('o‘quvchi: 5 javob, menyuda son', s.evaluate('()=>NAInbox.n') == 5 and '(5)' in s.inner_text('#bnav'), s.inner_text('#bnav'))
         nav(s, 'notices'); s.evaluate("()=>document.querySelectorAll('.nib-t').forEach(x=>x.remove())"); s.click('[data-inbox=list]'); s.wait_for_selector('.nib-i.new'); shot(s, 'stu-list')
         s.click('[data-n=filter][data-k=shikoyat]'); ck('o‘quvchi: tur bo‘yicha filtr', s.locator('.nib-i').count() == 1); s.click('.nib-i'); s.wait_for_selector('.nib-m:not(.me)')
         ck('o‘quvchi: direktor javobi', 'Javob dir' in s.inner_text('#nib-msgs')); shot(s, 'stu-reply'); s.wait_for_timeout(400); ck('o‘quvchi: son kamaydi', s.evaluate('()=>NAInbox.n') == 4)
