@@ -45,6 +45,12 @@ class PgCloud:
 
     def rpc(self, who, name, a):
         if self.noDs and name in ('ds_pull', 'ds_put'): return {'error': {'message': 'Could not find the function public.' + name, 'code': 'PGRST202'}}
+        if name.startswith('inbox_'):
+            o, e = self.sql(who, f"select coalesce(to_jsonb(public.{name}({','.join(k + '=>' + ('null' if v is None else '$t$' + str(v) + '$t$') for k, v in a.items())}))::text,'null')")
+            if self.fail:
+                x = self.fail(who, name, a)
+                if x: return {'error': x}
+            return {'error': e} if e else {'data': json.loads(o or 'null')}
         if name not in RPC: return {'data': None}
         if self.fail:
             e = self.fail(who, name, a)
