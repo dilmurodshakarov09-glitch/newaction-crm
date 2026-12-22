@@ -68,9 +68,9 @@ SH = "()=>JSON.parse(localStorage.getItem('newActionDirectorSharedV1'))"
 with sync_playwright() as pw:
     br = pw.chromium.launch()
     try:
-        for direction, book, val, topic in [('Turk tili', 'Turk tili', '1-3', 'A1 · 1C'), ('Rus tili', 'Rus tili', '2-5', 'A2 · 2.1')]:
+        for direction, book, val, topic in [('Turk tili', 'Turk tili', '1-3', '1C'), ('Rus tili', 'Rus tili', '2-5', '2.1')]:
             tag = direction
-            pg = open_att(br, grp('G-' + book[:3], direction, {'book': book, 'klevel': 1, 'kmod': 2}))
+            pg = open_att(br, grp('G-' + book[:3], direction, {'book': book, 'klevel': int(val[0]), 'kmod': 2}))
             ck(tag + ': modul tanlovi chiqdi', pg.locator('#kr-sel').count() == 1)
             ck(tag + ': tanlovsiz davomat tugmalari yo‘q', pg.locator('[data-mark]').count() == 0)
             opts = pg.evaluate("()=>[...document.querySelectorAll('#kr-sel option')].map(o=>o.textContent)")

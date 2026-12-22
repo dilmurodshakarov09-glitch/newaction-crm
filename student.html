@@ -1186,7 +1186,7 @@ const advNow=()=>{try{if(isKidsOnly())return false;const en=curEnr();return !!(e
 function sideF(){if(!isKidsOnly())return advNow()?SIDE.filter(x=>x[0]!=='modules'):SIDE;const s=SIDE.filter(x=>!(isRusOnly()?['exams']:['modules','words','exams']).includes(x[0])).map(x=>x[0]==='words'?['words','🔤',dictName()]:x),gi=s.findIndex(x=>x[0]==='group'),gr=s.splice(gi,1)[0];s.splice(s.findIndex(x=>x[0]==='home')+1,0,gr);return s}
 function navsF(){return (isKidsOnly()&&!isRusOnly())||advNow()?NAVS.map(x=>x[0]==='modules'?['group','👥','Guruhim']:x):NAVS}
 /* Dars mavzusi: ustoz davomatdan oldin tanlagan modul (group-module hodisasi, «9 a/b», «A1 · 1B»). */
-function lessonTopic(g,x){const ev=(D().events||[]).filter(e=>e.type==='group-module'&&e.group===g.name&&(e.lessonDate||e.date)===x&&e.topic).pop();return ev?String(ev.topic):''}
+function lessonTopic(g,x){const ev=(D().events||[]).filter(e=>e.type==='group-module'&&e.group===g.name&&(e.lessonDate||e.date)===x&&e.topic).pop();return ev?String(ev.topic).replace(/^(?:[ABC][12]|\d+-kitob|Go Getter \d|Family and Friends \d)\s*·\s*/,'').replace(/^(\d+(?:\.\d+|[A-C]))\s+modul$/,'$1'):''}
 function ltTopic(g,x,td){const tp=lessonTopic(g,x);return tp?`<small class="kgtp">${esc(tp)}</small>`:(x<=td&&!isMan(g)&&g.direction!=='Kids'?'':'')}
 function kidsGroup(){const d=D(),myE=enrNow();
  if(!myE)return isKidsOnly()?`<h1>Mening guruhim</h1><div class="card empty" style="margin-top:14px">Siz hali guruhga biriktirilmagansiz.</div>`:home();

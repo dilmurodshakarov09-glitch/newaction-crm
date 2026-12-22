@@ -84,7 +84,7 @@ with sync_playwright() as pw:
     try:
         for panel, sid in [('director', 'D-001'), ('manager', 'FM-026'), ('admin', 'A-026')]:
             pg = newpage(br, seed(sid), panel + '.html')
-            for g, tp in [('EN-1', '3 a/b'), ('KD-1', 'Go Getter 1 · 2-modul')]:
+            for g, tp in [('EN-1', '3 a/b'), ('KD-1', '2-modul')]:
                 pg.evaluate("n=>{document.dispatchEvent(new CustomEvent('director:group-open',{detail:{name:n,course:'Elementary'}}));showDirectorView('groupProfile')}", g)
                 pg.wait_for_timeout(900)
                 pg.locator('[data-tab="attendance"]').first.click()
