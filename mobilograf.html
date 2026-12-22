@@ -101,7 +101,8 @@ window.NACloud=(function(){
  const mail=p=>String(p).replace(/\D/g,'').replace(/^(\d{9})$/,'998$1')+'@accounts.newaction.invalid';
  let prof=null;
  async function profile(){if(!sb)return null;const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data}=await sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',user.id).maybeSingle();prof=data;return data}
- async function signIn(phone,pass){if(!sb)return{ok:false,offline:true};try{const {error}=await sb.auth.signInWithPassword({email:mail(phone),password:pass});if(error)return{ok:false,error:error.message};const p=await profile();if(!p||!p.active){await sb.auth.signOut();return{ok:false,error:'Hisob faol emas'}}return{ok:true,profile:p}}catch(e){return{ok:false,offline:true}}}
+ /* Parol avval bazadagi login_start'da tekshiriladi (xato urinishlar sanaladi, qulf); kalit bersa shu kalit bilan kiriladi. Qoida: tools/sql/2026-12-login-guard.sql */
+ async function signIn(phone,pass){if(!sb)return{ok:false,offline:true};const off={ok:false,offline:true,msg:'Server bilan aloqa bo‘lmadi. Internetni tekshirib, birozdan keyin qayta urinib ko‘ring.'};try{let g=null,bad=false;try{const r=await sb.rpc('login_start',{p_phone:String(phone),p_pin:String(pass)});if(r.error)bad=r.error.code!=='PGRST202';else g=r.data}catch(e){bad=true}if(g&&!g.ok)return{ok:false,locked:!!g.locked,msg:g.locked?g.error:'',error:g.locked?g.error:'Invalid login credentials'};const {error}=await sb.auth.signInWithPassword({email:mail(phone),password:(g&&g.key)||pass});if(error)return g||bad?off:{ok:false,error:error.message};const p=await profile();if(!p||!p.active){await sb.auth.signOut();return{ok:false,error:'Hisob faol emas'}}return{ok:true,profile:p}}catch(e){return off}}
  async function signOut(){try{sb&&await sb.auth.signOut({scope:'local'})}catch(e){}prof=null}
  return{client:()=>sb,signIn,signOut,profile,me:()=>prof,available:()=>!!sb};
 })();
@@ -167,7 +168,7 @@ window.NACloud=(function(){
  $('#mb-login').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button');const ph=$('#mb-phone').value.replace(/\D/g,''),pw=$('#mb-pass').value;
   if(ph.length!==9){$('#mb-login-err').textContent='Telefon raqamni to‘liq kiriting (9 ta raqam).';return}btn.disabled=true;btn.textContent='Tekshirilmoqda…';$('#mb-login-err').textContent='';
   const r=await NACloud.signIn(ph,pw);btn.disabled=false;btn.textContent='Kirish';
-  if(r.ok)return enter(r.profile,true);$('#mb-login-err').textContent=r.offline?'Bulutga ulanib bo‘lmadi. Internetni tekshiring.':/invalid/i.test(r.error||'')?'Telefon raqam yoki parol noto‘g‘ri.':(r.error||'Kirib bo‘lmadi.')});
+  if(r.ok)return enter(r.profile,true);$('#mb-login-err').textContent=r.msg?r.msg:r.offline?'Bulutga ulanib bo‘lmadi. Internetni tekshiring.':/invalid/i.test(r.error||'')?'Telefon raqam yoki parol noto‘g‘ri.':(r.error||'Kirib bo‘lmadi.')});
  $('#mb-logout').onclick=async()=>{await NACloud.signOut();ME=null;ITEMS=[];FOLDER='';$('#mb-pass').value='';showLogin('')};
 
  // ---- tablar ----
