@@ -1,6 +1,6 @@
 """Upper-Intermediate/Multilevel/IELTS: ustoz «Reyting ballari»da har darsga 0–35 ball qo'yadi (Dilmurod, 2026-12-22). Soxta ma'lumot.
 Ishga tushirish: python3 tests/teachers/lesson_rating_test.py"""
-import json, os, subprocess, time
+import datetime, json, os, subprocess, time
 from playwright.sync_api import sync_playwright
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -100,6 +100,20 @@ with sync_playwright() as pw:
         pg = tch(br, data('IELTS', {D1: 'present'}, {'examRating': [er]}, ex))
         ck('Imtihon kuni: katak yo‘q, bali ko‘rinadi, blok bor', cell(pg, 'p1', D1).count() == 0 and pg.locator('.er-box').count() == 1 and '30' in pg.locator('[data-avbox] tbody tr').first.inner_text())
         ck('Imtihon: JS xato yo‘q', not pg.errs, pg.errs); pg.context.close()
+        # eslatma: dars tugagach 10 daqiqadan keyin, ball qo'yilmagan bo'lsa (22.12.2026 dan oldingi darslar uchun emas)
+        def notes(pg):
+            pg.locator('.mm-bell').first.click(); pg.wait_for_timeout(400); t = pg.locator('dialog[open]').last.inner_text(); pg.keyboard.press('Escape'); return t
+        now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5); T = now.strftime('%Y-%m-%d')
+        for nm, course, marks, out, x, want in [('IELTS: bugungi ballsiz dars', 'IELTS', {T: 'present'}, None, {}, True), ('Multilevel: ball qo‘yilgan', 'Multilevel', {T: 'present'}, {'examRating': [dict(er, lesson=True, examId='dars:' + T, date=T)]}, {}, False),
+                                       ('IELTS: imtihon bali qo‘yilgan', 'IELTS', {T: 'late'}, {'examRating': [dict(er, date=T)]}, {}, False), ('IELTS: o‘quvchi kelmagan', 'IELTS', {T: 'absent'}, None, {}, False),
+                                       ('IELTS: qoidadan oldingi dars', 'IELTS', {'2026-12-21': 'present'}, None, {}, False), ('Upper: dars hali tugamagan', 'Upper-Intermediate', {T: 'present'}, None, {'time': now.strftime('%H:%M')}, False),
+                                       ('Elementary: eslatma yo‘q', 'Elementary', {T: 'present'}, None, {'module': '3-modul'}, False)]:
+            s = data(course, marks, out, extra=dict({'duration': 1, 'startDate': '2026-12-01'}, **x)); s['newActionDirectorSharedV1']['enrollments'][0]['joined'] = '2026-12-01'
+            if x.get('time'): s['newActionDirectorSharedV1']['groups'][0]['duration'] = 90
+            pg = tch(br, s); pg.wait_for_timeout(1200); al = pg.locator('.k-alert').count()
+            ck('Eslatma — ' + nm, (al == 1) == want and ('U-1 — reyting bali qo‘yilmagan' in notes(pg)) == want, al)
+            if want: pg.locator('[data-kal-go]').click(); pg.wait_for_timeout(500); ck('Eslatma bosilsa ball jadvali ochiladi', cell(pg, 'p1', T).count() == 1)
+            ck('Eslatma — ' + nm + ': JS xato yo‘q', not pg.errs, pg.errs); pg.context.close()
         # boshqa ingliz guruhlari o'zgarmagan
         for c in ['Elementary', 'Multilevel Turbo']:
             pg = tch(br, data(c, {D1: 'present'}, extra={'module': '3-modul'})); ck(c + ': qo‘lda ball yo‘q (avvalgidek)', pg.locator('[data-avbox]').count() == 0 and pg.locator('#rt-mod').count() == 1 and not pg.errs, pg.errs); pg.context.close()
