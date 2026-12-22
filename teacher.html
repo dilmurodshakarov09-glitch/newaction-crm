@@ -90,7 +90,7 @@ window.NASync=(function(){
   return l}
  function setSt(s){st=s;listeners.forEach(function(f){try{f(s)}catch(e){}})}
  function mark(k,old){if(on?!canW(k):!synced())return;if(!(k in sbase)&&!dirty.has(k)){var bv=on&&(k in base)?base[k]:(old==null?null:toVal(old));try{if(old==null||old.length<1500000){sbase[k]=bv;saveBase()}}catch(e){}}gen[k]=(gen[k]||0)+1;dirty.add(k);saveDirty();if(on)schedule()}
- var pb={},gen={};
+ var pb={},gen={},lastPoll=0;
  Storage.prototype.setItem=function(k,v){var tr=this===ls&&track(k),old=tr?this.getItem(k):null;
   if(tr&&on&&(k in pb)&&old!=null){try{var nv=toVal(String(v)),mg=m3(pb[k],nv,toVal(old));pb[k]=nv;if(!eq(mg,nv))v=toStr(mg)}catch(e){}}
   rawSet.call(this,k,v);if(tr&&old!==String(v))mark(k,old)};
@@ -98,26 +98,46 @@ window.NASync=(function(){
  function schedule(){setSt('saving');clearTimeout(timer);timer=setTimeout(flush,1200)}
  /* DirectorStore xotirasini saqlangan holatga tenglash; shundan keyin tayanch (pb) ham shu holat */
  function memSync(k){if(k!=='newActionDirectorSharedV1'||!window.DirectorStore||!DirectorStore.refresh)return;try{DirectorStore.refresh();var c=ls.getItem(k);if(c!=null)pb[k]=toVal(c)}catch(e){}}
+ /* Saqlanmagan o'zgarish: sababi ajratiladi (aloqa / server band / ruxsat / hajm), qayta urinish oralig'i 5 s dan 60 s gacha oshadi,
+    8 s dan oshsa ekranda bo'lim nomi bilan ko'rinadi. AUTO — paneldan avtomatik hisoblanadigan nusxalar: xodimni bezovta qilmaydi. */
+ var AUTO={newActionStudentLedgerV1:1,newActionStaffRatingPubV1:1},NM={newActionDirectorSharedV1:'Guruhlar va o‘quvchilar',newActionFinanceMockV1:'Moliya',newActionDirectorLeadsDemoV1:'Lidlar',newActionStaffRegistryV1:'Xodimlar',newActionAttendanceV2:'Xodimlar davomati',newActionLedgerEditsV1:'Balans tuzatishlari',newActionKidsV1:'Reyting ballari',newActionStudentOutcomesV1:'Imtihon natijalari',newActionStudentWorksV1:'O‘quvchi ishlari',newActionStudentAppV1:'O‘quvchi natijalari',newActionTasksV2:'Topshiriqlar',newActionDirectorSettingsDemoV1:'Sozlamalar',newActionHolidaysV1:'Bayramlar',newActionNoticesV1:'Bildirishnomalar',newActionPayrollDemoV1:'Oyliklar',newActionPayAdjustV1:'Mukofot va jarimalar',newActionDirectorRatingDemoV1:'Xodimlar reytingi',newActionContentPlanV1:'Kontent reja',newActionVideoLibV1:'Video kutubxona',newActionContentV1:'O‘quv kontenti',newActionSupporterV1:'Supporter ishlari',newActionSupBookingsV1:'Qabul grafigi',newActionRentPlanV1:'Ijara',newActionEmployeeRoadmapDemoV1:'Yo‘l xaritasi'};
+ var bad={},tries=0,sEl=null,sT=null;
+ /* Osilib qolgan so'rov butun navbatni to'xtatib qo'ymasin: 60 s dan keyin qayta uriniladi */
+ var lim=function(p){return new Promise(function(ok,no){var t=setTimeout(function(){no(new Error('network timeout'))},60000);Promise.resolve(p).then(function(x){clearTimeout(t);ok(x)},function(e){clearTimeout(t);no(e)})})};
+ var same=function(k,a,b){if(AUTO[k]&&isObj(a)&&isObj(b)){a=Object.assign({},a);b=Object.assign({},b);delete a.at;delete b.at}return eq(a,b)};
+ var mine=function(){return Array.from(dirty).filter(function(k){return !AUTO[k]})};
+ function why(e){var m=String(e&&e.message||e||''),c=e&&e.code;if(/Ruxsat yo/i.test(m))return 'deny';if(/juda katta|quota/i.test(m))return 'big';if(c==='42501'||/JWT|permission denied/i.test(m))return 'auth';if(/fetch|network|load failed/i.test(m)||navigator.onLine===false)return 'net';return 'busy'}
+ function saveBar(done){var ks=mine().filter(function(k){return bad[k]}),pri=['deny','big','auth','net','busy'],w=null,now=Date.now();
+  pri.some(function(p){if(ks.some(function(k){return bad[k].w===p&&(p==='deny'||p==='big'||now-bad[k].t>=8000)})){w=p;return true}});
+  if(!w){if(sEl){if(done){sEl.style.background='#16794c';sEl.textContent='✓ Hammasi saqlandi';var el=sEl;sEl=null;setTimeout(function(){el.remove()},2500)}else{sEl.remove();sEl=null}}return}
+  if(!document.body)return;if(!sEl){sEl=document.createElement('div');sEl.id='naSyncSave';sEl.setAttribute('role','status');document.body.appendChild(sEl)}
+  var nm=ks.filter(function(k){return bad[k].w===w}).map(function(k){return NM[k]||'Boshqa ma’lumotlar'}).filter(function(x,i,a){return a.indexOf(x)===i}).join(', ');
+  sEl.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:10002;box-sizing:border-box;width:max-content;max-width:min(680px,94vw);background:'+(w==='busy'?'#9a5b00':'#b42318')+';color:#fff;border-radius:12px;padding:9px 14px;font:600 13px/1.4 system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center';
+  sEl.textContent='';var t=document.createElement('span');t.textContent=w==='deny'?'⛔ Saqlanmadi: «'+nm+'» bo‘limini o‘zgartirishga ruxsat yo‘q. Direktor yoki filial menejeriga ayting.':w==='big'?'⛔ Saqlanmadi: «'+nm+'» hajmi chegaradan oshdi. Direktorga xabar bering.':w==='auth'?'⚠ «'+nm+'» hali saqlanmadi: bulut hisobidan chiqib qolgansiz. O‘zgarishlar shu brauzerda turibdi — qayta kiring.':(w==='net'?'⚠ Internet yoki bulut bilan aloqa yo‘q — «':'⏳ Server band — «')+nm+'» hali saqlanmadi. O‘zgarishlar shu brauzerda turibdi, o‘zi qayta yuboriladi. Sahifani yopmang.';sEl.appendChild(t);
+  if(w==='net'||w==='busy'){var x=document.createElement('button');x.type='button';x.textContent='Hozir yuborish';x.style.cssText='background:#fff;color:#12233f;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;flex:none';x.onclick=function(){x.disabled=true;x.textContent='Yuborilmoqda…';clearTimeout(timer);flush()};sEl.appendChild(x)}}
  async function pushKey(k){
   var cur=ls.getItem(k);
   if(cur==null){var d=await sb.rpc('state_del',{p_key:k});if(d.error)throw d.error;delete ver[k];delete base[k];if(k in sbase){delete sbase[k];saveBase()}return}
   var val=toVal(cur),snap=val;
+  if(cur.length<300000&&ver[k]&&base[k]!=null&&sbase[k]!=null&&same(k,val,sbase[k])&&same(k,val,base[k])){delete sbase[k];saveBase();return}/* bulutdagidan farqi yo'q */
   for(var i=0;i<5;i++){
-   var res=await sb.rpc('state_put',{p_key:k,p_data:val,p_version:ver[k]||0});
+   var res=await lim(sb.rpc('state_put',{p_key:k,p_data:val,p_version:ver[k]||0}));
    if(!res.error){ver[k]=res.data;base[k]=val;saveVer();if(k in sbase){delete sbase[k];saveBase()}return}
    if(!/conflict/.test(res.error.message||''))throw res.error;
-   var q=await sb.from('app_state').select('data,version').eq('key',k).maybeSingle();if(q.error)throw q.error;
+   var q=await lim(sb.from('app_state').select('data,version').eq('key',k).maybeSingle());if(q.error)throw q.error;
    var rv=q.data?q.data.data:undefined,merged=m3(base[k],val,rv);ver[k]=q.data?q.data.version:0;base[k]=rv;val=merged;
    try{var nowS=ls.getItem(k),nowV=nowS==null?undefined:toVal(nowS),fin=(nowV!==undefined&&!eq(nowV,snap))?m3(snap,nowV,merged):merged;if(!(k in pb)&&nowV!==undefined)pb[k]=nowV;rawSet.call(ls,k,toStr(fin));snap=fin;memSync(k)}catch(e){}
+   if(rv!==undefined&&same(k,val,rv)){saveVer();if(k in sbase){delete sbase[k];saveBase()}return}/* boshqa panel aynan shuni yozib bo'lgan */
   }
   throw new Error('conflict')}
  async function flush(){if(!on||busy)return;busy=true;var ok=true;
-  try{for(var k of Array.from(dirty)){try{var g0=gen[k]||0;await pushKey(k);if((gen[k]||0)===g0){dirty.delete(k);saveDirty()}}catch(e){ok=false;console.warn('NASync',k,e&&e.message)}}}
+  try{for(var k of Array.from(dirty)){try{var g0=gen[k]||0;await pushKey(k);delete bad[k];if((gen[k]||0)===g0){dirty.delete(k);saveDirty()}}catch(e){ok=false;bad[k]={w:why(e),t:bad[k]?bad[k].t:Date.now()};console.warn('NASync',k,e&&e.message)}}}
   finally{busy=false}
   if(ok&&dirty.size){clearTimeout(timer);timer=setTimeout(flush,1200)}
-  setSt(ok?'saved':'error');if(!ok){clearTimeout(timer);timer=setTimeout(flush,15000)}}
- async function poll(){if(!on||busy)return;
-  var q=await sb.from('app_state').select('key,version');if(q.error){setSt('error');return}
+  tries=ok?0:tries+1;var real=mine().some(function(k){return bad[k]});setSt(ok||!real?(mine().length?'saving':'saved'):'retry');saveBar(ok);clearInterval(sT);if(real)sT=setInterval(function(){saveBar(false)},2000);
+  if(!ok){clearTimeout(timer);timer=setTimeout(flush,Math.min(60000,5000*Math.pow(2,tries-1))*(.8+Math.random()*.4))}}
+ async function poll(){if(!on||busy)return;lastPoll=Date.now();
+  var q=await sb.from('app_state').select('key,version');if(q.error){setSt(mine().length?'retry':'error');return}if(st==='error')setSt('saved');
   var need=q.data.filter(function(r){return track(r.key)&&(ver[r.key]||0)<r.version&&!dirty.has(r.key)}).map(function(r){return r.key});
   if(!need.length)return;
   var d=await sb.from('app_state').select('key,data,version').in('key',need);if(d.error)return;
@@ -167,8 +187,11 @@ window.NASync=(function(){
   if(changed&&!sessionStorage.getItem('naSyncReload')){sessionStorage.setItem('naSyncReload','1');location.reload();return}
   sessionStorage.removeItem('naSyncReload');
   setSt(dirty.size?'saving':'saved');if(dirty.size)flush();
-  setInterval(poll,15000);
-  window.addEventListener('beforeunload',function(e){if(dirty.size){e.preventDefault();e.returnValue=''}});
+  /* Ko'rinmay turgan oyna har 2 daqiqada, ochiq oyna har 15 s da yangilanadi; oynaga qaytilganda darhol */
+  setInterval(function(){if(document.hidden&&Date.now()-lastPoll<120000)return;poll()},15000);
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(dirty.size){clearTimeout(timer);flush()}}else if(Date.now()-lastPoll>5000)poll()});
+  window.addEventListener('online',function(){if(dirty.size){clearTimeout(timer);flush()}});
+  window.addEventListener('beforeunload',function(e){if(mine().length){e.preventDefault();e.returnValue=''}});
  }
  var uid=null,gEl=null;
  function marker(){try{if(ls.getItem('newActionAuthSessionV1'))return true;var ss=window.sessionStorage;return['newActionAuthSessionV1','naTeacherSession','naSupporterSession','naMarketingManagerDemoSession'].some(function(k){return ss.getItem(k)})}catch(e){return false}}
@@ -938,4 +961,4 @@ document.addEventListener('click',e=>{const t=e.target;let b;
 <script>(function(){try{var KEY='newActionDirectorSettingsDemoV1';function hs(){try{return((JSON.parse(localStorage.getItem(KEY)||'{}').holidays)||[]).slice().sort(function(a,b){return a.date.localeCompare(b.date)})}catch(e){return[]}}
 var MN=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];function ymd(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
 function build(){var old=document.getElementById('holStaff');if(old)old.remove();if(sessionStorage.getItem('holStaffX')==='1')return;var td=ymd(new Date()),end=ymd(new Date(Date.now()+60*864e5)),l=hs().filter(function(h){return h.date>=td&&h.date<=end}).slice(0,4);if(!l.length)return;var d=document.createElement('div');d.id='holStaff';d.style.cssText='position:fixed;z-index:2147483000;left:50%;bottom:76px;transform:translateX(-50%);max-width:min(92vw,520px);background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:14px;padding:8px 34px 8px 12px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px #0002';d.innerHTML='<b>🎉 Dam olish kunlari</b> (dars va davomat yo‘q): '+l.map(function(h){return Number(h.date.slice(8))+'-'+MN[+h.date.slice(5,7)-1]+(h.note?' ('+String(h.note).replace(/[<>&]/g,'')+')':'')}).join(', ')+'<button type="button" aria-label="Yopish" style="position:absolute;right:6px;top:4px;border:0;background:none;font-size:18px;color:#9a3412;cursor:pointer">×</button>';d.querySelector('button').onclick=function(){try{sessionStorage.setItem('holStaffX','1')}catch(e){}d.remove()};document.body.appendChild(d);setTimeout(function(){try{sessionStorage.setItem('holStaffX','1')}catch(e){}if(d.parentNode){d.style.transition='opacity .4s';d.style.opacity='0';setTimeout(function(){d.remove()},450)}},9000)}
-window.addEventListener('load',function(){setTimeout(build,1200)});window.addEventListener('storage',function(e){if(!e||!e.key||/Settings|Holiday/i.test(e.key))build()})}catch(e){}})();</script><script>(function(){var L={off:'',loading:'⏳ Bulutdan yuklanmoqda…',saving:'⏳ Saqlanmoqda…',saved:'☁ Saqlandi',error:'⚠ Bulut bilan aloqa yo‘q'};function show(){var c;try{c=JSON.parse(localStorage.getItem('newActionCloudUserV1')||'null')}catch(e){}if(!c||document.getElementById('naCloudBadge'))return;var b=document.createElement('div');b.id='naCloudBadge';b.style.cssText='position:fixed;bottom:76px;right:12px;z-index:9999;background:#e8f7ef;color:#16794c;border:1px solid #b6e2c9;border-radius:999px;padding:4px 10px;font:600 11px system-ui;opacity:.92';document.body.appendChild(b);var set=function(s){b.textContent=(L[s]||'☁');var bad=s==='error';b.style.background=bad?'#fdecec':'#e8f7ef';b.style.color=bad?'#b42318':'#16794c'};if(window.NASync&&NASync.onStatus)NASync.onStatus(set);else set('off')}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show()})();</script></body></html>
+window.addEventListener('load',function(){setTimeout(build,1200)});window.addEventListener('storage',function(e){if(!e||!e.key||/Settings|Holiday/i.test(e.key))build()})}catch(e){}})();</script><script>(function(){var L={off:'',loading:'⏳ Bulutdan yuklanmoqda…',saving:'⏳ Saqlanmoqda…',saved:'☁ Saqlandi',error:'⚠ Bulut bilan aloqa yo‘q',retry:'⚠ Saqlanmadi — qayta urinilmoqda'};function show(){var c;try{c=JSON.parse(localStorage.getItem('newActionCloudUserV1')||'null')}catch(e){}if(!c||document.getElementById('naCloudBadge'))return;var b=document.createElement('div');b.id='naCloudBadge';b.style.cssText='position:fixed;bottom:76px;right:12px;z-index:9999;background:#e8f7ef;color:#16794c;border:1px solid #b6e2c9;border-radius:999px;padding:4px 10px;font:600 11px system-ui;opacity:.92';document.body.appendChild(b);var set=function(s){b.textContent=(L[s]||'☁');var bad=s==='error'||s==='retry';b.style.background=bad?'#fdecec':'#e8f7ef';b.style.color=bad?'#b42318':'#16794c'};if(window.NASync&&NASync.onStatus)NASync.onStatus(set);else set('off')}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show()})();</script></body></html>
