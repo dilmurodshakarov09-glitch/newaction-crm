@@ -18,7 +18,7 @@ const K_PI2W1 = 'Pre-Intermediate|2|Writing 1';
   // ---------- prototip rejimi: bitta sahifa, ketma-ket tekshiruvlar ----------
   const P = await H.setup({ cloud: false });
   try {
-    await H.login(P.page, P.url); await H.openContent(P.page);
+    await H.open(P.page, P.url); await H.openContent(P.page);
     const page = P.page;
 
     await test('[prototip] Pre-Intermediate M2 Writing 1: mavzu maydoni chiqadi va saqlanadi', async () => {
@@ -94,12 +94,14 @@ const K_PI2W1 = 'Pre-Intermediate|2|Writing 1';
   // ---------- bulut rejimi: soxta Supabase, saqlangan dars state_put bilan serverga yetadi ----------
   await test('[bulut] Pre-Intermediate Writing 1 tahriri serverga yetadi (qi, img, _t bilan)', async () => {
     const custom = { time: 25, min: 70, title: 'Server title', topic: 'Server topic', rules: ['Server rule'], rubric: '', img: 'img/test.png', qi: QI, updatedAt: '2026-12-01T10:00', by: 'Direktor', _t: 1000 };
-    const server = H.makeServer({ newActionContentV1: { data: { items: { [K_PI2W1]: custom }, seeded: {}, deleted: {} }, version: 5 } });
+    const server = H.makeServer({
+      newActionContentV1: { data: { items: { [K_PI2W1]: custom }, seeded: {}, deleted: {} }, version: 5 },
+      newActionStaffRegistryV1: { data: H.REG, version: 3 }, newActionDemoOffV1: { data: 1, version: 1 },
+    });
     const C = await H.setup({ server, cloud: true });
     try {
       const page = C.page;
-      await H.login(page, C.url);
-      assert.ok(server.user, 'bulutga kirilmadi');
+      await H.open(page, C.url);
       await H.openContent(page);
       await H.pick(page, 'Pre-Intermediate', 2, 'Writing 1');
       assert.strictEqual(await page.inputValue('#ct-a'), 'Server topic', 'serverdagi dars ko‘rinmadi');
@@ -118,6 +120,7 @@ const K_PI2W1 = 'Pre-Intermediate|2|Writing 1';
     } finally { await C.browser.close() }
   });
 
+  await test('[himoya] haqiqiy Supabase\'ga so\'rov ketmadi', async () => { assert.deepStrictEqual(H.S_BLOCKED, []) });
   const fail = results.filter(r => !r.ok).length;
   console.log(`\n${results.length - fail}/${results.length} o‘tdi`);
   process.exit(fail ? 1 : 0);
