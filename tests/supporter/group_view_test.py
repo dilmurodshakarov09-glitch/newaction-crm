@@ -1,7 +1,7 @@
 """Supporter: jadvaldan guruh ichini ko'rish (faqat o'qish) + rol chegarasidan keyingi sinxronlash (soxta Supabase).
 Ishga tushirish: python3 tests/supporter/group_view_test.py
  - eski to'liq nusxa (lidlar, moliya, PIN) brauzerdan tozalanadi, server bergan qisqartirilgan nusxa qoladi;
- - guruh bosilganda faqat «Reyting ballari» (o'qituvchidagi modul/skill jadvali) va «Imtihonlar»; tahrirlash yo'q, telefon/davomat/moliya yo'q;
+ - guruh bosilganda «Reyting ballari» (o'qituvchidagi modul/skill jadvali), «Imtihonlar», «O'quvchilar» (telefon), «Davomat»; tahrirlash va moliya yo'q;
  - guruh tarkibi o'zgarsa, versiyasi o'zgarmagan bog'liq kalitlar ham qayta olinadi (supporter va o'qituvchi)."""
 import json, os, subprocess, time
 from playwright.sync_api import sync_playwright
@@ -105,12 +105,11 @@ try:
             pg.click('.sps-lesson:has-text("A101")')
             pg.wait_for_selector('dialog.spg-dlg')
             pg.wait_for_selector('[data-spgmod]'); pg.wait_for_selector('.spg-c')
-            ck(f'{tag}: faqat 2 bo‘lim', pg.locator('[data-spgt]').all_inner_texts() == ['Reyting ballari', 'Imtihonlar'], pg.locator('[data-spgt]').all_inner_texts())
+            ck(f'{tag}: 4 bo‘lim', pg.locator('[data-spgt]').all_inner_texts() == ['Reyting ballari', 'Imtihonlar', 'O‘quvchilar', 'Davomat'], pg.locator('[data-spgt]').all_inner_texts())
             row = lambda: pg.locator('#spg-body tr:has(.spg-c)', has_text='Aziz').locator('td').all_inner_texts()[1:]
             ck(f'{tag}: joriy modul ballari = o‘qituvchi qoidasi (qismlar yig‘indisi, ustoz bahosi, bonus)', row() == ['9/10', '11.5/20', '0/10', '0/10', '0/10', '7/10', '27.5/70'], row())
             seen = t = pg.inner_text('dialog.spg-dlg')
             ck(f'{tag}: imtihon kuni reyting bali', '33' in t and '72/100' in t and 'Oraliq' in t, t)
-            ck(f'{tag}: telefon va davomat ko‘rinmaydi, arxivdagi o‘quvchi yo‘q', '+998' not in t and 'Davomat' not in t and 'Dilnoza' not in t, t)
             if SHOT:
                 pg.screenshot(path=f'{SHOT}/spg-{tag}-pt.png')
             pg.select_option('[data-spgmod]', '2')
@@ -125,6 +124,16 @@ try:
             ck(f'{tag}: imtihon natijalari skillar bilan', 'Oraliq' in t and '72' in t and 'O‘tdi' in t and 'O‘tmadi' in t and '40' in t and 'hali o‘tkazilmagan' in t, t)
             if SHOT:
                 pg.screenshot(path=f'{SHOT}/spg-{tag}-ex.png')
+            pg.click('[data-spgt=st]')
+            t = pg.inner_text('#spg-body'); seen += t
+            ck(f'{tag}: o‘quvchilar va telefonlar (arxivdagi yo‘q)', 'Aziz Karimov' in t and '+998 90 111 11 11' in t and '+998 90 111 11 12' in t and '+998 90 222 22 22' in t and 'Dilnoza' not in t, t)
+            ck(f'{tag}: telefon — qo‘ng‘iroq havolasi', pg.get_attribute('.spg-tel >> nth=0', 'href').startswith('tel:+99890'))
+            if SHOT:
+                pg.screenshot(path=f'{SHOT}/spg-{tag}-st.png')
+            pg.click('[data-spgt=att]')
+            t = pg.inner_text('#spg-body'); seen += t
+            ck(f'{tag}: davomat va dars mavzusi', [pg.locator('.spg-m.' + k).count() for k in ('present', 'absent', 'late')] == [1, 1, 1] and 'Beginner · 3 a/b' in t, t)
+            ck(f'{tag}: «Yo‘q» qizil', pg.eval_on_selector('.spg-m.absent', 'e=>getComputedStyle(e).backgroundColor') == 'rgb(220, 38, 69)')
             ck(f'{tag}: moliya so‘zlari yo‘q', not any(w in seen.lower() for w in ['balans', 'so‘m', 'qarz', 'narx', '500']), seen)
             ck(f'{tag}: tahrirlash yo‘q (input/select/textarea/saqlash)', pg.locator('dialog.spg-dlg :is(input,textarea,form)').count() == 0 and 'Saqlash' not in seen)
             ck(f'{tag}: XSS yo‘q', pg.evaluate('()=>window.XSS') is None)
@@ -134,7 +143,7 @@ try:
             ck(f'{tag}: oyna yopiladi', pg.locator('dialog').count() == 0)
             pg.click('.sps-lesson:has-text("K101")'); pg.wait_for_timeout(200)
             t = pg.inner_text('#spg-body')
-            ck(f'{tag}: Kids — kunlik ballar, imtihon bo‘limi yo‘q', '16 dek' in t.lower() and '30' in t and pg.locator('[data-spgt]').count() == 1, t)
+            ck(f'{tag}: Kids — kunlik ballar, imtihon bo‘limi yo‘q', '16 dek' in t.lower() and '30' in t and pg.locator('[data-spgt]').count() == 3, t)
             pg.click('[data-spgm="-1"]'); ck(f'{tag}: oldingi oy', 'noyabr, 2026' in pg.inner_text('#spg-body'))
             pg.click('dialog.spg-dlg [data-x]')
             pg.click('.sps-lesson:has-text("I101")'); pg.wait_for_timeout(200); t = pg.inner_text('#spg-body')
