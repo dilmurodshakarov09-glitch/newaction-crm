@@ -79,7 +79,7 @@ with sync_playwright() as pw:
         t.locator('[data-gtab="Jurnal"]').first.click(); t.wait_for_timeout(600)
         txt = t.locator('#sp-view').inner_text()
         ck('Turk jurnal: o‘quvchilar va ball (Ali 31)', 'Ali Bir' in txt and '31' in txt, txt[:500])
-        ck('Turk jurnal: sana ostida mavzu «A1 · 1C»', 'A1 · 1C' in t.locator('.jr-tb thead').inner_text(), t.locator('.jr-tb thead').inner_text()[:300])
+        ck('Turk jurnal: sana ostida mavzu «1C» (darajasiz)', '1C' in t.locator('.jr-tb thead').inner_text() and 'A1 ·' not in t.locator('.jr-tb thead').inner_text(), t.locator('.jr-tb thead').inner_text()[:300])
         ck('Turk jurnal: davomat belgilari (Bor/Yo‘q)', 'Bor' in txt and 'Yo‘q' in txt)
         t.locator('[data-jrt="pts"]').click(); t.wait_for_timeout(400)
         ck('Turk jurnal: reyting ballari jadvali (31)', '31' in t.locator('.jr-tb').inner_text() and 'maksimum 35' in t.locator('#sp-view').inner_text())
@@ -104,11 +104,11 @@ with sync_playwright() as pw:
         s.evaluate("()=>{const b=document.querySelector('[data-act=\"nav\"][data-p=\"group\"]');if(b)b.click();else{page='group';render()}}")
         s.wait_for_timeout(900)
         head = s.locator('.kgtb thead').first.inner_text() if s.locator('.kgtb').count() else ''
-        ck('o‘quvchi: davomat sanasi ostida «A1 · 1C»', 'a1 · 1c' in head.lower(), head[:300])
+        ck('o‘quvchi: davomat sanasi ostida «1C» (darajasiz)', '1c' in head.lower() and 'a1 ·' not in head.lower(), head[:300])
         s.evaluate("()=>{const b=document.querySelector('[data-act=\"gt\"][data-k=\"krank\"]');b&&b.click()}")
         s.wait_for_timeout(500)
         head = s.locator('.kgtb thead').first.inner_text() if s.locator('.kgtb').count() else ''
-        ck('o‘quvchi: reyting ballari sanasi ostida ham mavzu', 'a1 · 1c' in head.lower(), head[:300])
+        ck('o‘quvchi: reyting ballari sanasi ostida ham mavzu', '1c' in head.lower(), head[:300])
         ck('o‘quvchi: JS xato yo‘q', not s.errs, s.errs)
         s.context.close()
     finally:

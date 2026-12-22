@@ -608,7 +608,7 @@ setTimeout(run,5000);setInterval(run,60000);document.addEventListener('visibilit
  const spgKids=g=>['Kids','Rus tili','Turk tili'].includes(g.direction);
  /* dars kunlari — teacher.html sessions() bilan bir xil qoida */
  const spgDates=(g,m)=>{const mv=g.moves||[],hol=holidaysAll(),b=L.monthDates(m).filter(x=>(Array.isArray(g.days)?g.days:[]).includes(SPG_WK[L.wd(x)])&&x>=(g.startDate||'0000')&&x<=(g.endDate||'9999')&&!mv.some(v=>v.from===x));mv.forEach(v=>{if(String(v.to).slice(0,7)===m&&!b.includes(v.to))b.push(v.to)});return b.filter(x=>!hol.includes(x)).sort()};
- const spgTopic=(d,g,x)=>{const e=d.events.filter(e=>e.type==='group-module'&&e.group===g.name&&(e.lessonDate||e.date)===x&&e.topic).pop();return e?String(e.topic):''};
+ const spgTopic=(d,g,x)=>{const e=d.events.filter(e=>e.type==='group-module'&&e.group===g.name&&(e.lessonDate||e.date)===x&&e.topic).pop();return e?String(e.topic).replace(/^(?:[ABC][12]|\d+-kitob|Go Getter \d|Family and Friends \d)\s*·\s*/,'').replace(/^(\d+(?:\.\d+|[A-C]))\s+modul$/,'$1'):''};
  const spgDM=x=>String(x||'').split('-').reverse().join('.');
  const spgTel=v=>v?`<a class="spg-tel" href="tel:${esc(String(v).replace(/[^\d+]/g,''))}">📞 ${esc(v)}</a>`:'';
  function spgBoard(m){const c=SPG.rb[m];if((!c||Date.now()-c.at>60000)&&!SPG.busy[m]&&window.NACloud&&NACloud.available()){SPG.busy[m]=1;(async()=>{try{const r=await NACloud.client().rpc('rating_board',{p_month:m});if(!r.error&&Array.isArray(r.data)){SPG.rb[m]={at:Date.now(),rows:r.data};if(SPG.dg)spgDraw()}}catch(e){}finally{SPG.busy[m]=0}})()}return c?c.rows:null}
