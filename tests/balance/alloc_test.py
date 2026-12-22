@@ -143,6 +143,12 @@ with sync_playwright() as pw:
             ck(panel + ' C: keyin kiritilgan 20 000 qarz balansdan yopildi, balans 0', s2['bal'] == 0 and s2['debts'][0]['settled'], s2)
             ck(panel + ' C: JS xato yo‘q', not pg.errs, pg.errs)
             pg.context.close()
+            # D) to'lovda eski guruh nomi qolgan bo'lsa ham (enrollmentId bir xil) jadvalda «To'langan» ko'rinadi
+            pg = page(br, panel, sid, 270000, 270000, [])
+            r = pg.evaluate("""()=>{const e=DirectorStore.enrollment('%s'),d=NewActionStudentProfilePanels.demo(DirectorStore.person(e.personId),[{enrollment:e,group:DirectorStore.group(e.group)}],[],
+              [{group:'ESKI',enrollmentId:e.id,amount:270000,purpose:'Kurs',kind:'payment',date:DirectorStore.today()},{group:'BOSHQA',enrollmentId:'x',amount:5000,purpose:'Kurs',kind:'payment',date:DirectorStore.today()}],DirectorStore.today());return d.sch.map(x=>x.paid)}""" % EID)
+            ck(panel + ' D: eski guruh nomidagi to‘lov jadvalda ko‘rinadi', r == [270000], r)
+            pg.context.close()
     finally:
         br.close()
         srv.terminate()
