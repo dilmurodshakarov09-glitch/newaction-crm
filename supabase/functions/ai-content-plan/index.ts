@@ -6,7 +6,8 @@ import { aiProvider, asClaudeMessage, geminiFailure, geminiGenerate, geminiModel
 //  analyze — CRM tahlili (talab, bo'sh joylar, videolar natijasi) va direktorga 2–3 savol;
 //  write   — buyurtma bo'yicha senariylar (6 tadan bo'lak). Sanalarni server o'zi belgilaydi:
 //            keyingi hafta Du–Ya, bayramlar chetlanadi, reels kuniga ≤3, post videolar alohida kunlarda,
-//            topshirish = joylashdan kamida 2 kun oldin.
+//            topshirish (suratga olish) = joylash haftasidan oldingi Se/Pa/Sh (mobilograf haftada 3 kun ishlaydi);
+//            reja kech yozilsa (bu kunlar o'tgan) — joylashdan 2 kun oldin, kamida ertaga.
 // AI: GEMINI_API_KEY bo'lsa Gemini (kontekstda ism/telefon yo'q), AI_PROVIDER=anthropic — eski Claude yo'li.
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -22,8 +23,16 @@ const MODEL = Deno.env.get("CONTENT_AI_MODEL") ?? "claude-opus-5-5";
 const KEYS = ["newActionDirectorSharedV1", "newActionDirectorLeadsDemoV1", "newActionVideoLibV1", "newActionContentPlanV1", "newActionDirectorSettingsDemoV1", "newActionHolidaysV1"];
 const TRIAL = ["Sinov darsida", "Faol", "Sinov darsidan keyin o‘chirildi", "Faol o‘quvchi o‘chirildi"];
 const ACT = ["Faol", "Faol o‘quvchi o‘chirildi"];
+// Marketing (videolar) faqat shu 3 manba lidlari bilan ishlaydi (Dilmurod qoidasi); qolganlari sarafan marketing
+const MK_SOURCES = ["instagram", "telegram", "telefon"];
+export const isMkSource = (s: unknown) => MK_SOURCES.includes(String(s ?? "").trim().toLowerCase());
 const PLATFORMS = ["Instagram", "Telegram", "YouTube", "TikTok", "Facebook"];
 const MAX_BATCH = 6;
+// Kim ishlata oladi: direktor va marketing bo'limi ochilgan filial menejeri (Dilmurod, 2026-12-21: faqat 21-mikrorayon).
+// Ro'yxat manager.html dagi Marketing bo'limi qoidasi bilan bir xil (tools/gen_marketing_manager.py).
+export const MK_MANAGER_BRANCHES = ["21-mikrorayon"];
+export const canPlan = (role: unknown, active: unknown, branchName: unknown) =>
+  active === true && (role === "super_admin" || (role === "manager" && MK_MANAGER_BRANCHES.includes(String(branchName ?? "").trim().toLowerCase())));
 const clip = (v: unknown, n: number) => String(v ?? "").slice(0, n);
 const arr = (v: unknown): any[] => (Array.isArray(v) ? v : []);
 const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
@@ -46,11 +55,24 @@ export function weekDays(weekStart: string, holidays: Set<string>) {
   const free = all.filter((d) => !holidays.has(d));
   return free.length ? free : all;
 }
-// n-chi (1 dan) video uchun joylash va topshirish sanasi
+// Mobilograf haftada 3 kun suratga oladi: joylash haftasidan oldingi Seshanba, Payshanba, Shanba
+// (bayram va bugungacha bo'lgan kunlar chiqariladi).
+export function shootDays(weekStart: string, holidays: Set<string>, today: string) {
+  const tomorrow = addDays(today, 1);
+  return [-6, -4, -2].map((o) => addDays(weekStart, o)).filter((d) => !holidays.has(d) && d >= tomorrow);
+}
+// n-chi (1 dan) video uchun joylash va topshirish (suratga olish) sanasi
 export function slotDates(kind: "post" | "reels", n: number, total: number, weekStart: string, holidays: Set<string>, today: string) {
   const days = weekDays(weekStart, holidays);
   const idx = kind === "post" ? Math.floor(((n - 0.5) * days.length) / total) : Math.floor(((n - 1) * days.length) / total);
   const publishDate = days[Math.min(days.length - 1, Math.max(0, idx))];
+  const shoot = shootDays(weekStart, holidays, today);
+  if (shoot.length) {
+    // joylash kuni tartibi saqlanadi: haftaning boshidagi videolar birinchi suratga olish kunida
+    const d = Math.round((Date.parse(publishDate) - Date.parse(weekStart)) / 864e5);
+    return { publishDate, dueDate: shoot[Math.min(shoot.length - 1, Math.max(0, Math.floor(((d + 0.5) * shoot.length) / 7)))] };
+  }
+  // Reja kech yozilgan (Se/Pa/Sh o'tib ketgan): joylashdan 2 kun oldin, kamida ertaga
   let due = addDays(publishDate, -2);
   for (let i = 0; i < 7 && holidays.has(due); i++) due = addDays(due, -1);
   const tomorrow = addDays(today, 1);
@@ -61,7 +83,7 @@ export function slotDates(kind: "post" | "reels", n: number, total: number, week
 export function buildContext(S: Record<string, any>, today: string) {
   const ds = S.newActionDirectorSharedV1 || {}, ld = S.newActionDirectorLeadsDemoV1 || {};
   const from30 = addDays(today, -30), from90 = addDays(today, -90);
-  const leads = [...arr(ld.leads), ...arr(ld.deleted)].filter(Boolean);
+  const leads = [...arr(ld.leads), ...arr(ld.deleted)].filter((l) => l && isMkSource(l.source));
   const inR = (l: any, from: string) => { const d = String(l.created || "").slice(0, 10); return !!d && d >= from && d <= today; };
   const demand: Record<string, { leads: number; trial: number; active: number; by_branch: Record<string, number> }> = {};
   leads.filter((l) => inR(l, from30)).forEach((l) => {
@@ -165,9 +187,14 @@ Deno.serve(async (req: Request) => {
   if (!ar.ok) return json({ error: "Kirish muddati tugagan. Qayta kiring." }, 401);
   const user = await ar.json();
   const svc = { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": "application/json" };
-  const pr = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=role,active`, { headers: svc });
+  const pr = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=role,active,branch_id`, { headers: svc });
   const me = pr.ok ? (await pr.json())[0] : null;
-  if (!me?.active || me.role !== "super_admin") return json({ error: "Haftalik kontent rejasi faqat direktor uchun." }, 403);
+  let brName = "";
+  if (me?.active && me.role === "manager" && me.branch_id) {
+    const br = await fetch(`${url}/rest/v1/branches?id=eq.${encodeURIComponent(me.branch_id)}&select=name`, { headers: svc });
+    brName = br.ok ? String((await br.json())[0]?.name ?? "") : "";
+  }
+  if (!canPlan(me?.role, me?.active, brName)) return json({ error: "Haftalik kontent rejasi faqat direktor va 21-mikrorayon filial menejeri uchun." }, 403);
 
   if (Number(req.headers.get("content-length") ?? 0) > 60_000) return json({ error: "So‘rov hajmi juda katta." }, 413);
   let body: Record<string, any>;
