@@ -54,7 +54,10 @@ window.NASync=(function(){
  var track=function(k){return typeof k==='string'&&/^newAction/.test(k)&&!SKIP.test(k)&&k!=='newActionContentV1'};
  var rawSet=Storage.prototype.setItem,rawRm=Storage.prototype.removeItem;
  var wasOff=false;try{wasOff=ls.getItem('newActionDemoOffV1')==='1'}catch(e){}
- var DIRTY='newActionSyncDirtyV1',READY='newActionSyncReadyV1',VER='newActionSyncVerV2',BASEK='newActionSyncBaseV1';
+ var DIRTY='newActionSyncDirtyV1',READY='newActionSyncReadyV1',VER='newActionSyncVerV3',BASEK='newActionSyncBaseV1'; /* V3 (2026-12-22): server endi faqat o‘z guruh/filial ma’lumotini beradi — eski to‘liq nusxa bir marta qayta olinadi */
+ var DSK='newActionDirectorSharedV1',SCOPED=['newActionStudentAppV1','newActionWordTestV1','newActionWordlistV1','newActionKidsV1','newActionStudentWorksV1','newActionStudentOutcomesV1','newActionNoticesV1','newActionLedgerEditsV1'];try{Storage.prototype.removeItem.call(ls,'newActionSyncVerV2')}catch(e){}
+ /* Guruh yoki o‘quvchilar tarkibi o‘zgarsa, shunga bog‘liq kalitlar qayta olinadi (ularning versiyasi o‘zgarmagan bo‘lsa ham) */
+ var scopeSig=function(v){v=v||{};return JSON.stringify([(v.groups||[]).map(function(g){return g&&g.name}).sort(),(v.enrollments||[]).map(function(e){return e&&e.group+'|'+e.personId}).sort()])};
  var sbase;try{sbase=JSON.parse(ls.getItem(BASEK)||'{}')||{}}catch(e){sbase={}}
  var saveBase=function(){try{rawSet.call(ls,BASEK,JSON.stringify(sbase))}catch(e){}};
  var synced=function(){try{return !!ls.getItem(READY)&&ls.getItem('newActionDemoOffV1')==='1'}catch(e){return false}};
@@ -115,8 +118,9 @@ window.NASync=(function(){
   var need=q.data.filter(function(r){return track(r.key)&&(ver[r.key]||0)<r.version&&!dirty.has(r.key)}).map(function(r){return r.key});
   if(!need.length)return;
   var d=await sb.from('app_state').select('key,data,version').in('key',need);if(d.error)return;
+  var dsn=d.data.filter(function(r){return r.key===DSK})[0],resc=!!dsn&&scopeSig(base[DSK])!==scopeSig(dsn.data);
   var upd=[];d.data.forEach(function(r){if(dirty.has(r.key))return;var cur=ls.getItem(r.key),loc=cur==null?undefined:toVal(cur),m=m3(base[r.key],loc,r.data),s=toStr(m);
-   if(s===cur){ver[r.key]=r.version;base[r.key]=r.data;return}if(!(r.key in pb)&&cur!=null&&cur.length<1500000)pb[r.key]=loc;try{rawSet.call(ls,r.key,s);ver[r.key]=r.version;base[r.key]=r.data;upd.push([r.key,cur,s])}catch(e){setSt('error')}});saveVer();
+   if(s===cur){ver[r.key]=r.version;base[r.key]=r.data;return}if(!(r.key in pb)&&cur!=null&&cur.length<1500000)pb[r.key]=loc;try{rawSet.call(ls,r.key,s);ver[r.key]=r.version;base[r.key]=r.data;upd.push([r.key,cur,s])}catch(e){setSt('error')}});if(resc){SCOPED.forEach(function(k){if(!need.includes(k)&&ver[k])ver[k]=0});setTimeout(poll,300)}saveVer();
   upd.forEach(function(u){try{window.dispatchEvent(new StorageEvent('storage',{key:u[0],oldValue:u[1],newValue:u[2],storageArea:ls,url:location.href}))}catch(e){}});
   if(upd.some(function(u){return u[0]==='newActionDirectorSharedV1'})&&window.DirectorStore&&DirectorStore.refresh){try{DirectorStore.refresh()}catch(e){}}
   if(upd.length)toast()}
@@ -141,9 +145,9 @@ window.NASync=(function(){
   var prev=ls.getItem(READY),ready=!!prev;if(!ready){dirty.clear();saveDirty();sbase={};saveBase()}if(prev&&prev!==p.id){ready=false;dirty.clear();saveDirty();sbase={};saveBase();for(var j=ls.length-1;j>=0;j--){var kk=ls.key(j);if(kk&&track(kk)&&kk!=='newActionDemoOffV1'){try{rawRm.call(ls,kk)}catch(e){}}}}
   var cache={};try{cache=ready?JSON.parse(ls.getItem(VER)||'{}'):{}}catch(e){}
   var keys=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(track(k))keys.push(k)}
-  var changed=false,remote=new Set(),need=[];
+  var changed=false,remote=new Set(),need=[],dsCh=q.data.some(function(r){return r.key===DSK&&cache[DSK]!==r.version});
   q.data.forEach(function(r){if(!track(r.key)){remote.add(r.key);return}remote.add(r.key);ver[r.key]=r.version;var cur=ls.getItem(r.key);
-   if(cache[r.key]===r.version&&cur!=null){base[r.key]=dirty.has(r.key)&&(r.key in sbase)?sbase[r.key]:toVal(cur);return}need.push(r.key)});
+   if(cache[r.key]===r.version&&cur!=null&&!(dsCh&&SCOPED.indexOf(r.key)>=0)){base[r.key]=dirty.has(r.key)&&(r.key in sbase)?sbase[r.key]:toVal(cur);return}need.push(r.key)});
   if(need.length){var d=await sb.from('app_state').select('key,data,version').in('key',need);if(d.error){setSt('error');return}
    d.data.forEach(function(r){ver[r.key]=r.version;base[r.key]=r.data;
     var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){var sb0=r.key in sbase&&sbase[r.key]!=null?sbase[r.key]:undefined,mm=m3(sb0,toVal(cur),r.data);if(sb0!==undefined&&eq(mm,r.data)){dirty.delete(r.key);delete sbase[r.key]}try{rawSet.call(ls,r.key,toStr(mm));if(!eq(mm,toVal(cur)))changed=true}catch(e){}}return}var str=toStr(r.data);

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Xodimlar reytingi parity testi.
-director.html (asosiy hisoblash) va supporter.html (NaRating, faqat o'qiydi) bir xil ma'lumotda BIR XIL ball chiqarishini tekshiradi.
+director.html hisoblab yozgan tayyor nusxani (newActionStaffRatingPubV1) supporter.html (NaRating, teacher.html bilan bir xil modul)
+BIR XIL ball bilan ko'rsatishini va modul teacher.html nusxasi ekanini tekshiradi.
 Playwright (Chromium), soxta vaqt (Dekabr va Yanvar), soxta ma'lumot: haqiqiy ma'lumotga tegilmaydi.
 Ishlatish: python3 tests/rating/parity.py   (yoki tests/rating/run.sh)"""
 import json,re,sys,os,tempfile,subprocess,threading,http.server,socketserver,functools,datetime
@@ -88,6 +89,7 @@ def main():
     srv=socketserver.TCPServer(('127.0.0.1',0),Handler);port=srv.server_address[1]
     th=threading.Thread(target=srv.serve_forever,daemon=True);th.start()
     S=seed();fails=[];checked=0
+    if module_of('teacher.html','window.NaRating=(function(){')!=sup_mod:fails.append('supporter.html NaRating teacher.html nusxasi emas: python3 tools/gen_supporter_rating.py')
     try:
         with sync_playwright() as pw:
             br=pw.chromium.launch()
@@ -98,6 +100,8 @@ def main():
                 pg.clock.install(time=now);pg.add_init_script(init_js(S))
                 pg.goto(f'http://127.0.0.1:{port}/dir.html?panel=director');pg.wait_for_timeout(300)
                 pg.evaluate("()=>{showDirectorView('rating')}");pg.wait_for_timeout(300)
+                pg.clock.fast_forward(7000);pg.wait_for_timeout(200)   # director tayyor nusxani (newActionStaffRatingPubV1) yozadi
+                if not pg.evaluate("()=>localStorage.getItem('newActionStaffRatingPubV1')"):fails.append((label,'director tayyor nusxani yozmadi'));break
                 sp=ctx.new_page();sp.on('pageerror',lambda e:errs.append('sup:'+str(e)))
                 sp.goto(f'http://127.0.0.1:{port}/sup.html');sp.wait_for_timeout(300)
                 for mo in months:

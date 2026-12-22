@@ -46,7 +46,7 @@ try:
     ck('A101 09:00 -> left 0%',any(x.startswith('A101|') and x.endswith('|0%') for x in ls),ls)
     ck('XSS: nom matn sifatida chiqadi',pg.evaluate("()=>window.XSS")is None and pg.locator('.sps-code',has_text='<img').count()==1)
     ck('faqat ko‘rish: jadvalda tugma/havola/forma yo‘q (tab va tanlov bundan mustasno)',pg.locator('#sps-root .sps-lesson button, #sps-root .sps-lesson a, #sps-root .sps-lesson [data-group], #sps-root .sps-lesson input').count()==0 and pg.locator('#sps-root button').count()==3)
-    pg.click('.sps-lesson >> nth=0');ck('dars katagini bosish hech narsa ochmaydi',pg.locator('dialog').count()==0)
+    pg.click('.sps-lesson >> nth=0');ck('dars katagini bosish faqat ko‘rish oynasini ochadi (tahrirlash yo‘q)',pg.locator('dialog.spg-dlg').count()==1 and pg.locator('dialog.spg-dlg :is(input,select,textarea,form)').count()==0);pg.click('dialog.spg-dlg [data-x]');pg.wait_for_timeout(150)
     ck('hozir chizig‘i (10:00) bor',pg.locator('.sps-now').count()==1 and 'calc(92px + (100% - 92px) * 0.0714' in pg.get_attribute('.sps-now','style'))
     pg.click('[data-sps-t=even]');ck('juft: A201 ko‘rinadi, A101 yo‘q',pg.locator('.sps-code',has_text='A201').count()==1 and pg.locator('.sps-code',has_text='A101').count()==0 and pg.locator('.sps-now').count()==0)
     pg.click('[data-sps-t=other]');ck('boshqa: faqat aralash kunli guruh (C1)',pg.locator('.sps-lesson').count()==1 and pg.locator('.sps-code',has_text='C1').count()==1)
