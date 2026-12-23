@@ -22,10 +22,10 @@ with sync_playwright() as pw:
     r=pg.evaluate("""()=>{const f=SupBook.slotsFromSched;return{
       shaxnaz:f({s1:'',e1:'',s2:'14:00',e2:'19:00'}),ziyada:f({s1:'09:00',e1:'12:30',s2:'',e2:''}),
       def:f({s1:'09:00',e1:'13:00',s2:'14:00',e2:'18:00'}),unal:f({s1:'10:40',e1:'13:00',s2:'',e2:''}),none:f({}),bad:f({s1:'xx',e1:'13:00'}),short:f({s1:'09:10',e1:'09:50'})}}""")
-    ck('shaxnaz 14:00-19:00',r['shaxnaz']==['14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30'],str(r['shaxnaz']))
+    ck('shaxnaz 14:00-19:00: oxirgi 17:30',r['shaxnaz']==['14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30'],str(r['shaxnaz']))
     ck('ziyada 09:00-12:30 oxirgi 12:00',r['ziyada'][-1]=='12:00' and len(r['ziyada'])==7,str(r['ziyada']))
-    ck('standart 16 ta',len(r['def'])==16 and '13:00' not in r['def'] and '13:30' not in r['def'] and r['def'][-1]=='17:30')
-    ck('10:40 -> 11:00 dan',r['unal'][0]=='11:00' and r['unal'][-1]=='12:30',str(r['unal']))
+    ck('standart 15 ta (1-mahal oxirgi 12:00, 2-mahal 17:30)',len(r['def'])==15 and '12:00' in r['def'] and '12:30' not in r['def'] and '13:00' not in r['def'] and '13:30' not in r['def'] and r['def'][-1]=='17:30')
+    ck('10:40 -> 11:00 dan',r['unal'][0]=='11:00' and r['unal'][-1]=='12:00',str(r['unal']))
     ck('bo‘sh/xato -> []',r['none']==[] and r['bad']==[] and r['short']==[])
     ctx.close()
 
@@ -61,8 +61,9 @@ with sync_playwright() as pw:
     pg.click('.sbk-s.busy');ck('o‘quvchi: boshqaning bandi bosilsa toast',any('band' in t for t in pg.evaluate("()=>window.TOASTS||[]")))
     ck('o‘quvchi: boshqaning bandida dialog ochilmadi',pg.locator('dialog').count()==0)
     # tanlash
-    pg.click('.sbk-s.free >> nth=0');pg.click('.sbk-s.free >> nth=0')
-    ck('o‘quvchi: 2 ta tanlandi, panel',pg.locator('.sbk-bar').count()==1 and '2 ta vaqt' in pg.inner_text('.sbk-bar'),pg.inner_text('.sbk-bar') if pg.locator('.sbk-bar').count() else '')
+    pg.click('.sbk-s.free >> nth=0');ck('o‘quvchi: shu kuni yozilgan — ikkinchisi tanlanmaydi',pg.locator('.sbk-s.sel').count()==0 and any('Bir kunda faqat bitta' in t for t in pg.evaluate("()=>window.TOASTS||[]")))
+    pg.click('.sbk-day >> nth=3');pg.click('.sbk-s >> nth=2');pg.click('.sbk-s >> nth=0')
+    ck('o‘quvchi: ikkinchi vaqt bosilsa birinchisi o‘rniga tanlanadi',pg.locator('.sbk-s.sel').count()==1 and '1 ta vaqt' in pg.inner_text('.sbk-bar'),pg.inner_text('.sbk-bar') if pg.locator('.sbk-bar').count() else '')
     pg.click('[data-sbk=book]');pg.wait_for_selector('dialog.sbk-dlg')
     v=pg.evaluate("()=>{const f=document.querySelector('dialog form').elements;return[f.name.value,f.group.value,f.module.value,f.note.value]}")
     ck('o‘quvchi: forma oldindan to‘ldirilgan',v==['Aliyev Vali','A123','Module 3',''],str(v))
@@ -76,13 +77,13 @@ with sync_playwright() as pw:
     ck('o‘quvchi: modul bo‘sh -> xato',pg.inner_text('dialog [data-err]')=='O‘tiladigan modulni kiriting.')
     pg.fill('dialog [name=module]','Module 4');pg.click('dialog button[type=submit]');pg.wait_for_timeout(200)
     call=pg.evaluate("()=>SRV.calls[0]")
-    ck('o‘quvchi: server chaqiruvi to‘g‘ri',call and call[0]=='book' and call[1]['sup']=='S1' and call[1]['date']=='2026-12-21' and call[1]['slots']==['14:00','16:30'.replace('16:30','14:30')] or (call and call[1]['slots'][0]=='14:00'),str(call))
+    ck('o‘quvchi: server chaqiruvi to‘g‘ri',call and call[0]=='book' and call[1]['sup']=='S1' and call[1]['date']=='2026-12-22' and call[1]['slots']==['14:00'],str(call))
     ck('o‘quvchi: dialog yopildi, “Band qilindi” toast',pg.locator('dialog').count()==0 and any('Band qilindi' in t for t in pg.evaluate("()=>window.TOASTS||[]")))
-    ck('o‘quvchi: ro‘yxatda mening bandlarim',pg.locator('.sbk-row').count()>=3,str(pg.locator('.sbk-row').count()))
-    # limit: hozir 3 ta (1 oldingi + 2 yangi) -> yana 2 ta tanlash: faqat 1 ta ruxsat
-    mine_n=pg.evaluate("()=>SRV.board.items.filter(x=>x.mine).length")
-    pg.click('.sbk-s.free >> nth=0');pg.click('.sbk-s.free >> nth=0')
-    ck('o‘quvchi: 4 tadan oshmaydi',pg.locator('.sbk-s.sel').count()==(4-mine_n) and any('4 ta' in t for t in pg.evaluate("()=>window.TOASTS||[]")),str((mine_n,pg.locator('.sbk-s.sel').count())))
+    ck('o‘quvchi: ro‘yxatda mening bandlarim',pg.locator('.sbk-row').count()==2,str(pg.locator('.sbk-row').count()))
+    # oldindan ko'pi bilan 4 kun
+    pg.evaluate("()=>{['2026-12-23','2026-12-24'].forEach(d=>SRV.board.items.push({sup:'S1',date:d,time:'14:00',id:'x'+d,mine:true,name:'Men',group:'A1',module:'M'}));INST.refresh()}");pg.wait_for_timeout(100)
+    pg.click('.sbk-day >> nth=6');pg.click('.sbk-s.free >> nth=0')
+    ck('o‘quvchi: 4 kundan oshmaydi',pg.locator('.sbk-s.sel').count()==0 and any('4 kunga' in t for t in pg.evaluate("()=>window.TOASTS||[]")),str(pg.evaluate("()=>window.TOASTS")))
     # server xatosi (16:00 band) ko'rsatiladi
     pg.evaluate("()=>{window.TOASTS=[]}")
     # bekor qilish
@@ -113,11 +114,11 @@ with sync_playwright() as pw:
       window.INST=SupBook.mount(document.getElementById('host'),Object.assign({mode:'supporter',accent:'#c8102e',toast:m=>window.TOASTS.push(m)},prov))}""")
     pg.wait_for_selector('.sbk-day')
     ck('supporter: supporter tanlash tugmasi yo‘q (bitta)',pg.locator('.sbk-sup').count()==0 and 'Shaxnaz' in pg.inner_text('.sbk-one'))
-    ck('supporter: bugun (Shanba 19-dek) 14:00–18:30 = 10 slot',pg.locator('.sbk-s').count()==10)
+    ck('supporter: bugun (Shanba 19-dek) 14:00–17:30 = 8 slot',pg.locator('.sbk-s').count()==8)
     pg.click('.sbk-day >> nth=1');ck('supporter: Yakshanba — ish vaqti yo‘q xabari','ish vaqti yo‘q' in pg.inner_text('.sbk-empty'))
     pg.click('.sbk-day >> nth=4');ck('supporter: 23-dek bayram — ish vaqti yo‘q (Chor)','ish vaqti yo‘q' in pg.inner_text('.sbk-empty'),pg.inner_text('.sbk-day.on'))
     pg.click('.sbk-day >> nth=2')  # 21-dek Du
-    ck('supporter: 21-dek 10 slot',pg.locator('.sbk-s').count()==10)
+    ck('supporter: 21-dek 8 slot',pg.locator('.sbk-s').count()==8)
     # 1) o'quvchi formati
     pg.click('.sbk-s.free >> nth=0');pg.click('.sbk-s.free >> nth=1');pg.click('[data-sbk=book]');pg.wait_for_selector('dialog.sbk-dlg')
     ck('supporter: forma bo‘sh va segment bor',pg.locator('.sbk-seg').count()==1 and pg.eval_on_selector('dialog [name=name]','e=>e.value')=='')
@@ -151,18 +152,18 @@ with sync_playwright() as pw:
     it=pg.evaluate("()=>JSON.parse(localStorage.getItem('newActionSupBookingsV1')).items")
     ck('supporter: bekor qilindi (3 ta qoldi)',len(it)==3 and not any(x['time']=='14:00' and x['name']=='Karimov Anvar' for x in it),str(it))
     # 5) takror (boshqa qurilma allaqachon band qilgan): to'g'ridan-to'g'ri LS ga qo'shamiz, keyin supporter shu vaqtni band qilmoqchi
-    pg.evaluate("()=>{const k='newActionSupBookingsV1',v=JSON.parse(localStorage.getItem(k));v.items.push({id:'zz1',sup:'S1',date:'2026-12-21',time:'18:30',kind:'student',name:'O‘quvchi X',group:'G',module:'M',note:'',by:'student',pid:'7',at:'2026-12-19T09:00:00'});localStorage.setItem(k,JSON.stringify(v));window.dispatchEvent(new Event('newaction:supbook-updated'))}")
+    pg.evaluate("()=>{const k='newActionSupBookingsV1',v=JSON.parse(localStorage.getItem(k));v.items.push({id:'zz1',sup:'S1',date:'2026-12-21',time:'17:30',kind:'student',name:'O‘quvchi X',group:'G',module:'M',note:'',by:'student',pid:'7',at:'2026-12-19T09:00:00'});localStorage.setItem(k,JSON.stringify(v));window.dispatchEvent(new Event('newaction:supbook-updated'))}")
     pg.wait_for_timeout(200)
-    ck('supporter: o‘quvchi yozilgani avtomatik ko‘rinadi (18:30)','O‘quvchi X' in pg.inner_text('.sbk-grid'))
+    ck('supporter: o‘quvchi yozilgani avtomatik ko‘rinadi (17:30)','O‘quvchi X' in pg.inner_text('.sbk-grid'))
     ck('supporter: o‘quvchi o‘zi yozilgan belgisi','o‘quvchi o‘zi yozilgan' in pg.inner_text('.sbk-list'))
-    r=pg.evaluate("async()=>{try{await PROV.book({sup:'S1',date:'2026-12-21',slots:['18:30'],kind:'note',note:'x'});return 'NO_ERR'}catch(e){return e.message}}")
+    r=pg.evaluate("async()=>{try{await PROV.book({sup:'S1',date:'2026-12-21',slots:['17:30'],kind:'note',note:'x'});return 'NO_ERR'}catch(e){return e.message}}")
     ck('supporter: band vaqtga qayta yozish rad etiladi',r.startswith('Bu vaqt band'),r)
     r=pg.evaluate("async()=>{try{await PROV.book({sup:'S1',date:'2026-12-21',slots:['09:00'],kind:'note',note:'x'});return 'NO_ERR'}catch(e){return e.message}}")
     ck('supporter: ish vaqtidan tashqari rad etiladi',r.startswith('Tanlangan vaqt ish vaqtiga'),r)
     r=pg.evaluate("async()=>{try{await PROV.book({sup:'S1',date:'2026-12-19',slots:['14:00'],kind:'note',note:'x'});return 'NO_ERR'}catch(e){return e.message}}")
     ck('supporter: bugun 10:00 da 14:00 kelajak — ruxsat',r=='NO_ERR' or r=='[object Object]',r)
     # takror yozuv: bir xil slotda ikkita (sinxronlash natijasi) -> ogohlantirish
-    pg.evaluate("()=>{const k='newActionSupBookingsV1',v=JSON.parse(localStorage.getItem(k));v.items.push({id:'zz2',sup:'S1',date:'2026-12-21',time:'18:30',kind:'student',name:'Boshqa',group:'G',module:'M',note:'',by:'supporter',at:'2026-12-19T09:30:00'});localStorage.setItem(k,JSON.stringify(v));window.dispatchEvent(new Event('newaction:supbook-updated'))}")
+    pg.evaluate("()=>{const k='newActionSupBookingsV1',v=JSON.parse(localStorage.getItem(k));v.items.push({id:'zz2',sup:'S1',date:'2026-12-21',time:'17:30',kind:'student',name:'Boshqa',group:'G',module:'M',note:'',by:'supporter',at:'2026-12-19T09:30:00'});localStorage.setItem(k,JSON.stringify(v));window.dispatchEvent(new Event('newaction:supbook-updated'))}")
     pg.wait_for_timeout(200)
     ck('supporter: takror band qizil belgi',pg.locator('.sbk-s.dup').count()==1 and 'O‘quvchi X' in pg.inner_text('.sbk-s.dup'),pg.inner_text('.sbk-s.dup') if pg.locator('.sbk-s.dup').count() else '')
     c=pg.evaluate("()=>[PROV.count('2026-12-21'),PROV.upcoming(2).length]")
