@@ -22,4 +22,6 @@ SRV=$!; trap 'kill $SRV 2>/dev/null' EXIT; sleep 1
 if [ -n "${OLD:-}" ]; then export OLD_HTML="$(mktemp --suffix=.html)"; git show "$OLD:student.html" > "$OLD_HTML"; fi
 BASE_URL="http://127.0.0.1:$PORT/" node tests/student/sync.test.js "${1:-}"
 node tests/student/answer_check_test.js
+python3 tools/gen_student_seed_check.py --check
+BASE_URL="http://127.0.0.1:$PORT/" node tests/student/seed.test.js
 BASE_URL="http://127.0.0.1:$PORT/" node tests/student/supbook.test.js
