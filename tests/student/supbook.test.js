@@ -50,8 +50,10 @@ async function toHome(page) { await H.sleep(3500); await page.waitForSelector('#
       const st = await page.evaluate(() => [...document.querySelectorAll('.sbk-s')].map(b => b.className.replace('sbk-s ', '') + ':' + b.querySelector('small').textContent));
       assert.ok(st[1].startsWith('busy:Band') && st[2].startsWith('mine:Siz'), JSON.stringify(st));
       assert.strictEqual(await page.locator('.sbk-seg').count(), 0, 'o‘quvchida «Faqat izoh» bo‘lmasligi kerak');
-      // tanlash -> forma
-      await page.click('.sbk-s.free >> nth=0'); await page.click('.sbk-s.free >> nth=0');
+      // shu kunga allaqachon yozilgan: tanlab bo‘lmaydi
+      await page.click('.sbk-s.free >> nth=0'); assert.strictEqual(await page.locator('.sbk-s.sel').count(), 0, 'yozilgan kunda ikkinchi vaqt tanlanmasin');
+      // boshqa kun: ikkinchisi bosilsa birinchisi o‘rniga tanlanadi
+      await page.click('.sbk-day >> nth=2'); await page.click('.sbk-s >> nth=0'); await page.click('.sbk-s >> nth=3'); assert.strictEqual(await page.locator('.sbk-s.sel').count(), 1);
       await page.click('[data-sbk=book]'); await page.waitForSelector('dialog.sbk-dlg');
       const v = await page.evaluate(() => { const f = document.querySelector('dialog.sbk-dlg form').elements; return [f.name.value, f.group.value, f.module.value, f.note.value]; });
       assert.strictEqual(v[0], 'Test Student'); assert.strictEqual(v[1], 'P1'); assert.ok(/^Module \d+$/.test(v[2]) || v[2] === '', 'modul: ' + v[2]);
@@ -67,17 +69,17 @@ async function toHome(page) { await H.sleep(3500); await page.waitForSelector('#
       await page.fill('dialog.sbk-dlg [name=module]', 'Module 2'); await page.click('dialog.sbk-dlg button[type=submit]'); await H.sleep(400);
       const book = S.sup.calls.find(c => c[0] === 'book');
       assert.ok(book, 'student_sup_book chaqirilmadi');
-      assert.deepStrictEqual({ s: book[1].p_sup, d: book[1].p_date, t: book[1].p_slots, n: book[1].p_name, g: book[1].p_group, m: book[1].p_module, note: book[1].p_note }, { s: 'S1', d: '2026-12-22', t: ['14:00', '15:30'], n: 'Test Student', g: 'P1', m: 'Module 2', note: '' });
+      assert.deepStrictEqual({ s: book[1].p_sup, d: book[1].p_date, t: book[1].p_slots, n: book[1].p_name, g: book[1].p_group, m: book[1].p_module, note: book[1].p_note }, { s: 'S1', d: '2026-12-23', t: ['15:30'], n: 'Test Student', g: 'P1', m: 'Module 2', note: '' });
       assert.strictEqual(await page.locator('dialog.sbk-dlg').count(), 0);
       const mine = await page.locator('.sbk-row').count();
-      assert.strictEqual(mine, 3, 'Mening bandlarim: 3 ta kutilgan (1 eski + 2 yangi), bor: ' + mine);
+      assert.strictEqual(mine, 2, 'Mening bandlarim: 2 ta kutilgan (1 eski + 1 yangi), bor: ' + mine);
       assert.ok(!logs.some(l => /PAGEERROR/.test(l)), logs.filter(l => /PAGEERROR/.test(l)).join('\n'));
       await page.screenshot({ path: '/tmp/sup2/shot_student.png' });
       return { mine };
     } finally { await browser.close(); }
   });
 
-  await test('Server xatosi (band vaqt) ko‘rsatiladi, o‘z bandini bekor qilish ikki bosqichli, limit 4 ta', async () => {
+  await test('Server xatosi (band vaqt) ko‘rsatiladi, o‘z bandini bekor qilish ikki bosqichli, bir kunda 1 ta', async () => {
     const S = withSupRpc(H.makeServer({ contentPad: 0 }));
     const { browser, page, url } = await H.setup({ server: S, mic: 'none' });
     try {
@@ -98,11 +100,11 @@ async function toHome(page) { await H.sleep(3500); await page.waitForSelector('#
       await page.click('dialog.sbk-dlg [data-del]'); await H.sleep(400);
       assert.deepStrictEqual(S.sup.calls.find(c => c[0] === 'cancel'), ['cancel', 'old1']);
       assert.strictEqual(await page.locator('.sbk-row').count(), 0);
-      // limit: 4 tadan ortiq tanlab bo‘lmaydi
+      // bir kunda faqat bitta
       await page.click('.sbk-day >> nth=0');
       for (let i = 0; i < 5; i++) await page.click('.sbk-s.free >> nth=0');
-      assert.strictEqual(await page.locator('.sbk-s.sel').count(), 4);
-      return { limit: 4 };
+      assert.strictEqual(await page.locator('.sbk-s.sel').count(), 1);
+      return { limit: 1 };
     } finally { await browser.close(); }
   });
 

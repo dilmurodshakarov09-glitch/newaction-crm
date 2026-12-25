@@ -58,7 +58,7 @@ try:
     ck('qayta chizilganda gorizontal skroll saqlanadi',abs(pg.evaluate("()=>document.querySelector('.sps-scroll').scrollLeft")-333)<3,pg.evaluate("()=>document.querySelector('.sps-scroll').scrollLeft"))
     # ---------- Qabul
     pg.click('.mobile-nav [data-view=booking]');pg.wait_for_selector('#sbk-root .sbk-day')
-    ck('qabul: 7 kun, bugun 14:00–18:30 (10 slot)',pg.locator('.sbk-day').count()==7 and pg.locator('.sbk-s').count()==10)
+    ck('qabul: 7 kun, bugun 14:00–17:30 (8 slot)',pg.locator('.sbk-day').count()==7 and pg.locator('.sbk-s').count()==8)
     ck('qabul: 23-dek bayram -> ish vaqti yo‘q',(pg.click('.sbk-day >> nth=2'),'ish vaqti yo‘q' in pg.inner_text('.sbk-empty'))[1])
     pg.click('.sbk-day >> nth=0')
     pg.click('.sbk-s.free >> nth=0');pg.click('.sbk-s.free >> nth=0');pg.click('[data-sbk=book]');pg.wait_for_selector('dialog.sbk-dlg')
@@ -81,7 +81,7 @@ try:
     ck('«Grafik →» tugmasi qabul bo‘limini ochadi',pg.locator('.mobile-nav [data-view=booking].active').count()==1)
     # vazifalar -> qaytish: ishlayapti, xato yo'q
     pg.click('.mobile-nav [data-view=tasks]');pg.wait_for_timeout(200);pg.click('.mobile-nav [data-view=booking]');pg.wait_for_selector('#sbk-root .sbk-day')
-    ck('qayta kirganda grafik yana ishlaydi',pg.locator('.sbk-s').count()==10 and pg.locator('.sbk-grid',has_text='Test Oquvchi').count()==1)
+    ck('qayta kirganda grafik yana ishlaydi',pg.locator('.sbk-s').count()==8 and pg.locator('.sbk-grid',has_text='Test Oquvchi').count()==1)
     pg.screenshot(path=''+os.path.join(tempfile.gettempdir(),'sup_booking.png')+'')
     pg.click('.mobile-nav [data-view=home]');pg.wait_for_selector('#sps-root .sps-grid');pg.screenshot(path=''+os.path.join(tempfile.gettempdir(),'sup_home.png')+'',full_page=True)
     ck('konsolda xato yo‘q',not errs,errs)

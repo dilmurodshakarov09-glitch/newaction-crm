@@ -7,15 +7,15 @@
    Server qoidalari (o'quvchi uchun) supabase `tools/sql/2026-12-supporter-booking.sql` da. */
 (function(){
  'use strict';
- var KEY='newActionSupBookingsV1',MAXSTU=4;
+ var KEY='newActionSupBookingsV1',MAXSTU=4;/* o'quvchi: bir kunda 1 ta, oldindan ko'pi bilan 4 kun */
  var pad=function(n){return String(n).padStart(2,'0')};
  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
  var MON=['Yan','Fev','Mar','Apr','May','Iyn','Iyl','Avg','Sen','Okt','Noy','Dek'],WD=['Yak','Du','Se','Chor','Pay','Ju','Sha'];
  var tm=function(s){var m=/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(s==null?'':s));return m?Number(m[1])*60+Number(m[2]):null};
  var fmt=function(t){return pad(Math.floor(t/60))+':'+pad(t%60)};
  var plus30=function(t){return fmt(tm(t)+30)};
- /* ish vaqti -> 30 daqiqalik boshlanish vaqtlari (soatning :00/:30 chegarasiga tekislanadi) */
- function slotsFromSched(sc){sc=sc||{};var out={};[[sc.s1,sc.e1],[sc.s2,sc.e2]].forEach(function(p){var A=tm(p[0]),B=tm(p[1]);if(A==null||B==null)return;var t=Math.ceil(A/30)*30,E=Math.floor(B/30)*30;for(;t+30<=E;t+=30)out[fmt(t)]=1});return Object.keys(out).sort()}
+ /* ish vaqti -> 30 daqiqalik boshlanish vaqtlari (soatning :00/:30 chegarasiga tekislanadi); oxirgi vaqt: 1-mahal 12:00, 2-mahal 17:30 (Dilmurod, 2026-12-23) */
+ function slotsFromSched(sc){sc=sc||{};var out={};[[sc.s1,sc.e1],[sc.s2,sc.e2]].forEach(function(p,i){var A=tm(p[0]),B=tm(p[1]);if(A==null||B==null)return;var t=Math.ceil(A/30)*30,E=Math.min(Math.floor(B/30)*30,i===0&&t<=720?750:1080);for(;t+30<=E;t+=30)out[fmt(t)]=1});return Object.keys(out).sort()}
  var dparts=function(iso){var p=String(iso).split('-');return{y:+p[0],m:+p[1],d:+p[2]}};
  var dow=function(iso){var p=dparts(iso);return new Date(Date.UTC(p.y,p.m-1,p.d,12)).getUTCDay()};
  var dshort=function(iso){var p=dparts(iso);return p.d+' '+MON[p.m-1]};
@@ -95,9 +95,9 @@
      return'<button type="button" class="sbk-s '+cls+'" data-sbk="slot" data-t="'+t+'" aria-label="'+t+' – '+plus30(t)+'"'+(past&&!x?' disabled':'')+'><b>'+t+'</b><small>'+esc(sm)+'</small></button>'}).join('')+'</div>';
    var ls=selList();
    if(ls.length)h+='<div class="sbk-bar"><span><b>'+ls.length+' ta vaqt</b> · '+ls.map(function(t){return t}).join(', ')+'</span><button type="button" class="sbk-btn p" data-sbk="book">Band qilish</button></div>';
-   else if(slots.length)h+='<p class="sbk-leg" style="margin:0">Bo‘sh vaqtni bosib tanlang (bir nechtasini tanlash mumkin).</p>';
+   else if(slots.length)h+='<p class="sbk-leg" style="margin:0">'+(mode==='student'?'Bo‘sh vaqtni bosib tanlang. Bir kunda faqat bitta yarim soatlik vaqt olish mumkin.':'Bo‘sh vaqtni bosib tanlang (bir nechtasini tanlash mumkin).')+'</p>';
    if(mode==='student'){var mine=myActive().sort(function(a,b){return(a.date+a.time).localeCompare(b.date+b.time)});
-    h+='<h4>Mening bandlarim</h4>'+(mine.length?'<div class="sbk-list">'+mine.map(function(x){var s=supOf(x.sup);return'<div class="sbk-row"><div><b>'+esc(dshort(x.date))+' · '+x.time+'–'+plus30(x.time)+'</b><small>'+esc(s?s.name:'Supporter')+' · '+esc(x.module||'')+(x.note?' · '+esc(x.note):'')+'</small></div><button type="button" class="sbk-btn d" data-sbk="cancel" data-id="'+esc(x.id)+'">Bekor qilish</button></div>'}).join('')+'</div>':'<p class="sbk-leg" style="margin:0">Hozircha band qilingan vaqtingiz yo‘q. Bir vaqtda ko‘pi bilan '+MAXSTU+' ta (2 soat) vaqt ushlab turish mumkin.</p>')}
+    h+='<h4>Mening bandlarim</h4>'+(mine.length?'<div class="sbk-list">'+mine.map(function(x){var s=supOf(x.sup);return'<div class="sbk-row"><div><b>'+esc(dshort(x.date))+' · '+x.time+'–'+plus30(x.time)+'</b><small>'+esc(s?s.name:'Supporter')+' · '+esc(x.module||'')+(x.note?' · '+esc(x.note):'')+'</small></div><button type="button" class="sbk-btn d" data-sbk="cancel" data-id="'+esc(x.id)+'">Bekor qilish</button></div>'}).join('')+'</div>':'<p class="sbk-leg" style="margin:0">Hozircha band qilingan vaqtingiz yo‘q. Bir kunda bitta yarim soat, oldindan ko‘pi bilan '+MAXSTU+' kunga yozilish mumkin.</p>')}
    else{var day=items().filter(function(x){return x.date===selDate&&x.sup===selSup}).sort(function(a,b){return a.time.localeCompare(b.time)});
     if(day.length)h+='<h4>'+esc(dlong(selDate))+' · bandlar ('+day.length+')</h4><div class="sbk-list">'+day.map(function(x){return'<div class="sbk-row"><div><b>'+x.time+'–'+plus30(x.time)+' · '+(x.kind==='note'?'📝 Izoh':esc(x.name||''))+'</b><small>'+(x.kind==='note'?esc(x.note||''):esc((x.group||'')+' · '+(x.module||'')+(x.note?' · '+x.note:'')))+(x.by==='student'?' · o‘quvchi o‘zi yozilgan':'')+'</small></div><button type="button" class="sbk-btn d" data-sbk="cancel" data-id="'+esc(x.id)+'">Bekor</button></div>'}).join('')+'</div>'}
    if(err)h+='<p class="sbk-err">'+esc(err)+'</p>';
@@ -107,8 +107,9 @@
   function toggle(t){
    var k=selSup+'|'+selDate+'|'+t;
    if(sel[k]){delete sel[k];draw();return}
+   if(mode==='student'){if(items().some(function(x){return x.mine&&x.date===selDate})){toast('Siz bu kunga allaqachon yozilgansiz. Bir kunda faqat bitta yarim soatlik vaqt olish mumkin.');return}sel={}}
    var cap=mode==='student'?MAXSTU-myActive().length:16;
-   if(selAll().length>=cap){toast(mode==='student'?(cap<=0?'Siz '+MAXSTU+' ta vaqt band qilgansiz. Yangisini olish uchun avval birini bekor qiling.':'Bir vaqtda ko‘pi bilan '+MAXSTU+' ta (2 soat) vaqt band qilish mumkin.'):'Bir vaqtda ko‘pi bilan 16 ta vaqt tanlash mumkin.');return}
+   if(selAll().length>=cap){toast(mode==='student'?'Siz '+MAXSTU+' kunga yozilgansiz. Yangisini olish uchun avval birini bekor qiling.':'Bir vaqtda ko‘pi bilan 16 ta vaqt tanlash mumkin.');return}
    sel[k]=1;draw()}
 
   function bookDialog(){
