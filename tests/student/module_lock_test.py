@@ -1,8 +1,8 @@
-"""Ingliz tili: o'quvchiga faqat ustoz guruhga tanlagan modul ochiq (Dilmurod, 2026-12-21). Soxta ma'lumot, bulutsiz.
+"""Ingliz tili: qaysi modul va qism ochiq (Dilmurod, 2026-12-25). Soxta ma'lumot, bulutsiz.
 Ishga tushirish:  python3 tests/student/module_lock_test.py
-Tekshiriladi: tanlangan modul (g.module) ochiq, boshqa hamma modul va daraja yopiq (ustoz ilgari ochgan skillar bo'lsa ham);
-Modullar bo'limida faqat o'quvchi darajasigacha bo'lgan darajalar, oldingi darajalar yig'ilgan («Batafsil» bosilganda modullar
-qulf bilan); Beginner guruhida «Module 10» emas, ustoz tanlagan modul; modul tanlanmagan bo'lsa hech narsa ochiq emas."""
+Qoida: ustoz «5 a/b» ni tanlasa faqat 5-modulning 1-qismi ochiladi (c/d — ikkala qism); o'tgan darslarda ochilgan modullar ochiq
+qoladi; darsga kelmagan o'quvchi ham ularni ishlab reyting bali oladi; hali o'tilmagan modullar va oldingi darajalar yopiq.
+Teacher.html va student.html dagi NA-OPEN bloki bir xil bo'lishi shart."""
 import os, subprocess, time
 from playwright.sync_api import sync_playwright
 
@@ -37,21 +37,51 @@ def grp(name, course, module, part, skills):
 
 
 REG = {'list': [{'id': 'T-2', 'name': 'Miss Alfiya', 'role': 'O‘qituvchi', 'phone': '+998 90 706 24 22', 'branch': 'Markaz', 'pin': '1111', 'status': 'Faol', 'v': 1}], 'history': []}
-SHARED = {'groups': [grp('I1', 'Intermediate', '5-modul', 'a', all_skills(12)),          # ustoz hamma modul skillarini ochgan
-                     grp('B1', 'Beginner', '6-modul', 'c/d', all_skills(10)),
-                     grp('B0', 'Beginner', '', '', None),                                  # modul tanlanmagan
-                     grp('M1', 'Multilevel Turbo', '3-modul', 'a/b', {'3': ['Grammar', 'Exercises', 'Speaking'], '2': ['Grammar']})],
-          'people': [{'id': 'p1', 'name': 'Aziz Intermediate', 'phone': '+998 90 555 13 14', 'pin': '1234'},
-                     {'id': 'p2', 'name': 'Bobur Beginner', 'phone': '+998 90 555 13 15', 'pin': '1234'},
-                     {'id': 'p3', 'name': 'Sardor Yangi', 'phone': '+998 90 555 13 16', 'pin': '1234'},
-                     {'id': 'p4', 'name': 'Malika Multi', 'phone': '+998 90 555 13 17', 'pin': '1234'}],
-          'enrollments': [{'id': 'e1', 'group': 'I1', 'joined': FIRST, 'status': 'Faol', 'personId': 'p1', 'balance': 0, 'marks': {}},
-                          {'id': 'e2', 'group': 'B1', 'joined': FIRST, 'status': 'Faol', 'personId': 'p2', 'balance': 0, 'marks': {}},
-                          {'id': 'e3', 'group': 'B0', 'joined': FIRST, 'status': 'Faol', 'personId': 'p3', 'balance': 0, 'marks': {}},
-                          {'id': 'e4', 'group': 'M1', 'joined': FIRST, 'status': 'Faol', 'personId': 'p4', 'balance': 0, 'marks': {}}],
-          'events': [], 'marketingShares': {}}
-# eski urinishlar (4-modulda) — modulni qayta ochib yubormasligi kerak
-APP = {'v10': 1, 'u': {'p1': {'attempts': [{'group': 'I1', 'mod': 4, 'sec': 'Reading', 'score': 8, 'max': 10, 'first': True}]}}}
+SK = ['Grammar', 'Exercises', 'Speaking', 'Listening', 'Reading', 'Writing']
+M = time.strftime('%Y-%m', time.gmtime(time.time() + 5 * 3600))   # Toshkent oyi
+N = [0]
+
+
+def les(group, date, topic, **x):
+    N[0] += 1
+    return dict({'id': 'ev%d' % N[0], 'type': 'group-module', 'group': group, 'lessonDate': date, 'date': date, 'topic': topic, 'actor': 'Miss Alfiya'}, **x)
+
+
+def edit(group, date, changes):
+    N[0] += 1
+    return {'id': 'ev%d' % N[0], 'type': 'group-edit', 'group': group, 'date': date, 'changes': changes}
+
+
+GROUPS = [grp('E1', 'Elementary', '5-modul', 'a/b', {'3': SK, '4cd': SK, '5': SK}),
+          grp('B2', 'Beginner', '2-modul', 'c/d', all_skills(10)),          # «ochilgan» belgisi hamma modulda (eski ommaviy ochish)
+          grp('I1', 'Intermediate', '5-modul', 'a', {'4cd': SK, '5': SK}),
+          grp('B0', 'Beginner', '', '', None),                              # modul tanlanmagan
+          grp('T1', 'Multilevel Turbo', '2-modul', 'a/b', {'1': SK, '2': SK}),
+          grp('C1', 'Elementary', '2-modul', 'a/b', {'1': SK, '2': SK}),    # daraja almashgan
+          grp('P1', 'Beginner 299,000', '3-modul', 'a/b', {'3': SK}),       # kurs nomida narx
+          grp('W1', 'Elementary', '5-modul', 'a/b', {'5': SK, '5cd': SK, '7': SK}),   # ustoz adashib tanlab, to'g'rilagan
+          grp('X1', 'Elementary', '4-modul', 'a/b', {'4': SK, '6': SK})]     # ortga qaytgan (6 a/b o'tilgan)
+next(g for g in GROUPS if g['name'] == 'T1')['level'] = 'Elementary'
+EV = [les('E1', '2026-12-10', '3 a/b'), les('E1', '2026-12-12', '4 c/d'), les('E1', '2026-12-15', 'Imtihon: 1-4 modul', exam='x1'), les('E1', '2026-12-17', '5 a/b'),
+      les('B2', '2026-12-16', '1 c/d'), les('B2', '2026-12-18', '3 c/d'), les('B2', '2026-12-21', '2 c/d'),
+      les('I1', '2026-12-16', '4 b'), les('I1', '2026-12-18', '5 a'),
+      les('T1', '2026-12-20', '7 a/b'), les('T1', '2026-12-21', 'Beginner · 9 a/b'), les('T1', '2026-12-22', 'Beginner · 9 c/d'), les('T1', '2026-12-23', 'Beginner · 10 a/b'),
+      les('T1', '2026-12-24', 'Elementary · 1 a/b'), les('T1', '2026-12-25', 'Elementary · 2 a/b'),
+      les('C1', '2026-12-10', '9 c/d'), edit('C1', '2026-12-15', 'Nomi: C0 → C1; Kurs: Beginner → Elementary'), edit('C1', '2026-12-18', 'Kurs: Elementary → Elementary 299,000'),
+      les('C1', '2026-12-16', '1 c/d'), les('C1', '2026-12-19', '2 a/b'),
+      les('P1', '2026-12-24', '3 a/b'),
+      les('W1', '2026-12-24', '7 a/b'), les('W1', '2026-12-24', '5 a/b'),
+      les('X1', '2026-12-23', '6 a/b'), les('X1', '2026-12-25', '4 a/b')]
+PPL = [('p1', 'Aziz Elementary', 'E1'), ('p2', 'Bobur Beginner', 'B2'), ('p3', 'Sardor Yangi', 'B0'), ('p4', 'Malika Turbo', 'T1'), ('p5', 'Dilnoza Intermediate', 'I1'),
+       ('p6', 'Kamila Narxli', 'P1'), ('p7', 'Lola Kelgan', 'E1')]
+SHARED = {'groups': GROUPS,
+          'people': [{'id': i, 'name': n, 'phone': '+998 90 555 13 1' + i[1], 'pin': '1234'} for i, n, _ in PPL],
+          # p1 3 a/b darsiga KELMAGAN
+          'enrollments': [{'id': 'e' + i, 'group': g, 'joined': '2026-12-01', 'status': 'Faol', 'personId': i, 'balance': 0,
+                           'marks': {'2026-12-10': 'absent', '2026-12-12': 'absent'} if i == 'p1' else {'2026-12-10': 'present'}} for i, _, g in PPL],
+          'events': EV, 'marketingShares': {}}
+# eski urinish (5 c/d — ustoz hali ochmagan qism) uni qayta ochib yubormasligi kerak
+APP = {'v10': 1, 'u': {'p1': {'attempts': [{'id': 'o1', 'group': 'E1', 'mod': 5, 'sec': 'Reading 2', 'score': 3, 'max': 5, 'first': True, 'month': '2026-11', 'at': '2026-11-20T10:00:00', 'n': 1}]}}}
 base = {'newActionDemoOffV1': '1', 'newActionStaffRegistryV1': REG, 'newActionDirectorSharedV1': SHARED, 'newActionStudentAppV1': APP}
 
 
@@ -95,88 +125,173 @@ def main_txt(pg):
     return pg.locator('#v').inner_text()
 
 
+OPEN = """n=>{const g=JSON.parse(localStorage.getItem('newActionDirectorSharedV1')).groups.find(x=>x.name===n),o=[];
+  for(let m=1;m<=12;m++)for(const p of [1,2]){const a=NaStu.partOpen(g,m,p),b=NaStu.isOpen(g,m,'Reading','p1',p);if(a!==b)return 'partOpen≠isOpen '+m+'/'+p;if(a)o.push(m+(p===1?'a':'c'))}
+  return o.join(' ')}"""
+
+
+def bank(level, m):
+    it = {}
+    for s in ['Grammar', 'Reading']:
+        for p in (1, 2):
+            it[f'{level}|{m}|{s} {p}'] = {'topic': f'{level}-{m}-{s}{p}', 'title': f'{level} {m} {s} {p}', 'pass': 'Text', 'max': 5, 'time': 5,
+                                          'qs': [{'q': f'Savol {k}', 'o': ['ha', 'yo‘q'], 'a': 0} for k in range(2)]}
+    return it
+
+
+def solve(pg, m, sec, p):
+    """Topshiriqni o'quvchidek bajarish: kirish → Boshlash → to'g'ri javoblar → topshirish."""
+    forge(pg, {'data-act': 'task', 'data-m': str(m), 'data-s': sec, 'data-p': str(p)})
+    if crumb(pg) != 'Topshiriq':
+        return 'kirmadi: ' + crumb(pg)
+    return pg.evaluate("""([m,s])=>{const T=window.__naStuT,e=T.curEnr(),g=T.grpOf(e.group),r=T.newRun(g,m,s);r.ans={0:0,1:0};const x=T.U();x.u.run=r;T.saveS(x.s);
+      try{T.submit(false)}catch(err){return 'ERR '+err.message}const L=T.U().u.attempts;return L[L.length-1]}""", [m, f'{sec} {p}'])
+
+
 with sync_playwright() as pw:
     br = pw.chromium.launch()
     try:
-        # ---------- Intermediate, ustoz 5-modulni tanlagan
+        # ---------- qoida: har guruhda aynan qaysi qismlar ochiq
         s = mk(br, {**base, '__session': 'p1'})
-        r = s.evaluate("""()=>{const g=JSON.parse(localStorage.getItem('newActionDirectorSharedV1')).groups.find(x=>x.name==='I1');
-          return {o5:NaStu.isOpen(g,5,'Reading','p1',1),o5b:NaStu.isOpen(g,5,'Reading','p1',2),o4:NaStu.isOpen(g,4,'Reading','p1',1),o6:NaStu.isOpen(g,6,'Grammar','p1',1),
-                  t5:NaStu.taught(g,5),t4:NaStu.taught(g,4),t1:NaStu.taught(g,1),p4:NaStu.partOpen(g,4,1),p5:NaStu.partOpen(g,5,1)}}""")
-        ck('Intermediate: tanlangan 5-modul ochiq (skill, qism)', r['o5'] and r['o5b'] and r['t5'] and r['p5'], r)
-        ck('Intermediate: boshqa modullar yopiq (ustoz skillarni ochgan bo‘lsa ham, eski urinish bo‘lsa ham)',
-           not r['o4'] and not r['o6'] and not r['t4'] and not r['t1'] and not r['p4'], r)
+        for g, want, why in [
+                ('E1', '3a 4a 4c 5a', '5 a/b tanlangan: 5-modulning faqat 1-qismi; o‘tilgan 3 a/b va 4 c/d ochiq qoladi; imtihon kuni hech narsa ochmaydi'),
+                ('B2', '1a 1c 2a 2c 3a 3c', 'hamma modulda «ochilgan» belgisi bo‘lsa ham 4–10 modullar yopiq (o‘tilmagan)'),
+                ('I1', '4a 4c 5a', 'Intermediate a/b belgilari (4 b, 5 a)'),
+                ('B0', '', 'modul tanlanmagan: hech narsa ochiq emas'),
+                ('T1', '1a 2a', 'Turbo: faqat joriy daraja (Elementary) modullari; darajasiz eski yozuv hisobga olinmaydi'),
+                ('C1', '1a 1c 2a', 'guruh darajasi almashgan: oldingi darajadagi «9 c/d» yangi darajada ochilmaydi; narx o‘zgarishi tarixni kesmaydi'),
+                ('P1', '3a', 'kurs nomida narx bor guruh'),
+                ('W1', '5a', 'adashib tanlangan 7 a/b (o‘sha kuni 5 a/b ga to‘g‘rilangan) ochiq qolmaydi'),
+                ('X1', '4a 6a', 'ustoz ortga qaytgan: o‘tilgan 6 a/b ham ochiq')]:
+            r = s.evaluate(OPEN, g)
+            ck(f'{g}: {why}', r == want, f'kutilgan «{want}», chiqdi «{r}»')
+
+        # ---------- Elementary o'quvchisi: bosh sahifa va Modullar
         txt = main_txt(s)
         ck('bosh sahifa: joriy modul — Module 5', 'Module 5' in txt, txt[:600])
         nav(s, 'modules')
         txt = main_txt(s)
-        ck('Modullar: o‘quvchi darajasigacha darajalar ko‘rinadi', all(x in txt for x in ['Beginner', 'Elementary', 'Pre-Intermediate', 'Intermediate']), txt[:900])
-        ck('Modullar: keyingi daraja (Upper-Intermediate) ko‘rinmaydi', 'Upper-Intermediate' not in txt, txt[:900])
+        ck('Modullar: keyingi daraja ko‘rinmaydi', 'Pre-Intermediate' not in txt, txt[:900])
+        ck('Modullar: izohda o‘tilgan modullar ochiqligi va ball aytilgan', 'kelmagan' in txt and 'reyting' in txt.lower() and 'Faqat ustoz tanlagan modul ochiq' not in txt, txt[:500])
         d0 = s.locator('details[data-lv="0"]')
-        ck('Modullar: oldingi daraja yig‘ilgan (Beginner modullari ko‘rinmaydi)', d0.count() == 1 and not d0.locator('.mcard').first.is_visible(),
-           s.evaluate("()=>document.querySelector('details[data-lv=\"0\"]')?.outerHTML?.slice(0,300)"))
-        ck('Modullar: Pre-Intermediate ham yig‘ilgan', s.locator('details[data-lv="2"]').count() == 1 and not s.locator('details[data-lv="2"][open]').count())
-        btns = s.evaluate("()=>[...document.querySelectorAll('[data-act=\"mod\"]')].map(b=>b.dataset.m+'/'+(b.dataset.p||'')+':'+b.textContent.trim())")
-        ck('Modullar: faqat 5-modulda «Ochish» tugmalari (Takrorlash yo‘q)', btns and all(b.startswith('5/') for b in btns) and not any('Takrorlash' in b for b in btns), btns)
-        cur = s.locator('[data-lvcur] .mcard[data-m="5"]')
-        ck('Modullar: 5-modul kartasi ochiq', cur.count() == 1 and '🔒' not in cur.inner_text().split('\n')[0], cur.inner_text() if cur.count() else 'yo‘q')
-        c4 = s.locator('[data-lvcur] .mcard[data-m="4"]')
-        ck('Modullar: 4-modul (o‘tilgan) qulf bilan', c4.count() == 1 and '🔒' in c4.inner_text(), c4.inner_text() if c4.count() else 'yo‘q')
-        if s.locator('details[data-lv="0"] summary').count():
-            s.locator('details[data-lv="0"] summary').click()
-            s.wait_for_timeout(300)
+        ck('Modullar: oldingi daraja (Beginner) yig‘ilgan', d0.count() == 1 and not d0.locator('.mcard').first.is_visible())
+        btns = s.evaluate("()=>[...document.querySelectorAll('[data-lvcur] [data-act=\"mod\"]')].map(b=>b.dataset.m+'/'+b.dataset.p)")
+        ck('Modullar: «Ochish» faqat ochiq qismlarda', btns == ['3/1', '4/1', '4/2', '5/1'], btns)
+        c5 = s.locator('[data-lvcur] .mcard[data-m="5"]')
+        ck('Modullar: 5-modul kartasida c/d qulf bilan', c5.count() == 1 and '5 c/d' in c5.inner_text() and '🔒' in c5.inner_text().split('5 c/d')[1] and '🔒' not in c5.inner_text().split('5 c/d')[0], c5.inner_text())
+        c1 = s.locator('[data-lvcur] .mcard[data-m="1"]')
+        ck('Modullar: ustoz ochmagan 1-modul qulf bilan', c1.count() == 1 and '🔒' in c1.inner_text(), c1.inner_text() if c1.count() else 'yo‘q')
+        s.locator('details[data-lv="0"] summary').click()
+        s.wait_for_timeout(300)
         bc = s.locator('details[data-lv="0"] .mcard')
-        ck('Batafsil: Beginner 10 ta modul qulf bilan ko‘rinadi', bc.count() == 10 and bc.first.is_visible() and all('🔒' in bc.nth(i).inner_text() for i in range(bc.count())),
-           [bc.nth(i).inner_text() for i in range(min(3, bc.count()))])
-        ck('Batafsil: Beginner modullarida ochish tugmasi yo‘q', s.locator('details[data-lv="0"] [data-act="mod"]').count() == 0)
-        forge(s, {'data-act': 'mod', 'data-m': '4', 'data-p': '1'})
-        ck('yopiq 4-modulga kirib bo‘lmaydi', crumb(s) != 'Modul', crumb(s))
-        forge(s, {'data-act': 'task', 'data-m': '4', 'data-s': 'Reading', 'data-p': '1'})
-        ck('yopiq 4-modul topshirig‘iga kirib bo‘lmaydi', crumb(s) != 'Topshiriq', crumb(s))
-        forge(s, {'data-act': 'mod', 'data-m': '5', 'data-p': '1'})
-        ck('ochiq 5-modulga kiradi', crumb(s) == 'Modul', crumb(s))
-        forge(s, {'data-act': 'task', 'data-m': '5', 'data-s': 'Reading', 'data-p': '1'})
-        ck('ochiq 5-modul topshirig‘iga kiradi', crumb(s) == 'Topshiriq', crumb(s))
-        ck('Intermediate: JS xato yo‘q', not s.errs, s.errs)
+        ck('Batafsil: oldingi daraja modullari qulf bilan', bc.count() == 10 and all('🔒' in bc.nth(i).inner_text() for i in range(bc.count())) and s.locator('details[data-lv="0"] [data-act="mod"]').count() == 0)
+
+        # yopiq qismga kirib bo'lmaydi, ochiqlariga kiradi
+        for m, p in [('5', '2'), ('1', '1'), ('6', '1'), ('3', '2')]:
+            nav(s, 'modules')
+            forge(s, {'data-act': 'mod', 'data-m': m, 'data-p': p})
+            a = crumb(s)
+            nav(s, 'modules')
+            forge(s, {'data-act': 'task', 'data-m': m, 'data-s': 'Reading', 'data-p': p})
+            ck(f'yopiq {m}-modul {p}-qismga kirib bo‘lmaydi (modul ham, topshiriq ham)', a == 'Modullar' and crumb(s) == 'Modullar', (a, crumb(s)))
+        nav(s, 'modules')
+        s.locator('[data-lvcur] [data-act="mod"][data-m="4"][data-p="2"]').click()
+        s.wait_for_timeout(300)
+        ck('o‘tilgan 4 c/d ochiladi', crumb(s) == 'Modul' and 'MODULE 4 · C/D' in main_txt(s).upper(), main_txt(s)[:200])
+        nav(s, 'home')
+        s.locator('#v [data-act="mod"][data-m="5"]').first.click()
+        s.wait_for_timeout(300)
+        t5 = main_txt(s)
+        ck('bosh sahifadan «Davom etish» 5 a/b ga olib kiradi (avval 4 c/d ochilgan bo‘lsa ham)', crumb(s) == 'Modul' and '(1-DARS · PART 1)' in t5.upper(), t5[:200])
+        s.locator('#v .seg [data-p="2"]').click()
+        s.wait_for_timeout(300)
+        ck('modul ichida c/d ga o‘tkazmaydi va qulf ko‘rinadi', '(1-DARS · PART 1)' in main_txt(s).upper() and '🔒' in s.locator('#v .seg [data-p="2"]').inner_text(), main_txt(s)[:200])
+
+        # ---------- darsga kelmagan o'quvchi o'tilgan modulni ishlaydi → reyting bali
+        s.evaluate("it=>{const T=window.__naStuT;T.W(T.CT,{items:it})}", {**bank('Elementary', 3), **bank('Elementary', 5), **bank('Beginner', 9), **bank('Beginner', 3)})
+        b0 = s.evaluate("()=>{const T=window.__naStuT;return T.ptsFirst('p1','E1',T.curM())}")
+        a = solve(s, 3, 'Reading', 1)
+        b1 = s.evaluate("()=>{const T=window.__naStuT;return T.ptsFirst('p1','E1',T.curM())}")
+        ck('darsga kelmagan o‘quvchi 3 a/b ni ishladi: birinchi urinish, shu oy', isinstance(a, dict) and a.get('first') is True and a.get('month') == M and a.get('mod') == 3 and a.get('score') == 5, a)
+        ck('ball umumiy reytingga qo‘shildi (0 → 5)', b0 == 0 and b1 == 5, (b0, b1))
+        ck('natija oynasida «reytingga hisoblanadi»', 'reytingga hisoblanadi' in main_txt(s), main_txt(s)[:300])
+        a = solve(s, 3, 'Reading', 1)
+        ck('ikkinchi urinish reytingga qo‘shilmaydi', isinstance(a, dict) and a.get('first') is False and s.evaluate("()=>{const T=window.__naStuT;return T.ptsFirst('p1','E1',T.curM())}") == 5, a)
+        nav(s, 'group')
+        ck('«Mening guruhim»: shu oy bali ko‘rinadi', '5' in main_txt(s) and not s.errs, s.errs)
+        nav(s, 'results')
+        ck('Natijalarim: 3-modul bali', 'M3' in main_txt(s) and not s.errs, main_txt(s)[:300])
+        ck('Elementary: JS xato yo‘q', not s.errs, s.errs)
         s.context.close()
 
-        # ---------- Beginner, ustoz 6-modulni tanlagan (ilgari «Module 10» ko'rinardi)
+        # ---------- Beginner
         s = mk(br, {**base, '__session': 'p2'})
         txt = main_txt(s)
-        ck('Beginner bosh sahifa: Module 6 (10 emas)', 'Module 6' in txt and 'Module 10' not in txt, txt[:600])
-        r = s.evaluate("""()=>{const g=JSON.parse(localStorage.getItem('newActionDirectorSharedV1')).groups.find(x=>x.name==='B1');
-          return {o6:NaStu.isOpen(g,6,'Grammar','p2',2),o10:NaStu.isOpen(g,10,'Grammar','p2',1),o1:NaStu.isOpen(g,1,'Grammar','p2',1)}}""")
-        ck('Beginner: faqat 6-modul ochiq', r['o6'] and not r['o10'] and not r['o1'], r)
+        ck('Beginner bosh sahifa: Module 2', 'Module 2' in txt and 'Module 10' not in txt, txt[:600])
         nav(s, 'modules')
-        txt = main_txt(s)
-        ck('Beginner Modullar: faqat Beginner darajasi (Elementary yo‘q)', 'Beginner' in txt and 'Elementary' not in txt, txt[:600])
-        ck('Beginner Modullar: yig‘ilgan oldingi daraja yo‘q', s.locator('details[data-lv]').count() == 0)
-        btns = s.evaluate("()=>[...document.querySelectorAll('[data-act=\"mod\"]')].map(b=>b.dataset.m)")
-        ck('Beginner Modullar: faqat 6-modul tugmalari', btns and set(btns) == {'6'}, btns)
+        btns = s.evaluate("()=>[...document.querySelectorAll('[data-lvcur] [data-act=\"mod\"]')].map(b=>b.dataset.m+'/'+b.dataset.p)")
+        ck('Beginner Modullar: 1, 2, 3-modullar (oldinga ketgan 3 ham o‘tilgan)', btns == ['1/1', '1/2', '2/1', '2/2', '3/1', '3/2'], btns)
+        nav(s, 'results')
+        ck('Beginner Natijalarim: oldinga o‘tilgan 3-modul ham jadvalda', 'M3' in main_txt(s), main_txt(s)[:300])
         ck('Beginner: JS xato yo‘q', not s.errs, s.errs)
         s.context.close()
 
         # ---------- modul tanlanmagan guruh
         s = mk(br, {**base, '__session': 'p3'})
-        txt = main_txt(s)
-        ck('modul tanlanmagan: bosh sahifada «Ustoz hali modul ochmagan»', 'modul ochmagan' in txt, txt[:500])
+        ck('modul tanlanmagan: bosh sahifada «Ustoz hali modul ochmagan»', 'modul ochmagan' in main_txt(s), main_txt(s)[:500])
         nav(s, 'modules')
-        txt = main_txt(s)
-        ck('modul tanlanmagan: Modullar — ochiq modul yo‘q', s.locator('[data-act="mod"]').count() == 0 and 'tanlamagan' in txt, txt[:500])
+        ck('modul tanlanmagan: Modullar — ochiq modul yo‘q', s.locator('[data-act="mod"]').count() == 0 and 'tanlamagan' in main_txt(s), main_txt(s)[:500])
         ck('modul tanlanmagan: JS xato yo‘q', not s.errs, s.errs)
         s.context.close()
 
-        # ---------- tanlangan modul ichida ustoz ochgan skillar qoidasi saqlanadi (Multilevel/IELTS/Upper endi materialsiz — adv_course_test)
+        # ---------- Turbo: daraja almashgandan keyin oldingi darajada o'tilgan modullar ham ochiq qoladi
         s = mk(br, {**base, '__session': 'p4'})
-        r = s.evaluate("""()=>{const g=JSON.parse(localStorage.getItem('newActionDirectorSharedV1')).groups.find(x=>x.name==='M1');
-          return {g3:NaStu.isOpen(g,3,'Grammar','p4',1),w3:NaStu.isOpen(g,3,'Writing','p4',1),g2:NaStu.isOpen(g,2,'Grammar','p4',1),t2:NaStu.taught(g,2)}}""")
-        # Turbo endi ustoz tanlagan daraja qoidasida (daraja belgilanmagan — Beginner): tanlangan modul Beginner guruhidagidek to'liq ochiq (turbo_test)
-        ck('Multilevel Turbo (Beginner darajasi): tanlangan 3-modul ochiq', r['g3'] and r['w3'], r)
-        ck('Multilevel Turbo: ilgari ochilgan 2-modul endi yopiq', not r['g2'] and not r['t2'], r)
-        ck('Multilevel Turbo: JS xato yo‘q', not s.errs, s.errs)
+        s.evaluate("it=>{const T=window.__naStuT;T.W(T.CT,{items:it})}", {**bank('Beginner', 9), **bank('Elementary', 9), **bank('Elementary', 1)})
+        nav(s, 'modules')
+        cur = s.evaluate("()=>[...document.querySelectorAll('[data-lvcur] [data-act=\"mod\"]')].map(b=>b.dataset.m+'/'+b.dataset.p)")
+        ck('Turbo: joriy daraja (Elementary) 1 a/b va 2 a/b', cur == ['1/1', '2/1'], cur)
+        prv = s.evaluate("()=>[...document.querySelectorAll('details[data-lv=\"0\"] [data-act=\"mod\"]')].map(b=>b.dataset.lv+':'+b.dataset.m+'/'+b.dataset.p)")
+        ck('Turbo: oldingi daraja (Beginner) 9 a/b, 9 c/d, 10 a/b ham ochiq', prv == ['0:9/1', '0:9/2', '0:10/1'], prv)
+        s.locator('details[data-lv="0"] summary').click()
+        s.locator('details[data-lv="0"] [data-act="mod"][data-m="9"][data-p="1"]').click()
+        s.wait_for_timeout(300)
+        t = main_txt(s)
+        ck('Turbo: Beginner 9 a/b sahifasi ochildi', crumb(s) == 'Modul' and 'BEGINNER · MODULE 9' in t.upper(), t[:200])
+        s.locator('#v .sec[data-s="Reading"]').click()
+        s.wait_for_timeout(300)
+        t = main_txt(s)
+        ck('Turbo: topshiriq Beginner bankidan', crumb(s) == 'Topshiriq' and s.evaluate("()=>window.__naStuT.BK0('Reading 1',9,'T1').topic") == 'Beginner-9-Reading1', t[:200])
+        a = solve(s, 9, 'Reading', 1)
+        ck('Turbo: urinish Beginner darajasiga yozildi (lv 0), birinchi urinish', isinstance(a, dict) and a.get('lv', 0) == 0 and a.get('mod') == 9 and a.get('first') is True and a.get('score') == 5, a)
+        ck('Turbo: reytingga yarmi (5 → 2.5)', s.evaluate("()=>{const T=window.__naStuT;return T.ptsFirst('p4','T1',T.curM())}") == 2.5)
+        s.locator('#v .btn[data-act="mod"]').last.click()
+        s.wait_for_timeout(300)
+        t = main_txt(s)
+        ck('Turbo: «Modulga qaytish» Beginner 9-modulida qoldiradi', 'BEGINNER · MODULE 9' in t.upper() and 'Joriy ball: 5/70' in t, t[:300])
+        nav(s, 'home')
+        t = main_txt(s)
+        ck('Turbo: bosh sahifa yana joriy darajada (Elementary, Module 2)', 'Module 2' in t and 'Elementary' in t and s.evaluate("()=>window.__naStuT.grpOf('T1').level") == 'Elementary', t[:300])
+        # tugallanmagan urinish boshqa darajadagi sahifada vaqti tugasa ham o'z darajasiga yoziladi
+        a = s.evaluate("""()=>{const T=window.__naStuT;document.querySelector('[data-act="nav"][data-p="modules"]').click();document.querySelector('details[data-lv="0"] [data-act="mod"][data-m="9"][data-p="2"]').click();
+          const g=T.grpOf('T1'),r=T.newRun(g,9,'Reading 2');r.ans={0:0,1:0};const x=T.U();x.u.run=r;T.saveS(x.s);
+          document.querySelector('[data-act="nav"][data-p="home"]').click();try{T.submit(true)}catch(e){return 'ERR '+e.message}const L=T.U().u.attempts;return L[L.length-1]}""")
+        ck('Turbo: boshqa sahifada topshirilgan urinish ham o‘z darajasida (Beginner)', isinstance(a, dict) and a.get('lv', 0) == 0 and a.get('sec') == 'Reading 2' and a.get('score') == 5, a)
+        ck('Turbo: JS xato yo‘q', not s.errs, s.errs)
+        s.context.close()
+
+        # ---------- kurs nomida narx: materiallar darajaniki
+        s = mk(br, {**base, '__session': 'p6'})
+        s.evaluate("it=>{const T=window.__naStuT;T.W(T.CT,{items:it})}", bank('Beginner', 3))
+        r = s.evaluate("()=>{const T=window.__naStuT,b=T.BK0('Reading 1',3,'P1');return {t:b&&b.topic,lv:T.levelOf(T.grpOf('P1'))}}")
+        ck('«Beginner 299,000» guruhida Beginner materiallari chiqadi', r['t'] == 'Beginner-3-Reading1' and r['lv'] == 0, r)
+        ck('«Beginner 299,000»: JS xato yo‘q', not s.errs, s.errs)
         s.context.close()
     finally:
         br.close()
         srv.terminate()
+
+# ---------- teacher.html va student.html dagi qoida bir xil
+blk = lambda f: open(os.path.join(REPO, f), encoding='utf-8').read().split('/*NA-OPEN-BEGIN*/')[-1].split('/*NA-OPEN-END*/')[0]
+ck('NA-OPEN bloki teacher.html va student.html da aynan bir xil', len(blk('teacher.html')) < 5000 and blk('teacher.html') == blk('student.html'))
 print('FAILS:', fails)
 raise SystemExit(1 if fails else 0)
