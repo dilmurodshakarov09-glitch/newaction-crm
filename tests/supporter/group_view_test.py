@@ -32,9 +32,10 @@ P = [{'id': 'p1', 'name': 'Aziz Karimov', 'phone': '+998 90 111 11 11', 'phone2'
      {'id': 'p3', 'name': 'Dilnoza', 'phone': '+998 90 333 33 33'}]
 G3 = {**G2, 'name': 'I101', 'course': 'IELTS', 'time': '14:00', 'module': 'Essay', 'exams': []}
 G4 = {**G2, 'name': 'T101', 'course': 'Multilevel Turbo', 'level': 'Elementary', 'time': '16:00', 'module': '2-1', 'exams': []}
-DS = {'groups': [G1, G2, G3, G4], 'people': P, 'events': [{'id': 'v1', 'type': 'group-module', 'group': 'A101', 'lessonDate': '2026-12-16', 'date': '2026-12-16', 'topic': 'Beginner · 3 a/b'}],
+G5 = {**G2, 'name': 'N101', 'course': 'Individual', 'level': 'Pre-Intermediate', 'time': '18:00', 'module': '2-modul', 'exams': []}
+DS = {'groups': [G1, G2, G3, G4, G5], 'people': P, 'events': [{'id': 'v1', 'type': 'group-module', 'group': 'A101', 'lessonDate': '2026-12-16', 'date': '2026-12-16', 'topic': 'Beginner · 3 a/b'}],
       'enrollments': [{'id': 'e1', 'personId': 'p1', 'group': 'A101', 'status': 'Faol', 'marks': {'2026-12-16': 'present', '2026-12-18': 'absent'}}, {'id': 'e2', 'personId': 'p2', 'group': 'A101', 'status': 'Faol', 'marks': {'2026-12-16': 'late'}},
-                      {'id': 'e5', 'personId': 'p1', 'group': 'I101', 'status': 'Faol'}, {'id': 'e6', 'personId': 'p1', 'group': 'T101', 'status': 'Faol'}, {'id': 'e4', 'personId': 'p3', 'group': 'A101', 'status': 'Arxiv'}, {'id': 'e3', 'personId': 'p1', 'group': 'K101', 'status': 'Faol', 'marks': {'2026-12-16': 'present'}}]}
+                      {'id': 'e5', 'personId': 'p1', 'group': 'I101', 'status': 'Faol'}, {'id': 'e6', 'personId': 'p1', 'group': 'T101', 'status': 'Faol'}, {'id': 'e7', 'personId': 'p1', 'group': 'N101', 'status': 'Faol'}, {'id': 'e4', 'personId': 'p3', 'group': 'A101', 'status': 'Arxiv'}, {'id': 'e3', 'personId': 'p1', 'group': 'K101', 'status': 'Faol', 'marks': {'2026-12-16': 'present'}}]}
 FULL = json.loads(json.dumps(DS))
 for x in FULL['people']:
     x['pin'] = '1234'
@@ -45,7 +46,8 @@ OUT = {'finalExams': [{'examId': 'x1', 'exam': 'Oraliq', 'studentId': 'p1', 'gro
                       {'examId': 'x1', 'exam': 'Oraliq', 'studentId': 'p2', 'group': 'A101', 'date': '2026-12-18', 'score': 41, 'max': 100, 'pass': 60, 'parts': {'Grammar': 21, 'Speaking': 20}}], 'examRating': [{'examId': 'x1', 'studentId': 'p1', 'group': 'A101', 'date': '2026-12-18', 'pts': 33}, {'id': 'L', 'lesson': True, 'examId': 'dars:2026-12-16', 'studentId': 'p1', 'group': 'I101', 'date': '2026-12-16', 'pts': 27}]}
 A = lambda mod, sec, score, ws=None, lv=None: {'mod': mod, 'sec': sec, 'score': score, 'ws': ws, 'lv': lv}
 SCORES = {'A101': {'p1': {'a': [A(3, 'Grammar 1', 4), A(3, 'Grammar 1', 3), A(3, 'Grammar 2', 5), A(3, 'Exercises 1', 9.5), A(3, 'Writing', 2, 7), A(2, 'Reading', 8)], 'b': ['0|3']}, 'p2': {'a': [], 'b': []}},
-          'T101': {'p1': {'a': [A(2, 'Reading', 9, lv=1), A(2, 'Listening', 10, lv=0)], 'b': []}}}
+          'T101': {'p1': {'a': [A(2, 'Reading', 9, lv=1), A(2, 'Listening', 10, lv=0)], 'b': []}},
+          'N101': {'p1': {'a': [A(2, 'Reading', 8, lv=2), A(2, 'Listening', 10, lv=0)], 'b': ['2|2']}}}
 ACL = {'supporter': {'role': 'supporter', 'all': False, 'deny': ['newActionStaffRegistryV1'], 'rw': ['newActionSupporterV1', 'newActionAttendanceV2', 'newActionAttendanceDemo', 'newActionTasksV2', 'newActionSupBookingsV1'], 'ro': [], 'prefix_ro': ['newActionDemo']},
        'teacher': {'role': 'teacher', 'all': False, 'deny': [], 'rw': ['newActionDirectorSharedV1', 'newActionKidsV1', 'newActionStudentOutcomesV1', 'newActionAttendanceV2'], 'ro': [], 'prefix_ro': ['newActionDemo']}}
 BOARD = [{'name': 'Aziz Karimov', 'group': 'A101', 'branch': '26-mikrorayon', 'pts': 47.5, 'me': False}, {'name': 'Aziz Karimov', 'group': 'K101', 'branch': '26-mikrorayon', 'pts': 30, 'me': False}]
@@ -151,6 +153,9 @@ try:
             pg.click('dialog.spg-dlg [data-x]')
             pg.click('.sps-lesson:has-text("T101")'); pg.wait_for_selector('.spg-c')
             ck(f'{tag}: Turbo — faqat shu daraja ballari', row() == ['0/10', '0/20', '0/10', '0/10', '9/10', '0/10', '9/70'], row())
+            pg.click('dialog.spg-dlg [data-x]')
+            pg.click('.sps-lesson:has-text("N101")'); pg.wait_for_selector('.spg-c')
+            ck(f'{tag}: Individual — faqat ustoz tanlagan daraja ballari', row() == ['0/10', '0/20', '0/10', '0/10', '8/10', '0/10', '8/70'] and 'Daraja: Pre-Intermediate' in pg.inner_text('#spg-body'), [row(), pg.inner_text('#spg-body')[-200:]])
             pg.click('dialog.spg-dlg [data-x]')
             if tag == 'telefon':
                 # yangi o'quvchi qo'shildi: Kids versiyasi o'zgarmagan, lekin uning ballari kelishi kerak
