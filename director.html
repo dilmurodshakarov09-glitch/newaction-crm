@@ -325,8 +325,8 @@ window.NA_STATS={
  months:function(n){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit'}).format(new Date()).split('-'),y=+p[0],m=+p[1],o=[];for(var i=n-1;i>=0;i--){var d=new Date(Date.UTC(y,m-1-i,1));o.push(d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0'))}return o},
  S:function(){return window.DirectorStore&&DirectorStore.data||{groups:[],people:[],enrollments:[]}},
  gb:function(name){var g=this.S().groups.find(function(x){return x.name===name});return g?g.branch:''},
- students:function(branch,ym){var self=this,st=ym+'-01',en=ym+'-31',set={};this.S().enrollments.forEach(function(e){if(self.gb(e.group)!==branch)return;var j=String(e.joined||'0000-00-00');if((window.NA_DEMO_OFF&&NA_DEMO_OFF())){if(e.status==='Sinov')return;var ac=e.activatedAt||(['Faol','Muzlatilgan'].indexOf(e.status)>=0?e.joined:'');if(!ac)return;j=String(ac)}if(j>en)return;if(e.left&&String(e.left)<st)return;if(!e.left&&['Arxiv','Bitirdi','Ko‘chirildi'].indexOf(e.status)>=0)return;set[e.personId]=1});return Object.keys(set).length},
- revenue:function(branch,ym){var self=this,f;try{f=JSON.parse(localStorage.getItem('newActionFinanceMockV1')||'{}')}catch(e){f={}}return (f.payments||[]).filter(function(p){var d=String(p.date||p.createdAt||'');return d.slice(0,7)===ym&&(p.branch||self.gb(p.group))===branch}).reduce(function(a,p){return a+Number(p.amount||0)},0)/1e6},
+ students:function(branch,ym){var st=ym+'-01',en=ym+'-31',set={},gb=new Map();this.S().groups.forEach(function(g){if(!gb.has(g.name))gb.set(g.name,g.branch)});this.S().enrollments.forEach(function(e){if(gb.get(e.group)!==branch)return;var j=String(e.joined||'0000-00-00');if((window.NA_DEMO_OFF&&NA_DEMO_OFF())){if(e.status==='Sinov')return;var ac=e.activatedAt||(['Faol','Muzlatilgan'].indexOf(e.status)>=0?e.joined:'');if(!ac)return;j=String(ac)}if(j>en)return;if(e.left&&String(e.left)<st)return;if(!e.left&&['Arxiv','Bitirdi','Ko‘chirildi'].indexOf(e.status)>=0)return;set[e.personId]=1});return Object.keys(set).length},
+ revenue:function(branch,ym){var self=this,f=NA_RO('newActionFinanceMockV1');return (f.payments||[]).filter(function(p){var d=String(p.date||p.createdAt||'');return d.slice(0,7)===ym&&(p.branch||self.gb(p.group))===branch}).reduce(function(a,p){return a+Number(p.amount||0)},0)/1e6},
  leads:function(branch){var s;try{s=JSON.parse(localStorage.getItem('newActionDirectorLeadsDemoV1')||'{}')}catch(e){s={}}return (s.leads||[]).filter(function(l){return (l.branch||'26-mikrorayon')===branch&&Number(l.stage)>=0}).length}
 };</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -2886,10 +2886,12 @@ const studentRow=(s,i)=>{const arch=!DirectorStore.present(s),open=String(state.
   students:[[398,405,412,416,421,430,438,445],[337,342,349,351,357,365,374,381]],
   revenue:[[62,68,65,76,73,82,84.6,88.4],[51,58,60,67,65,69,71.2,73.9]]
  };
- if((window.NA_DEMO_OFF&&NA_DEMO_OFF())&&window.NA_STATS){const ms=NA_STATS.months(8),MN=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];months.splice(0,months.length,...ms.map(x=>MN[+x.slice(5)-1]));series.students=branches.map(b=>ms.map(m=>NA_STATS.students(b.name,m)));series.revenue=branches.map(b=>ms.map(m=>Math.round(NA_STATS.revenue(b.name,m)*1000)/1000))}
+ /* Qatorlar har chizishda qayta hisoblanadi (avval faqat sahifa ochilganda edi — yangi to'lov/o'quvchi grafikka tushmasdi). Test: tests/sync/home_chart_test.py */
+ const calc=()=>{if((window.NA_DEMO_OFF&&NA_DEMO_OFF())&&window.NA_STATS){const ms=NA_STATS.months(8),MN=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];months.splice(0,months.length,...ms.map(x=>MN[+x.slice(5)-1]));series.students=branches.map(b=>ms.map(m=>NA_STATS.students(b.name,m)));series.revenue=branches.map(b=>ms.map(m=>Math.round(NA_STATS.revenue(b.name,m)*1000)/1000))}};let drawn='';
  const format=(value,type)=>type==='students'?`${value} nafar`:Math.round(value*1000000).toLocaleString('uz-UZ')+' so‘m';
  function renderCharts(period){
- const count=(window.NA_DEMO_OFF&&NA_DEMO_OFF()&&window.NA_STATS)?(()=>{const ms=NA_STATS.months(8),i=ms.indexOf(period);return i>=0?i+1:(period>ms[ms.length-1]?ms.length:0)})():period>='2026-05'&&period<='2026-12'?Number(period.slice(5))-4:0;
+ calc();const count=(window.NA_DEMO_OFF&&NA_DEMO_OFF()&&window.NA_STATS)?(()=>{const ms=NA_STATS.months(8),i=ms.indexOf(period);return i>=0?i+1:(period>ms[ms.length-1]?ms.length:0)})():period>='2026-05'&&period<='2026-12'?Number(period.slice(5))-4:0;
+ const sig=JSON.stringify([count,months,series]);if(sig===drawn)return;drawn=sig;/* o'zgarish bo'lmasa qayta chizilmaydi: ochiq izoh yopilib ketmasin */
  document.querySelectorAll('.compare-panel').forEach(panel=>{
   const type=panel.dataset.compare,chart=panel.querySelector('.compare-chart'),data=series[type],max=(()=>{const top=Math.max(0,...data.flatMap(v=>v.slice(0,count).map(Number).filter(Number.isFinite)));if(top<=0)return type==='students'?4:1;const raw=top*1.15,p=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/p;let m=(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;if(type==='students')m=Math.max(4,Math.ceil(m/2)*2);return m})(),yl=v=>!v?'0':type==='students'?String(Math.round(v)):(v>=1?(Math.round(v*10)/10)+' mln':Math.round(v*1000)+' ming');
   if(!count){chart.innerHTML='<p class="compare-empty">Bu oy uchun tarixiy ko‘rsatkichlar kiritilmagan.</p>';return}
@@ -3991,7 +3993,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
   banner.textContent=known?'Tanlangan oy uchun mavjud namuna ko‘rsatkichlari.':live?'Joriy oy uchun namuna ko‘rsatkichlari hali kiritilmagan.':'Bu oy uchun tarixiy ko‘rsatkichlar kiritilmagan.';
  }
  select.addEventListener('change',render);
- document.addEventListener('director:data-changed',()=>{liveTrial=trialCounts();render()});
+ document.addEventListener('director:data-changed',()=>{liveTrial=trialCounts();render()});document.addEventListener('director:finance-changed',()=>render());
  document.querySelector('#director-notifications').addEventListener('click',()=>{const toast=document.querySelector('#director-toast');toast.textContent='Hozircha yangi bildirishnoma yo‘q.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)});
  render();
 })();
