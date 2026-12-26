@@ -3,7 +3,7 @@
    (sahifada «Yangi versiya tayyor» tugmasi — na-update.js). Ma'lumotlar (Supabase) HECH QACHON keshlanmaydi.
    Sahifa va u ulagan /*.js fayllar birga saqlanadi va birga almashadi (eski sahifa + yangi skript aralashmasin).
    SHOSHILINCH yangilash (masalan bazadagi funksiya bilan birga o'zgargan kod): V raqamini oshiring — eski nusxalar o'chadi, hamma keyingi ochilishda tarmoqdan oladi. */
-const V='na-pwa-v2',PAGES='na-pages-1',OFF='/offline.html',PRE=[OFF,'/pwa/student-192.png','/pwa/staff-192.png'];
+const V='na-pwa-v3',PAGES='na-pages-1',OFF='/offline.html',PRE=[OFF,'/pwa/student-192.png','/pwa/staff-192.png'];
 const ON=!/^(localhost|127\.0\.0\.1)$/.test(self.location.hostname);/* testlarda (localhost) sahifa har doim fayldan */
 const PG=/^\/(|director|manager|admin|teacher|student|supporter|marketing|mobilograf|staff)$/;
 const dk=(path,dep)=>dep+'?p='+encodeURIComponent(path);

@@ -2,7 +2,7 @@
 import http.server,os,sys,threading,time
 from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-S={'delay':0,'ver':'1','cut':False,'down':False,'swv':'na-pwa-v2','log':[]}
+S={'delay':0,'ver':'1','cut':False,'down':False,'swv':'na-pwa-v3','log':[]}
 CT={'html':'text/html; charset=utf-8','js':'text/javascript; charset=utf-8','png':'image/png','webmanifest':'application/json'}
 class H(http.server.BaseHTTPRequestHandler):
     def log_message(s,*a):pass
@@ -14,7 +14,7 @@ class H(http.server.BaseHTTPRequestHandler):
         fp=os.path.join(R,f)
         if not os.path.isfile(fp): s.send_error(404);return
         b=open(fp,'rb').read()
-        if f=='sw.js': b=b.replace(b'const ON=',b'const ON=true||').replace(b"V='na-pwa-v2'",("V='%s'"%S['swv']).encode())
+        if f=='sw.js': b=b.replace(b'const ON=',b'const ON=true||').replace(b"V='na-pwa-v3'",("V='%s'"%S['swv']).encode())
         S['log'].append(s.path)
         if f in('teacher.html','student.html','director.html'):
             b=b.replace(b'</head>',('<script>window.PV="%s"</script></head>'%S['ver']).encode(),1)
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     ck('tugma bosilgach yangi sahifa + yangi skript',vers()==['2','2'],vers())
     S['ver']='3';S['cut']=True;op();pg.wait_for_timeout(6000);op();ck('yarim yuklangan sahifa saqlanmaydi',vers()==['2','2'],vers());S['cut']=False
     pg.wait_for_timeout(6500);S['down']=True;t=op();ck('server o‘chiq: qurilmadagi nusxa ochildi',vers()[0]=='3',f'{vers()} {t:.1f}s');S['down']=False
-    S['swv']='na-pwa-v3';S['ver']='4';op();pg.wait_for_timeout(9000);op();ck('sw.js V oshirilsa — eski nusxa o‘chadi, keyingi ochilishda yangi versiya',vers()==['4','4'],vers())
+    S['swv']='na-pwa-v4';S['ver']='4';op();pg.wait_for_timeout(9000);op();ck('sw.js V oshirilsa — eski nusxa o‘chadi, keyingi ochilishda yangi versiya',vers()==['4','4'],vers())
     for path in('/director','/student'):
         op(path);pg.wait_for_timeout(8000);S['delay']=5;t=op(path);S['delay']=0;ck(path+' ham qurilmadan',t<4,f'{t:.1f}s')
     ck('Supabase va boshqa manzillar keshda yo‘q',all(x.startswith('/') and 'supabase' not in x for x in keys()),len(keys()))
