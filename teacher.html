@@ -3,14 +3,17 @@
    Brauzer limiti (~5 mln belgi) to'lib, eski nusxa ko'rinib qolmasligi uchun. Boshqa kod o'zgarmaydi. */
 try{
 var ls=window.localStorage,P=Storage.prototype,gi=P.getItem,si=P.setItem,MK='\u0001z1:',MIN=60000,CLR=32767,cache={};
-function enc(s){var al=[],ix=new Map(),i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);if(!ix.has(c)){ix.set(c,al.length);al.push(c)}}
- if(al.length>4000)throw new Error('alphabet');
- var out=[],E=function(v){out.push(String.fromCharCode(v+256))};
- E(al.length);for(i=0;i<al.length;i++){E(al[i]>>8);E(al[i]&255)}
- var dict=new Map(),nx=al.length,w=ix.get(s.charCodeAt(0)),k,key,g;
- for(i=1;i<s.length;i++){k=ix.get(s.charCodeAt(i));key=w*4096+k;g=dict.get(key);
-  if(g!==undefined){w=g}else{E(w);if(nx<CLR){dict.set(key,nx++)}else{E(CLR);dict.clear();nx=al.length}w=k}}
- E(w);return out.join('')}
+/* siqish formati o'zgarmagan (natija harfma-harf avvalgidek), faqat lug'at Map emas, sonli jadvalda: ~6 baravar tez */
+var LUT,HK,HV,HB;
+function enc(s){var n=s.length,al=[],i,c;if(!LUT){LUT=new Int16Array(65536);HK=new Int32Array(131072);HV=new Uint16Array(131072)}
+ LUT.fill(-1);for(i=0;i<n;i++){c=s.charCodeAt(i);if(LUT[c]<0){if(al.length>=4000)throw new Error('alphabet');LUT[c]=al.length;al.push(c)}}
+ if(!HB||HB.length<n*2+10+al.length*2)HB=new Uint16Array(n*2+10+al.length*2);
+ var o=HB,p=0,A=al.length;o[p++]=A+256;for(i=0;i<A;i++){o[p++]=(al[i]>>8)+256;o[p++]=(al[i]&255)+256}
+ HK.fill(-1);var nx=A,w=LUT[s.charCodeAt(0)],k,key,h;
+ for(i=1;i<n;i++){k=LUT[s.charCodeAt(i)];key=w*4096+k;h=Math.imul(key,0x9E3779B1)>>>15;
+  while(HK[h]!==key&&HK[h]!==-1)h=(h+1)&131071;
+  if(HK[h]===key){w=HV[h]}else{o[p++]=w+256;if(nx<CLR){HK[h]=key;HV[h]=nx++}else{o[p++]=CLR+256;HK.fill(-1);nx=A}w=k}}
+ o[p++]=w+256;var out='';for(i=0;i<p;i+=16384)out+=String.fromCharCode.apply(null,o.subarray(i,Math.min(p,i+16384)));if(HB.length>4000000)HB=null;return out}
 function dec(t){var p=0,R=function(){return t.charCodeAt(p++)-256},A=R(),dict=[],i,hi;
  for(i=0;i<A;i++){hi=R();dict[i]=String.fromCharCode((hi<<8)|R())}
  var nx=A,out=[],prev=null,c,e;
@@ -40,7 +43,7 @@ window.NACloud=(function(){
  let sb=null;try{if(window.supabase)sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storageKey:'newActionCloudAuthV1'}})}catch(e){sb=null}
  const mail=p=>String(p).replace(/\D/g,'').replace(/^(\d{9})$/,'998$1')+'@accounts.newaction.invalid';
  let prof=null;
- async function profile(){if(!sb)return null;const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data}=await sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',user.id).maybeSingle();prof=data;return data}
+ async function profile(u){if(!sb)return null;if(u&&u.id){const [g,r]=await Promise.all([sb.auth.getUser(),sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',u.id).maybeSingle()]);const w=g.data&&g.data.user;if(!w)return null;if(w.id===u.id)return prof=r.data}const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data}=await sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',user.id).maybeSingle();prof=data;return data}
  /* Parol avval bazadagi login_start'da tekshiriladi (xato urinishlar sanaladi, qulf); kalit bersa shu kalit bilan kiriladi. Qoida: tools/sql/2026-12-login-guard.sql */
  async function signIn(phone,pass){if(!sb)return{ok:false,offline:true};const off={ok:false,offline:true,msg:'Server bilan aloqa bo‘lmadi. Internetni tekshirib, birozdan keyin qayta urinib ko‘ring.'};try{let g=null,bad=false;try{const r=await sb.rpc('login_start',{p_phone:String(phone),p_pin:String(pass)});if(r.error)bad=r.error.code!=='PGRST202';else g=r.data}catch(e){bad=true}if(g&&!g.ok)return{ok:false,locked:!!g.locked,msg:g.locked?g.error:'',error:g.locked?g.error:'Invalid login credentials'};const {error}=await sb.auth.signInWithPassword({email:mail(phone),password:(g&&g.key)||pass});if(error)return g||bad?off:{ok:false,error:error.message};const p=await profile();if(!p||!p.active){await sb.auth.signOut();return{ok:false,error:'Hisob faol emas'}}return{ok:true,profile:p}}catch(e){return off}}
  async function signOut(){try{sb&&await sb.auth.signOut({scope:'local'})}catch(e){}prof=null}
@@ -66,7 +69,7 @@ window.NASync=(function(){
  var evs=function(d){return d&&Array.isArray(d.events)?d.events:[]},coreOf=function(d){var o=Object.assign({},d);delete o.events;return o};
  var dsOk=function(d){if(!d||typeof d!=='object'||!Array.isArray(d.events))return false;var s=new Set();return d.events.every(function(e){var i=e&&e.id;if(i==null||i===''||s.has(String(i)))return false;s.add(String(i));return true})};
  var atn=function(e){var a=String(e&&e.at||'');return /^.{11}\d\d:\d\d:\d\d\.\d{3}/.test(a)?+a.slice(11,23).replace(/[:.]/g,''):0};
- function dsDiff(b,v){var m=new Map(evs(b).map(function(e){return[String(e.id),e]})),up=[],old=[];evs(v).forEach(function(e){var i=String(e.id),x=m.get(i);m.delete(i);if(x&&(JSON.stringify(x)===JSON.stringify(e)||eq(x,e)))return;up.push(e);if(x)old.push(x)});
+ function dsDiff(b,v){var m=new Map(evs(b).map(function(e){return[String(e.id),e]})),up=[],old=[];evs(v).forEach(function(e){var i=String(e.id),x=m.get(i);m.delete(i);if(x&&eq(x,e))return;up.push(e);if(x)old.push(x)});
   return{up:up,old:old,del:Array.from(m.values())}}
  function dsMix(b,r){if(r.full||!b)return Object.assign({},r.core,{events:r.events||[]});
   var up=new Map((r.events||[]).map(function(e){return[String(e.id),e]})),gone=new Set((r.gone||[]).map(String)),out=[];
@@ -109,7 +112,13 @@ window.NASync=(function(){
  var saveDirty=function(){try{rawSet.call(ls,DIRTY,JSON.stringify(Array.from(dirty)))}catch(e){}};
  var toVal=function(s){if(s==null)return null;try{return JSON.parse(s)}catch(e){return{__raw:s}}};
  var toStr=function(v){return v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===1&&'__raw' in v?v.__raw:JSON.stringify(v)};
- var J=function C(x){if(Array.isArray(x))return '['+x.map(C).join(',')+']';if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(function(k){return JSON.stringify(k)+':'+C(x[k])}).join(',')+'}';return JSON.stringify(x===undefined?null:x)},eq=function(a,b){return J(a)===J(b)};
+ var J=function C(x){if(Array.isArray(x))return '['+x.map(C).join(',')+']';if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(function(k){return JSON.stringify(k)+':'+C(x[k])}).join(',')+'}';return JSON.stringify(x===undefined?null:x)},eq=function E(a,b){/* J(a)===J(b) bilan bir xil javob, lekin matn yasamaydi (katta bo'limda ~20 baravar tez); test: tests/sync/eq_test.js */
+  if(a===b)return true;var i,k;
+  if(Array.isArray(a)){if(!Array.isArray(b)||a.length!==b.length)return false;for(i=0;i<a.length;i++)if(!E(a[i],b[i]))return false;return true}
+  if(a&&typeof a==='object'){if(!b||typeof b!=='object'||Array.isArray(b))return false;k=Object.keys(a);if(k.length!==Object.keys(b).length)return false;
+   for(i=0;i<k.length;i++)if(!Object.prototype.hasOwnProperty.call(b,k[i])||!E(a[k[i]],b[k[i]]))return false;return true}
+  if((b&&typeof b==='object')||(typeof a==='string'&&typeof b==='string'))return false;
+  return JSON.stringify(a===undefined?null:a)===JSON.stringify(b===undefined?null:b)};
  var isObj=function(x){return x&&typeof x==='object'&&!Array.isArray(x)};
  try{var bd0=JSON.parse(ls.getItem(BASED)||'null');if(bd0){sbV=+bd0.v||0;sbase[DSK]=dsUnpack(bd0)}else if(sbase[DSK]!=null)saveBase()}catch(e){}
  function m3(b,l,r){
@@ -178,7 +187,7 @@ window.NASync=(function(){
   if(ok&&dirty.size){clearTimeout(timer);timer=setTimeout(flush,1200)}
   tries=ok?0:tries+1;var real=mine().some(function(k){return bad[k]});setSt(ok||!real?(mine().length?'saving':'saved'):'retry');saveBar(ok);clearInterval(sT);if(real)sT=setInterval(function(){saveBar(false)},2000);
   if(!ok){clearTimeout(timer);timer=setTimeout(flush,Math.min(60000,5000*Math.pow(2,tries-1))*(.8+Math.random()*.4))}}
- async function poll(){if(!on||busy)return;lastPoll=Date.now();
+ async function poll(){if(!on||busy)return;lastPoll=Date.now();settle();
   var q=await sb.from('app_state').select('key,version');if(q.error){setSt(mine().length?'retry':'error');return}if(st==='error')setSt('saved');
   var need=q.data.filter(function(r){return track(r.key)&&(ver[r.key]||0)<r.version&&!dirty.has(r.key)}).map(function(r){return r.key});
   if(!need.length)return;
@@ -186,8 +195,7 @@ window.NASync=(function(){
   var dsn=d.data.filter(function(r){return r.key===DSK})[0],resc=!!dsn&&scopeSig(base[DSK])!==scopeSig(dsn.data);
   var upd=[];d.data.forEach(function(r){if(dirty.has(r.key))return;var cur=ls.getItem(r.key),loc=cur==null?undefined:toVal(cur),m=m3(base[r.key],loc,r.data),s=toStr(m);
    if(s===cur){ver[r.key]=r.version;base[r.key]=r.data;return}if(!(r.key in pb)&&cur!=null)pb[r.key]=loc;try{rawSet.call(ls,r.key,s);ver[r.key]=r.version;base[r.key]=r.data;upd.push([r.key,cur,s])}catch(e){setSt('error')}});if(resc){SCOPED.forEach(function(k){if(!need.includes(k)&&ver[k])ver[k]=0});setTimeout(poll,300)}saveVer();
-  upd.forEach(function(u){try{window.dispatchEvent(new StorageEvent('storage',{key:u[0],oldValue:u[1],newValue:u[2],storageArea:ls,url:location.href}))}catch(e){}});
-  if(upd.some(function(u){return u[0]==='newActionDirectorSharedV1'}))memSync('newActionDirectorSharedV1');
+  fresh(upd);settle();
   if(upd.length)toast()}
  function toast(){var b=document.getElementById('naSyncNew');if(b)b.remove();b=document.createElement('div');b.id='naSyncNew';
   b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:10000;background:#12233f;color:#fff;border-radius:12px;padding:9px 14px;font:600 13px system-ui;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;opacity:.95';
@@ -198,37 +206,52 @@ window.NASync=(function(){
   x.style.cssText='background:#fff;color:#12233f;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer';
   x.onclick=function(){location.reload()};b.appendChild(x);document.body.appendChild(b)}
  var staffDir=null;
+ /* Panel ochilganda bulutdan yangilik kelsa, shu bo'limlar sahifani qayta yuklamasdan yangilanadi (matn — bo'limni qayta o'qitadigan ichki hodisa; ANY — panel hech narsani xotirada ushlamaydi).
+    Ro'yxatda yo'q bo'lim o'zgarsa yoki brauzer bo'sh bo'lsa — avvalgidek sahifa bir marta qayta yuklanadi. Yangi bo'lim qo'shsangiz: tests/sync/live_open_test.py */
+ var LIVE={},ANY=true;
+ /* Yangilik qo'shilgach panel xotirasi ham yangilanadi, so'ng tayanch (pb) olib tashlanadi: aks holda xodim boshqa xodimdan kelgan yozuvni
+    o'chirsa yoki bekor qilsa, birlashtirish uni qaytarib qo'yardi. Oyna (dialog) ochiq bo'lsa — yopilguncha kutadi (oynadagi eski nusxa yangilikni o'chirib yubormasin);
+    xotirada ushlanadigan Lidlar/Moliya esa xodim matn yozayotgan bo'lsa ham kutadi. Test: tests/sync/live_open_test.py */
+ var held=new Set();
+ function typing(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;
+  return Array.from(document.querySelectorAll('.view-section.active input,.view-section.active textarea')).some(function(x){return(x.tagName==='TEXTAREA'||/^(text|tel|number|search)$/.test(x.type))&&x.value!==x.defaultValue})}
+ function settle(first){if(!held.size||document.querySelector('dialog[open]'))return;var t=!first&&typing();
+  held.forEach(function(k){var h=typeof LIVE[k]==='string';if(h&&t)return;held.delete(k);if(h)document.dispatchEvent(new CustomEvent(LIVE[k]));if(ANY||k!==DSK)delete pb[k]})}
+ function fresh(u){if(u.some(function(x){return x[0]===DSK}))memSync(DSK);u.forEach(function(x){try{window.dispatchEvent(new StorageEvent('storage',{key:x[0],oldValue:x[1],newValue:x[2],storageArea:ls,url:location.href}))}catch(e){}if(ANY||x[0] in LIVE)held.add(x[0])})}
+ function liveApply(ks){var go=function(){fresh(ks.map(function(k){return[k,null,ls.getItem(k)]}));settle(true)};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,0)});else setTimeout(go,0)}
  async function boot(){
   if(!window.NACloud||!NACloud.available())return;sb=NACloud.client();
   var s=await sb.auth.getSession();if(!s.data||!s.data.session)return;
-  var p=await NACloud.profile();if(!p||p.role==='student')return;
-  var a=await sb.rpc('state_acl');if(a.error){setSt('error');return}acl=a.data;
-  if(!acl.all||(acl.deny||[]).indexOf('newActionStaffRegistryV1')>=0){var sd=await sb.rpc('staff_directory');if(!sd.error&&sd.data){staffDir=sd.data;try{var lr=JSON.parse(ls.getItem('newActionStaffRegistryV1')||'null');var str0=JSON.stringify(sd.data);if(!lr||JSON.stringify(lr.list)!==JSON.stringify(sd.data.list)){rawSet.call(ls,'newActionStaffRegistryV1',str0)}}catch(e){}}}
+  /* Profil, ruxsatlar va versiyalar bir vaqtda so'raladi (avval birin-ketin edi) */
+  var F=await Promise.all([NACloud.profile(s.data.session.user),sb.rpc('state_acl'),sb.from('app_state').select('key,version')]),p=F[0],a=F[1],q=F[2],sd=null;
+  if(!p||p.role==='student')return;if(a.error||q.error){setSt('error');return}acl=a.data;
+  var sdP=!acl.all||(acl.deny||[]).indexOf('newActionStaffRegistryV1')>=0?Promise.resolve(sb.rpc('staff_directory')).catch(function(e){return{error:e}}):null;
   setSt('loading');
-  var q=await sb.from('app_state').select('key,version');if(q.error){setSt('error');return}
   try{rawRm.call(ls,'newActionContentV1')}catch(e){}
   var prev=ls.getItem(READY),ready=!!prev;if(!ready){dirty.clear();saveDirty();sbase={};saveBase()}if(prev&&prev!==p.id){ready=false;dirty.clear();saveDirty();sbase={};saveBase();for(var j=ls.length-1;j>=0;j--){var kk=ls.key(j);if(kk&&track(kk)&&kk!=='newActionDemoOffV1'){try{rawRm.call(ls,kk)}catch(e){}}}}
   var cache={};try{cache=ready?JSON.parse(ls.getItem(VER)||'{}'):{}}catch(e){}
   var keys=[];for(var i=0;i<ls.length;i++){var k=ls.key(i);if(track(k))keys.push(k)}
-  var changed=false,remote=new Set(),need=[],dsCh=q.data.some(function(r){return r.key===DSK&&cache[DSK]!==r.version});
+  var changed=false,hard=!ready,news=[],chg=function(k,cur){changed=true;news.push(k);if(!ANY&&(cur==null||!(k in LIVE)))hard=true;if(cur!=null&&!(k in pb))pb[k]=toVal(cur)},remote=new Set(),need=[],dsCh=q.data.some(function(r){return r.key===DSK&&cache[DSK]!==r.version});
   q.data.forEach(function(r){if(!track(r.key)){remote.add(r.key);return}remote.add(r.key);ver[r.key]=r.version;var cur=ls.getItem(r.key);
    if(cache[r.key]===r.version&&cur!=null&&!(r.key===DSK&&dirty.has(DSK)&&sbase[DSK]==null)&&!(dsCh&&SCOPED.indexOf(r.key)>=0)){base[r.key]=dirty.has(r.key)&&(r.key in sbase)?sbase[r.key]:toVal(cur);return}need.push(r.key)});
-  if(need.length){var dk=dirty.has(DSK),d=await rows(need,need.indexOf(DSK)<0?null:dk?sbase[DSK]:toVal(ls.getItem(DSK)),dk?sbV:cache[DSK]);if(d.error){setSt('error');return}
-   d.data.forEach(function(r){ver[r.key]=r.version;base[r.key]=r.data;
-    var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){var sb0=r.key in sbase&&sbase[r.key]!=null?sbase[r.key]:r.key===DSK&&cache[DSK]===r.version?r.data:undefined,mm=sb0===undefined?m3(undefined,r.data,toVal(cur)):m3(sb0,toVal(cur),r.data)/* tayanch yo'q: serverdagi qiymat ustun */;if(sb0!==undefined&&eq(mm,r.data)){dirty.delete(r.key);delete sbase[r.key]}try{rawSet.call(ls,r.key,toStr(mm));if(!eq(mm,toVal(cur)))changed=true;if(r.key!=='newActionContentV1'&&dirty.has(r.key)){sbase[r.key]=r.data;if(r.key===DSK)sbV=r.version}/* endi mahalliy nusxa shu versiyaga tayanadi */}catch(e){ver[r.key]=0;base[r.key]=sb0}}return}var str=toStr(r.data);
-    if(cur!==str&&!(cur!=null&&eq(toVal(cur),r.data))){try{rawSet.call(ls,r.key,str);changed=true}catch(e){ver[r.key]=0;base[r.key]=cur==null?undefined:toVal(cur)}}})}
+  var d=null;if(need.length){var dk=dirty.has(DSK);d=await rows(need,need.indexOf(DSK)<0?null:dk?sbase[DSK]:toVal(ls.getItem(DSK)),dk?sbV:cache[DSK]);if(d.error){setSt('error');return}}
+  if(sdP)sd=await sdP;if(sd&&!sd.error&&sd.data){staffDir=sd.data;try{var lr=JSON.parse(ls.getItem('newActionStaffRegistryV1')||'null');var str0=JSON.stringify(sd.data);if(!lr||JSON.stringify(lr.list)!==JSON.stringify(sd.data.list)){rawSet.call(ls,'newActionStaffRegistryV1',str0)}}catch(e){}}
+  if(d){d.data.forEach(function(r){ver[r.key]=r.version;base[r.key]=r.data;
+    var cur=ls.getItem(r.key);if(dirty.has(r.key)){if(cur!=null){var sb0=r.key in sbase&&sbase[r.key]!=null?sbase[r.key]:r.key===DSK&&cache[DSK]===r.version?r.data:undefined,mm=sb0===undefined?m3(undefined,r.data,toVal(cur)):m3(sb0,toVal(cur),r.data)/* tayanch yo'q: serverdagi qiymat ustun */;if(sb0!==undefined&&eq(mm,r.data)){dirty.delete(r.key);delete sbase[r.key]}try{rawSet.call(ls,r.key,toStr(mm));if(!eq(mm,toVal(cur)))chg(r.key,cur);if(r.key!=='newActionContentV1'&&dirty.has(r.key)){sbase[r.key]=r.data;if(r.key===DSK)sbV=r.version}/* endi mahalliy nusxa shu versiyaga tayanadi */}catch(e){ver[r.key]=0;base[r.key]=sb0}}return}var str=toStr(r.data);
+    if(cur!==str&&!(cur!=null&&eq(toVal(cur),r.data))){try{rawSet.call(ls,r.key,str);chg(r.key,cur)}catch(e){ver[r.key]=0;base[r.key]=cur==null?undefined:toVal(cur)}}})}
   if(ready&&!ls.getItem('newActionSyncRecoverV1')){var rk=q.data.filter(function(r){return cache[r.key]===r.version&&!dirty.has(r.key)&&canW(r.key)&&r.key!=='newActionContentV1'&&ls.getItem(r.key)!=null}).map(function(r){return r.key});
    if(rk.length){var d2=await sb.from('app_state').select('key,data,version').in('key',rk);if(!d2.error&&d2.data){d2.data.forEach(function(r){if(r.version!==cache[r.key])return;var loc=toVal(ls.getItem(r.key));if(!eq(loc,r.data)){dirty.add(r.key);base[r.key]=r.data;sbase[r.key]=r.data;if(r.key===DSK)sbV=r.version}})}else rk=null}
    if(rk)try{rawSet.call(ls,'newActionSyncRecoverV1','1')}catch(e){}}
   saveVer();
-  var demoOff=remote.has('newActionDemoOffV1')&&!wasOff;keys.forEach(function(k){if(k==='newActionStaffRegistryV1'&&staffDir)return;if(remote.has(k))return;if(!dirty.has(k)&&(demoOff||!canW(k)||(ready&&cache[k]!=null))){try{rawRm.call(ls,k);changed=true}catch(e){}return}if(!canW(k))return;dirty.add(k)});if(demoOff&&ls.getItem('newActionDemoOffV1')==null){try{rawSet.call(ls,'newActionDemoOffV1','1');changed=true}catch(e){}}
+  var demoOff=remote.has('newActionDemoOffV1')&&!wasOff;keys.forEach(function(k){if(k==='newActionStaffRegistryV1'&&staffDir)return;if(remote.has(k))return;if(!dirty.has(k)&&(demoOff||!canW(k)||(ready&&cache[k]!=null))){try{rawRm.call(ls,k);chg(k,null)}catch(e){}return}if(!canW(k))return;dirty.add(k)});if(demoOff&&ls.getItem('newActionDemoOffV1')==null){try{rawSet.call(ls,'newActionDemoOffV1','1');changed=hard=true}catch(e){}}
   Array.from(dirty).forEach(function(k){if(!canW(k))dirty.delete(k)});Object.keys(sbase).forEach(function(k){if(!dirty.has(k))delete sbase[k]});saveBase();
   saveDirty();uid=p.id;try{sessionStorage.removeItem('naGuardRl')}catch(e){}try{rawSet.call(ls,READY,p.id)}catch(e){}
   if(staffDir){try{var lr2=JSON.parse(ls.getItem('newActionStaffRegistryV1')||'null');if(!lr2||JSON.stringify(lr2.list)!==JSON.stringify(staffDir.list))rawSet.call(ls,'newActionStaffRegistryV1',JSON.stringify(staffDir))}catch(e){}}
   on=true;
-  if(changed&&!sessionStorage.getItem('naSyncReload')){sessionStorage.setItem('naSyncReload','1');location.reload();return}
+  if(changed&&hard&&!sessionStorage.getItem('naSyncReload')){sessionStorage.setItem('naSyncReload','1');location.reload();return}
   sessionStorage.removeItem('naSyncReload');
-  setSt(dirty.size?'saving':'saved');if(dirty.size)flush();
+  setSt(dirty.size?'saving':'saved');if(news.length)liveApply(news);if(dirty.size)flush();
   /* Ko'rinmay turgan oyna har 2 daqiqada, ochiq oyna har 15 s da yangilanadi; oynaga qaytilganda darhol */
   setInterval(function(){if(document.hidden&&Date.now()-lastPoll<120000)return;poll()},15000);
   document.addEventListener('visibilitychange',function(){if(document.hidden){if(dirty.size){clearTimeout(timer);flush()}}else if(Date.now()-lastPoll>5000)poll()});
@@ -1057,7 +1080,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
   $('#sp-login').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),k=L.key9(f.get('phone')),pin=String(f.get('pin')||''),m=tList().find(x=>L.key9(x.phone)===k&&x.pin!=null&&String(x.pin)===pin);
    if(window.NACloud&&NACloud.available()){$('#sp-err').textContent='Bulut orqali tekshirilmoqda…';const cr=await NACloud.signIn('998'+k,pin);if(cr.ok){if(cr.profile.role!=='teacher'){await NACloud.signOut();$('#sp-err').textContent='Bu hisob o‘qituvchi uchun emas.';return}try{localStorage.setItem('newActionCloudUserV1',JSON.stringify({name:cr.profile.full_name,role:'teacher',phone:cr.profile.phone,at:Date.now()}))}catch(x){}location.reload();return}if(cr.msg){$('#sp-err').textContent=cr.msg;return}}if(window.NA_PROD||(window.NACloud&&NACloud.available())){$('#sp-err').textContent=(window.NACloud&&NACloud.available())?'Telefon raqami yoki parol noto‘g‘ri.':'Bulut bilan aloqa o‘rnatilmadi. Internetni tekshirib, sahifani yangilang.';return}
    if(!m){$('#sp-err').textContent='Telefon raqami yoki PIN noto‘g‘ri.';return}try{sessionStorage.setItem('naTeacherSession',m.id)}catch(x){}enter(m)})}
- window.addEventListener('storage',()=>{if(ME)render()});window.addEventListener('newaction:attendance-updated',()=>{if(ME)render()});
+ /* bir vaqtda bir nechta bo'lim yangilansa — bitta qayta chizish */let rq=0;window.addEventListener('storage',()=>{if(ME&&!rq)rq=setTimeout(()=>{rq=0;render()},0)});window.addEventListener('newaction:attendance-updated',()=>{if(ME)render()});
  if(window.NaRating)window.NaRating.bind(document.querySelector('#sp-view'),()=>render());seedShared();start();
 })();
 </script><script>(function(){try{var K='newActionDirectorSharedV1',d=JSON.parse(localStorage.getItem(K)||'null');if(!d||!Array.isArray(d.groups))return;d.migs=d.migs||{};if(d.migs.hoshimElem1)return;var g=d.groups.find(function(x){return x.name==='A123'});if(!g)return;g.course='Elementary';g.module='12-modul';d.migs.hoshimElem1=1;localStorage.setItem(K,JSON.stringify(d))}catch(e){}})();</script>

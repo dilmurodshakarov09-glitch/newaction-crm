@@ -4,14 +4,17 @@
    Brauzer limiti (~5 mln belgi) to'lib, eski nusxa ko'rinib qolmasligi uchun. Boshqa kod o'zgarmaydi. */
 try{
 var ls=window.localStorage,P=Storage.prototype,gi=P.getItem,si=P.setItem,MK='\u0001z1:',MIN=60000,CLR=32767,cache={};
-function enc(s){var al=[],ix=new Map(),i,c;for(i=0;i<s.length;i++){c=s.charCodeAt(i);if(!ix.has(c)){ix.set(c,al.length);al.push(c)}}
- if(al.length>4000)throw new Error('alphabet');
- var out=[],E=function(v){out.push(String.fromCharCode(v+256))};
- E(al.length);for(i=0;i<al.length;i++){E(al[i]>>8);E(al[i]&255)}
- var dict=new Map(),nx=al.length,w=ix.get(s.charCodeAt(0)),k,key,g;
- for(i=1;i<s.length;i++){k=ix.get(s.charCodeAt(i));key=w*4096+k;g=dict.get(key);
-  if(g!==undefined){w=g}else{E(w);if(nx<CLR){dict.set(key,nx++)}else{E(CLR);dict.clear();nx=al.length}w=k}}
- E(w);return out.join('')}
+/* siqish formati o'zgarmagan (natija harfma-harf avvalgidek), faqat lug'at Map emas, sonli jadvalda: ~6 baravar tez */
+var LUT,HK,HV,HB;
+function enc(s){var n=s.length,al=[],i,c;if(!LUT){LUT=new Int16Array(65536);HK=new Int32Array(131072);HV=new Uint16Array(131072)}
+ LUT.fill(-1);for(i=0;i<n;i++){c=s.charCodeAt(i);if(LUT[c]<0){if(al.length>=4000)throw new Error('alphabet');LUT[c]=al.length;al.push(c)}}
+ if(!HB||HB.length<n*2+10+al.length*2)HB=new Uint16Array(n*2+10+al.length*2);
+ var o=HB,p=0,A=al.length;o[p++]=A+256;for(i=0;i<A;i++){o[p++]=(al[i]>>8)+256;o[p++]=(al[i]&255)+256}
+ HK.fill(-1);var nx=A,w=LUT[s.charCodeAt(0)],k,key,h;
+ for(i=1;i<n;i++){k=LUT[s.charCodeAt(i)];key=w*4096+k;h=Math.imul(key,0x9E3779B1)>>>15;
+  while(HK[h]!==key&&HK[h]!==-1)h=(h+1)&131071;
+  if(HK[h]===key){w=HV[h]}else{o[p++]=w+256;if(nx<CLR){HK[h]=key;HV[h]=nx++}else{o[p++]=CLR+256;HK.fill(-1);nx=A}w=k}}
+ o[p++]=w+256;var out='';for(i=0;i<p;i+=16384)out+=String.fromCharCode.apply(null,o.subarray(i,Math.min(p,i+16384)));if(HB.length>4000000)HB=null;return out}
 function dec(t){var p=0,R=function(){return t.charCodeAt(p++)-256},A=R(),dict=[],i,hi;
  for(i=0;i<A;i++){hi=R();dict[i]=String.fromCharCode((hi<<8)|R())}
  var nx=A,out=[],prev=null,c,e;
@@ -41,7 +44,7 @@ window.NACloud=(function(){
  let sb=null;try{if(window.supabase)sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storageKey:'newActionCloudAuthV1'}})}catch(e){sb=null}
  const mail=p=>String(p).replace(/\D/g,'').replace(/^(\d{9})$/,'998$1')+'@accounts.newaction.invalid';
  let prof=null;
- async function profile(){if(!sb)return null;const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data}=await sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',user.id).maybeSingle();prof=data;return data}
+ async function profile(u){if(!sb)return null;if(u&&u.id){const [g,r]=await Promise.all([sb.auth.getUser(),sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',u.id).maybeSingle()]);const w=g.data&&g.data.user;if(!w)return null;if(w.id===u.id)return prof=r.data}const {data:{user}}=await sb.auth.getUser();if(!user)return null;const {data}=await sb.from('profiles').select('id,full_name,phone,role,branch_id,active,position').eq('id',user.id).maybeSingle();prof=data;return data}
  /* Parol avval bazadagi login_start'da tekshiriladi (xato urinishlar sanaladi, qulf); kalit bersa shu kalit bilan kiriladi. Qoida: tools/sql/2026-12-login-guard.sql */
  async function signIn(phone,pass){if(!sb)return{ok:false,offline:true};const off={ok:false,offline:true,msg:'Server bilan aloqa bo‘lmadi. Internetni tekshirib, birozdan keyin qayta urinib ko‘ring.'};try{let g=null,bad=false;try{const r=await sb.rpc('login_start',{p_phone:String(phone),p_pin:String(pass)});if(r.error)bad=r.error.code!=='PGRST202';else g=r.data}catch(e){bad=true}if(g&&!g.ok)return{ok:false,locked:!!g.locked,msg:g.locked?g.error:'',error:g.locked?g.error:'Invalid login credentials'};const {error}=await sb.auth.signInWithPassword({email:mail(phone),password:(g&&g.key)||pass});if(error)return g||bad?off:{ok:false,error:error.message};const p=await profile();if(!p||!p.active){await sb.auth.signOut();return{ok:false,error:'Hisob faol emas'}}return{ok:true,profile:p}}catch(e){return off}}
  async function signOut(){try{sb&&await sb.auth.signOut({scope:'local'})}catch(e){}prof=null}
@@ -171,12 +174,16 @@ window.NAStuSync=(function(){
   if(!ok){setSt('error');sched(15000);return}
   if(again||dirty.size){setSt('saving');sched(300);return}
   setSt('saved');pull(false)}
- async function pull(first,quiet){
+ var ctCh=false;
+ async function ask(){
   if(NS)await NS.ready;
   var kn={};Object.keys(known).forEach(function(k){if(k!==CT&&k!==AUK&&ls.getItem(k)!=null)kn[k]=known[k]});
   if(NS){if(NS.content.ver()!=null&&NS.content.get()!=null)kn[CT]=NS.content.ver();if(NS.audio.ver()!=null)kn[AUK]=NS.audio.ver()}
   var r0=Object.assign({},rev),r;
   try{r=await sb.rpc('student_state_since',{p_known:kn})}catch(e){r={error:e}}
+  return{r0:r0,r:r}}
+ async function pull(first,quiet,pre){
+  var q=pre||await ask(),r0=q.r0,r=q.r;
   if(r.error||!r.data){if(!quiet)setSt('error');return null}
   pid=r.data.pid;
   if(pid!=null){if(dpid!=null&&dpid!==String(pid)){dirty.clear()}dpid=String(pid);saveDirty()}
@@ -187,7 +194,7 @@ window.NAStuSync=(function(){
    if(dirty.has(k)||(rev[k]||0)!==(r0[k]||0))continue;
    if(k==='newActionStudentAppV1'&&x.data&&typeof x.data==='object'&&!x.data.v10)x.data=Object.assign({},x.data,{v10:1});/* serverdagi nusxada v10 belgisi yo'q: bo'lmasa S() butun o'quvchi holatini nolga tushirardi */
    var s=typeof x.data==='string'?x.data:JSON.stringify(x.data);
-   if(k===CT&&NS){if(NS.content.get()!==s)changed=true;await NS.content.set(s,x.version);continue}
+   if(k===CT&&NS){if(NS.content.get()!==s)changed=ctCh=true;await NS.content.set(s,x.version);continue}
    if(ls.getItem(k)!==s||(NS&&NS.overlay(k))){changed=true;try{rawSet.call(ls,k,s);known[k]=x.version}catch(e){/* sig'madi: versiya yozilmaydi, keyingi safar qayta olinadi */}}
    else known[k]=x.version}
   try{rawSet.call(ls,KV,JSON.stringify(known))}catch(e){}
@@ -196,17 +203,20 @@ window.NAStuSync=(function(){
  async function boot(){
   if(!window.NACloud||!NACloud.available())return;sb=NACloud.client();
   var s=await sb.auth.getSession();if(!s.data||!s.data.session)return;
-  var p=await NACloud.profile();if(!p||p.role!=='student')return;
-  setSt('loading');var changed=await pull(true);if(pid==null){setSt('error');return}
+  /* Hisob, profil va ma'lumot bir vaqtda so'raladi (avval birin-ketin edi) */
+  var F=await Promise.all([NACloud.profile(s.data.session.user),ask()]),p=F[0];if(!p||p.role!=='student')return;
+  setSt('loading');var changed=await pull(true,false,F[1]);if(pid==null){setSt('error');return}
   try{sessionStorage.setItem('naStudentSession',String(pid))}catch(e){}
   on=true;if(NS&&NS.audio.pending())dirty.add(AUK);
-  if(changed&&!sessionStorage.getItem('naStuSyncReload')){sessionStorage.setItem('naStuSyncReload','1');location.reload();return}
+  /* Panel oldingi nusxa bilan ochilib bo'lgan bo'lsa yangilik joyida chiqadi (naStuFresh); darslar banki o'zgarsa yoki panel hali ochilmagan bo'lsa — avvalgidek bir marta qayta yuklanadi */
+  var live=!ctCh&&window.naStuFresh?naStuFresh(pid,changed):null;
+  if((live===false||(changed&&live!==true))&&!sessionStorage.getItem('naStuSyncReload')){sessionStorage.setItem('naStuSyncReload','1');location.reload();return}
   sessionStorage.removeItem('naStuSyncReload');
   if(dirty.size){setSt('saving');sched(800)}else setSt('saved');
   setInterval(function(){if(!busy&&!dirty.size)pull(false)},20000);
  }
  var ready=boot().catch(function(e){console.warn('NAStuSync',e);setSt('error')});
- return{status:function(){return st},onStatus:function(f){L.push(f);f(st)},ready:ready,cloud:function(){return on},flush:flush,pull:pull};
+ return{status:function(){return st},onStatus:function(f){L.push(f);f(st)},ready:ready,cloud:function(){return on},last:function(){try{return ls.getItem('newActionCloudAuthV1')?dpid:null}catch(e){return null}},flush:flush,pull:pull};
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NEW ACTION · O‘quvchi kabineti</title>
@@ -1052,7 +1062,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 /* ---------- ishga tushirish ---------- */
 function seedShared(){/* namuna ma’lumot olib tashlangan (2026-12-21): admin.html yashirin oynada ochilmaydi */}
 function stuCloud(){try{const c=JSON.parse(localStorage.getItem('newActionCloudUserV1')||'null');return !!(c&&c.role==='student')}catch(e){return false}}
-function start(){let id=null;try{id=sessionStorage.getItem('naStudentSession')}catch(e){}const p=id&&D().people.find(x=>String(x.id)===id);if(p){enter(p)}else if(stuCloud()&&window.NAStuSync){$('#auth').style.display='grid';authView('in');const er=$('#er');if(er)er.textContent='Bulutdan yuklanmoqda…';NAStuSync.ready.then(()=>{let i2=null;try{i2=sessionStorage.getItem('naStudentSession')}catch(e){}const q=i2&&D().people.find(x=>String(x.id)===i2);if(q&&!ME){enter(q)}else if(!ME&&er)er.textContent='Bulut bilan bog‘lanib bo‘lmadi. Qayta urinib ko‘ring.'})}else authView('in');if(!stuCloud())seedShared()}
+/* Bulut javobi kelganda: true — panel shu o'quvchiniki va yangilik ekranda; false — boshqa o'quvchi (qayta yuklansin); null — panel hali ochilmagan */
+function naStuFresh(pid,changed){if(!ME)return null;if(String(ME.id)!==String(pid))return false;if(!changed)return true;const p=D().people.find(x=>String(x.id)===String(pid));if(!p)return false;if(page==='courses')enter(p);else ME=p;return true}
+window.naStuFresh=naStuFresh;
+/* Yangi oynada shu telefondagi oxirgi o'quvchi: hisob telefoni mos bo'lsagina uning nusxasi bulutni kutmasdan ochiladi */
+function lastStu(){const id=stuCloud()&&window.NAStuSync&&NAStuSync.last?NAStuSync.last():null;if(id==null)return null;const p=D().people.find(x=>String(x.id)===String(id));let c=null;try{c=JSON.parse(localStorage.getItem('newActionCloudUserV1')||'null')}catch(e){}return p&&c&&key9(p.phone)&&key9(p.phone)===key9(c.phone)?String(id):null}
+function start(){let id=null;try{id=sessionStorage.getItem('naStudentSession')||lastStu()}catch(e){}const p=id&&D().people.find(x=>String(x.id)===id);if(p){enter(p)}else if(stuCloud()&&window.NAStuSync){$('#auth').style.display='grid';authView('in');const er=$('#er');if(er)er.textContent='Bulutdan yuklanmoqda…';NAStuSync.ready.then(()=>{let i2=null;try{i2=sessionStorage.getItem('naStudentSession')}catch(e){}const q=i2&&D().people.find(x=>String(x.id)===i2);if(q&&!ME){enter(q)}else if(!ME&&er)er.textContent='Bulut bilan bog‘lanib bo‘lmadi. Qayta urinib ko‘ring.'})}else authView('in');if(!stuCloud())seedShared()}
 /* Testlar uchun (faqat localhost/127.0.0.1; production’da — NA_PROD — yo‘q): ichki hisob funksiyalarini o‘qish */
 if(!window.NA_PROD)window.__naStuT={curEnr,grpOf,levelOf,left,best,ptsFirst,mptsM,tkey,BK0,W,CT,D,U,saveS,newRun,submit,curM};
 start();

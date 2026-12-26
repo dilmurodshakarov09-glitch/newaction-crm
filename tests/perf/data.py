@@ -73,7 +73,7 @@ def build():
         en = enr[i % 460]; e('person-edit', START + D.timedelta(days=i % 13), i, text='O‘quvchi ma’lumotlari yangilandi: telefon, ism', personId=en['personId'])
     ev.sort(key=lambda x: x['at'])
     exp = [{'id': U(), 'date': str(START + D.timedelta(days=i % 13)), 'category': ['Ijara', 'Kommunal', 'Marketing', 'Xo‘jalik'][i % 4], 'amount': 250000 + i * 1000, 'branch': A if i % 2 else B, 'note': 'Sinov xarajati ' * 6, 'by': 'Sinov Direktor'} for i in range(26)]
-    leads = [{'id': 100 + i, 'name': f'Lid {FN[i % 20]} {i}', 'phone': f'+998 91 {i:03d} 00 {i % 100:02d}', 'source': src[i % 5], 'status': ['new', 'test', 'later'][i % 3], 'folder': ['new', 'test', 'later'][i % 3], 'branch': A if i % 2 else B, 'course': 'Ingliz tili', 'createdAt': iso(START + D.timedelta(days=i % 13), i), 'date': str(START + D.timedelta(days=i % 13)), 'creator': 'Sinov Admin', 'history': [], 'comments': [{'text': 'Qo‘ng‘iroq qilindi', 'at': iso(START, i)}]} for i in range(90)]
+    leads = [{'id': 100 + i, 'name': f'Lid {FN[i % 20]} {i}', 'phone': f'+998 91 {i:03d} 00 {i % 100:02d}', 'phone2': '', 'source': src[i % 5], 'status': 'Lidda', 'stage': 0, 'group': ['new', 'test', 'later'][i % 3], 'teacher': '', 'created': str(START + D.timedelta(days=i % 13)), 'branch': A if i % 2 else B, 'course': 'Ingliz tili', 'createdAt': iso(START + D.timedelta(days=i % 13), i), 'date': str(START + D.timedelta(days=i % 13)), 'creator': 'Sinov Admin', 'history': [], 'comments': [{'text': 'Qo‘ng‘iroq qilindi', 'at': iso(START, i)}]} for i in range(90)]
     att = {'seed': 1, 'history': [], 'schedules': {}, 'records': {}}
     for s in staff[3:]:
         att['schedules'][s['id']] = {'days': [1, 2, 3, 4, 5, 6], 'shifts': [{'from': '09:00', 'to': '18:00'}], 'from': '09:00', 'to': '18:00'}
@@ -89,7 +89,7 @@ def build():
     rooms = [{'id': i, 'name': str(1 + i % 8), 'branch': A if i < 8 else B, 'capacity': 12} for i in range(15)]
     db = {'newActionDirectorSharedV1': {'groups': groups, 'people': people, 'enrollments': enr, 'events': ev, 'marketingShares': {}, 'migs': {}},
           'newActionStaffRegistryV1': {'list': staff, 'history': hist, 'birthDemo': 1}, 'newActionDemoOffV1': 1, 'newActionStudentAppV1': stu, 'newActionStudentWorksV1': works, 'newActionAttendanceV2': att,
-          'newActionFinanceMockV1': {'payments': pays, 'expenses': exp, 'debts': [], 'payroll': []}, 'newActionDirectorLeadsDemoV1': {'leads': leads}, 'newActionNoticesV1': {'items': notices}, 'newActionLedgerEditsV1': ledg, 'newActionKidsV1': kids,
+          'newActionFinanceMockV1': {'payments': pays, 'expenses': exp, 'debts': [], 'payroll': []}, 'newActionDirectorLeadsDemoV1': {'locks': {}, 'leads': leads, 'deleted': []}, 'newActionNoticesV1': {'items': notices}, 'newActionLedgerEditsV1': ledg, 'newActionKidsV1': kids,
           'newActionStudentOutcomesV1': {'examRating': []}, 'newActionDirectorSettingsDemoV1': {'rooms': rooms, 'courses': [], 'holidays': [], 'branchCourses': {}, 'branchGeo': {}}}
     return db
 
