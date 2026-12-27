@@ -87,8 +87,9 @@ with sync_playwright() as pw:
         reopen(pg); reopen(pg); a = pg.evaluate(SEE)
         g = lambda br: [x.split(', ')[-1] for x in a['students'] if br in x]
         ck('o‘tgan oy soni grafikda, joriy oy jonli', g('26-mikrorayon')[-2:] == ['211 nafar', live] and g('21-mikrorayon')[-2] == '264 nafar', a['students'])
+        HK = lambda f: [x for x in open(REPO + '/' + f + '.html', encoding='utf8').read().split('\n') if x.startswith(' hist:function')]
         for pn, sid, role in (('manager', 'M-1', 'manager'), ('admin', 'A-1', 'branch_admin')):
-            r = pg.evaluate("([b,m])=>NA_STATS.students(b,m)", ['21-mikrorayon', PM]); ck(pn + ' hisobi bir xil kod', r == 264 and open(REPO + '/' + pn + '.html', encoding='utf8').read().count('newActionHistoryStatsV1') == 2, r)
+            r = pg.evaluate("([b,m])=>NA_STATS.students(b,m)", ['21-mikrorayon', PM]); ck(pn + ' hisobi bir xil kod', r == 264 and HK(pn) == HK('director') and len(HK(pn)) == 1, r)
         ck('JS xato yo‘q', not pg.errs, pg.errs[:3])
     finally:
         br.close(); srv.terminate()
