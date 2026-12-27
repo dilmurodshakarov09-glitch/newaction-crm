@@ -96,6 +96,7 @@ with sync_playwright() as pw:
             if panel == 'admin':
                 ck('admin: qo‘sha/olib tashlay olmaydi', pg.locator('#fin-category-name').count() == 0 and pg.locator('[data-cat-del]').count() == 0)
             else:
+                ck(panel + ': kategoriya bo‘limi avval yopiq', not pg.locator('#fin-category-name').is_visible()); pg.click('.fin-cat-box > summary'); pg.wait_for_timeout(100)
                 pg.fill('#fin-add-expense [name=name]', 'Qalam'); pg.fill('#fin-add-expense [name=amount]', '30000')
                 pg.fill('#fin-category-name', 'Kanselyariya'); pg.click('#fin-category-add'); pg.wait_for_timeout(200)
                 ck(panel + ': tugma bilan qo‘shildi va tanlandi', pg.evaluate(CUR) == 'Kanselyariya' and 'qo‘shildi' in pg.inner_text('#fin-category-status'), pg.inner_text('#fin-category-status'))
@@ -112,7 +113,7 @@ with sync_playwright() as pw:
                 ck(panel + ': yangi kategoriya bilan saqlandi, forma tozalandi', e['name'] == 'Qalam' and e['category'] == 'Kanselyariya' and pg.input_value('#fin-add-expense [name=name]') == '', e)
             if panel == 'manager': ck('manager: olib tashlash yo‘q (faqat direktor)', pg.locator('[data-cat-del]').count() == 0)
             if panel == 'director':
-                n0 = pg.evaluate(FIN); pg.click('.fin-cat-manage summary'); pg.wait_for_timeout(200)
+                n0 = pg.evaluate(FIN); ck('ochiq holat saqlanadi', pg.locator('#fin-category-name').is_visible())
                 if os.environ.get('SHOTS'): pg.locator('.fin-expense-top').screenshot(path=os.environ['SHOTS'] + '/cats.png')
                 pg.click('[data-cat-del="65165"]'); ck('bir marta bosish o‘chirmaydi', '65165' in pg.evaluate(OPT))
                 pg.click('[data-cat-del="65165"]'); pg.wait_for_timeout(200)
@@ -126,6 +127,12 @@ with sync_playwright() as pw:
                 ck('tahrirlash oynasida: eski kategoriya saqlanadi, olinganlari yo‘q', 'Kommunal' in o and '65165' not in o and 'Kanselyariya' in o, o); pg.locator('dialog[open] [data-close], dialog[open] header button').first.click()
                 pg.fill('#fin-category-name', 'Kommunal'); pg.click('#fin-category-add'); pg.wait_for_timeout(200)
                 ck('qayta qo‘shilsa tiklanadi', pg.evaluate(CUR) == 'Kommunal' and pg.evaluate("localStorage.newActionExpenseCatsOffV1").count('Kommunal') == 0)
+            # butun formani yashirish / ochish
+            vis = lambda: pg.locator('#fin-add-expense [name=name]').is_visible()
+            pg.fill('#fin-add-expense [name=name]', 'Yarim'); pg.click('.fin-form-toggle'); a = vis(); pg.evaluate("document.dispatchEvent(new CustomEvent('director:finance-changed'))"); pg.wait_for_timeout(400); b = vis()
+            if os.environ.get('SHOTS'): pg.locator('.fin-expense-top').screenshot(path=os.environ['SHOTS'] + f'/off_{panel}.png')
+            pg.reload(); pg.wait_for_timeout(2500); pg.evaluate("showDirectorView('finance')"); pg.wait_for_timeout(600); pg.click('#view-finance [data-fin-tab=expenses]'); pg.wait_for_timeout(600); c = vis()
+            pg.click('.fin-form-toggle'); ck(panel + ': forma yashirinadi, qayta ochilganda ham yashirin, tugma bilan ochiladi', (a, b, c, vis()) == (False, False, False, True), (a, b, c, vis()))
             ck(panel + ': JS xato yo‘q', not pg.errs, pg.errs); pg.context.close()
     finally:
         br.close(); srv.terminate()
