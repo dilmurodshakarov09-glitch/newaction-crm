@@ -79,7 +79,7 @@ def newpage(br, sd, url, w=1500):
 
 CM = TODAY[:7]; NM = (TK.replace(day=1) + datetime.timedelta(days=32)).strftime('%Y-%m')
 def data(sid):
-    s = seed(sid); s['newActionFinanceMockV1'] = {'payments': [], 'debts': [], 'payroll': [], 'expenses': [{'id': 7, 'date': TODAY, 'name': 'Suv', 'staff': 'x', 'amount': 50000, 'branch': '26-mikrorayon', 'method': 'Naqd', 'reason': '', 'category': 'Boshqa', 'createdAt': TODAY + 'T01:00:00.000Z', 'recipient': 'y'}]}
+    s = seed(sid); s['newActionFinanceMockV1'] = {'payments': [], 'debts': [], 'payroll': [], 'expenses': [{'id': 7, 'date': TODAY, 'name': 'Suv', 'staff': 'x', 'amount': 50000, 'branch': '26-mikrorayon', 'method': 'Naqd', 'reason': '', 'note': 'La Prima', 'category': 'Boshqa', 'createdAt': TODAY + 'T01:00:00.000Z', 'recipient': 'y'}]}
     return s
 with sync_playwright() as pw:
     br = pw.chromium.launch()
@@ -95,6 +95,7 @@ with sync_playwright() as pw:
                 ck(f'{panel} {w}: forma joyi', ok and f['y'] + f['height'] <= v['y'] and f['x'] + f['width'] <= w and pg.locator('#fin-add-expense').count() == 1, (c, f, v))
                 if os.environ.get('SHOTS'): pg.screenshot(path=f"{os.environ['SHOTS']}/ex_{panel}_{w}.png", full_page=True)
                 if w == 1280:
+                    if panel != 'manager' or pg.locator('#fe-table tbody tr td').count() > 1: ck(panel + ': izoh ro‘yxatda', panel != 'director' or 'Izoh: La Prima' in pg.inner_text('#fe-table'), pg.inner_text('#fe-table'))
                     pg.fill('#fin-add-expense [name=name]', 'Yangi yozuv'); pg.select_option('#fin-add-expense [name=category]', 'Boshqa')
                     for n, val in (('recipient', 'Ali'), ('amount', '20000'), ('reason', 'sinov')):
                         if pg.locator(f'#fin-add-expense [name={n}]').count(): pg.fill(f'#fin-add-expense [name={n}]', val)
