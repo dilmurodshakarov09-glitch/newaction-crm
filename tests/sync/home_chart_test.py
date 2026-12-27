@@ -81,6 +81,14 @@ with sync_playwright() as pw:
         # 6) bekorga qayta chizilmaydi
         pg.evaluate("()=>{const p=document.querySelector('.compare-panel .chart-point');p.focus();window.__p=p;document.dispatchEvent(new CustomEvent('director:data-changed'));document.dispatchEvent(new CustomEvent('director:finance-changed'))}")
         ck('o‘zgarish bo‘lmasa grafik joyida, ochiq izoh yopilmaydi', pg.evaluate("()=>__p.isConnected&&!document.querySelector('.compare-panel .compare-tooltip').hidden"))
+        # 7) CRMdan oldingi oylar soni (newActionHistoryStatsV1); joriy oy CRMdan
+        CM = TD[:7]; live = last(pg.evaluate(SEE), 'students', '26-mikrorayon')
+        cl.db['newActionHistoryStatsV1'] = {'data': jsonb({'students': {'26-mikrorayon': {PM: 211, CM: 999}, '21-mikrorayon': {PM: 264}}}), 'version': 1}
+        reopen(pg); reopen(pg); a = pg.evaluate(SEE)
+        g = lambda br: [x.split(', ')[-1] for x in a['students'] if br in x]
+        ck('o‘tgan oy soni grafikda, joriy oy jonli', g('26-mikrorayon')[-2:] == ['211 nafar', live] and g('21-mikrorayon')[-2] == '264 nafar', a['students'])
+        for pn, sid, role in (('manager', 'M-1', 'manager'), ('admin', 'A-1', 'branch_admin')):
+            r = pg.evaluate("([b,m])=>NA_STATS.students(b,m)", ['21-mikrorayon', PM]); ck(pn + ' hisobi bir xil kod', r == 264 and open(REPO + '/' + pn + '.html', encoding='utf8').read().count('newActionHistoryStatsV1') == 2, r)
         ck('JS xato yo‘q', not pg.errs, pg.errs[:3])
     finally:
         br.close(); srv.terminate()
