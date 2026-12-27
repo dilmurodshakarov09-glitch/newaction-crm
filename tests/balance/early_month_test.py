@@ -146,7 +146,7 @@ with sync_playwright() as pw:
                 ck('marketing ulushi qulflanmagan', pg.evaluate("m=>{try{DirectorStore.shares?DirectorStore.shares(m,{'26-mikrorayon':50,'21-mikrorayon':50}):DirectorStore.setShares(m,{'26-mikrorayon':50,'21-mikrorayon':50});return 'ok'}catch(e){return e.message}}", CM) == 'ok')
             if panel != 'admin':
                 PM = (TK.replace(day=1) - datetime.timedelta(days=1)).strftime('%Y-%m')
-                nm = lambda m: pg.evaluate("m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString('uz-UZ',{month:'long',year:'numeric'})", m)
+                nm = lambda m: pg.evaluate("m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).naMonthYear()", m)
                 pg.click('#view-finance [data-fin-tab="monthly"]'); pg.wait_for_timeout(400)
                 pg.click('#view-finance [data-fin-tab="payroll"]'); pg.wait_for_timeout(600)
                 ck(panel + ': mukofot/jarima — joriy oy', nm(CM) in pg.inner_text('#fp-adjust h3'), pg.inner_text('#fp-adjust h3'))

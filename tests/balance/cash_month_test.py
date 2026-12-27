@@ -102,6 +102,8 @@ with sync_playwright() as pw:
                 hist = pg.evaluate("[...document.querySelectorAll('[data-cash-m]')].map(p=>[p.dataset.cashM,p.querySelector('b').textContent.replace(/\\D/g,'')])")
                 want = [['2026-11', '600000']] if exp != '0' else [['2026-12', '600000'], ['2026-11', '600000']]
                 ck(f'{panel} {now[:7]}: oldingi oylar', hist == want, hist)
+                ops = pg.evaluate("[...document.querySelectorAll('#fin-month option')].slice(0,2).map(o=>o.textContent)")
+                ck(f'{panel} {now[:7]}: oy nomi to‘liq', ops == (['Dekabr 2026', 'Noyabr 2026'] if exp != '0' else ['Yanvar 2027', 'Dekabr 2026']), ops)
                 last = pg.evaluate("[...document.querySelectorAll('[data-graph-month]')].pop().dataset.graphMonth")
                 ck(f'{panel} {now[:7]}: grafik joriy oygacha', last == now[:7], last)
                 if os.environ.get('SHOTS'):

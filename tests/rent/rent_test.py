@@ -203,7 +203,7 @@ def run_panel(br, panel, sid):
         pg.click('[data-approved-period=year]')
         pg.wait_for_timeout(900)
         t = block(pg)
-        ck(panel + ': o‘quv yili ko‘rinishida kerak/berildi/qoldi jadvali', 'berilishi kerak' in t.lower() and 'jami' in t.lower() and '2026 m12' in t.lower(), t[:300])
+        ck(panel + ': o‘quv yili ko‘rinishida kerak/berildi/qoldi jadvali', 'berilishi kerak' in t.lower() and 'jami' in t.lower() and 'dekabr 2026' in t.lower() and ' m12' not in t.lower(), t[:300])
         pg.click('[data-approved-period=month]')
         pg.wait_for_timeout(700)
         # plan olib tashlash (tasdiq bilan)

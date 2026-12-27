@@ -23,7 +23,7 @@
  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
  const toast=m=>{if(typeof directorToast==='function')directorToast(m)};
  const changed=()=>document.dispatchEvent(new CustomEvent('director:finance-changed'));
- const mName=m=>new Date(Number(m.slice(0,4)),Number(m.slice(5))-1,1).toLocaleDateString('uz-UZ',{month:'long',year:'numeric'});
+ const mName=m=>new Date(Number(m.slice(0,4)),Number(m.slice(5))-1,1).naMonthYear();
  const shiftM=(m,n)=>{const d=new Date(Number(m.slice(0,4)),Number(m.slice(5))-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
  const monthsBetween=(a,b)=>{const out=[];let m=a;while(m<=b&&out.length<60){out.push(m);m=shiftM(m,1)}return out};
  const WHO={director:'Direktor',manager:'Filial menejeri',admin:'Administrator'};
@@ -113,7 +113,7 @@
   if(amount>s.remaining){err(form,'Summa qolgan ijaradan oshmasin (qoldi: '+money(s.remaining)+').');return}
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>today()){err(form,'Sanani to‘g‘ri kiriting (kelajak sanasi bo‘lmaydi).');return}
   const id=uid(),fin=rd(FK,{});fin.expenses=Array.isArray(fin.expenses)?fin.expenses:[];
-  fin.expenses.push({id:'rent-'+id,rentId:id,rentMonth:m,createdAt:new Date().toISOString(),date,branch:b,name:'Ijara · '+mName(m),category:'Ijara',recipient:'Bino egasi',amount,method,reason:note||(m+' oyi ijarasi'),staff:who(),staffName:meName()});
+  fin.expenses.push({id:'rent-'+id,rentId:id,rentMonth:m,createdAt:new Date().toISOString(),date,branch:b,name:'Ijara · '+mName(m),category:'Ijara',recipient:'Bino egasi',amount,method,reason:note||(mName(m)+' oyi ijarasi'),staff:who(),staffName:meName()});
   wr(FK,fin);changed();toast('Ijara to‘lovi kiritildi: '+money(amount));
  }
  function delPayment(id){
