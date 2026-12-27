@@ -82,6 +82,9 @@ def data():
     d = s['newActionDirectorSharedV1']; g = dict(d['groups'][0]); g.update(name='YB-1', branch='21-mikrorayon'); d['groups'].append(g)
     d['people'].append({'id': 'p9', 'name': 'Yigirmabir Oquvchi', 'phone': '+998 90 111 99 99'})
     d['enrollments'].append({'id': 'e9', 'group': 'YB-1', 'joined': FIRST, 'status': 'Faol', 'personId': 'p9', 'balance': 0, 'marks': {}})
+    for i, st in enumerate(('Muzlatilgan', 'Sinov', 'Arxiv', 'Faol')):
+        d['people'].append({'id': f'q{i}', 'name': f'Holat {i}', 'phone': f'+998 90 222 00 0{i}'})
+        d['enrollments'].append({'id': f'qe{i}', 'group': 'YB-1', 'joined': FIRST, 'activatedAt': FIRST, 'status': st, 'personId': f'q{i}', 'balance': 0, 'marks': {}, **({'left': FIRST} if st == 'Arxiv' else {})})
     return s
 with sync_playwright() as pw:
     br = pw.chromium.launch()
@@ -105,6 +108,12 @@ with sync_playwright() as pw:
                 ck(f'{b}: filial sahifasidan {v}', act() == 'view-' + v and pg.input_value(sel) == b, (act(), pg.input_value(sel))); home()
                 card.locator('.open-branch').click(); pg.wait_for_timeout(300)
             home()
+        # kartada faqat hozir faol (Yigirmabir + Holat 3), oylik son (grafik) — ketgan va muzlatilgan bilan
+        c21 = pg.locator('#director-home .branch', has=pg.locator('h2', has_text='21-mikrorayon')); m = c21.locator('.metric').first
+        ck('kartada faqat faol o‘quvchilar', m.locator('strong').text_content() == '2' and m.locator('em').text_content() == 'hozir faol', m.inner_text())
+        ck('oylik hisob o‘zgarmagan', pg.evaluate("NA_STATS.students('21-mikrorayon',NA_STATS.months(1)[0])") == 4)
+        for f in ('manager', 'admin'):
+            t = open(f + '.html', encoding='utf8').read(); ck(f + ' kartasi ham faol sondan', 'nw?NA_STATS.active(branch)' in t)
         ck('JS xato yo‘q', not pg.errs, pg.errs)
     finally:
         br.close(); srv.terminate()
