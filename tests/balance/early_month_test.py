@@ -86,7 +86,7 @@ def data(sid):
     s['newActionFinanceMockV1'] = {'payments': [{'id': f'u{i}', 'kind': 'payment', 'date': TODAY, 'name': 'Umumiy kirim · ' + n, 'note': '', 'group': '', 'course': '', 'phone': '', 'personId': '', 'enrollmentId': '',
         'amount': a, 'branch': '21-mikrorayon', 'method': 'Naqd', 'purpose': 'Kurs', 'teacher': n, 'staff': 'Direktor', 'createdAt': TODAY + 'T08:00:00.000Z', 'manual': True} for i, (n, a, _) in enumerate(T)], 'debts': [], 'expenses': [], 'payroll': []}
     s['newActionPayrollDemoV1'] = {'approvals': [{'branch': '21-mikrorayon', 'month': CM, 'at': TODAY + 'T13:00:00+05:00', 'actor': 'Direktor', 'manual': True,
-        'rows': [{'name': n, 'role': 'O‘qituvchi', 'accrued': o, 'reward': 0, 'penalty': 0, 'advance': 0, 'studentsRevenue': a, 'groups': [], 'detail': 'Direktor jadvalidan kiritildi'} for n, a, o in T]}]}
+        'rows': [{'name': n, 'role': 'O‘qituvchi', 'accrued': o, 'reward': 0, 'penalty': 0, 'advance': 0, 'studentsRevenue': a, 'groups': [], 'detail': 'Direktor jadvalidan kiritildi'} for n, a, o in T] + [{'name': n, 'role': r, 'accrued': o, 'reward': 0, 'penalty': 0, 'advance': 0, 'groups': [], 'detail': 'x'} for n, r, o in [('Menejer X', 'Filial menejeri', 8000000), ('Sup X', 'Supporter', 3000000), ('Admin X', 'Administrator', 2500000)]]}]}
     return s
 dg = lambda x: ''.join(c for c in x if c.isdigit())
 SHOT = os.environ.get('SHOTS')
@@ -108,6 +108,7 @@ with sync_playwright() as pw:
             pg.select_option('[data-approved-month]', NM); pg.wait_for_timeout(600)
             tx = dg(pg.inner_text('#fin-body')); full = pg.inner_text('#approved-monthly')
             ck(panel + ': oyliklar ko‘rinadi', '5670000' in tx and '265000' in tx and 'Ikki Ustoz' in full, full[:500])
+            ck(panel + ': boshqa xodimlar', all(x in full for x in ('Menejer X', 'Sup X', 'Admin X')) and '8000000' in tx and '19435000' in tx, full[-900:])
             if panel != 'admin': ck(panel + ': tushum va foyda', '14300000' in tx and '8630000' in tx and '215000' in tx, full[:700])
             if SHOT: pg.screenshot(path=f'{SHOT}/em_{panel}_next.png', full_page=True)
             pg.locator('[data-worker]').first.click(); pg.wait_for_timeout(400)
