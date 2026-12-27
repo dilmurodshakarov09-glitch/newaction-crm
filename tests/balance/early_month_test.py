@@ -85,7 +85,9 @@ def data(sid):
     s['newActionStaffRegistryV1']['list'].append(staff('T-2', 'Ikki Ustoz', 'O‘qituvchi', '+998 90 000 11 22', '26-mikrorayon', '2220'))
     s['newActionFinanceMockV1'] = {'payments': [{'id': f'u{i}', 'kind': 'payment', 'date': TODAY, 'name': 'Umumiy kirim · ' + n, 'note': '', 'group': '', 'course': '', 'phone': '', 'personId': '', 'enrollmentId': '',
         'amount': a, 'branch': '21-mikrorayon', 'method': 'Naqd', 'purpose': 'Kurs', 'teacher': n, 'staff': 'Direktor', 'createdAt': TODAY + 'T08:00:00.000Z', 'manual': True} for i, (n, a, _) in enumerate(T)], 'debts': [], 'expenses': [], 'payroll': []}
-    s['newActionPayrollDemoV1'] = {'approvals': [{'branch': '21-mikrorayon', 'month': CM, 'at': TODAY + 'T13:00:00+05:00', 'actor': 'Direktor', 'manual': True,
+    PM = (TK.replace(day=1) - datetime.timedelta(days=1)).strftime('%Y-%m')
+    s['newActionPayrollDemoV1'] = {'approvals': [{'branch': '21-mikrorayon', 'month': PM, 'at': TODAY + 'T12:00:00+05:00', 'actor': 'Direktor', 'manual': True, 'settled': True,
+        'rows': [{'name': 'Test Ustoz', 'role': 'O‘qituvchi', 'accrued': 8400000, 'reward': 0, 'penalty': 0, 'advance': 0, 'studentsRevenue': 17648000, 'groups': [], 'detail': 'oldin berilgan'}]}, {'branch': '21-mikrorayon', 'month': CM, 'at': TODAY + 'T13:00:00+05:00', 'actor': 'Direktor', 'manual': True,
         'rows': [{'name': n, 'role': 'O‘qituvchi', 'accrued': o, 'reward': 0, 'penalty': 0, 'advance': 0, 'studentsRevenue': a, 'groups': [], 'detail': 'Direktor jadvalidan kiritildi'} for n, a, o in T] + [{'name': n, 'role': r, 'accrued': o, 'reward': 0, 'penalty': 0, 'advance': 0, 'groups': [], 'detail': 'x'} for n, r, o in [('Menejer X', 'Filial menejeri', 8000000), ('Sup X', 'Supporter', 3000000), ('Admin X', 'Administrator', 2500000)]]}]}
     return s
 dg = lambda x: ''.join(c for c in x if c.isdigit())
@@ -106,6 +108,16 @@ with sync_playwright() as pw:
             pg.click('#view-finance [data-fin-tab="monthly"]'); pg.wait_for_timeout(500)
             ck(panel + ': kiritilgan oylik oynasi o‘zi ochiladi', pg.eval_on_selector('[data-approved-month]', 'e=>e.value') == NM and 'Ikki Ustoz' in pg.inner_text('#fin-body'), pg.eval_on_selector('[data-approved-month]', 'e=>e.value'))
             pg.select_option('[data-approved-month]', CM); pg.wait_for_timeout(400)
+            o = pg.inner_text('#approved-monthly')
+            ck(panel + ': oldin berilgan oy — to‘liq yopilgan', 'To‘liq yopilgan · 1' in o and '8400000' in dg(o), o[:500])
+            pg.click('[data-approved-period="year"]'); pg.wait_for_timeout(300)
+            y = pg.evaluate("DirectorMonthlyRows.filter(r=>r.name==='Test Ustoz')")
+            ck(panel + ': o‘quv yili — oldin berilgan oy hisobda', len(y) == 1 and y[0]['accrued'] == 8400000 and y[0]['settledSum'] == 8400000, y)
+            pg.locator('[data-worker]', has_text='Test Ustoz').first.click(); pg.wait_for_timeout(300)
+            ck(panel + ': yillik oynada «Berilgan» 8 400 000', dg(pg.locator('dialog[open] tbody tr').first.inner_text()).count('8400000') == 2, pg.inner_text('dialog[open]')[:400])
+            pg.click('dialog[open] [data-close]')
+            pg.evaluate("()=>{const b=document.querySelector('[data-approved-period=\\'month\\']');if(b)b.click();else document.querySelector('[data-approved-month]').dispatchEvent(new Event('change',{bubbles:true}))}"); pg.wait_for_timeout(300)
+            ck(panel + ': oldingi oy avansni to‘smaydi', pg.evaluate("m=>NA_ADV.openPrev('21-mikrorayon',m,'Test Ustoz').length", CM) == 0)
             pg.click('[data-early-go]'); pg.wait_for_timeout(400)
             ck(panel + ': shu oy oynasidan tugma bilan o‘tadi', pg.eval_on_selector('[data-approved-month]', 'e=>e.value') == NM)
             ck(panel + ': keyingi oy tanlovda bor', pg.locator(f'[data-approved-month] option[value="{NM}"]').count() == 1)
