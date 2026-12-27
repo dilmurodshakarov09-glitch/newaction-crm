@@ -110,6 +110,12 @@ with sync_playwright() as pw:
             ck(panel + ': filial menejeri mukofoti', m['reward'] == 200000, m)
             tr = pg.locator('#approved-monthly tr', has_text='Test Ustoz').filter(has_not_text='hali yopilmagan').first
             ck(panel + ': qoldiq 2 350 000', '2350000' in dg(tr.inner_text()), tr.inner_text())
+            ck(panel + ': «To‘lanadigan summa» ustuni', dg(tr.locator('[data-due]').inner_text()) == '2350000' and 'to‘lanadigan summa' in pg.inner_text('#approved-monthly').lower(), tr.inner_text())
+            ck(panel + ': boshqa xodimda ham', dg(pg.locator('#approved-monthly tr', has_text='Test Menejer').locator('[data-due]').inner_text()) == '8200000')
+            ck(panel + ': tepada «Qolgan summa» = hamma to‘lanadigan', dg(pg.inner_text('#approved-monthly [data-fm="due"] strong')) == '11480000', pg.inner_text('#approved-monthly .fin-metrics'))
+            H = pg.evaluate("[...document.querySelectorAll('#approved-monthly table')].slice(0,2).map(t=>[...t.rows].map(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)))")
+            ck(panel + ': qatorlar ustunlari teng', all(len(set(x)) == 1 for x in H), H)
+            if os.environ.get('SHOTS'): pg.screenshot(path=f"{os.environ['SHOTS']}/due_{panel}.png", full_page=True)
             tr.locator('[data-worker]').first.click(); pg.wait_for_timeout(300)
             tx = pg.inner_text('dialog[open]')
             ck(panel + ': «Batafsil»da jarima va sababi', (panel == 'admin' or 'sabab jarima' in tx) and '50000' in dg(tx) and '2350000' in dg(tx), tx[:500])
