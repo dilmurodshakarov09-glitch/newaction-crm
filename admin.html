@@ -3256,7 +3256,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
 
  /* keyingi oy faqat Oylik moliyada bor: boshqa bo‘limga o‘tilganda joriy oyga qaytadi (aks holda bugungi yozuvlar ko‘rinmaydi) */
  view.addEventListener('click',e=>{const t=e.target.closest('[data-fin-tab]'),c=S.today().slice(0,7),ms=view.querySelector('#fin-month');if(!t||t.dataset.finTab==='monthly'||!ms||ms.value<=c)return;if([...ms.options].some(o=>o.value===c))ms.value=c;ms.querySelectorAll('option').forEach(o=>{if(o.value>c)o.remove()})},true);
- const earlyOnly=()=>{const c=S.today().slice(0,7),a=(S.read('newActionPayrollDemoV1',{}).approvals||[]).filter(x=>x.branch===branch()&&(x.rows||[]).length);return a.some(x=>x.month===c)&&!a.some(x=>x.month<c&&!x.settled)};
+ const earlyOnly=()=>{const c=S.today().slice(0,7),ex=S.read('newActionFinanceMockV1',{}).expenses||[],a=(S.read('newActionPayrollDemoV1',{}).approvals||[]).filter(x=>x.branch===branch()&&(x.rows||[]).length);return a.some(x=>x.month===c)&&!a.some(x=>x.month<c&&!x.settled&&x.rows.some(r0=>{const r=window.NAAdjLate?NAAdjLate.row(x,r0):r0;return salarySummary(r,salaryEntries(ex,r,x.month,x.month,branch())).remaining>0}))};
  function monthly(){
   const m=month(),year=Number(m.slice(0,4))-(Number(m.slice(5))<9?1:0),start=period==='year'?`${year}-09`:m,pm=(()=>{const d=new Date(Number(m.slice(0,4)),Number(m.slice(5))-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})(),aFrom=period==='year'?start:'0000-00',store=S.read('newActionPayrollDemoV1',{}),all=store.approvals||[],approvals=all.filter(a=>a.branch===branch()&&a.month>=aFrom&&a.month<=pm&&Array.isArray(a.rows));
   const demo26=[];
