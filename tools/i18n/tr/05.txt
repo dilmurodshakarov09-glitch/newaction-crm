@@ -111,7 +111,7 @@
 1927|Оценки, которые учитель ставит на каждом занятии (не более {} баллов за занятие|Ustaz hár sabaqta qoyatuǵın bahalar (bir sabaqta kóbi menen {} ball
 1928|Они входят и в общий рейтинг|Olar ulıwma reytingke de qosıladı
 1929|баллов, по навыкам|ballıq, skiller boyınsha
-1930|в разделе «Экзамены|Imtixanlar» bóliminde
+1930|Экзамены»: в этом разделе|Imtixanlar» bóliminde
 1931|Результаты по группам ведутся отдельно|Topar boyınsha nátiyjeler bólek júritiledi
 1932|В рейтинг идёт только первая попытка|Reytingke tek birinshi urınıw esaplanadı
 1933|результатов|nátiyje
@@ -195,7 +195,7 @@
 2012|минимум|minimum
 2013|В этом разделе копирование и вставка отключены|Bul bólimde nusqa kóshiriw hám qoyıw óshirilgen
 2015|Учитель ещё не открыл этот модуль|Bul moduldı ustaz ele ashpaǵan
-2016|Учитель ещё не открыл эту часть ({} {}|Ustaz bul bólimdi ({} {}) ele ashpaǵan
+2016|Учитель ещё не открыл эту часть ({} {})|Ustaz bul bólimdi ({} {}) ele ashpaǵan
 2017|Этот курс за вами не закреплён|Bul kurs sizge biriktirilmegen
 2018|Учитель ещё не открыл этот навык|Bul skilldi ustaz ele ashpaǵan
 2019|Материал этой части ещё не загружен|Bul bólim materialı ele júklenbegen
@@ -225,7 +225,7 @@
 2045|попробуйте ещё раз|qayta urınıp kóriń
 2046|Аудио загружается|Audio júklenbekte
 2047|Аудио готово|Audio tayar
-2048|— нажмите «Прослушать аудио» ещё раз|Audionı tıńlaw» dı jáne basıń
+2048|Прослушать аудио»: нажмите ещё раз|Audionı tıńlaw» dı jáne basıń
 2049|Не загрузилось|Júklenbedi
 2050|Браузер не поддерживает воспроизведение аудио (демо|Brauzer audio oynatıwdı qollamaydı (demo
 2051|Откроются разбор и ответы|Analiz hám juwaplar ashıladı
@@ -342,7 +342,7 @@
 2173|Возвращён из архива в эту же группу (на пробный|Arxivten usı toparǵa qaytarıldı (sınaw sabaǵına
 2174|Переведён из архива в другую группу|Arxivten basqa toparǵa ótkerildi
 2175|Ученик не заморожен|Oqıwshı muzlatılmaǵan
-2176|Дата возврата не может быть раньше даты заморозки ({}|Qaytıw sánesi muzlatılǵan sáneden ({}) aldın bolmasın
+2176|Дата возврата не может быть раньше даты заморозки ({})|Qaytıw sánesi muzlatılǵan sáneden ({}) aldın bolmasın
 2177|Возвращён в группу|Toparǵa qaytarıldı
 2178|Возвращён в группу из заморозки|Muzlatıwdan toparǵa qaytarıldı
 2179|Заполните даты и причину заморозки|Muzlatıw sáneleri hám sebebin toltırıń
@@ -350,8 +350,8 @@
 2181|Выбранная группа закрыта или в ней нет мест|Tańlanǵan topar jabıq yamasa onda bos orın joq
 2182|Ученик уже есть в этой группе|Oqıwshı ótetuǵın toparda bar
 2183|Выберите дату начала в новой группе|Jańa topar qaysı sáneden baslanıwın tańlań
-2184|Дата не может быть раньше даты вступления в старую группу ({}|Sáne eski toparǵa qosılǵan sáneden ({}) aldın bolmaydı
-2185|Дата не может быть позже окончания новой группы ({}|Sáne jańa topar tamamlanıw sánesinen ({}) keyin bolmaydı
+2184|Дата не может быть раньше даты вступления в старую группу ({})|Sáne eski toparǵa qosılǵan sáneden ({}) aldın bolmaydı
+2185|Дата не может быть позже окончания новой группы ({})|Sáne jańa topar tamamlanıw sánesinen ({}) keyin bolmaydı
 2186|Сменил группу|Topar almastırdı
 2187|Ушёл после пробного урока|Sınaw sabaǵınan keyin ketti
 2188|Удалён, не придя на пробный урок|Sınaw sabaǵına kelmey óshirildi

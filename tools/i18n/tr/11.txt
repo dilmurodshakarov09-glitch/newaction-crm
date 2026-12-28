@@ -1,4 +1,4 @@
-4860|«Сильная тройка» в рейтинге сотрудников|Xızmetkerler reytingindegi “Kúshli úshlik
+4860|Рейтинг сотрудников: “Сильная тройка|Xızmetkerler reytingindegi “Kúshli úshlik
 4861|Откройте раздел «Рейтинг» один раз и спросите снова|Reyting bólimin bir ret ashıń, soń qayta sorań
 4862|Всего активных учеников {}, план {}|Jámi {} aktiv oqıwshı, joba {}
 4863|Поступления за месяц {} млн сум, план {} млн|Házirgi ay túsimi {} mln sum, joba {} mln
@@ -13,7 +13,7 @@
 4872|Что мне нужно проверить|Nelerdi tekseriwim kerek
 4873|Сравнение поступлений|Túsimlerdi salıstırıw
 4874|Анализирует задачи, посещаемость, филиалы и рейтинг в вашей панели, даёт краткий вывод и проект задания|Panelińizdegi wazıypalar, qatnas, filiallar hám reyting maǵlıwmatların analiz qılıp, qısqa juwmaq hám tapsırma joybarın beredi
-4875|Отвечает на вопрос по данным CRM в облаке (все филиалы или выбранный|Sorawıńızǵa bulttaǵı CRM maǵlıwmatları (barlıq filiallar yamasa tańlanǵan filial) tiykarında juwap beredi
+4875|Отвечает на вопрос по данным CRM в облаке (все филиалы или выбранный)|Sorawıńızǵa bulttaǵı CRM maǵlıwmatları (barlıq filiallar yamasa tańlanǵan filial) tiykarında juwap beredi
 4876|Помощник не меняет никаких записей|Járdemshi hesh qanday jazıwdı ózgertpeydi
 4877|Только для директора|Tek direktor ushın
 4880|Ученики на пробном|Sınawdaǵı oqıwshılar
@@ -284,7 +284,7 @@
 5159|ИСТОРИЯ|TARIYX
 5160|Прошлые отчёты|Aldınǵı esabatlar
 5161|МАРКЕТИНГ-МЕНЕДЖЕР|MARKETING MENEDJERI
-5162|ОКЛАД (FIX|FIX AYLÍQ
+5162|ОКЛАД FIX|FIX AYLÍQ
 5163|Данные зарплаты|Aylıq maǵlıwmatı
 5164|Зарплата, распределяемая по доле, заданной директором|Direktor belgilegen úles boyınsha bólistiriletuǵın aylıq
 5165|Панель маркетинг-менеджера|Marketing menedjeri paneli
@@ -347,7 +347,7 @@
 5224|Этот месяц относится к другому сотруднику|Bul ay basqa xızmetker dáwirine tiyisli
 5225|записей вашей зарплаты нет|sizdiń aylıǵıńız jazıwları joq
 5226|Месяц ещё не утверждён|Ay ele tastıyıqlanbaǵan
-5227|остаток примерно посчитан по окладу (FIX|qaldı FIX aylıq boyınsha shama menen esaplanǵan
+5227|остаток примерно посчитан по окладу FIX|qaldı FIX aylıq boyınsha shama menen esaplanǵan
 5228|Месяц утверждён, ожидается выплата|Ay tastıyıqlanǵan, aylıq tóleniwi kútilmekte
 5229|Зарплата выплачена|Aylıq tólengen
 5230|Зарплата на утверждении|Aylıq tastıyıqlawda
@@ -384,7 +384,7 @@
 5261|Увидит, когда войдёт в панель ученика|Oqıwshı paneline kirgende kóredi
 5262|Прочитано|Oqıldı
 5263|Сообщений этого типа нет|Bul túrdegi xabar joq
-5264|— напишите через кнопку «Новое сообщение»|Jańa xabar» túymesi menen jazıń
+5264|Новое сообщение»: напишите через эту кнопку|Jańa xabar» túymesi menen jazıń
 5265|Более старые|Eskirekleri
 5266|увидит, когда войдёт в панель|paneline kirgende kóredi
 5267|прочитано|oqıldı

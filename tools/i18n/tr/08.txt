@@ -313,10 +313,10 @@
 3595|Просроченная задача|Múddeti ótken wazıypa
 3596|Этап указан|Basqıshı belgilengen
 3597|Путь Roadmap|Roadmap jolı
-3598|Категории и оклад (FIX|Kategoriyalar hám FIX aylıq
+3598|Категории и оклад FIX|Kategoriyalar hám FIX aylıq
 3599|Категории и тарифы|Kategoriyalar hám tarifler
 3600|Нет категории|Kategoriya joq
-3601|Оклад (FIX|Aylıq FIX
+3601|Оклад FIX|Aylıq FIX
 3602|по категории|kategoriya boyınsha
 3603|ожидает подтверждения|tastıyıq kútpekte
 3604|Следующий IELTS|Keyingi IELTS
@@ -328,7 +328,7 @@
 3610|Админ|Admin
 3611|Доля от уроков (процент|Sabaq haqı úlesi (procent
 3612|используется в расчёте зарплаты|aylıq esabında paydalanıladı
-3613|— расчёт «Текущей зарплаты» берётся отсюда|Házirgi aylıq» esabı usınnan alınadı
+3613|Текущая зарплата»: расчёт берётся отсюда|Házirgi aylıq» esabı usınnan alınadı
 3614|При изменении суммы FIX всех сотрудников этой категории обновляется с текущего месяца (кроме личных сумм|Summa ózgerse, usı kategoriyadaǵı hámme xızmetkerdiń FIXi házirgi aydan jańalanadı (jeke summa qoyılǵanlardan tısqarı
 3615|Оплата за уроки|Sabaq haqı
 3616|личная сумма|jeke summa
@@ -381,7 +381,7 @@
 3665|категория E|E kategoriya
 3666|высший уровень|eń joqarı dáreje
 3667|требования для перехода в категорию|kategoriyaǵa ótiw talapları
-3668|Требования начальной категории (A|Baslanǵısh kategoriya (A) talapları
+3668|Требования начальной категории (A)|Baslanǵısh kategoriya (A) talapları
 3669|Собственные сертификаты учителя|Oqıtıwshınıń óz sertifikatları
 3670|Результаты учеников|Oqıwshılar nátiyjesi
 3671|Сертификаты учеников|Oqıwshılarınıń sertifikatları

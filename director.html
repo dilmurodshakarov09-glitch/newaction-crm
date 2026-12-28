@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uz">
-<head><script id="na-lz">(function(){
+<head><script charset="utf-8" src="/i18n.js"></script><script id="na-lz">(function(){
 /* NEW ACTION: katta localStorage qiymatlari (>60 000 belgi) siqilib saqlanadi, o'qilganda avtomatik ochiladi.
    Brauzer limiti (~5 mln belgi) to'lib, eski nusxa ko'rinib qolmasligi uchun. Boshqa kod o'zgarmaydi. */
 try{
@@ -4016,7 +4016,7 @@ monthSelect.innerHTML=Array.from({length:24},(_,i)=>{const d=new Date(Number(now
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tashkent',year:'numeric',month:'numeric'}).formatToParts(now);
  const year=Number(parts.find(p=>p.type==='year').value),month=Number(parts.find(p=>p.type==='month').value);
  const current=`${year}-${String(month).padStart(2,'0')}`;
- const name=d=>d.toLocaleDateString('uz-UZ',{month:'long',year:'numeric',timeZone:'Asia/Tashkent'});
+ const name=d=>d.naMonthYear();
  const options=Array.from({length:24},(_,i)=>{const d=new Date(Date.UTC(year,month-1-i,1,12)),value=`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`;return `<option value="${value}">${i===0?'Joriy oy · ':''}${name(d)}</option>`});
  select.innerHTML=options.join('');
  const dailySelect=document.querySelector('#daily-month');

@@ -315,7 +315,7 @@
 658|Открыть страницу результатов|Nátiyjelerim betin ashıw
 659|Экзамен Unit 4|Unit 4 imtixanı
 660|Название экзамена|Imtixan atı
-661|РАСПРЕДЕЛИТЕ БАЛЛЫ ПО НАВЫКАМ|BALLDÍ SKILLER BOYÍNSHA BÓLISTIRIŃ
+661|БАЛЛОВ: РАСПРЕДЕЛИТЕ ПО НАВЫКАМ|BALLDÍ SKILLER BOYÍNSHA BÓLISTIRIŃ
 662|Проходной балл (из 100|Ótiw balı (100 balldan
 663|Введите название и дату|At hám sáneni kirgiziń
 664|введите целое число в пределах|aralıǵında pútin san jazıń

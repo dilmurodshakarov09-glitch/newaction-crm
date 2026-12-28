@@ -196,11 +196,11 @@
 2459|Выберите курс или уровень|Kurs yamasa dárejeni tańlań
 2460|Точные дни|Anıq kúnler
 2461|Длительность занятия берётся из настроек курса (в примере 90 минут|Sabaq dawamlılıǵı kurs sazlamasındaǵı mánis boyınsha alınadı (úlgide 90 minut
-2462|Вместимость группы ({}) не должна превышать вместимость кабинета ({}|Topar sıyımlılıǵı ({}) xana sıyımlılıǵınan ({}) aspawı kerek
+2462|Вместимость группы ({}) не должна превышать вместимость кабинета ({})|Topar sıyımlılıǵı ({}) xana sıyımlılıǵınan ({}) aspawı kerek
 2463|Найдено пересечение в расписании|Keste soqlıǵısıwı tabıldı
 2464|С таким расписанием группа не сохранится|Bul keste menen topar saqlanbaydı
 2466|Редактировать группу|Topardı ózgertiw
-2467|При выборе «Другие дни» отметьте хотя бы один день|Basqa kúnler” tańlanǵanda keminde bir kúndi belgileń
+2467|Другие дни”: отметьте хотя бы один день|Basqa kúnler” tańlanǵanda keminde bir kúndi belgileń
 2468|Группа без учителя не сохраняется|Oqıtıwshısız topar saqlanbaydı
 2469|Вы можете открывать группы только в своём филиале|Tek óz filialıńızda topar ashıwıńız múmkin
 2470|Этого курса нет в выбранном филиале|Bul kurs tańlanǵan filialda joq
@@ -355,7 +355,7 @@
 2624|без занятия|sabaqsız
 2625|Упражнения каждой части урока (a/b или c/d) дают до 35 баллов и переводятся в 10-балльную шкалу|Hár sabaq bólimi (a/b yamasa c/d) shınıǵıwları 35 balldan jıynaladı hám 10 ballıqqa ótedi
 2626|Без занятия|Sabaqsız
-2627|день, когда выполнены упражнения прошлого урока (не этого месяца|usı ayda ótilmegen (aldınǵı) sabaq shınıǵıwı islengen kún
+2627|день, когда выполнены упражнения прошлого урока (не этого месяца)|usı ayda ótilmegen (aldınǵı) sabaq shınıǵıwı islengen kún
 2628|Наведите на балл, чтобы увидеть упражнения|Ball ústine alıp barsańız, shınıǵıwlar kórinedi
 2629|Показаны только дни с баллами|Tek ball alınǵan kúnler kórsetiledi
 2630|Балл записывается на день выполнения, «без занятия|Ball shınıǵıw islengen kúnge jazıladı, «sabaqsız
@@ -483,7 +483,7 @@
 2753|Дата возврата в группу|Toparǵa qaytqan sáne
 2754|Ученик снова станет активным и вернётся в посещаемость|Oqıwshı jáne aktiv boladı hám qatnasqa qaytadı
 2755|За период заморозки оплата не начисляется|Muzlatılǵan dáwir ushın tólem esaplanbaydı
-2756|Ученик выводится из группы и добавляется в «Лиды» («Новые записи»|Oqıwshı topardan shıǵarıladı hám Lidler bólimine (“Jańa jazılǵanlar”) qosıladı
+2756|Ученик выводится из группы и добавляется в «Лиды» («Новые записи»)|Oqıwshı topardan shıǵarıladı hám Lidler bólimine (“Jańa jazılǵanlar”) qosıladı
 2757|Новая группа|Jańa topar
 2758|С какой даты|Qaysı sáneden
 2759|Введите дату активации|Aktivlesken sáneni kirgiziń

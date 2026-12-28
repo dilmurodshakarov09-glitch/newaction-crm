@@ -9,7 +9,7 @@
 1360|С I используется только “am”|I menen tek “am” qollanıladı
 1361|в 3-м лице ед. числа к глаголу добавляется -s|bet birlikte feyilge -s qosıladı
 1362|в 3-м лице используется “doesn't”|bette “doesn't” qollanıladı
-1363|— с “am” обычный глагол не используется|am” menen ápiwayı feyil qollanılmaydı
+1363|am”: обычный глагол с ним не используется|am” menen ápiwayı feyil qollanılmaydı
 1365|Возраст говорят “I am 20 years old”|Jas “I am 20 years old” dep aytıladı
 1366|agree” — глагол, “am” не нужен|agree” feyil, “am” kerek emes
 1367|В ед. числе используется “is / has”|Birlikte “is / has” qollanıladı
@@ -85,7 +85,7 @@
 1439|Все 7 тем раскрыты|Barlıq 7 tema ashılǵan
 1440|Возможна орфографическая ошибка|Imla qátesi bolıwı múmkin
 1441|слов|sóz
-1442|Используйте не менее 3 разных союзов (and, but, because, also…|Keminde 3 túrli dáneker (and, but, because, also…) qollanıń
+1442|Используйте не менее 3 разных союзов (and, but, because, also…)|Keminde 3 túrli dáneker (and, but, because, also…) qollanıń
 1443|I” всегда пишите с большой буквы|I” háribin bárqulla úlken jazıń
 1444|Каждое предложение заканчивайте точкой|Hár gáp noqat penen tamamlansın
 1446|тем раскрыто: {}|temadan {} ewin ashtıńız
@@ -104,13 +104,13 @@
 1459|Начните текст с “In my free time, I …”|Tekstti “In my free time, I …” menen baslań
 1460|Начните текст с “Hello|Tekstti “Hello
 1461|My name is …”|My name is …” menen baslań
-1462|В конце добавьте заключительное предложение, например “He is my best friend.|Aqırında “He is my best friend.” sıyaqlı juwmaqlawshı gáp qosıń
-1463|В конце добавьте заключительное предложение, например “I love my free time!|Aqırında “I love my free time!” sıyaqlı juwmaqlawshı gáp qosıń
-1464|В конце добавьте предложение, например “Thank you for reading” или “Nice to meet you|Aqırında “Thank you for reading” yamasa “Nice to meet you” sıyaqlı juwmaqlawshı gáp qosıń
+1462|В конце добавьте заключительное предложение, например “He is my best friend.”|Aqırında “He is my best friend.” sıyaqlı juwmaqlawshı gáp qosıń
+1463|В конце добавьте заключительное предложение, например “I love my free time!”|Aqırında “I love my free time!” sıyaqlı juwmaqlawshı gáp qosıń
+1464|В конце добавьте предложение, например “Thank you for reading” или “Nice to meet you”|Aqırında “Thank you for reading” yamasa “Nice to meet you” sıyaqlı juwmaqlawshı gáp qosıń
 1465|Постарайтесь написать не менее 6 полных предложений|Keminde 6 tolıq gáp jazıwǵa háreket etiń
 1466|Добавьте описательные слова|Táriyplewshi sózler qosıń
 1468|Следующий этап|Keyingi basqısh
-1469|напишите по 2 предложения на каждую тему и добавьте причину с “because|hár tema haqqında 2 den gáp jazıń hám “because” menen sebep qosıń
+1469|напишите по 2 предложения на каждую тему и добавьте причину с “because”|hár tema haqqında 2 den gáp jazıń hám “because” menen sebep qosıń
 1470|Имя пишется с заглавной буквы (например|At bas hárip penen jazılıwı kerek (mısalı
 1472|Напишите полное слово, только буквами|Tek háripler menen, tolıq sóz jazıń
 1473|Национальность пишется с заглавной буквы (например|Millet bas hárip penen jazılsın (mısalı
@@ -121,7 +121,7 @@
 1479|Не заполнено|Bos qaldırılǵan
 1480|Неправильный ответ|Nadurıs juwap
 1481|Выберите одно|Birewin tańlań
-1482|Должно совпадать с полным именем (First name + Surname|Tolıq atıńız (First name + Surname) menen birdey bolsın
+1482|Должно совпадать с полным именем (First name + Surname)|Tolıq atıńız (First name + Surname) menen birdey bolsın
 1483|В качестве подписи напишите имя буквами|Imza sıpatında atıńızdı háripler menen jazıń
 1484|Напишите дату (например|Sáneni jazıń (mısalı
 1485|или 8 December|yamasa 8 December
@@ -165,10 +165,10 @@
 1535|С I / you / we / they используется “have got”|I / you / we / they menen “have got” qollanıladı
 1536|С he / she / it используется “has got”|he / she / it menen “has got” qollanıladı
 1537|Не хватает глагола|Feyil jetpeydi
-1538|Говорят “My name is …”|My name is …” dep aytıladı
+1538|My name is …”: так говорят|My name is …” dep aytıladı
 1539|С he / she / it используется “is”|he / she / it menen “is” qollanıladı
 1541|С they / we / you используется “are”|they / we / you menen “are” qollanıladı
-1542|Говорят “His name is …”|His name is …” dep aytıladı
+1542|His name is …”: так говорят|His name is …” dep aytıladı
 1543|Ответ не дан|Juwap berilmegen
 1544|Вы ответили по вопросу полным предложением|Sorawǵa say, tolıq gáp penen juwap berdińiz
 1545|Ответ слишком короткий|Juwap júdá qısqa
@@ -265,7 +265,7 @@
 1644|Тема текущего занятия|Házirgi sabaq teması
 1645|Занятия идут по плану учителя, тему каждого занятия пишет учитель|Sabaqlar ustaz jobası boyınsha ótiledi, hár sabaq temasın ustaz jazadı
 1646|Ваши баллы за каждое занятие|Hár sabaqtaǵı ballarıńız
-1647|в «Мои результаты|Nátiyjelerim»de
+1647|Мои результаты»: там|Nátiyjelerim»de
 1648|Для этого курса материалы пока не добавлены|Bul kurs ushın materiallar házirshe qosılmaǵan
 1649|Занятия проходят с учителем в группе, тему каждого занятия пишет учитель|Sabaqlar ustaz benen toparda ótiledi, hár sabaq temasın ustaz jazadı
 1650|Учитель ещё не открыл модуль|Ustaz ele modul ashpaǵan
@@ -320,7 +320,7 @@
 1716|Для навыка аудирования|Tıńlaw kónlikpesi ushın
 1717|сколько угодно, на балл не влияет|qálegenshe, ballǵa tásir etpeydi
 1718|Предупреждение|Eskertiw
-1719|— после нажатия «Начать упражнение» пойдёт отсчёт {} минут|Shınıǵıwdı baslaw” túymesin bassańız, {} minut waqıt esaplana baslaydı
+1719|Начать упражнение”: после нажатия пойдёт отсчёт {} минут|Shınıǵıwdı baslaw” túymesin bassańız, {} minut waqıt esaplana baslaydı
 1720|Когда время выйдет, введённые ответы сдадутся автоматически|Waqıt pitse, kirgizilgen juwaplar avtomat tapsırıladı
 1721|Прочитав материал, перейдите к тесту кнопкой ниже|Materialdı oqıp shıqqannan keyin, tómendegi túyme menen testke ótiń
 1722|Правило|Qaǵıyda

@@ -42,7 +42,7 @@
 4371|После восстановления связи отправится само|Baylanıs tiklengennen keyin ózi qayta jiberiledi
 4372|Местоположение филиала|Filial jaylasıwı
 4373|приход/уход сотрудников|xızmetkerler keldi/ketti
-4374|Если указано местоположение, сотрудник может нажать «Пришёл / Ушёл с работы» только на территории филиала (в радиусе|Jaylasıw kirgizilgen filialda xızmetker “Keldim / Jumıstan shıqtım”dı tek filial aymaǵında (radius ishinde) basa aladı
+4374|Если указано местоположение, сотрудник может нажать «Пришёл / Ушёл с работы» только на территории филиала (в радиусе)|Jaylasıw kirgizilgen filialda xızmetker “Keldim / Jumıstan shıqtım”dı tek filial aymaǵında (radius ishinde) basa aladı
 4375|Телефон или компьютер запросит доступ к местоположению|Telefon yamasa kompyuter jaylasıwǵa ruqsat soraydı
 4376|Ссылка Google Maps или координаты (необязательно|Google Maps siltemesi yamasa koordinata (májbúriy emes
 4377|Широта (lat|Keńlik (lat
@@ -76,9 +76,9 @@
 4405|прошлая зарплата не закрыта|aldınǵı aylıq jabılmaǵan
 4406|В этом месяце авансов нет|Bul ayda avans berilmegen
 4407|— оклад (FIX) не задан|ushın FIX aylıq belgilenbegen
-4408|Сначала «Сотрудники|Aldın Xızmetkerler
+4408|Сначала: Сотрудники|Aldın Xızmetkerler
 4409|Категории и Roadmap» — задайте FIX|Kategoriyalar hám Roadmap» bóliminde FIXti belgileń
-4410|— остаток из доли (FIX {}|úlesinen (FIX {}) qalǵan summa
+4410|— остаток из доли (FIX {})|úlesinen (FIX {}) qalǵan summa
 4411|Аванс не должен его превышать|Avans onnan aspasın
 4412|Сначала закройте зарплату в «Финансы за месяц»|Aldın Aylıq finans bóliminde aylıǵın jabıń
 4413|— зарплата закрыта не полностью (остаток|aylıǵı tolıq jabılmaǵan (qaldıq
@@ -126,11 +126,11 @@
 4457|пробный|sınaw
 4459|Пост|Post
 4460|Видео ещё нет|Ele video joq
-4461|— нажмите «Добавить видео»|Video qosıw” túymesin basıń
+4461|Добавить видео”: нажмите эту кнопку|Video qosıw” túymesin basıń
 4462|История Мадины|Madina hikayası
 4463|Название видео|Video atı
 4464|Ссылка Google Drive|Google Drive siltemesi
-4465|Ссылка на обложку (thumbnail|Súwret (thumbnail) siltemesi
+4465|Ссылка на обложку (thumbnail)|Súwret (thumbnail) siltemesi
 4466|если пусто, берётся из Drive|bos bolsa Drive’tan alınadı
 4467|Платформа|Platforma
 4468|Дата выхода|Shıqqan sáne
@@ -174,7 +174,7 @@
 4516|вариантов написать|variant jazıw
 4517|ИИ всегда опирается на эти данные|AI bárqulla usı maǵlıwmatqa súyenedi
 4518|филиалы, направления, цены, акции, преимущества и что нельзя говорить|filiallar, baǵdarlar, bahalar, akciyalar, abzallıqlar hám neni aytpaw kerekligi
-4519|Заметка «О центре» пуста|Oray haqqında” eskertpesi bos
+4519|О центре”: заметка пуста|Oray haqqında” eskertpesi bos
 4520|вместо цены и адреса ИИ оставит [цена], [адрес]|AI baha hám mánzil ornına [baha], [mánzil] dep qaldıradı
 4521|Последнее изменение|Aqırǵı ózgeris
 4522|Сохранённых сценариев ещё нет|Ele saqlanǵan skript joq
@@ -262,14 +262,14 @@
 4606|Введите хотя бы одно число видео|Keminde bir video sanın kirgiziń
 4607|Анализируется|Analiz qılınbaqta
 4608|Написанное сохранено|Jazılǵanları saqlandı
-4609|— продолжите кнопкой «Дописать остальное»|Qalǵanın jazıw” menen dawam ettiriń
+4609|Дописать остальное”: продолжите этой кнопкой|Qalǵanın jazıw” menen dawam ettiriń
 4610|Правка директора к этому сценарию|Direktordıń usı scenariy ushın dúzetiwi
 4611|ИИ не вернул сценарий|AI scenariy qaytarmadı
 4612|В списке сотрудников нет активного мобилографа (сотрудник маркетинга, должность «Мобилограф|Xızmetkerler diziminde aktiv mobilograf joq (Marketing xızmetkeri, lawazımı “Mobilograf
 4613|Подтверждено и отправлено мобилографу|Tastıyıqlandı hám mobilografqa jiberildi
 4614|сценариев отправлено мобилографу|scenariy mobilografqa jiberildi
 4615|Видео принято|Video qabıl etildi
-4616|— при нажатии «Опубликовать» оно попадёт в видеотеку|Jaylastırıw» basılǵanda ol video kitapxanaǵa túsedi
+4616|Опубликовать»: при нажатии оно попадёт в видеотеку|Jaylastırıw» basılǵanda ol video kitapxanaǵa túsedi
 4617|Опубликовано (отметил: {}|Jaylastırıldı ({} belgiledi
 4618|звук тихий, переснимите 2-й кадр|dawıs tómen, 2-kadrdı qayta alıń
 4619|Комментарий мобилографу (обязательно|Mobilografqa túsindirme (májbúriy
@@ -309,7 +309,7 @@
 4653|Подтверждённые не затрагиваются|Tastıyıqlanǵanlarǵa tiyilmeydi
 4654|видео ждут вас (проверка / публикация сегодня|video sizdi kútpekte (tekseriw / búgin jaylastırıw
 4655|Сегодня понедельник|Búgin dúyshembi
-4656|поручите ИИ сценарии на следующую неделю ({} – {}|keyingi hápte ({} – {}) ushın video scenariylerdi AI’ge jazdırıń
+4656|поручите ИИ сценарии на следующую неделю ({} – {})|keyingi hápte ({} – {}) ushın video scenariylerdi AI’ge jazdırıń
 4657|Открыть план недели|Háptelik jobanı ashıw
 4658|CRM / Главная|CRM / Bas bet
 4659|филиал|filial

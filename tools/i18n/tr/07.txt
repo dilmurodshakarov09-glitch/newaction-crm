@@ -24,7 +24,7 @@
 2783|редактирование|ózgertiw
 2784|Задолженность|Qarızdarlıqtı
 2785|Оплату|Tólemdi
-2786|Комментарий (необязательно|Májbúriy emes túsindirme
+2786|Комментарий (необязательно)|Májbúriy emes túsindirme
 2787|Введите сумму кратно 1 000 сум|Summanı 1 000 sum birliginde kirgiziń
 2788|Сумма долга|Qarız summası
 2789|Способ оплаты|Tólem usılı
@@ -81,7 +81,7 @@
 2841|долг за курс|kurs qarızın
 2842|затем|soń
 2843|дополнительные долги|qosımsha qarızlardı
-2844|(начиная со старых|eskisinen) jabadı
+2844|начиная со старых)|eskisinen) jabadı
 2845|остаток остаётся на балансе и пойдёт на следующий долг|artqanı balansta qaladı hám keyingi birinshi qarızǵa jumsaladı
 2846|В выбранной группе нет активной записи|Tańlanǵan toparda aktiv jazıw tabılmadı
 2847|дополнительная задолженность|qosımsha qarızdarlıq
@@ -207,14 +207,14 @@
 2970|Общий (оба филиала|Ulıwma (eki filial
 2971|Администратор может курсы|Administrator kurslardı
 2972|только просматривать|tek kóre aladı
-2973|Курсами управляют директор (для обоих филиалов) и менеджер филиала (для своего|Kurslardı direktor (eki filial ushın) hám filial menedjeri (óz filialı ushın) basqaradı
+2973|Курсами управляют директор (для обоих филиалов) и менеджер филиала (для своего)|Kurslardı direktor (eki filial ushın) hám filial menedjeri (óz filialı ushın) basqaradı
 2974|Курсы, введённые директором|Direktor kirgizgen kurslardı
 2975|можно только просматривать|tek kóriw múmkin
 2976|их нельзя менять или удалять|olardı ózgertip yamasa óshirip bolmaydı
 2977|Введённые вами курсы|Ózińiz kirgizgen kurslar
 2978|действуют только в филиале {}, их можно менять и удалять|tek {} filialında ámel etedi hám olardı ózgertiw hám óshiriw múmkin
 2979|всеми курсами|barlıq kurslardı
-2980|вы управляете|basqarasız
+2980|управляете|basqarasız
 2981|Общий курс|Ulıwma kurs
 2982|на оба филиала|eki filialǵa
 2983|влияет|tásir etedi
@@ -353,7 +353,7 @@
 3119|Неделя|Háptelik
 3120|Сохранить расписание|Kesteni saqlaw
 3121|Автоотправка (Telegram/SMS) не подключена|Avtomat jiberiw (Telegram/SMS) jalǵanbaǵan
-3122|Кнопки «День/Неделя/Месяц» показывают отчёт здесь|Kúnlik/Háptelik/Aylıq” túymeleri esabattı usı jerde kórsetedi
+3122|День/Неделя/Месяц”: эти кнопки показывают отчёт здесь|Kúnlik/Háptelik/Aylıq” túymeleri esabattı usı jerde kórsetedi
 3123|Кнопка «Сделать заданием» в ответе ИИ или откройте пустой проект здесь|AI juwabındaǵı “Tapsırma etiw” túymesi yamasa usı jerden bos joybar ashıń
 3124|Отправленное задание попадает в раздел «Задачи»|Jiberilgen tapsırma Wazıypalar bólimine túsedi
 3125|Новый проект|Jańa joybar
@@ -403,7 +403,7 @@
 3171|есть время ухода, нет времени прихода|ketiw waqtı bar, keliw waqtı joq
 3172|уход должен быть позже прихода|ketiw waqtı keliwden keyin bolsın
 3173|смена должна начаться после окончания 1-й|mahal 1-mahal tamamlanǵannan keyin baslansın
-3174|Напишите комментарий (причину|Túsindirme (sebep) jazıń
+3174|Напишите комментарий (причину)|Túsindirme (sebep) jazıń
 3175|Исправлено|Dúzetildi
 3176|Посещаемость сохранена|Qatnas saqlandı
 3177|В какие смены работает|Qaysı mahallarda isleydi
@@ -414,7 +414,7 @@
 3182|Рабочие дни|Jumıs kúnleri
 3183|Часы можно писать как угодно|Saatlardı qálegenińizshe jazıw múmkin
 3184|Опоздание|Keshigiw
-3185|считается за 2 минуты до начала (для 9:00 — с 8:58|baslanıwınan 2 minut aldın (9:00 ushın 8:58 den) esaplanadı
+3185|считается за 2 минуты до начала (для 9:00 — с 8:58)|baslanıwınan 2 minut aldın (9:00 ushın 8:58 den) esaplanadı
 3186|минут раньше — не опоздание|minutqa shekem erte keliw keshigiw emes
 3187|Если в течение 30 минут после работы не отмечен уход, он ставится автоматически|Jumıs waqtı tamamlanǵannan keyin 30 minut ishinde shıǵıw basılmasa, avtomat shıǵıw qoyıladı
 3188|Пн, Ср, Пт (и Вс|Dúy, Sár, Juma (hám Ek
@@ -481,7 +481,7 @@
 3250|Заданий нет|Tapsırma joq
 3251|Выдано|Berilgen
 3252|Вы пока не выдавали заданий|Házirshe tapsırma bermegensiz
-3253|— нажмите кнопку «Дать задание|Tapsırma beriw» túymesin basıń
+3253|Дать задание»: нажмите эту кнопку|Tapsırma beriw» túymesin basıń
 3254|Отчёты, ожидающие приёма|Qabıl etiwdi kútip atırǵan esabatlar
 3255|Завершённые задания|Juwmaqlanǵan tapsırmalar
 3256|Последняя сдача|Aqırǵı tapsırıw

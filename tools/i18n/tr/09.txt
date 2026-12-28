@@ -151,7 +151,7 @@
 3951|зарплата, начисленная онлайн|onlayn esaplanǵan aylıq
 3952|цена занятия = цена курса ученика ÷|sabaq bahası = oqıwshı kurs bahası ÷
 3953|Учитель получает процент своей категории от этой суммы|Oqıtıwshı usı summanıń kategoriya procentin aladı
-3954|Считаются только занятия с отмеченной посещаемостью (пришёл/опоздал|Tek qatnas belgilengen (keldi/keshikti) sabaqlar esaplanadı
+3954|Считаются только занятия с отмеченной посещаемостью (пришёл/опоздал)|Tek qatnas belgilengen (keldi/keshikti) sabaqlar esaplanadı
 3955|оплатил ученик или нет — не важно|oqıwshı tólem etti me-joq pa, parqı joq
 3956|Всего начислено учителю|Oqıtıwshıǵa jámi esaplanǵan aylıq
 3957|бонус|bonus
@@ -191,7 +191,7 @@
 3991|Полностью закрыто|Tolıq jabılǵan
 3992|— в окне|aynasında
 3993|видно|kórinedi
-3994|зарплата, утверждённая в конце месяца, выдаётся в следующем (обычно до 10 числа|ay aqırında tastıyıqlanǵan aylıq keyingi ayda (ádette 10-sánege shekem) beriledi
+3994|зарплата, утверждённая в конце месяца, выдаётся в следующем (обычно до 10 числа)|ay aqırında tastıyıqlanǵan aylıq keyingi ayda (ádette 10-sánege shekem) beriledi
 3995|Не закрытые полностью зарплаты прошлых месяцев тоже стоят здесь до закрытия|Aldınǵı aylardan tolıq jabılmaǵan aylıqlar da jabılǵanǵa shekem usı jerde turadı
 3996|Пока зарплата не закрыта полностью, выданная сумма считается авансом|Aylıq tolıq jabılǵanǵa shekem berilgen summa avans esaplanadı
 3997|после полного закрытия отмечается «Закрыта полностью»|tolıq jabılǵanda “Tolıq jabıldı” dep belgilenedi

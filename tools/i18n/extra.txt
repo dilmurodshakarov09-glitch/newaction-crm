@@ -1,0 +1,161 @@
+Du|Пн|Dú
+Se|Вт|Si
+Chor|Ср|Sár
+Cho|Ср|Sár
+Ch|Ср|Sár
+Pay|Чт|Piy
+Pa|Чт|Piy
+Ju|Пт|Ju
+Jum|Пт|Jum
+Shan|Сб|Sh
+Sha|Сб|Sh
+Sh|Сб|Sh
+Yak|Вс|Ek
+Dush|Пн|Dúy
+Sesh|Вт|Siy
+Dushanba|Понедельник|Dúyshembi
+Seshanba|Вторник|Siyshembi
+Chorshanba|Среда|Sárshembi
+Payshanba|Четверг|Piyshembi
+Shanba|Суббота|Shembi
+Yakshanba|Воскресенье|Ekshembi
+dushanba|понедельник|dúyshembi
+seshanba|вторник|siyshembi
+chorshanba|среда|sárshembi
+payshanba|четверг|piyshembi
+juma|пятница|juma
+shanba|суббота|shembi
+yakshanba|воскресенье|ekshembi
+Yanvar|Январь|Yanvar
+Fevral|Февраль|Fevral
+Mart|Март|Mart
+Aprel|Апрель|Aprel
+May|Май|May
+Iyun|Июнь|Iyun
+Iyul|Июль|Iyul
+Avgust|Август|Avgust
+Sentabr|Сентябрь|Sentyabr
+Oktabr|Октябрь|Oktyabr
+Noyabr|Ноябрь|Noyabr
+Dekabr|Декабрь|Dekabr
+yanvar|января|yanvar
+fevral|февраля|fevral
+mart|марта|mart
+aprel|апреля|aprel
+may|мая|may
+iyun|июня|iyun
+iyul|июля|iyul
+avgust|августа|avgust
+sentabr|сентября|sentyabr
+oktabr|октября|oktyabr
+noyabr|ноября|noyabr
+dekabr|декабря|dekabr
+Yan|Янв|Yan
+Fev|Фев|Fev
+Mar|Мар|Mar
+Apr|Апр|Apr
+Iyn|Июн|Iyn
+Iyl|Июл|Iyl
+Avg|Авг|Avg
+Sen|Сен|Sen
+Okt|Окт|Okt
+Noy|Ноя|Noy
+Dek|Дек|Dek
+yan|янв|yan
+fev|фев|fev
+mar|мар|mar
+apr|апр|apr
+iyn|июн|iyn
+iyl|июл|iyl
+avg|авг|avg
+sen|сен|sen
+okt|окт|okt
+noy|ноя|noy
+dek|дек|dek
+yil|год|jıl
+oy|мес|ay
+so‘m|сум|sum
+mln so‘m|млн сум|mln sum
+mln|млн|mln
+kun|дн|kún
+soat|ч|saat
+daq|мин|min
+daqiqa|мин|minut
+ball|балл|ball
+mikrorayon|микрорайон|mikrorayon
+modul|модуль|modul
+urinish|попытка|urınıw
+nafar|чел|adam
+dars|занятие|sabaq
+o‘quvchi|учеников|oqıwshı
+guruh|групп|topar
+mahal|смена|mahal
+va|и|hám
+yoki|или|yamasa
+bosh|начало|bas
+Juma|Пт|Juma
+@Kirish|Поступили|Kiriwler
+@Chiqish|Уходы|Shıǵıwlar
+Davomat|Посеща­емость|Qatnas
+Xodimlar reytingi|Рейтинг сотруд­ников|Xızmetkerler reytingi
+Tayyor guruh|Готовая группа|Tayar topar
+oy boshidan hozirgacha|с начала месяца по сегодня|ay basınan házirge shekem
+oy oxirida qolgan|остаток на конец месяца|ay aqırında qalǵan
+Xodim ma’lumoti o‘zgartirildi|Данные сотрудника изменены|Xızmetker maǵlıwmatı ózgertildi
+lavozim va telefon raqami yangilandi|обновлены должность и номер телефона|lawazım hám telefon nomeri jańalandı
+<ta final 75+ ball|чел.: финал 75+ баллов|final 75+ ball
+<ta final 90+ ball|чел.: финал 90+ баллов|final 90+ ball
+2-darsga ham kelgan|пришли и на 2-е занятие|2-sabaqqa da kelgen
+<darsga ham kelgan|занятие — тоже пришли|sabaqqa da kelgen
+<qulfini ochish|— открыть замок|qulıbın ashıw
+Profilni ochish|Открыть профиль|Profildi ashıw
+Vaqtni kiritish / tuzatish|Ввести / исправить время|Waqıttı kirgiziw / dúzetiw
+yuqorida ijara summasini belgilang|задайте выше сумму аренды|joqarıda ijara summasın belgileń
+To‘lov kiritish uchun avval yuqorida ijara summasini belgilang|Чтобы ввести оплату, сначала задайте выше сумму аренды|Tólem kirgiziw ushın aldın joqarıda ijara summasın belgileń
+Oyma-oy tushum chiziqli grafigi|Линейный график поступлений по месяцам|Ayma-ay túsim sızıqlı grafigi
+tushum foizi kiritilmagan|процент поступлений не введён|túsim procenti kirgizilmegen
+Rus tili>|Русский язык|Rus tili
+Turk tili>|Турецкий язык|Túrk tili
+Ingliz tili>|Английский язык|Inglis tili
+Iyu|Июл|Iyul
+Tizim|Система|Sistema
+CRM xodimi|Сотрудник CRM|CRM xızmetkeri
+hafta|нед.|hápte
+Kelish-ketish tarixi|История прихода и ухода|Keliw-ketiw tariyxı
+<ta kutilmoqda|ожидает|kútilmekte
+FIX oylik|Оклад FIX|FIX aylıq
+dam olish|выходной|dem alıs
+ses|вт|siy
+cho|ср|sár
+pay|чт|piy
+jum|пт|jum
+sha|сб|she
+dus|пн|dúy
+yak|вс|eks
+@Oylik|Месяц|Aylıq
+yoki 42.4712, 59.5855|или 42.4712, 59.5855|yamasa 42.4712, 59.5855
+To‘lov kiritish uchun avval direktor shu filial ijara summasini belgilashi kerak|Чтобы ввести оплату, сначала директор должен задать сумму аренды этого филиала|Tólem kirgiziw ushın aldın direktor usı filial ijara summasın belgilewi kerek
+birinchi urinish ballari yig‘indisi (bir dars qismida 35 gacha|сумма баллов первых попыток (до 35 за часть урока|birinshi urınıw balları jıyındısı (bir sabaq bóliminde 35 ke shekem
+<davomati belgilanmagan|— посещаемость не отмечена|qatnası belgilenbegen
+Oy oxirigacha 2 ta kuzatish majburiy|До конца месяца обязательно 2 наблюдения|Ay aqırına shekem 2 baqlaw májbúriy
+AI baholaydi|оценивает ИИ|AI bahalaydı
+yuklanmoqda|загружается|júklenbekte
+kun ketma-ket|дней подряд|kún qatarınan
+Guruhda top 3|Топ-3 в группе|Toparda top 3
+Tasdiqlangan FIX oylik|Утверждённый оклад FIX|Tastıyıqlanǵan FIX aylıq
+kursga>|на курс|kursqa
+qo‘shimchaga>|на дополнительное|qosımshaǵa
+Xalqaro xotin-qizlar kuni|Международный женский день|Xalıqaralıq hayal-qızlar kúni
+Navro‘z bayrami|Навруз|Nawrız bayramı
+Xotira va qadrlash kuni|День памяти и почестей|Eslew hám qádirlew kúni
+Mustaqillik kuni|День независимости|Ǵárezsizlik kúni
+O‘qituvchi va murabbiylar kuni|День учителя и наставника|Oqıtıwshı hám tárbiyashılar kúni
+Konstitutsiya kuni|День Конституции|Konstituciya kúni
+Vatan himoyachilari kuni|День защитников Родины|Watan qorǵawshıları kúni
+Ramazon hayiti|Рамазан-хайит|Ramazan hayt
+Qurbon hayiti|Курбан-хайит|Qurban hayt
+kunlik hisobot|отчёт за день|kúnlik esabat
+haftalik hisobot|отчёт за неделю|háptelik esabat
+oylik hisobot|отчёт за месяц|aylıq esabat
+ta ochiq guruh, {} nafar faol va {} nafar sinovdagi o‘quvchi|открытых групп, {} активных и {} учеников на пробном|ashıq topar, {} aktiv hám {} sınawdaǵı oqıwshı
+<davomat bo‘yicha rejaga yetishi uchun filial menejeriga topshiriq berishingiz mumkin|— по посещаемости: можно дать задание менеджеру филиала, чтобы выйти на план|qatnas boyınsha jobaǵa jetiwi ushın filial menedjerine tapsırma beriwińiz múmkin
