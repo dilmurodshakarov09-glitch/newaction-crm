@@ -4,7 +4,7 @@ Ishga tushirish:  python3 tests/mobilograf/ui_test.py
 Tekshiradi: «Bugun» (bugun suratga olinadiganlar), kechikayotgan videolar (qizil, yonib-o'chadi),
 har ish kuni uchun sana nomli papka, «Topshirilgan videolar» (post/reels alohida, topshirilgan sana papkalari,
 Toshkent vaqti), «Qoldi» (nechta video qolgani), papka holati yangilanishdan keyin saqlanishi, karta amallari,
-«Oylik»: Tasdiqlangan oylik / Mukofot / Jarima / Avans / Qoldi."""
+«Oylik»: Tasdiqlangan oylik / Bonus / Jarima / Avans / Qoldi."""
 import json, os, subprocess, time
 from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
@@ -215,13 +215,13 @@ def run_salary(br):
     pg.wait_for_timeout(400)
     rows = pg.evaluate("()=>[...document.querySelectorAll('#mb-salary [data-row]')].map(r=>[r.dataset.row,r.querySelector('b').textContent.trim()])")
     keys = [r[0] for r in rows]
-    ck('ustunlar tartibi: Tasdiqlangan oylik, Mukofot, Jarima, Avans, Qoldi', keys == ['approved', 'reward', 'penalty', 'advance', 'left'], rows)
+    ck('ustunlar tartibi: Tasdiqlangan oylik, Bonus, Jarima, Avans, Qoldi', keys == ['approved', 'reward', 'penalty', 'advance', 'left'], rows)
     lab = txt(pg, '#mb-salary')
-    for w in ['Tasdiqlangan oylik', 'Mukofot', 'Jarima', 'Avans', 'Qoldi']:
+    for w in ['Tasdiqlangan oylik', 'Bonus', 'Jarima', 'Avans', 'Qoldi']:
         ck('nomi bor: ' + w, w in lab, lab)
     d = dict(rows)
     ck('qiymatlar to‘g‘ri', d.get('approved') == '4 000 000 so‘m' and d.get('reward') == '+330 000 so‘m' and d.get('penalty') == '−50 000 so‘m' and d.get('advance') == '−800 000 so‘m' and d.get('left') == '3 480 000 so‘m', d)
-    ck('mukofot/jarima sabablari ko‘rinadi', 'Reels 100k ko‘rildi' in lab and 'Kechikish' in lab, lab)
+    ck('bonus/jarima sabablari ko‘rinadi', 'Reels 100k ko‘rildi' in lab and 'Kechikish' in lab, lab)
     ck('avanslar ro‘yxati (2 ta)', pg.locator('#mb-salary [data-adv]').count() == 2)
     ck('oy holati', 'tasdiqlangan' in lab.lower(), lab)
     pg.locator('#mb-month').select_option('2026-11'); pg.wait_for_timeout(400)

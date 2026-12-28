@@ -112,7 +112,7 @@ ok('supporter: Kids ballari faqat o‘z filiali', set(get('sup','newActionKidsV1
 o=get('sup','newActionStudentOutcomesV1'); ok('supporter: imtihon natijalari faqat o‘z filiali', [x['group'] for x in o['finalExams']]==['G1'] and [x['group'] for x in o['examRating']]==['G1'], o)
 f=get('sup','newActionFinanceMockV1'); ok('supporter: moliyadan faqat o‘z avans/oylik qatori', f['payments']==[] and f['debts']==[] and [x.get('payrollWorker') for x in f['expenses']]==['Sup One'] and [x['name'] for x in f['payroll']]==['Sup One'], f)
 p=get('sup','newActionPayrollDemoV1'); ok('supporter: oylik tasdiqlaridan faqat o‘ziniki', [[r['name'] for r in a['rows']] for a in p['approvals']]==[['Sup One']] and 'seed2' not in p, p)
-ok('supporter: mukofot/jarimadan faqat o‘ziniki', [x['worker'] for x in get('sup','newActionPayAdjustV1')]==['Sup One'])
+ok('supporter: bonus/jarimadan faqat o‘ziniki', [x['worker'] for x in get('sup','newActionPayAdjustV1')]==['Sup One'])
 a=get('sup','newActionAttendanceV2'); ok('supporter: davomatdan faqat o‘z yozuvi', list(a['records'])==['cccccccc|2026-12-01'] and list(a['schedules'])==['cccccccc'], a)
 t=get('sup','newActionTasksV2'); ok('supporter: faqat o‘ziga berilgan topshiriq, boshqaning javobi yo‘q', [x['id'] for x in t['tasks']]==['t1'] and list(t['tasks'][0]['pr'])==['cccccccc'], t)
 ok('supporter: kuzatuvlardan faqat o‘ziniki', list(get('sup','newActionSupporterV1')['people'])==['cccccccc'])

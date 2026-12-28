@@ -149,7 +149,7 @@ with sync_playwright() as pw:
                 nm = lambda m: pg.evaluate("m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).naMonthYear()", m)
                 pg.click('#view-finance [data-fin-tab="monthly"]'); pg.wait_for_timeout(400)
                 pg.click('#view-finance [data-fin-tab="payroll"]'); pg.wait_for_timeout(600)
-                ck(panel + ': mukofot/jarima — joriy oy', nm(CM) in pg.inner_text('#fp-adjust h3'), pg.inner_text('#fp-adjust h3'))
+                ck(panel + ': bonus/jarima — joriy oy', nm(CM) in pg.inner_text('#fp-adjust h3'), pg.inner_text('#fp-adjust h3'))
                 pg.select_option('#fin-month', PM); pg.wait_for_timeout(600)
                 ck(panel + ': o‘tgan oy tanlansa ham joriy oy', nm(CM) in pg.inner_text('#fp-adjust h3'), pg.inner_text('#fp-adjust h3'))
                 w = pg.eval_on_selector('#fp-adj-form [name=worker]', 'e=>[...e.options].map(o=>o.value).filter(Boolean)[0]')

@@ -252,7 +252,7 @@ window.NACloud=(function(){
   const adjL=(k,c,tot)=>{const a=adj.filter(x=>x.kind===k),rest=num(tot)-a.reduce((t,x)=>t+num(x.amount),0);
    return (rest>0?line('Oylik tasdiqlashda','',c+money(rest)):'')+a.map(x=>line(`${dm(x.date)} · ${esc(x.reason||'—')}`,x.by,c+money(x.amount))).join('')};
   box.innerHTML=R('approved','Tasdiqlangan oylik',appr!=null?money(appr):'Tasdiqlanmagan','',appr!=null?'':`taxminiy hisob: FIX ${r.fixed!=null?money(r.fixed):'belgilanmagan'}`)
-   +R('reward','Mukofot',sg('+',r.reward))+adjL('bonus','+',r.reward)
+   +R('reward','Bonus',sg('+',r.reward))+adjL('bonus','+',r.reward)
    +R('penalty','Jarima',sg('−',r.penalty))+adjL('fine','−',r.penalty)
    +R('advance','Avans',sg('−',r.advanceTotal))
    +(r.advances||[]).map(a=>`<div class="adv" data-adv><span>${dm(a.date)}<small>${esc(a.by||'')}${a.branch?' · '+esc(a.branch):''}</small></span><b>${money(a.amount)}</b></div>`).join('')

@@ -1,4 +1,4 @@
-"""Tasdiqlangan oylikka keyin yozilgan mukofot/jarima (pay-adjust.js, NAAdjLate): Oylik moliya, qoldiq, o'qituvchi paneli;
+"""Tasdiqlangan oylikka keyin yozilgan bonus/jarima (pay-adjust.js, NAAdjLate): Oylik moliya, qoldiq, o'qituvchi paneli;
 tasdiqdan oldin yozilgani (qatorda bor) ikki marta hisoblanmaydi. Soxta ma'lumot. python3 tests/balance/pay_adjust_test.py"""
 import json, os, subprocess, time, datetime
 from playwright.sync_api import sync_playwright
@@ -107,7 +107,7 @@ with sync_playwright() as pw:
             a, b, m = R[('Test Ustoz', CM)], R[('Test Ustoz', PM)], R[('Test Menejer', CM)]
             ck(panel + ': joriy oy jarimasi', a['penalty'] == 50000 and a['reward'] == 0, a)
             ck(panel + ': tasdiqdan oldingisi ikki marta emas, keyingisi qo‘shildi', b['penalty'] == 100000 and b['reward'] == 30000, b)
-            ck(panel + ': filial menejeri mukofoti', m['reward'] == 200000, m)
+            ck(panel + ': filial menejeri bonusi', m['reward'] == 200000, m)
             tr = pg.locator('#approved-monthly tr', has_text='Test Ustoz').filter(has_not_text='hali yopilmagan').first
             ck(panel + ': qoldiq 2 350 000', '2350000' in dg(tr.inner_text()), tr.inner_text())
             ck(panel + ': «To‘lanadigan summa» ustuni', dg(tr.locator('[data-due]').inner_text()) == '2350000' and 'to‘lanadigan summa' in pg.inner_text('#approved-monthly').lower(), tr.inner_text())
@@ -135,7 +135,7 @@ with sync_playwright() as pw:
         pg.locator('button:visible', has_text='Oylik').first.click(); pg.wait_for_timeout(500)
         pg.click('[data-tab="salary:ap"]'); pg.wait_for_timeout(500)
         t = pg.inner_text('body')
-        ck('ustoz panelida tasdiqlangan oylik: mukofot 30 000, qoldiq 930 000', '930000' in dg(t) and '30000' in dg(t), t[:900])
+        ck('ustoz panelida tasdiqlangan oylik: bonus 30 000, qoldiq 930 000', '930000' in dg(t) and '30000' in dg(t), t[:900])
         ck('teacher.html: JS xato yo‘q', not pg.errs, pg.errs)
     finally:
         br.close(); srv.terminate()

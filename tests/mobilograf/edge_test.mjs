@@ -1,7 +1,7 @@
 // content-plan edge funksiyasi (mobilograf paneli serveri) testi — soxta Supabase bilan, internet kerak emas.
 // Ishga tushirish (repo ildizidan): DENO=/path/to/deno node tests/mobilograf/edge_test.mjs
 // Tekshiradi: ruxsatlar, o'z senariylari ro'yxati (+ topshirilgan vaqt), holat o'tishlari,
-// oylik: tasdiqlangan oylik / mukofot / jarima / avans / qoldi (newActionPayAdjustV1 bilan), boshqalar ma'lumoti chiqmasligi.
+// oylik: tasdiqlangan oylik / bonus / jarima / avans / qoldi (newActionPayAdjustV1 bilan), boshqalar ma'lumoti chiqmasligi.
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -52,7 +52,7 @@ const DATA = {
     { id: 'a2', worker: 'Mobilograf', role: 'Marketing', branch: '21-mikrorayon', month: M, kind: 'fine', amount: 50000, reason: 'Kechikish', by: 'Filial menejeri', date: M + '-11', at: M + '-11T10:00:00Z' },
     { id: 'a3', worker: 'Shahlo Karimova', role: 'Marketing', branch: '26-mikrorayon', month: M, kind: 'bonus', amount: 30000, reason: 'Yaxshi kadr', by: 'Direktor', date: M + '-12', at: M + '-12T10:00:00Z' },
     { id: 'a4', worker: 'Nodira', role: 'O‘qituvchi', branch: '26-mikrorayon', month: M, kind: 'bonus', amount: 444000, reason: 'Boshqa xodim sababi', by: 'Direktor', date: M + '-12' },
-    { id: 'a5', worker: 'Mobilograf', role: 'Marketing', branch: '26-mikrorayon', month: '2026-01', kind: 'bonus', amount: 100000, reason: 'Yanvar mukofoti', by: 'Direktor', date: '2026-01-15' }] },
+    { id: 'a5', worker: 'Mobilograf', role: 'Marketing', branch: '26-mikrorayon', month: '2026-01', kind: 'bonus', amount: 100000, reason: 'Yanvar bonusi', by: 'Direktor', date: '2026-01-15' }] },
 };
 const server = http.createServer((q, r) => { let b = ''; q.on('data', (c) => (b += c)); q.on('end', () => {
   const u = decodeURIComponent(q.url); const J = (o, s = 200) => { r.writeHead(s, { 'content-type': 'application/json' }); r.end(JSON.stringify(o)); };
