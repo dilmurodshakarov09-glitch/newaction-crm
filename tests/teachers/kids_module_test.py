@@ -116,7 +116,7 @@ with sync_playwright() as pw:
         # Kids: «Baholash» bo'limi yo'q, o'quvchi sahifasida modul baholari o'rniga reyting ballari
         pg = open_att(br, grp('G-NOGR', 'Kids', {'book': 'Go Getter', 'klevel': 1, 'kmod': 2}))
         tabs = pg.evaluate("()=>[...document.querySelectorAll('[data-gtab]')].map(b=>b.dataset.gtab)")
-        ck('Kids: «Baholash» bo‘limi yo‘q', 'Baholash' not in tabs and 'Reyting ballari' in tabs, tabs)
+        ck('Kids: «Baholash» bo‘limi yo‘q', 'Baholash' not in tabs and 'Ball' in tabs, tabs)
         pg.evaluate("()=>{const k=JSON.parse(localStorage.getItem('newActionKidsV1')||'{}');k.daily=k.daily||{};k.daily.p1={['%s']:30};localStorage.setItem('newActionKidsV1',JSON.stringify(k))}" % (time.strftime('%Y-%m-') + '01'))
         pg.locator('[data-gtab="O‘quvchilar"]').first.click(); pg.wait_for_timeout(500)
         pg.locator('[data-stu="p1"]').first.click(); pg.wait_for_timeout(600)

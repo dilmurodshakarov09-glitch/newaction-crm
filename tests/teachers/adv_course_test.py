@@ -149,7 +149,7 @@ with sync_playwright() as pw:
             tabs(pg, 'Modul')
             txt = view(pg)
             ck(course + ': Modul bo‘limida ro‘yxat yo‘q, joriy mavzu ko‘rinadi', pg.locator('#mod-sel').count() == 0 and topic in txt, txt[:600])
-            for t in ['Jurnal', 'Reyting ballari', 'Imtihonlar', 'O‘quvchilar', 'Wordlist', 'Tarix']:
+            for t in ['Jurnal', 'Ball', 'Imtihonlar', 'O‘quvchilar', 'Wordlist', 'Tarix']:
                 if pg.locator(f'[data-gtab="{t}"]').count():
                     tabs(pg, t)
             ck(course + ': JS xato yo‘q', not pg.errs, pg.errs)

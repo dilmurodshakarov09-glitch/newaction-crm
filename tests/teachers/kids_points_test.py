@@ -79,15 +79,15 @@ with sync_playwright() as pw:
         for direction, book in [('Turk tili', 'Turk tili'), ('Kids', 'Go Getter')]:
             pg = login(br, seed(direction, book))
             # ekrandagi xabar (10 daqiqadan oshgan, davomat qilingan, ball qo'yilmagan darslar)
-            ck(direction + ': ekranda bildirishnoma chiqdi', pg.locator('.k-alert').count() == 1 and 'reyting bali qo‘yilmagan' in pg.locator('.k-alert').inner_text(), pg.locator('body').inner_text()[:200])
+            ck(direction + ': ekranda bildirishnoma chiqdi', pg.locator('.k-alert').count() == 1 and 'ball qo‘yilmagan' in pg.locator('.k-alert').inner_text(), pg.locator('body').inner_text()[:200])
             txt = notes_text(pg)
-            ck(direction + ': qo‘ng‘iroqchada guruh nomi va ball eslatmasi', 'KG-1 — reyting bali qo‘yilmagan' in txt and '0–35' in txt, txt[:400])
+            ck(direction + ': qo‘ng‘iroqchada guruh nomi va ball eslatmasi', 'KG-1 — ball qo‘yilmagan' in txt and '0–35' in txt, txt[:400])
             # davomat qilinmagan D1 eslatmada yo'q
             ck(direction + ': davomat qilinmagan kun eslatmada yo‘q', (D1[8:] + '.' + D1[5:7]) not in txt, txt[:400])
             pg.locator('.k-alert [data-kal-go]').click()
             pg.wait_for_timeout(800)
             body = pg.locator('#sp-view').inner_text()
-            ck(direction + ': «Ball qo‘yish» Reyting ballarini ochdi', 'Reyting ballari' in body and 'maksimum 35' in body, body[:300])
+            ck(direction + ': «Ball qo‘yish» Reyting ballarini ochdi', 'Ball' in body and 'maksimum 35' in body, body[:300])
             # katak — oddiy matn katagi, ro'yxat emas
             tag = pg.evaluate("s=>{const e=document.querySelector(s);return e&&[e.tagName,e.type]}", KD('p1', D2))
             ck(direction + ': ball katagi oddiy raqam katagi (ro‘yxat emas)', tag == ['INPUT', 'text'], tag)
@@ -119,7 +119,7 @@ with sync_playwright() as pw:
             ck(direction + ': ballar saqlandi', dl.get('p1', {}).get(D2) == 35 and dl.get('p1', {}).get(TODAY) == 30 and dl.get('p2', {}).get(START) == 30, dl)
             ck(direction + ': davomatsiz kunga ball saqlanmadi', D1 not in dl.get('p1', {}), dl)
             txt = notes_text(pg)
-            ck(direction + ': ball qo‘yilgach eslatma yo‘qoldi', 'reyting bali qo‘yilmagan' not in txt, txt[:300])
+            ck(direction + ': ball qo‘yilgach eslatma yo‘qoldi', 'ball qo‘yilmagan' not in txt, txt[:300])
             ck(direction + ': JS xato yo‘q', not pg.errs, pg.errs)
             pg.context.close()
         # 10 daqiqa qoidasi: dars 5 daqiqa oldin tugagan — hali eslatma yo'q; 11 daqiqa oldin — bor
@@ -129,7 +129,7 @@ with sync_playwright() as pw:
                 print('SKIP 10 daqiqa testi (yarim tun)'); break
             pg = login(br, seed('Kids', 'Go Getter', gtime=t0.strftime('%H:%M'), start=TODAY, marks1={TODAY: 'present'}, marks2={TODAY: 'absent'}))
             txt = notes_text(pg)
-            got = 'reyting bali qo‘yilmagan' in txt
+            got = 'ball qo‘yilmagan' in txt
             ck(f'Kids: dars tugaganiga {ago} daqiqa — eslatma {"bor" if want else "yo‘q"}', got == want and (pg.locator('.k-alert').count() == 1) == want, txt[:300])
             ck(f'Kids ({ago} daq): JS xato yo‘q', not pg.errs, pg.errs)
             pg.context.close()

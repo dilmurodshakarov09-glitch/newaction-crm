@@ -220,7 +220,7 @@ with sync_playwright() as pw:
         txt = body(t)
         ck('ustoz jurnali: to‘liq 5 ball', txt.split('Oquvchi Bir')[-1].split()[0] == '5', txt.split('Oquvchi Bir')[-1][:60])
         ck('ustoz jurnali: Turbo izohi yo‘q', 'Turbo' not in txt)
-        t.locator('[data-gtab="Reyting ballari"]').first.click()
+        t.locator('[data-gtab="Modul bali"]').first.click()
         t.wait_for_timeout(400)
         ck('ustoz «Reyting ballari»: daraja yozilgan', 'Elementary' in body(t).split('Ballar o‘quvchi panelidagi')[-1], body(t)[-400:])
 

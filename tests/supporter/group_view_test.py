@@ -64,7 +64,7 @@ FAKE = r"""
 """
 
 
-def page(br, panel, role, sid, skey, store, ls, size):
+def page(br, panel, role, sid, skey, store, ls, size, now='2026-12-21T10:00:00+05:00', scores=None):
     ctx = br.new_context(viewport=size, device_scale_factor=1)
     pg = ctx.new_page()
     pg.errs = []
@@ -72,9 +72,9 @@ def page(br, panel, role, sid, skey, store, ls, size):
     pg.route(lambda u: not u.startswith('http://127.0.0.1'), lambda r: r.abort())
     prof = {'id': 'u1', 'full_name': 'X', 'phone': '+998910000021', 'role': role, 'branch_id': 'b', 'active': True, 'position': ''}
     js = "(()=>{const s=%s;try{if(!sessionStorage.getItem('__s')){for(const k in s)localStorage.setItem(k,typeof s[k]==='string'?s[k]:JSON.stringify(s[k]));sessionStorage.setItem('__s','1')}sessionStorage.setItem('%s','%s');sessionStorage.setItem('naGuardRl','1')}catch(e){}})();" % (json.dumps(ls), skey, sid)
-    js += FAKE.replace('__STORE__', json.dumps(store)).replace('__PROF__', json.dumps(prof)).replace('__ACL__', json.dumps(ACL[role])).replace('__REG__', json.dumps(REG)).replace('__BOARD__', json.dumps(BOARD)).replace('__SCORES__', json.dumps(SCORES))
+    js += FAKE.replace('__STORE__', json.dumps(store)).replace('__PROF__', json.dumps(prof)).replace('__ACL__', json.dumps(ACL[role])).replace('__REG__', json.dumps(REG)).replace('__BOARD__', json.dumps(BOARD)).replace('__SCORES__', json.dumps(scores or SCORES))
     pg.add_init_script(js)
-    pg.clock.install(time='2026-12-21T10:00:00+05:00')
+    pg.clock.install(time=now)
     pg.goto(f'http://127.0.0.1:{PORT}/{panel}.html')
     return pg
 
@@ -94,6 +94,13 @@ SHOT = os.environ.get('SHOTS')
 try:
     with sync_playwright() as pw:
         br = pw.chromium.launch()
+        # 10 ballik tizim (yanvar 2027): RPC first/month/at bergach dars bali chiqadi
+        J = lambda sec, v, mx=5, mon='2027-01': {'mod': 3, 'sec': sec, 'score': v, 'ws': None, 'max': mx, 'first': True, 'month': mon, 'at': mon + '-04T10:00:00Z', 'group': 'A101'}
+        pg = page(br, 'supporter', 'supporter', 'S1', 'naSupporterSession', STORE, OLD, {'width': 390, 'height': 844}, '2027-01-15T10:00:00+05:00',
+                  {'A101': {'p1': {'a': [J('Grammar 1', 5), J('Exercises 1', 10, 10), J('Reading 1', 5), J('Writing 1', 5), J('Listening 1', 5)], 'b': []}, 'p2': {'a': [], 'b': []}}})
+        pg.wait_for_selector('#sps-root .sps-lesson', timeout=15000); pg.wait_for_timeout(1200); pg.click('.sps-lesson:has-text("A101")'); pg.wait_for_selector('.spg-pt')
+        r = pg.locator('#spg-body tr', has_text='Aziz').last.locator('.spg-pt').inner_text()
+        ck('yanvar: 30/35 → 9 ball', r == '9' and '10 ballikda' in pg.inner_text('#spg-body') and not pg.errs, [r, pg.inner_text('#spg-body'), pg.errs]); pg.context.close()
         for size in ({'width': 390, 'height': 844}, {'width': 1366, 'height': 900}):
             tag = 'telefon' if size['width'] < 800 else 'kompyuter'
             pg = page(br, 'supporter', 'supporter', 'S1', 'naSupporterSession', STORE, OLD, size)
@@ -106,18 +113,18 @@ try:
                 ck('eski lidlar, moliya, balans nusxasi brauzerdan o‘chdi', all(pg.evaluate(LSJ, k) is None for k in ['newActionDirectorLeadsDemoV1', 'newActionFinanceMockV1', 'newActionStudentLedgerV1']))
             pg.click('.sps-lesson:has-text("A101")')
             pg.wait_for_selector('dialog.spg-dlg')
-            pg.wait_for_selector('[data-spgmod]'); pg.wait_for_selector('.spg-c')
-            ck(f'{tag}: 4 bo‘lim', pg.locator('[data-spgt]').all_inner_texts() == ['Reyting ballari', 'Imtihonlar', 'O‘quvchilar', 'Davomat'], pg.locator('[data-spgt]').all_inner_texts())
+            pg.wait_for_selector('[data-spgt=mod]'); pg.click('[data-spgt=mod]'); pg.wait_for_selector('[data-spgmod]'); pg.wait_for_selector('.spg-c')
+            ck(f'{tag}: 5 bo‘lim', pg.locator('[data-spgt]').all_inner_texts() == ['Ball', 'Modul bali', 'Imtihonlar', 'O‘quvchilar', 'Davomat'], pg.locator('[data-spgt]').all_inner_texts())
             row = lambda: pg.locator('#spg-body tr:has(.spg-c)', has_text='Aziz').locator('td').all_inner_texts()[1:]
             ck(f'{tag}: joriy modul ballari = o‘qituvchi qoidasi (qismlar yig‘indisi, ustoz bahosi, bonus)', row() == ['9/10', '11.5/20', '0/10', '0/10', '0/10', '7/10', '27.5/70'], row())
-            seen = t = pg.inner_text('dialog.spg-dlg')
+            seen = pg.inner_text('#spg-body'); pg.click('[data-spgt=pt]'); t = pg.inner_text('dialog.spg-dlg'); seen += t
             ck(f'{tag}: imtihon kuni reyting bali', '33' in t and '72/100' in t and 'Oraliq' in t, t)
             if SHOT:
                 pg.screenshot(path=f'{SHOT}/spg-{tag}-pt.png')
-            pg.select_option('[data-spgmod]', '2')
-            ck(f'{tag}: boshqa modul tanlanadi', row() == ['0/10', '0/20', '0/10', '0/10', '8/10', '0/10', '8/70'], row())
             pg.select_option('[data-spgex]', 'x2')
-            ck(f'{tag}: boshqa imtihon tanlanadi, modul saqlanadi', pg.input_value('[data-spgex]') == 'x2' and pg.input_value('[data-spgmod]') == '2')
+            ck(f'{tag}: boshqa imtihon tanlanadi', pg.input_value('[data-spgex]') == 'x2')
+            pg.click('[data-spgt=mod]'); pg.select_option('[data-spgmod]', '2')
+            ck(f'{tag}: boshqa modul tanlanadi', row() == ['0/10', '0/20', '0/10', '0/10', '8/10', '0/10', '8/70'], row())
             pg.evaluate("()=>{__fx.fail=1}"); pg.clock.fast_forward(31000); pg.wait_for_timeout(200)
             ck(f'{tag}: aloqa uzilsa oxirgi ballar qoladi', 'Aloqa yo‘q' in pg.inner_text('#spg-body') and row()[4] == '8/10')
             pg.evaluate("()=>{__fx.fail=0}")
@@ -151,10 +158,10 @@ try:
             pg.click('.sps-lesson:has-text("I101")'); pg.wait_for_timeout(200); t = pg.inner_text('#spg-body')
             ck(f'{tag}: IELTS — har dars bali', '27' in t and '16 dek' in t.lower() and pg.locator('[data-spgmod]').count() == 0, t)
             pg.click('dialog.spg-dlg [data-x]')
-            pg.click('.sps-lesson:has-text("T101")'); pg.wait_for_selector('.spg-c')
+            pg.click('.sps-lesson:has-text("T101")'); pg.click('[data-spgt=mod]'); pg.wait_for_selector('.spg-c')
             ck(f'{tag}: Turbo — faqat shu daraja ballari', row() == ['0/10', '0/20', '0/10', '0/10', '9/10', '0/10', '9/70'], row())
             pg.click('dialog.spg-dlg [data-x]')
-            pg.click('.sps-lesson:has-text("N101")'); pg.wait_for_selector('.spg-c')
+            pg.click('.sps-lesson:has-text("N101")'); pg.click('[data-spgt=mod]'); pg.wait_for_selector('.spg-c')
             ck(f'{tag}: Individual — faqat ustoz tanlagan daraja ballari', row() == ['0/10', '0/20', '0/10', '0/10', '8/10', '0/10', '8/70'] and 'Daraja: Pre-Intermediate' in pg.inner_text('#spg-body'), [row(), pg.inner_text('#spg-body')[-200:]])
             pg.click('dialog.spg-dlg [data-x]')
             if tag == 'telefon':

@@ -71,7 +71,7 @@ def tch(br, s):
     if pg.locator('input[name=phone]').first.is_visible():
         pg.fill('input[name=phone]', '90 706 24 21'); pg.fill('input[name=pin]', '1110'); pg.locator('button:visible:has-text("Kirish")').first.click(); pg.wait_for_timeout(2500)
     pg.locator('button[data-view=groups]').click(); pg.wait_for_timeout(500); pg.locator('[data-group="U-1"]').first.click(); pg.wait_for_timeout(600)
-    pg.locator('[data-gtab="Reyting ballari"]').first.click(); pg.wait_for_timeout(500)
+    pg.locator('[data-gtab="Ball"]').first.click(); pg.wait_for_timeout(500)
     return pg
 
 
@@ -91,7 +91,7 @@ with sync_playwright() as pw:
             if c == 'IELTS': pg.screenshot(path='/tmp/av_t.png')
             pg.locator('[data-gtab="Jurnal"]').click(); pg.wait_for_timeout(400); pg.locator('[data-jrt=pts]').click(); pg.wait_for_timeout(400)
             ck(c + ': Jurnalda kunlik ball va mavzu', pg.locator('.jr-tb .jr-v').inner_text() == '35' and 'unit 4 · writing' in pg.locator('.jr-tb thead').inner_text().lower(), pg.locator('.jr-tb').inner_text()[:200])
-            pg.locator('[data-gtab="Reyting ballari"]').click(); pg.wait_for_timeout(400); cell(pg, 'p1', D1).fill(''); pg.locator('[data-avsave]').click(); pg.wait_for_timeout(400)
+            pg.locator('[data-gtab="Ball"]').click(); pg.wait_for_timeout(400); cell(pg, 'p1', D1).fill(''); pg.locator('[data-avsave]').click(); pg.wait_for_timeout(400)
             ck(c + ': bo‘shatilsa o‘chadi', pg.evaluate(OUT)['examRating'] == [])
             ck(c + ': JS xato yo‘q', not pg.errs, pg.errs); pg.context.close()
         # imtihon kuni: ball imtihon blokida, jadvalda qayta so'ralmaydi
@@ -111,12 +111,12 @@ with sync_playwright() as pw:
             s = data(course, marks, out, extra=dict({'duration': 1, 'startDate': '2026-12-01'}, **x)); s['newActionDirectorSharedV1']['enrollments'][0]['joined'] = '2026-12-01'
             if x.get('time'): s['newActionDirectorSharedV1']['groups'][0]['duration'] = 90
             pg = tch(br, s); pg.wait_for_timeout(1200); al = pg.locator('.k-alert').count()
-            ck('Eslatma — ' + nm, (al == 1) == want and ('U-1 — reyting bali qo‘yilmagan' in notes(pg)) == want, al)
+            ck('Eslatma — ' + nm, (al == 1) == want and ('U-1 — ball qo‘yilmagan' in notes(pg)) == want, al)
             if want: pg.locator('[data-kal-go]').click(); pg.wait_for_timeout(500); ck('Eslatma bosilsa ball jadvali ochiladi', cell(pg, 'p1', T).count() == 1)
             ck('Eslatma — ' + nm + ': JS xato yo‘q', not pg.errs, pg.errs); pg.context.close()
         # boshqa ingliz guruhlari o'zgarmagan
         for c in ['Elementary', 'Multilevel Turbo']:
-            pg = tch(br, data(c, {D1: 'present'}, extra={'module': '3-modul'})); ck(c + ': qo‘lda ball yo‘q (avvalgidek)', pg.locator('[data-avbox]').count() == 0 and pg.locator('#rt-mod').count() == 1 and not pg.errs, pg.errs); pg.context.close()
+            pg = tch(br, data(c, {D1: 'present'}, extra={'module': '3-modul'})); ck(c + ': qo‘lda ball yo‘q (avvalgidek)', pg.locator('[data-avbox]').count() == 0 and pg.locator('[data-ballbox]').count() == 1 and [pg.locator('[data-gtab="Modul bali"]').click(), pg.locator('#rt-mod').count()][1] == 1 and not pg.errs, pg.errs); pg.context.close()
         # o'quvchi
         out = {'examRating': [{'id': 'L1', 'lesson': True, 'examId': 'dars:' + D2, 'studentId': 'p1', 'group': 'U-1', 'date': D2, 'pts': 28}, er, dict(er, studentId='p2', pts=11), dict(er, group='Boshqa', pts=9, date=D2)]}
         s = data('Multilevel', {D1: 'present', D2: 'late'}, out); s['__session'] = 'p1'; pg = page(br, s, 'student')

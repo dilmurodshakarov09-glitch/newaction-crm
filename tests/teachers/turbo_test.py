@@ -164,7 +164,7 @@ with sync_playwright() as pw:
         ev = [e for e in d['events'] if e.get('type') == 'group-module']
         ck('Modul bo‘limi: hodisa mavzusi «Intermediate · 5 b»', ev and ev[-1].get('topic') == 'Intermediate · 5 b', ev)
         ck('Turbo: Intermediate yakunida ham kurs tanlash so‘ralmaydi', pg.locator('[data-advc]').count() == 0)
-        for t in ['Jurnal', 'Reyting ballari', 'Imtihonlar', 'O‘quvchilar', 'Wordlist', 'Tarix', 'Davomat']:
+        for t in ['Jurnal', 'Ball', 'Imtihonlar', 'O‘quvchilar', 'Wordlist', 'Tarix', 'Davomat']:
             if pg.locator(f'[data-gtab="{t}"]').count():
                 tabs(pg, t)
         ck('Turbo (o‘qituvchi): JS xato yo‘q', not pg.errs, pg.errs)

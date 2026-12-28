@@ -197,7 +197,7 @@ with sync_playwright() as pw:
         ck('100 ballik imtihon reytingga kirmaydi (Jurnal: faqat urinish 10)', isinstance(pts, dict) and pts.get('Oquvchi Bir') == 10, pts)
 
         # ---------- 3. Reyting ballari: imtihon kuni 0–35 reyting bali
-        tabs(pg, 'Reyting ballari')
+        tabs(pg, 'Ball')
         sel = f'input[data-er="{EID}|p1"]'
         ck('Reyting ballari: imtihon kuni reyting bali katagi', has(pg, sel))
         if has(pg, sel):
@@ -240,7 +240,7 @@ with sync_playwright() as pw:
             pg.wait_for_timeout(500)
         txt = pg.locator('body').inner_text()
         ck('Ustoz: o‘quvchi sahifasida imtihon 75/100 va nomi', '75/100' in txt and 'Unit 3' in txt, txt[-600:])
-        for t in ['Jurnal', 'Reyting ballari', 'Imtihonlar', 'Modul', 'Davomat']:
+        for t in ['Jurnal', 'Ball', 'Imtihonlar', 'Modul', 'Davomat']:
             if has(pg, f'[data-gtab="{t}"]'):
                 tabs(pg, t)
         ck('O‘qituvchi: JS xato yo‘q', not pg.errs, pg.errs)
@@ -249,7 +249,7 @@ with sync_playwright() as pw:
         # ---------- 5. Kelajak imtihoni: reyting bali yopiq; boshqa kunda oddiy modul tanlovi
         s1 = seed([grp('EL', {'exams': [{'id': 'eF', 'name': 'Kelajak', 'date': TOMORROW, 'duration': 60, 'max': 100, 'pass': 50,
                                           'parts': dict(zip(EK, [20, 20, 20, 20, 20]))}]})])
-        pg = teacher(br, s1, 'EL', 'Reyting ballari')
+        pg = teacher(br, s1, 'EL', 'Ball')
         ck('Kelajak imtihoni: reyting bali katagi yopiq', has(pg, 'input[data-er="eF|p1"]') and pg.locator('input[data-er="eF|p1"]').is_disabled())
         tabs(pg, 'Davomat')
         if has(pg, f'[data-gdate="{TODAY}"]'):
@@ -264,7 +264,7 @@ with sync_playwright() as pw:
                                                                                              'max': 100, 'pass': 50, 'parts': dict(zip(EK, [20] * 5))}]})],
                   {'v10': 1, 'u': {'p1': {'attempts': [dict(att('TB', 10), lv=1)]}}},
                   {'examRating': [{'examId': 'eT', 'studentId': 'p1', 'group': 'TB', 'date': TODAY, 'pts': 30}]})
-        pg = teacher(br, s2, 'TB', 'Reyting ballari')
+        pg = teacher(br, s2, 'TB', 'Ball')
         txt = pg.locator('body').inner_text()
         ck('Turbo: reyting bali bo‘limida 2 ga bo‘linishi aytilgan', '2 ga bo‘lin' in txt, txt[:600])
         pts = jr_pts(pg)

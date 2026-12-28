@@ -159,7 +159,7 @@ with sync_playwright() as pw:
         t.locator('[data-mark]').first.click(); t.wait_for_timeout(400)
         t.locator('[data-gtab="Modul"]').first.click(); t.wait_for_timeout(400)
         ck('dars boshlangach usul qulf', t.locator('[data-indmode]').count() == 0 and t.locator('#mod-lv').count() == 0)
-        t.locator('[data-gtab="Reyting ballari"]').first.click(); t.wait_for_timeout(400)
+        t.locator('[data-gtab="Ball"]').first.click(); t.wait_for_timeout(400)
         inp = t.locator('input[data-av]:not([disabled])'); ck('har darsga 0–35 ball katagi', inp.count() >= 1, body(t)[:500])
         if inp.count(): inp.last.fill('28'); t.locator('[data-avbox] button', has_text='aqlash').first.click(); t.wait_for_timeout(500)
         r = t.evaluate("()=>(JSON.parse(localStorage.getItem('newActionStudentOutcomesV1')||'{}').examRating||[])"); ck('ball saqlandi', [x['pts'] for x in r] == [28] and r[0]['group'] == G, r)
