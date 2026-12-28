@@ -1,0 +1,478 @@
+4860|«Сильная тройка» в рейтинге сотрудников|Xızmetkerler reytingindegi “Kúshli úshlik
+4861|Откройте раздел «Рейтинг» один раз и спросите снова|Reyting bólimin bir ret ashıń, soń qayta sorań
+4862|Всего активных учеников {}, план {}|Jámi {} aktiv oqıwshı, joba {}
+4863|Поступления за месяц {} млн сум, план {} млн|Házirgi ay túsimi {} mln sum, joba {} mln
+4864|Цифры — примерные значения из раздела «Филиалы»|Sanlar Filiallar bólimindegi úlgi kirgizilgen mánisler
+4865|с реальной кассой/оплатами не связано|real kassa/tólemler menen baylanıspaǵan
+4866|план|jobası
+4867|Общий вывод для директора|Direktor ushın ulıwma juwmaq
+4868|Пока отвечаю по данным внутри панели|Házirshe panel ishindegi maǵlıwmatlar boyınsha juwap beremen
+4869|задачи, посещаемость, цели и поступления филиалов, ученики, сотрудники, рейтинг, готовность к повышению категории|wazıypalar, qatnas, filiallar maqsetleri hám túsim, oqıwshılar, xızmetkerler, reyting, kategoriya kóteriwge tayarlıq
+4870|Выберите кнопку ниже или спросите по этим темам|Tómendegi túymelerden birewin tańlań yamasa usı temalardan sorań
+4871|Локальный расчёт (без ИИ|Jergilikli esap (AI siz
+4872|Что мне нужно проверить|Nelerdi tekseriwim kerek
+4873|Сравнение поступлений|Túsimlerdi salıstırıw
+4874|Анализирует задачи, посещаемость, филиалы и рейтинг в вашей панели, даёт краткий вывод и проект задания|Panelińizdegi wazıypalar, qatnas, filiallar hám reyting maǵlıwmatların analiz qılıp, qısqa juwmaq hám tapsırma joybarın beredi
+4875|Отвечает на вопрос по данным CRM в облаке (все филиалы или выбранный|Sorawıńızǵa bulttaǵı CRM maǵlıwmatları (barlıq filiallar yamasa tańlanǵan filial) tiykarında juwap beredi
+4876|Помощник не меняет никаких записей|Járdemshi hesh qanday jazıwdı ózgertpeydi
+4877|Только для директора|Tek direktor ushın
+4880|Ученики на пробном|Sınawdaǵı oqıwshılar
+4883|Текущее состояние филиалов центра|Oray filiallarınıń házirgi halatı
+4884|показатели филиалов|filiallar kórsetkishleri
+4885|Показатели считаются по данным CRM|Kórsetkishler CRM maǵlıwmatlarınan esaplanadı
+4886|Примерные показатели за выбранный месяц|Tańlanǵan ay ushın bar úlgi kórsetkishleri
+4887|Примерные показатели за текущий месяц ещё не введены|Házirgi ay ushın úlgi kórsetkishleri ele kirgizilmegen
+4888|Отчёт по постам и сторис|Post hám storis esabatı
+4889|Ожидает подтверждения|Tastıyıq kútilmekte
+4890|Сдано с опозданием|Keshigip tapsırıldı
+4891|Маркетинг-менеджер|Marketing menedjeri
+4892|План на неделю не сдан|Háptelik joba tapsırılmaǵan
+4893|срок прошёл (суббота|múddeti ótti (shembi
+4894|Отчёт по постам и сторис не сдан|Post hám storis esabatı tapsırılmaǵan
+4895|срок прошёл (понедельник|múddeti ótti (dúyshembi
+4896|отчётов/сроков требуют внимания|itibar talap etetuǵın esabat/múddet
+4897|Введите тему|Temanı kirgiziń
+4898|Введите хотя бы 1 вопрос|Keminde 1 soraw kirgiziń
+4899|строка|qatar
+4900|номер верного варианта должен быть 1–{}|durıs variant nomeri 1–{} aralıǵında bolsın
+4901|Вопрос ___ ¦ ответ (через /) ¦ подсказка ¦ образец ответа" — пишите в этом формате|Soraw ___ ¦ juwap (/ menen) ¦ máslahát ¦ úlgi juwap" formatında jazıń
+4902|Введите хотя бы 1 упражнение|Keminde 1 shınıǵıw kirgiziń
+4903|Введите текст|Tekstti kirgiziń
+4904|Введите текст аудио|Audio tekstin kirgiziń
+4905|Введите правило|Qaǵıydanı kirgiziń
+4906|Предложение ___ ¦ ответ ¦ пояснение" — пишите в этом формате|Gáp ___ ¦ juwap ¦ túsindirme" formatında jazıń
+4907|Вопрос ¦ A ¦ B ¦ C ¦ D ¦ номер верного варианта" — пишите в этом формате|Soraw ¦ A ¦ B ¦ C ¦ D ¦ durıs variant nomeri" formatında jazıń
+4908|Текст (Reading passage|Tekst (Reading passage
+4909|Текст аудио (ученик слушает|Audio teksti (oqıwshı tıńlaydı
+4910|Материал урока (Part|Sabaq materialı (Part
+4912|Фото|Súwret
+4914|Тема и текст задания|Tema hám tapsırma teksti
+4915|Введите задания модуля|Modul tapsırmaların kirgiziń
+4916|Сохранённый контент сразу работает в кабинете ученика|Saqlanǵan kontent oqıwshı kabinetinde dárhal isleydi
+4917|Если не введено, показывается стандартный контент|Kirgizilmese, úlgi standart kontent shıǵadı
+4918|Введённые разделы|Kirgizilgen bólimler
+4919|Время попытки (минут|Urınıw waqtı (minut
+4920|Всего за каждый раздел 10 баллов (Grammar|Hár bólimniń jámi balı 10 (Grammar
+4921|баллов, Part|ball, Part
+4922|Число вопросов любое|Sorawlar sanı qálegenshe
+4923|каждый вопрос даёт балл раздела ÷ число вопросов|hár bir soraw bólim balı ÷ sorawlar sanı ball beredi
+4924|В вопросах Grammar последнее поле|Grammar sorawlarında aqırǵı maydan
+4925|Вопрос ¦ A ¦ B ¦ C ¦ верный номер ¦ пояснение|Soraw ¦ A ¦ B ¦ C ¦ durıs nomer ¦ túsindirme
+4926|Writing/Speaking оценивает ИИ по 4 критериям, учитель может изменить|Writing/Speaking AI tárepinen 4 ólshem boyınsha bahalanadı, oqıtıwshı ózgerte aladı
+4927|Вернуть к стандарту|Standartqa qaytarıw
+4928|охват|qaplama
+4929|контент введён, остальное — стандарт|kontent kirgizilgen, qalǵanları úlgi standartta
+4930|Адрес аудиофайла|Audio fayl mánzili
+4931|если пусто, браузер прочитает текст сам|bos bolsa, brauzer tekstti ózi oqıydı
+4932|например audio/b1-m1-listening.mp|mısalı audio/b1-m1-listening.mp
+4933|Минимальное число слов|Minimal sóz sanı
+4934|Способ оценивания|Bahalaw usılı
+4935|Общий ИИ (число слов, союзы, грамматика|Ulıwma AI (sóz sanı, dáneker, grammatika
+4937|по теме (4 × 2,5 балла|tema boyınsha (4 × 2,5 ball
+4938|Правила письма (по одному в строке, видны ученику|Jazıw qaǵıydaları (hár qatarda birewden, oqıwshıǵa kórinedi
+4939|Вопросы ИИ-учителя (по одному в строке, на английском|AI ustaz sorawları (hár qatarda bir soraw, inglisshe
+4940|Упражнения (по одному в строке|Shınıǵıwlar (hár qatarda birewden
+4941|Письменно|Jazba
+4942|Вопрос ___ ¦ ответ (если несколько — через /|Soraw ___ ¦ juwap (bir neshe bolsa / menen
+4943|если начинается с|menen baslansa
+4944|достаточно этого слова/фразы) ¦ подсказка ¦ образец ответа|usı sóz/sóz dizbegi qatnassa jeterli) ¦ máslahát ¦ úlgi juwap
+4945|Выбор|Tańlaw
+4946|Вопрос ¦ A ¦ B ¦ верный номер ¦ пояснение|Soraw ¦ A ¦ B ¦ durıs nomer ¦ túsindirme
+4947|Заголовок ¦ набор слов|Atama ¦ sózler qutısı
+4948|Новая строка внутри строки|Qatar ishinde jańa qatar
+4949|Вопросы (по одному в строке|Sorawlar (hár qatarda birewden
+4950|Вопрос ¦ A ¦ B ¦ C ¦ D ¦ номер верного (1–4) ¦ (необязательно) точное место ответа|Soraw ¦ A ¦ B ¦ C ¦ D ¦ durıs variant nomeri (1–4) ¦ (májbúriy emes) juwap aytılǵan/jazılǵan anıq jer
+4951|Для заполнения предложения|Gápti toltırıw ushın
+4952|Предложение ___ ¦ ответ (если несколько — через /) ¦ пояснение ¦ точное предложение из текста|Gáp ___ ¦ juwap (bir neshe bolsa / menen) ¦ túsindirme ¦ teksttegi juwap tabılatuǵın tap usı gáp
+4955|Видно в кабинете учеников|Oqıwshılar kabinetinde kórinedi
+4956|Возвращено к стандарту|Standart kontentke qaytarıldı
+4957|Банк уроков загружается|Sabaqlar bankı júklenbekte
+4958|Банк уроков не загрузился из облака|Sabaqlar bankı bulttan júklenbedi
+4959|Банк уроков в браузере не найден (возможно, очищен в другом окне|Sabaqlar bankı brauzerde tabılmadı (basqa aynada tazalanǵan bolıwı múmkin
+4960|Файл стандартных уроков не загрузился|Standart sabaqlar faylı júklenbedi
+4961|Банк уроков загружается при открытии раздела|Bólim ashılǵanda sabaqlar bankı júklenedi
+4962|Новый пароль (6 цифр|Jańa parol (6 san
+4963|Пароль директора|Direktor paroli
+4964|Текущий пароль показать нельзя (он хранится в зашифрованном виде|Házirgi paroldi kórsetip bolmaydı (ol shifrlanıp saqlanadı
+4965|Новый пароль должен состоять ровно из 6 цифр|Jańa parol tap 6 san bolsın
+4966|Слишком простой пароль|Júdá ańsat parol
+4967|Пароль обновлён|Parol jańalandı
+4968|запомните|yadta saqlań
+4969|изменить пароль|paroldi ózgertiw
+4970|Период отчёта|Esabat dáwiri
+4971|Показатели по филиалам|Filiallar boyınsha kórsetkishler
+4972|График активных учеников по филиалам за месяц|Filiallar boyınsha aylıq aktiv oqıwshılar grafigi
+4973|График поступлений по филиалам за месяц|Filiallar boyınsha aylıq túsim grafigi
+4974|Филиал расписания и графика поступлений|Keste hám túsim grafigi filialı
+4975|День недели|Hápte kúni
+4977|Ассаламу алейкум, Дилмурод|Assalawma áleykum, Dilmurod
+4978|Открыть филиал|Filialdı ashıw
+4979|Активные ученики двух филиалов за месяц|Eki filialdıń aylıq aktiv oqıwshıları
+4980|Наведите мышь на точку или выберите с клавиатуры|Noqatqa tıshqannı alıp barıń yamasa klaviaturada tańlań
+4981|Оплаты курса двух филиалов|Eki filialdıń kurs tólemleri
+4982|Рабочее место менеджера филиала|Filial menedjeri jumıs ornı
+4983|директор может выполнять действия управления внутри филиала|direktor filial ishindegi basqarıw ámellerin orınlay aladı
+4984|Активные ученики сейчас|Házir aktiv oqıwshılar
+4985|пробные и замороженные не считаются|sınaw hám muzlatılǵanlar esaplanbaydı
+4986|Посмотреть список|Dizimdi kóriw
+4987|Новые, Ожидание, Подходящие группы и Готовые группы|Jańa, Kútiw, Say toparlar hám Tayar toparlar
+4988|Посмотреть лиды|Lidlerdi kóriw
+4989|Расписание на сегодня|Búgingi keste
+4990|По учителям, времени и группам|Oqıtıwshı, waqıt hám toparlar kesiminde
+4991|Быстрое управление филиалом|Filial boyınsha tezkor basqarıw
+4992|Новый лид|Jańa lid
+4993|Новый ученик|Jańa oqıwshı
+4994|Ввести расход|Qárejet kirgiziw
+4995|все филиалы|barlıq filiallar
+4996|все активные этапы|barlıq aktiv basqıshlar
+4997|Наргиза и ещё 3 лида|Nargiza hám jáne 3 lid
+4998|готовы к пробному|sınawǵa tayar
+4999|Перевести в группу|Toparǵa ótkeriw
+5000|Ответственный|Juwapker
+5001|Открытый модуль|Ashıq modul
+5002|Активные записи в группах|Aktiv topar jazılıwları
+5003|Состояние баланса|Balans halatı
+5004|Поступления, расход и остатки кассы по филиалам|Filiallar boyınsha túsim, qárejet hám kassa qaldıqları
+5005|Поступления за курс|Kurs túsimi
+5007|Разбивка по терминалу|Terminal ajıratpası
+5008|Расход и зарплата|Qárejet hám aylıq
+5009|Реальные расходы|Haqıyqıy qárejetler
+5010|Начисленная зарплата ещё не вычтена из кассы|Esaplanǵan aylıq kassadan ele alınbaǵan
+5011|Сводка директора по филиалам и периодам|Filiallar hám dáwirler kesiminde direktor jıyındısı
+5013|Всего поступлений за курс|Jámi kurs túsimi
+5014|Направления в отчёте|Esabatqa kiretuǵın baǵdarlar
+5015|Ученики, лиды, группы, поступления, расходы и начисленная/выплаченная зарплата|Oqıwshılar, lidler, toparlar, túsimler, qárejetler hám esaplanǵan/tólengen aylıq
+5016|лидов из подходящих источников|say derekli lid
+5017|только Instagram, Telegram и Telefon (остальные — сарафанный маркетинг|tek Instagram, Telegram hám Telefon (qalǵan derekler sarafan marketing
+5018|Статистика CRM не редактируется|CRM statistikası ózgertilmeydi
+5019|За выбранный месяц лидов из подходящих источников нет|Tańlanǵan ay ushın say derekli CRM lidleri tabılmadı
+5020|Маркетинговые лиды|Marketing lidleri
+5021|Пришли на пробный|Sınawǵa kelgenler
+5022|Черновик сохранён|Qaralama saqlandı
+5023|— убрать файл|faylın alıp taslaw
+5024|Сданных отчётов пока нет|Házirshe tapsırılǵan esabat joq
+5025|Лиды текущего месяца|Házirgi ay lidleri
+5026|Instagram, Telegram и Telefon — постоянные источники|Instagram, Telegram hám Telefon turaqlı derekler
+5027|Дополнительный источник добавляет только директор|Qosımsha derek tek direktor kirgizgende qosıladı
+5028|За этот месяц лидов нет|Bul ay ushın lidler joq
+5029|Пришли на пробный|Sınawǵa kelgen
+5030|Считаются только Instagram, Telegram, Telefon и источники, указанные директором|Tek Instagram, Telegram, Telefon hám direktor belgilegen derekler esaplanadı
+5031|Данные зарплаты берутся из доли центра, заданной директором, и утверждённого расчёта|Aylıq maǵlıwmatları direktor belgilegen oray úlesi hám tastıyıqlanǵan esaptan alınadı
+5032|За выбранный месяц директор ещё не ввёл оклад (FIX) или его нет на этом устройстве|Tańlanǵan ay ushın direktor FIX aylıq tarifin ele kirgizbegen yamasa usı qurılmadaǵı maǵlıwmatta joq
+5033|Отчёт утверждён директором|Esabat direktor tárepinen tastıyıqlandı
+5034|Пересмотрите отчёт по комментарию директора|Direktor túsindirmesine qarap esabattı qayta kórip shıǵıń
+5035|Отчёт сдан, директор рассматривает|Esabat tapsırılǵan, direktor kórip shıqpaqta
+5036|Сдайте отчёт в последний день месяца до 22:00|Esabattı aydıń aqırǵı kúni saat 22:00 ge shekem tapsırıń
+5037|Отчёта нет|Esabat joq
+5038|По сравнению с прошлым месяцем|Ótken ayǵa salıstırǵanda
+5039|Автоматически из CRM и финансов|CRM hám Finanstan avtomat
+5040|Исправить отчёт|Esabattı dúzetiw
+5041|Сданный отчёт|Tapsırılǵan esabat
+5042|Подготовить отчёт|Esabattı tayarlaw
+5043|Сдано повторно|Qayta tapsırıldı
+5044|Отчёт маркетинг-менеджера|Marketing menedjeri esabatı
+5045|Отправлено директору|Direktorǵa jiberildi
+5046|Черновик сохранён в этом браузере|Qaralama usı brauzerde saqlandı
+5047|Прикрепите к отчёту не более 5 файлов|Esabatqa kóbi menen 5 fayl biriktiriń
+5048|Не удалось сохранить файлы|Fayllardı saqlap bolmadı
+5049|Отчётов пока нет|Házirshe esabat joq
+5051|Исправьте и отправьте снова|Dúzetip qayta jiberiń
+5052|Директор рассматривает|Direktor kórip shıqpaqta
+5053|Отправьте в субботу до 09:00|Shembi kúni saat 09:00 ge shekem jiberiń
+5054|Отправьте в понедельник до 14:00|Dúyshembi kúni saat 14:00 ge shekem jiberiń
+5055|Отчёт о контенте за неделю|Háptelik kontent esabatı
+5056|Проверьте сумму бюджета|Byudjet summasın tekseriń
+5057|Этот отчёт уже сдан, директор рассматривает|Bul esabat álleqashan tapsırılǵan hám direktor kórip shıqpaqta
+5058|Не удалось отправить отчёт|Esabattı jiberip bolmadı
+5059|Сдать директору|Direktorǵa tapsırıw
+5060|исправьте и отправьте|dúzetip jiberiń
+5061|До субботы 09:00|Shembi 09:00 ge shekem
+5062|До понедельника 14:00|Dúyshembi 14:00 ge shekem
+5063|до|shekem
+5064|Директор вернул|Direktor qaytardı
+5065|Директор утвердил|Direktor tastıyıqladı
+5066|Отчёт утверждён|Esabat tastıyıqlandı
+5067|срок прошёл|múddeti ótti
+5068|Отправьте как можно скорее|Imkanı barınsha tezirek jiberiń
+5069|Расход на маркетинг, введённый на этой неделе|Usı hápte Finansda kirgizilgen Marketing qárejeti
+5070|{}% бюджета плана|joba byudjetiniń {}% i
+5072|Этот аккаунт не для маркетинга|Bul esap marketing ushın emes
+5073|Проверьте данные входа|Úlgi kiriw maǵlıwmatların tekseriń
+5074|Меню маркетинг-менеджера|Marketing menedjeri menyusı
+5075|Меню профиля|Profil menyusı
+5076|Результаты, которых достигнете на этой неделе|Bul hápte erisiletuǵın nátiyjeler
+5077|Контент, реклама, партнёрство и другие работы|Kontent, reklama, sheriklik hám basqa jumıslar
+5078|Целевые лиды, охват или другие показатели|Maqsetli lidler, qamtıw yamasa basqa kórsetkishler
+5079|В сумах|Sumda
+5080|Каждое название поста — с новой строки|Hár bir post atın bólek qatarda jazıń
+5081|Результат, проблемы и предложения|Nátiyje, mashqala hám usınıslar
+5082|Работы, выполненные за месяц|Ay dawamında ámelge asırılǵan jumıslar
+5083|Названия постов за месяц|Ay dawamında daǵazalanǵan postlar atı
+5084|Какой источник дал хороший результат и почему|Qaysı derek jaqsı nátiyje berdi hám ne ushın
+5085|Лиды, пришедшие на пробный, активированные и оплатившие — по Instagram / Telegram / Telefon|Instagram / Telegram / Telefon kesiminde jazılǵan lidler, sınawǵa kelgenler, aktivleskenler hám tólem etkenler
+5086|Где результат был низким|Qaysı jerlerde nátiyje tómen boldı
+5087|Проблема и предложенное или выполненное решение|Mashqala hám usınılǵan yamasa ámelge asırılǵan sheshim
+5088|Запланированные работы, цели|Jobalastırılǵan jumıslar, maqsetler
+5089|Макет-пример|Úlgi maket
+5091|Это примерный вход|Bul úlgi kiriw
+5092|Настоящий аккаунт и PIN подключаются в следующей интеграции|Haqıyqıy akkaunt hám PIN jalǵanıwı keyingi integraciyada sazlanadı
+5093|Только отчёт маркетинг-менеджера за месяц|Tek marketing menedjeriniń aylıq esabatı
+5094|нет доступа к другим разделам CRM|basqa CRM bólimlerine kiriw joq
+5096|МАРКЕТИНГ|MARKETING
+5097|КОМАНДА МАРКЕТИНГА|MARKETING KOMANDASÍ
+5098|Задачи на сегодня и результаты маркетинга|Búgingi wazıypalar hám marketing nátiyjeleri
+5099|ЭТА НЕДЕЛЯ|BUL HÁPTE
+5100|Сроки сдачи|Tapsırıw múddetleri
+5101|ТЕКУЩИЙ ПЕРИОД|HÁZIRGI DÁWIR
+5102|ИСТОЧНИКИ ПРИХОДА|KELIW DEREKLERI
+5103|по филиалам|filiallar kesiminde
+5104|Автоматически из CRM|CRM’den avtomat
+5105|ВОРОНКА ПРОДАЖ|SATÍW VORONKASÍ
+5106|В целом и по филиалам|Ulıwma hám filiallar kesiminde
+5107|Только маркетинговые источники|Tek marketing derekleri
+5108|ОТЧЁТ ЗА МЕСЯЦ|AYLÍQ ESABAT
+5109|Срок сдачи|Tapsırıw múddeti
+5110|декабрь|dekabr
+5111|до 22:00|saat 22:00 ge shekem
+5112|Заполняйте отчёт в течение месяца и сдайте до срока|Esabattı ay dawamında toltırıp, múddetke shekem tapsırıń
+5113|Посмотреть отчёт|Esabattı kóriw
+5114|В этой панели вы сдаёте отчёты по маркетингу|Siz bul panelde marketing esabatların tapsırasız
+5115|Управление кампаниями, источниками и расходами остаётся в панели директора|Kampaniyalar, lid derekleri hám qárejetler basqarıwı direktor panelinde qaladı
+5116|КАЖДУЮ НЕДЕЛЮ|HÁR HÁPTE
+5117|ДО СУББОТЫ 09:00|SHEMBI 09:00 GE SHEKEM
+5118|Отправьте план директору|Direktorǵa joba jiberiń
+5119|Возвращённый план правится по комментарию|Qaytarılǵan joba túsindirme tiykarında ózgertiledi
+5120|Неделя|Hápte
+5121|ДИРЕКТОР РАССМОТРИТ|DIREKTOR KÓRIP SHÍǴADÍ
+5122|Детали плана|Joba maǵlıwmatları
+5123|План рассмотрит директор|Jobanı direktor kórip shıǵadı
+5124|История планов|Jobalar tariyxı
+5125|КАЖДЫЙ ПОНЕДЕЛЬНИК|HÁR DÚYSHEMBI
+5126|ДО|SHEKEM
+5127|Введите результаты контента за прошлую неделю|Ótken háptedegi kontent nátiyjelerin kirgiziń
+5128|РЕЗУЛЬТАТ ПРОШЛОЙ НЕДЕЛИ|ÓTKEN HÁPTE NÁTIYJESI
+5129|Показатели контента|Kontent kórsetkishleri
+5130|Число вышедших постов|Shıqqan postlar sanı
+5131|Названия постов|Post atları
+5132|Число вышедших сторис|Shıqqan storisler sanı
+5133|Всего просмотров|Ulıwma kóriwler sanı
+5134|Отчёт отправляется в понедельник до 14:00|Esabat dúyshembi 14:00 ge shekem jiberiledi
+5135|Отправить отчёт|Esabattı jiberiw
+5136|История отчётов за недели|Háptelik esabatlar tariyxı
+5137|ВИДЕО|VIDEOLAR
+5138|Пишет сценарии Reels/TikTok по результатам лидов с видео и заметке «О центре»|Videolar boyınsha lid nátiyjeleri hám “Oray haqqında” eskertpesi tiykarında Reels/TikTok skript jazıp beredi
+5139|Написать сценарий|Skript jazıw
+5140|РЕЗУЛЬТАТЫ И ПЛАН|NÁTIYJELER HÁM JOBA
+5141|Отчёт по маркетингу|Marketing esabatı
+5142|Отправьте работы, выводы и план на следующий месяц|Jumıslar, úyrengenler hám keyingi ay jobasın jiberiń
+5143|Месяц отчёта|Esabat ayı
+5144|АВТОМАТИЧЕСКИ|AVTOMAT
+5145|НЕ МЕНЯЕТСЯ|ÓZGERTILMEYDI
+5146|Показатели выбранного месяца|Tańlanǵan ay kórsetkishleri
+5147|Цифры лидов и кампаний берутся из записей CRM|Lid hám kampaniya sanları CRM jazıwlarınan alınadı
+5148|ОТЧЁТ МЕНЕДЖЕРА|MENEDJER ESABATÍ
+5149|Названия постов|Postlar atı
+5150|Маркетинговые лиды и результаты воронки|Jazılǵan marketing lidleri hám voronka nátiyjeleri
+5151|Недостатки|Kemshilikler
+5152|План на следующий месяц|Keyingi ay jobası
+5153|Бюджет на следующий месяц|Keyingi ay byudjeti
+5154|Введите в сумах|Sumda kirgiziń
+5155|Прикрепите файл или фото|Fayl yamasa súwret biriktiriń
+5156|Материалы к отчёту, не более 5 файлов (каждый до 10 МБ|Esabatqa tiyisli materiallar, kóbi menen 5 fayl (hár biri 10 MB ǵa shekem
+5157|Черновик хранится на устройстве|Qaralama qurılmada saqlanadı
+5158|Сохранить черновик|Qaralamanı saqlaw
+5159|ИСТОРИЯ|TARIYX
+5160|Прошлые отчёты|Aldınǵı esabatlar
+5161|МАРКЕТИНГ-МЕНЕДЖЕР|MARKETING MENEDJERI
+5162|ОКЛАД (FIX|FIX AYLÍQ
+5163|Данные зарплаты|Aylıq maǵlıwmatı
+5164|Зарплата, распределяемая по доле, заданной директором|Direktor belgilegen úles boyınsha bólistiriletuǵın aylıq
+5165|Панель маркетинг-менеджера|Marketing menedjeri paneli
+5166|Контент|Kontent
+5167|Видео|Videolar
+5168|Пост-видео|Post video
+5169|Нет интернета или облака|Internet yamasa bult jalǵanbaǵan
+5170|Не удалось связаться с сервером|Server menen baylanısıp bolmadı
+5171|Эта панель только для мобилографа|Bul panel tek mobilograf ushın
+5172|Другие сотрудники входят в свою панель|Basqa xızmetkerler óz panelinen kirsin
+5173|Вы вошли с другой должностью|Siz basqa lawazım menen kirgensiz
+5174|войдите с телефоном и паролем мобилографа|mobilograf telefon nomeri hám paroli menen kiriń
+5175|Введите телефон полностью (9 цифр|Telefon nomerdi tolıq kirgiziń (9 san
+5176|Не удалось подключиться к облаку|Bultqa jalǵanıp bolmadı
+5177|Неверный телефон или пароль|Telefon nomer yamasa parol nadurıs
+5178|Не удалось войти|Kirip bolmadı
+5180|Пока нет|Házirshe joq
+5181|всего видео|jámi video
+5182|сдано|tapsırılǵan
+5183|видео не сняты вовремя|video waqtında alınbadı
+5184|Снимите опаздывающие видео сегодня и отправьте директору|Keshigip atırǵan videolardı búgin súwretke alıp, direktorǵa jiberiń
+5185|Загрузить видео (Drive|Videolardı júklew (Drive
+5186|Папка видео NEW ACTION|NEW ACTION videolar papkası
+5187|Опаздывающие видео|Keshigip atırǵan videolar
+5188|День съёмки прошёл|Súwretke alıw kúni ótip ketken
+5189|Опаздывающих видео нет|Keshigip atırǵan video joq
+5190|всё вовремя|hámmesi óz waqtında
+5191|Видео для съёмки сегодня|Búgin súwretke alınatuǵın videolar
+5192|Сегодня снимать нечего|Búgin súwretke alınatuǵın video joq
+5193|Следующая съёмка|Keyingi súwretke alıw
+5194|Прочитайте комментарий директора и переснимите|Direktor túsindirmesin oqıp, qayta súwretke alıń
+5195|Принято, настал день публикации|Qabıl etilgen, jaylastırıw kúni keldi
+5196|Сданные видео|Tapsırılǵan videolar
+5197|пост|post
+5199|Сданных видео ещё нет|Ele tapsırılǵan video joq
+5200|Все видео сданы|Hámme videolar tapsırılǵan
+5201|Даты|Sáneler
+5202|Начало (первые 2 секунды|Baslanıwı (dáslepki 2 sekund
+5203|кадр|kadr
+5204|На экране|Ekranda
+5205|Призыв в конце|Aqırında shaqırıq
+5206|Текст поста и хештеги|Post teksti hám xeshtegler
+5207|Отправленное видео (Drive|Jiberilgen video (Drive
+5208|Начал съёмку|Súwretke alıwdı basladım
+5209|Открыть папку Drive|Drive papkasın ashıw
+5210|Загрузите видео сюда, затем вставьте ссылку ниже|Videonı usı jerge júkleń, keyin siltemesin tómenge qoyıń
+5211|Отправить видео директору|Videonı direktorǵa jiberiw
+5212|Скопировать текст|Tekstti nusqalaw
+5213|День публикации|Jaylastırıw kúni
+5214|В этот день появится кнопка «Опубликовано»|Sol kúni “Jaylastırıldı” túymesi shıǵadı
+5215|Скопировано|Nusqa alındı
+5216|Не удалось скопировать|Nusqa alıp bolmadı
+5217|выделите текст вручную|tekstti qolda belgilep alıń
+5218|Отправьте только ссылку Google Drive (https://drive.google.com|Tek Google Drive siltemesin jiberiń (https://drive.google.com
+5219|Загрузите видео в Drive, затем «Поделиться|Videonı Drive’qa júklep, “Bólisiw
+5220|скопировать ссылку»|siltemeni nusqalaw” qılıń
+5221|Видео опубликовано в соцсети|Video sociallıq tarmaqqa jaylastırıldı ma
+5222|Директор закрыл просмотр зарплаты за этот месяц|Direktor bul ay ushın aylıq kórinisin jabıp qoyǵan
+5223|Если есть вопрос, обратитесь к директору|Soraw bolsa, direktorǵa múrájat etiń
+5224|Этот месяц относится к другому сотруднику|Bul ay basqa xızmetker dáwirine tiyisli
+5225|записей вашей зарплаты нет|sizdiń aylıǵıńız jazıwları joq
+5226|Месяц ещё не утверждён|Ay ele tastıyıqlanbaǵan
+5227|остаток примерно посчитан по окладу (FIX|qaldı FIX aylıq boyınsha shama menen esaplanǵan
+5228|Месяц утверждён, ожидается выплата|Ay tastıyıqlanǵan, aylıq tóleniwi kútilmekte
+5229|Зарплата выплачена|Aylıq tólengen
+5230|Зарплата на утверждении|Aylıq tastıyıqlawda
+5231|примерный расчёт|shama menen esap
+5232|МОБИЛОГРАФ|MOBILOGRAF
+5233|Панель мобилографа|Mobilograf paneli
+5234|Войдите с номером телефона и облачным паролем|Telefon nomerińiz hám bult parolıńız benen kiriń
+5235|Панели|Paneller
+5236|Кем вы входите|Kim sıpatında kiresiz
+5237|Уроки, задания, результаты|Sabaqlar, tapsırmalar, nátiyjeler
+5238|Выбор должности|Lawazımdı tańlaw
+5239|Весь центр|Pútkil oray
+5240|Управление филиалом|Filial basqarıwı
+5241|Приём, оплата, посещаемость|Qabıllaw, tólem, qatnas
+5242|Занятия и посещаемость|Sabaq hám qatnas
+5243|Панель маркетинга|Marketing paneli
+5244|Сценарии и зарплата|Scenariyler hám aylıq
+5245|Выберите должность|Lawazımıńızdı tańlań
+5246|Директор центра|Oray direktorı
+5247|Администратор филиала|Filial administratorı
+5248|Предложение|Usınıs
+5249|Жалоба|Shaǵım
+5250|Сообщение|Xabar
+5251|Нет связи с интернетом|Internet penen baylanıs joq
+5252|Попробуйте немного позже|Birazdan keyin qayta urınıp kóriń
+5253|Связь прервалась|Baylanıs úzildi
+5254|Сообщения|Xabarlar
+5255|Напишите предложение, жалобу или сообщение|Usınıs, shaǵım yamasa xabar jazıń
+5256|ответ придёт сюда|juwabı usı jerge keledi
+5257|Новое сообщение|Jańa xabar
+5258|Мои сообщения|Xabarlarım
+5259|Новое сообщение: {}|Jańa {} xabarı
+5260|открыть|ashıw
+5261|Увидит, когда войдёт в панель ученика|Oqıwshı paneline kirgende kóredi
+5262|Прочитано|Oqıldı
+5263|Сообщений этого типа нет|Bul túrdegi xabar joq
+5264|— напишите через кнопку «Новое сообщение»|Jańa xabar» túymesi menen jazıń
+5265|Более старые|Eskirekleri
+5266|увидит, когда войдёт в панель|paneline kirgende kóredi
+5267|прочитано|oqıldı
+5268|отправлено|jiberildi
+5269|ещё не входил в панель|panelge ele kirmegen
+5270|Никто не найден|Hesh kim tabılmadı
+5271|Поиск по имени или группе|Atı yamasa topar boyınsha izlew
+5272|поиск|izlew
+5273|Что предлагаете или чем недовольны|Ne usınasız yamasa neden narazısız
+5274|Напишите подробно|Tolıq jazıń
+5275|Текст сообщения|Xabar teksti
+5276|Напишите ответ|Juwap jazıń
+5277|Выберите, кому написать|Kimge jazıwdı tańlań
+5278|Напишите текст сообщения|Xabar tekstin jazıń
+5279|Не удалось подключиться|Jalǵanıp bolmadı
+5280|В вашем филиале пока нет саппортера или вы не добавлены в группу|Sizdiń filialıńızda házirshe supporter joq yamasa toparǵa biriktirilmegensiz
+5281|Саппортер не найден|Supporter tabılmadı
+5282|свободно|bos
+5283|занято|tolı
+5284|Свободно|Bos
+5285|Занято|Bánt
+5286|Вы записаны|Siz jazılǵansız
+5287|Занято с комментарием|Túsindirme menen bánt
+5288|В этот день у саппортера нет рабочего времени|Bul kúni supporterdiń jumıs waqtı joq
+5289|Выберите другой день|Basqa kúndi tańlań
+5290|Выбрано|Tańlandı
+5291|раз времени|waqıt
+5292|Записаться|Bánt etiw
+5293|Нажмите на свободное время|Bos waqıttı basıp tańlań
+5294|В день можно взять только одни полчаса|Bir kúnde tek bir yarım saatlıq waqıt alıw múmkin
+5295|Нажмите на свободное время (можно несколько|Bos waqıttı basıp tańlań (bir neshewin tańlaw múmkin
+5296|Мои записи|Meniń bántlerim
+5297|Записей пока нет|Házirshe bánt etilgen waqtıńız joq
+5298|В день одни полчаса, заранее можно записаться не более чем на {} дн|Bir kúnde bir yarım saat, aldınnan kóbi menen {} kúnge jazılıw múmkin
+5299|записи|bántler
+5300|ученик записался сам|oqıwshı ózi jazılǵan
+5301|Вы уже записаны на этот день|Siz bul kúnge álleqashan jazılǵansız
+5302|Вы записаны на {} дн|Siz {} kúnge jazılǵansız
+5303|Чтобы взять новое, сначала отмените одну|Jańasın alıw ushın aldın birewin biykar etiń
+5304|За раз можно выбрать не более 16|Bir waqıtta kóbi menen 16 waqıt tańlaw múmkin
+5306|Дополнительная информация|Qosımsha maǵlıwmat
+5307|Имя и фамилия|At familiya
+5308|Модуль для занятия|Ótiletuǵın modul
+5309|Перерыв|Tánepis
+5310|Собрание|Jıynalıs
+5311|Другая работа|Basqa jumıs
+5313|Введите имя и фамилию|At hám familiyanı kirgiziń
+5314|Введите группу|Topardı kirgiziń
+5315|Введите модуль|Ótiletuǵın moduldı kirgiziń
+5316|Введите комментарий|Túsindirmeni kirgiziń
+5317|Записано|Bánt etildi
+5318|Кто записал|Kim bánt etken
+5319|Ученик сам|Oqıwshı ózi
+5320|Да, отменить|Awa, biykar etemen
+5321|Запись отменена|Bánt biykar etildi
+5322|Не удалось отменить|Biykar etip bolmadı
+5323|Это время занято|Bul waqıt bánt
+5324|Выберите другое свободное время|Basqa bos waqıttı tańlań
+5325|Неверная дата|Sáne nadurıs
+5326|Имя и фамилия, группа и модуль обязательны|At familiya, topar hám modul májbúriy
+5327|Выбранное время вне рабочего времени|Tańlanǵan waqıt jumıs waqtına tuwra kelmeydi
+5328|Прошедшее время занять нельзя|Ótip ketken waqıttı bánt etip bolmaydı
+5329|Запись не найдена (возможно, обновилась|Bánt tabılmadı (jańalanǵan bolıwı múmkin
+5330|Не удалось подключиться к интернету|Internetke jalǵanıp bolmadı
+5331|Войдите заново|Qayta kirip kóriń
+5332|Ошибка|Qátelik
+5333|Категорию добавляет директор или менеджер филиала|Kategoriyanı direktor yamasa filial menedjeri qosadı
+5334|Введите название категории, не менее 2 букв|Kategoriya atın keminde 2 hárip penen kirgiziń
+5335|Такая категория есть|Bul kategoriya bar
+5336|выбрана|tańlap qoyıldı
+5337|Категорию убирает только директор|Kategoriyanı tek direktor alıp taslaydı
+5338|Должна остаться хотя бы одна категория|Keminde bir kategoriya qalıwı kerek
+5339|— убрать категорию|kategoriyasın alıp taslaw
+5340|Скрыть|Jasırıw
+5341|Название категории|Kategoriya atı
+5342|Добавить категорию|Kategoriya qosıw
+5343|Новая категория|Jańa kategoriya
+5344|или убрать|yamasa alıp taslaw
+5345|Чтобы убрать, нажмите ×|Alıp taslaw ushın × dı basıń
+5346|Убирается только из выбора, прошлые расходы не меняются|Tek tańlawdan alınadı, aldın kirgizilgen qárejetler ózgermeydi
+5347|Если добавить название снова, восстановится|Atın qayta qossańız tiklenedi
+5348|добавлена и выбрана|qosıldı hám tańlandı
+5349|убрана|alıp taslandı
+5350|Готова новая версия|Jańa versiya tayar
+5351|Обновите, когда закончите работу|Jumısıńızdı tamamlaǵannan keyin jańalań
+5352|Нет связи с интернетом или сервером|Internet yamasa server menen baylanıs joq
+5353|видны последние сохранённые данные|aqırǵı saqlanǵan maǵlıwmat kórinip tur
+5355|Установить|Ornatıw
+5356|Установите приложение на телефон|Qosımshanı telefonıńızǵa ornatıń
+5357|Поделиться|Bólisiw
+5358|Добавить на главный экран|Bas ekranǵa qosıw

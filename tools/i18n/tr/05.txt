@@ -1,0 +1,424 @@
+1812|ОБРАЗЕЦ|ÚLGI
+1813|Отметьте ровно {} ответа|Tap {} juwaptı belgileń
+1814|Напишите короткий ответ из текста|Teksten qısqa juwap jazıń
+1815|Нажмите, чтобы увеличить|Úlkeytiw ushın basıń
+1816|Напишите здесь текст в правильном виде|Tekstti durıs jazılǵan halda usı jerge jazıń
+1817|Напишите предложения в строках 2–9 тетради|Gáplerdi dápterdegi 2–9 qatarlarǵa jazıń
+1818|Напишите на линиях, во что одеты Max и Linda|Max hám Linda ne kiyip turǵanın sızıqlarǵa jazıń
+1819|Вопрос|Soraw
+1820|ответов написано|juwap jazıldı
+1821|Прослушать вопрос|Sorawdı tıńlaw
+1822|Заметки|Belgiler
+1823|Время подготовки|Tayarlanıw waqtı
+1824|Когда время закончится, запись начнётся автоматически|Waqıt pitkennen keyin jazıw avtomat baslanadı
+1825|Можете делать короткие заметки на английском|Inglis tilinde qısqa belgiler jazıp alıwıńız múmkin
+1826|Я готов(а)|Tayarman
+1827|начать говорить|sóylewdi baslaw
+1828|Запись ответа|Juwap jazıw
+1829|говорите по-английски|inglisshe sóyleń
+1830|Когда закончите, нажмите ⏹|Tamamlaǵannan keyin ⏹ túymesin basıń
+1831|Введите ответ на английском (на каждый вопрос {} секунд|Juwabıńızdı inglisshe jazıp kirgiziń (hár sorawǵa {} sekund
+1832|Пока аудио не записывается|Házirshe audio jazılmaydı
+1833|учитель увидит текст|ustaz tekstti kóredi
+1834|Текст сказанного|Aytqan gápińiz teksti
+1835|По этому тексту ИИ ставит предварительную оценку, а учитель, прослушав аудио, — итоговую|AI usı tekst boyınsha dáslepki baha beredi, ustaz bolsa audionı tıńlap juwmaqlawshı bahanı qoyadı
+1836|записал браузер|brauzer jazdı
+1837|исправьте ошибки|qátesin dúzetiń
+1838|автоматически не записалось|avtomat jazılmadı
+1839|напишите сказанное здесь|aytqanıńızdı usı jerge jazıń
+1840|Подготовка|Tayarlanıw
+1841|Всё готово|Hámmesi tayar
+1842|Ответьте на все вопросы|Hámme sorawǵa juwap jazıń
+1844|на каждый вопрос отдельно|hár sorawǵa bólek
+1845|аудио|audio
+1849|Вы прошли Module {}|Module {} den óttińiz
+1850|для прохождения нужно 49 баллов|ótiw ushın 49 ball kerek
+1851|пустой ответ|bos juwap
+1853|Второе мнение ИИ|AI ekinshi pikiri
+1854|Следующие ваши ответы не совпали с ключом, но ИИ посчитал их правильными|Tómendegi juwaplarıńız gilt penen tap say kelmedi, biraq AI olardı da durıs dep esapladı
+1855|Учитель проверит|Ustaz kórip shıǵadı
+1856|Пробный режим|Sınaw rejimi
+1857|на основной балл не влияет|tiykarǵı ballǵa tásir etpeydi
+1858|вопрос|soraw
+1859|эта оценка не влияет на основной балл выше|bul baha joqarıdaǵı tiykarǵı ballǵa tásir etpeydi
+1860|увидит учитель|ustaz kóredi
+1861|Проверка ИИ (аудио прослушано|AI tekseriwi (audio tıńlandı
+1862|Сильные стороны|Jaqsı tárepleri
+1863|Нужно улучшить|Jaqsılaw kerek
+1864|Исправленные предложения|Dúzetilgen gápler
+1865|Образец ответа|Úlgi juwap
+1866|Слова, которые услышал ИИ|AI esitken sózlerińiz
+1867|Содержание|Mazmun
+1868|Беглость|Erkin sóylew
+1869|Словарный запас|Sózlik
+1870|Произношение|Aytılıw
+1871|Смотрит только на текст, произношение не оценивает|Tek tekstke qaraydı, aytılıwdı bahalamaydı
+1872|Проверка ИИ|AI tekseriwi
+1873|несколько секунд|bir neshe sekund
+1874|результат попытки|urınıw nátiyjesi
+1875|сдано автоматически, так как время вышло|waqıt pitkeni ushın avtomat tapsırıldı
+1876|входит в рейтинг|reytingke esaplanadı
+1877|в рейтинг не входит, в балл модуля берётся лучший|reytingke qosılmaydı, modul balında eń joqarısı alınadı
+1878|Проверка формы|Forma tekseriwi
+1879|полей верно|maydan durıs
+1880|Проверяет поля по формату (не ИИ|Maydanlardı formatına qarap tekseredi (AI emes
+1881|учитель может пересмотреть|ustaz qayta kórip shıǵıwı múmkin
+1882|Разбор и отзыв|Analiz hám pikir
+1883|Разбор по вопросам и правильные ответы откроются только после нажатия «Посмотреть ответы»|Sorawlar boyınsha analiz hám durıs juwaplar “Juwaplardı kóriw” basılǵanda ǵana ashıladı
+1884|Учитель может изменить оценку|Ustaz bahanı ózgertiwi múmkin
+1885|Раскрыто|Ashılǵan
+1886|В тексте найдены признаки копирования или написания ИИ|Tekstte kóshirilgen yamasa AI jazǵan bolıw belgileri tabıldı
+1887|Проверит учитель|Ustaz tekseredi
+1888|Отзыв ИИ|AI pikiri
+1889|Совет для следующей попытки|Keyingi urınıw ushın máslahát
+1890|Что нужно улучшить|Neni jaqsılaw kerek
+1891|Ваш текст|Sizdiń tekstińiz
+1892|красный|qızıl
+1893|орфография|imla
+1894|жёлтый|sarı
+1895|грамматика|grammatika
+1896|учитывается|esapqa alınadı
+1897|правильных ответов|durıs juwap
+1898|Правильные ответы откроются только после нажатия «Посмотреть ответы»|Durıs juwaplar “Juwaplardı kóriw” basılǵanda ǵana ashıladı
+1899|Учитель проверил|Ustaz kórip shıqtı
+1900|Ваше несогласие отправлено учителю|Narazılıǵıńız ustazǵa jiberildi
+1901|Причина|Sebebi
+1902|Итоговая оценка|Juwmaqlawshı baha
+1903|Комментарий учителя|Ustaz túsindirmesi
+1904|Учитель пересмотрит оценку|Ustaz bahanı qayta kórip shıǵadı
+1905|Не согласен(а) с оценкой|Bahadan narazıman
+1906|При нажатии работа отправится учителю с особой пометкой, и он пересмотрит оценку|Bassańız, jumıs ustazǵa bólek belgi menen jiberiledi hám ol bahanı qayta kórip shıǵadı
+1907|Текст аудио|Audio teksti
+1908|Жёлтые места|Sarı jerler
+1909|где прозвучал ответ, цифра — номер вопроса|soraw juwabı aytılǵan jer, san soraw nomerin bildiredi
+1910|где найден ответ, цифра — номер вопроса|soraw juwabı tabılǵan jer, san soraw nomerin bildiredi
+1911|Вернуться к модулю|Modulge qaytıw
+1912|Попробовать снова (осталось {}|Qayta urınıw ({} qaldı
+1913|Попытки закончились|Urınıwlar tawsılǵan
+1914|Можно попросить у учителя дополнительную попытку|Ustazdan qosımsha urınıw sorawıńız múmkin
+1915|Посмотреть ответы|Juwaplardı kóriw
+1916|Средняя оценка|Ortasha baha
+1917|Оценённые занятия|Bahalanǵan sabaqlar
+1918|Посещаемость не отмечена|Qatnas belgilenbegen
+1919|Ещё не поставлено|Ele qoyılmaǵan
+1920|В этом месяце оценок ещё нет|Bul ayda ele baha qoyılmaǵan
+1921|упражнения|shınıǵıwlar
+1922|Упражнения ещё не выполнены|Shınıǵıwlar ele islenbegen
+1923|В этом месяце баллов ещё нет|Bul ayda ele ball joq
+1924|Упражнения каждого урока (a/b или c/d) дают до 35 баллов и переводятся в 10-балльную шкалу|Hár sabaq (a/b yamasa c/d) shınıǵıwları 35 balldan jıynaladı hám 10 ballıqqa ótedi
+1925|Считается только первая попытка|Tek birinshi urınıw esaplanadı
+1926|-балльная система начнётся с 1 января 2027 года|ballıq sistema 2027-jıl 1-yanvardan baslanadı
+1927|Оценки, которые учитель ставит на каждом занятии (не более {} баллов за занятие|Ustaz hár sabaqta qoyatuǵın bahalar (bir sabaqta kóbi menen {} ball
+1928|Они входят и в общий рейтинг|Olar ulıwma reytingke de qosıladı
+1929|баллов, по навыкам|ballıq, skiller boyınsha
+1930|в разделе «Экзамены|Imtixanlar» bóliminde
+1931|Результаты по группам ведутся отдельно|Topar boyınsha nátiyjeler bólek júritiledi
+1932|В рейтинг идёт только первая попытка|Reytingke tek birinshi urınıw esaplanadı
+1933|результатов|nátiyje
+1934|Оценки учителя|Ustaz qoyǵan bahalar
+1935|Экзамен 100-балльный, по навыкам|Imtixan 100 ballıq, skiller boyınsha
+1936|балл за день экзамена (0–{}) — в «Рейтинге»|imtixan kúnindegi ball (0–{}) «Reyting»de
+1937|ПРЕДСТОЯЩИЙ ЭКЗАМЕН|KÚTILIP ATÍRǴAN IMTIXAN
+1938|Появится здесь, как только учитель введёт баллы|Ustaz ball kirgiziwi menen usı jerde kórinedi
+1939|В этой группе экзамен ещё не назначен|Bul toparda ele imtixan belgilenbegen
+1940|Другие результаты|Basqa nátiyjeler
+1941|Все направления в одном рейтинге|Barlıq baǵdarlar bir reytingte
+1942|Показаны первые 10 мест и ваше место|Birinshi 10 qatar hám sizdiń ornıńız kórsetiledi
+1943|Если вы в нескольких группах, каждая учитывается отдельно|Bir neshe toparda bolsańız, hár bir topar bólek qatnasadı
+1944|Живой рейтинг|Janlı reyting
+1945|В английском Beginner–Intermediate балл идёт от упражнений (Turbo|Inglis tili Beginner–Intermediate’da ball shınıǵıwlardan shıǵadı (Turbo
+1946|половина), в остальных группах его ставит учитель|yarımı), qalǵan toparlarda onı ustaz qoyadı
+1947|в английском — баллы первых попыток этого месяца, в Kids, русском и турецком — балл, который ставит учитель на занятии (не более|inglis tilinde usı ayda alınǵan birinshi urınıw balları, Kids, rus hám túrk tilinde ustaz hár sabaqta qoyǵan ball (bir sabaqta kóbi menen
+1948|У вас|Sizde
+1949|ежедневные баллы от учителя|ustaz qoyǵan kúnlik ballar
+1950|баллы учителя за каждое занятие|ustaz hár sabaqta qoyǵan ballar
+1951|балл за упражнения каждого урока|hár sabaq shınıǵıwları balı
+1952|баллы первых попыток|birinshi urınıw balları
+1953|Топ|Top
+1954|ученики учителя|ustaz oqıwshıları
+1955|Баллы других учеников примерные (демо|Basqa oqıwshılar balları úlgi (demo
+1956|Моя группа|Toparım
+1957|УЧЕНИКИ|OQÍWSHÍLAR
+1958|ДНИ ЗАНЯТИЙ|SABAQ KÚNLERI
+1959|ВРЕМЯ|WAQÍT
+1960|КАБИНЕТ|XANA
+1961|ДАТЫ ЗАНЯТИЙ|SABAQ SÁNELERI
+1962|УЧЕНИК|OQÍWSHÍ
+1963|Чат группы|Topar chatı
+1964|Совпадает с баллом в общем рейтинге|Bul ulıwma reytingtegi ball menen birdey
+1965|учитель ставит до {} баллов за каждое занятие|ustaz hár sabaqta {} balldan qoyadı
+1966|Ваши оценки по дням|Óz bahalarıńız kúnbe-kún
+1967|упражнения каждого урока (a/b или c/d) оцениваются по 10 баллам, считается первая попытка|hár sabaq (a/b yamasa c/d) shınıǵıwları 10 ballıqta bahalanadı, birinshi urınıw esaplanadı
+1968|Ваши баллы по дням|Óz ballarıńız kúnbe-kún
+1969|в английском балл складывается из первых попыток тестов модуля (за часть урока ~35, за модуль не более|inglis tilinde ball modul testleriniń birinshi urınıwınan jıynaladı (bir sabaq bóliminde ~35, bir modulde kóbi menen
+1970|так как занятия каждый день, балл в рейтинг идёт делённым на 2|sabaq hár kúni bolǵanı ushın reytingke ball 2 ge bólinip túsedi
+1971|в результатах навыков — полный балл|skill nátiyjelerinde tolıq ball
+1972|максимум за каждое занятие {} баллов|hár bir sabaqtaǵı maksimum {} ball
+1973|Баллы вводит учитель|Ballardı ustaz kirgizedi
+1974|Баллы считаются по результатам уроков (пример|Ballar sabaq nátiyjelerinen esaplanadı (úlgi
+1975|Напишите сообщение|Xabar jazıń
+1976|Напишите первым|Birinshi bolıp jazıń
+1977|Данные об оплате ещё не загружены|Tólem maǵlıwmatları ele júklenbegen
+1978|Данные синхронизируются с панелью администратора|Maǵlıwmatlar administrator paneli menen sinxronlanadı
+1979|Остаток|Qalǵan
+1980|Не оплачено|Tólenbegen
+1981|Оплачено полностью|Tólem tolıq tólengen
+1982|12 дней с занятия, но не позже конца месяца|qatnastan 12 kún, biraq ay aqırınan aspaydı
+1983|Срок прошёл|Múddet ótti
+1984|Назначенная дата|Belgilengen sáne
+1985|У вас есть долг|Qarızıńız bar
+1986|Чтобы продолжить, укажите дату оплаты|Dawam etiw ushın tólem sánesin belgileń
+1987|Сохранить дату|Sáneni saqlaw
+1988|Раздел оплат и истории откроется после выбора даты оплаты|Tólemler hám tariyx bólimi tólem sánesin belgilegennen keyin ashıladı
+1989|Начисления (−) и оплаты (+) по датам, новые сверху|Sistema qarızı (−) hám tólemler (+) sánesi boyınsha, jańası joqarıda
+1990|Только просмотр|Tek kóriw ushın
+1991|Дата оплаты указана (ученик|Tólem sánesi belgilendi (oqıwshı
+1992|Учитель ещё не указал модуль|Ustaz ele modul kirgizbegen
+1993|Результаты|Nátiyjeler
+1994|Баллы берутся из первых попыток|Ballar birinshi urınıwlardan alınadı
+1995|Баллы одногруппников примерные (демо|Toparlaslar balları úlgi (demo
+1996|Чат открыт только учителю и ученикам этой группы|Chat tek usı topar oqıtıwshısı hám oqıwshılarına ashıq
+1997|Сообщения о новых модулях, заданиях и оценках|Jańa modul, tapsırma hám bahalar haqqındaǵı xabarlar
+1998|Личное|Jeke
+1999|Имя и телефон меняет только администратор (изменения сохраняются в истории|At hám telefondı tek administrator ózgertedi (ózgerisler audit tariyxında saqlanadı
+2000|Значки|Nıshanlar
+2001|Заменить фото|Súwretti almastırıw
+2002|Загрузить фото|Súwret júklew
+2003|Нет группы|Topar joq
+2004|Изучение слов|Sóz úyreniw
+2005|Результаты экзаменов (100 баллов|Imtixan nátiyjeleri (100 ball
+2006|Результаты и чат группы|Nátiyjeler hám topar chatı
+2007|Оплаты и задолженность|Tólemler hám qarızdarlıq
+2008|Данные и выход|Maǵlıwmatlar hám shıǵıw
+2010|Нельзя отметить больше {}|Tap {} den artıq belgilep bolmaydı
+2011|сначала снимите одно|aldın birewin alıp taslań
+2012|минимум|minimum
+2013|В этом разделе копирование и вставка отключены|Bul bólimde nusqa kóshiriw hám qoyıw óshirilgen
+2015|Учитель ещё не открыл этот модуль|Bul moduldı ustaz ele ashpaǵan
+2016|Учитель ещё не открыл эту часть ({} {}|Ustaz bul bólimdi ({} {}) ele ashpaǵan
+2017|Этот курс за вами не закреплён|Bul kurs sizge biriktirilmegen
+2018|Учитель ещё не открыл этот навык|Bul skilldi ustaz ele ashpaǵan
+2019|Материал этой части ещё не загружен|Bul bólim materialı ele júklenbegen
+2020|После начала у вас будет {} минут|Baslaǵanıńızdan soń {} minut waqtıńız bar
+2021|Когда время выйдет, ответы сдадутся автоматически|Waqıt pitse, juwaplar avtomat tapsırıladı
+2022|Вы готовы|Tayarsız ba
+2023|Да, начать|Awa, baslaw
+2024|я раскрыл все темы|men barlıq temalardı jazǵan edim
+2025|Причину писать не обязательно, но так учителю будет понятнее|Sebebin jazıwıńız shárt emes, biraq jazsańız ustazǵa túsinikli boladı
+2026|Отправить учителю|Ustazǵa jiberiw
+2028|Ошибка|Qáte
+2030|Ошибка проверки|Tekseriwde qáte
+2031|Ответьте на все вопросы|Barlıq sorawlarǵa juwap beriń
+2032|Сначала ответьте на все вопросы|Aldın barlıq sorawlarǵa juwap beriń
+2033|Нужно не менее {} слов, у вас {}|Keminde {} sóz kerek, sizde {}
+2034|Всё равно сдать|Báribir tapsırasız ba
+2035|Попытка будет засчитана|Urınıw esapqa alınadı
+2036|Подтвердите сдачу|Tapsırıwdı tastıyıqlań
+2037|После сдачи эта попытка завершится|Tapsırǵannan keyin bul urınıw juwmaqlanadı
+2038|Ошибка при сдаче|Tapsırıwda qáte
+2039|секунд — отметьте ответы, затем сдадутся автоматически|sekund ishinde juwaplardı belgileń, soń avtomat tapsırıladı
+2040|прослушивание начнётся автоматически|tıńlaw avtomat baslanadı
+2041|вопросы|sorawlar
+2042|секунд — начните {}{}-е прослушивание, иначе ответы сдадутся автоматически|sekund ishinde audionı {}{}-ret tıńlawdı baslań, bolmasa juwaplar avtomat tapsırıladı
+2043|Аудио не загрузилось|Audio júklenbedi
+2044|Аудио не воспроизвелось|Audio oynatılmadı
+2045|попробуйте ещё раз|qayta urınıp kóriń
+2046|Аудио загружается|Audio júklenbekte
+2047|Аудио готово|Audio tayar
+2048|— нажмите «Прослушать аудио» ещё раз|Audionı tıńlaw» dı jáne basıń
+2049|Не загрузилось|Júklenbedi
+2050|Браузер не поддерживает воспроизведение аудио (демо|Brauzer audio oynatıwdı qollamaydı (demo
+2051|Откроются разбор и ответы|Analiz hám juwaplar ashıladı
+2052|Ваши попытки не закроются|Qayta urınıwlarıńız jabılmaydı
+2053|Если открыть ответы, оставшиеся попытки этого задания закроются|Juwaplardı ashsańız, bul tapsırmanıń qalǵan urınıwları jabıladı
+2054|Продолжить|Dawam etesiz be
+2055|Да, показать|Awa, kórsetiw
+2056|Фото удалено|Súwret óshirildi
+2057|Не удалось связаться с облаком|Bult penen baylanısıp bolmadı
+2058|Кабинет ученика|Oqıwshı kabineti
+2059|Балл за занятие|Sabaq balı
+2060|Связь с облаком восстановлена|Bult penen baylanıs tiklendi
+2061|чтобы введённое сохранилось в облаке, обновите страницу|kirgizgenlerińiz bultqa saqlanıwı ushın betti jańalań
+2062|введённые изменения пока сохраняются только в этом браузере|kirgizgen ózgerisleriniz házirshe tek usı brauzerde saqlanbaqta
+2063|Ждём восстановления связи|Baylanıs tikleniwin kútpektemiz
+2064|Панель не подключена к облаку|Panel bultqa jalǵanbaǵan
+2065|Данные из облака не загрузились|Maǵlıwmatlar bulttan júklenbedi
+2066|В этом браузере панель не подключена к облаку, поэтому видимые данные не настоящие (пример|Bul brauzerde panel bultqa jalǵanbaǵan, sonlıqtan kórinip turǵan maǵlıwmatlar haqıyqıy emes (úlgi
+2067|Ничего здесь не вводите|Bul jerde hesh nárse kirgizbeń
+2068|войдите заново со своим паролем|qayta kirip, bult parolıńız benen kiriń
+2069|Настоящие данные из облака не загружены, видимые данные не настоящие|Haqıyqıy maǵlıwmatlar bulttan júklep alınbadı, kórinip turǵan maǵlıwmatlar haqıyqıy emes
+2070|Проверьте интернет и войдите снова|Internetti tekserip, qayta kiriń
+2071|Да, подтверждаю|Awa, tastıyıqlayman
+2072|Направления (не менее одного|Baǵdarlar (keminde birewi
+2073|Отметьте хотя бы одно направление (Английский / Турецкий / Русский / Kids|Keminde bir baǵdardı belgileń (Inglis / Túrk / Rus / Kids
+2074|Направления учителя (не более 2|Oqıtıwshı baǵdarları (kóbi menen 2
+2075|Один учитель может вести не более 2 направлений|Bir oqıtıwshı kóbi menen 2 baǵdarda sabaq bere aladı
+2076|Выберите для учителя хотя бы 1 направление|Oqıtıwshı ushın keminde 1 baǵdar tańlań
+2077|Учитель может иметь не более 2 направлений|Oqıtıwshı kóbi menen 2 baǵdar tańlay aladı
+2078|Можно выбрать не более 2 направлений|Kóbi menen 2 baǵdar tańlaw múmkin
+2079|По этому направлению нет учителя|Bul baǵdarda oqıtıwshı joq
+2080|введите телефон полностью (+998 90 123 45 67) или оставьте пустым|telefon nomerin tolıq kirgiziń (+998 90 123 45 67) yamasa bos qaldırıń
+2086|Маркетинг-менеджер|Marketing menedjer
+2087|Мобилограф|Mobilograf
+2088|Графический дизайнер|Grafik dizayner
+2090|Сотрудник маркетинга|Marketing xızmetkeri
+2091|Без даты|Sánesiz
+2092|Опоздал|Keshikken
+2093|Предстоящие|Keleshek
+2094|на дополнительное|qosımshaǵa
+2095|Распределено|Bólistirildi
+2096|Директор|Direktor
+2097|Менеджер филиала|Filial menedjeri
+2099|Панель директора|Direktor paneli
+2100|Панель менеджера филиала|Filial menedjeri paneli
+2101|Панель администратора|Administrator paneli
+2102|Этот аккаунт ({}) не может войти в эту панель|Bul akkaunt ({}) usı panelge kire almaydı
+2103|— войдите сюда|ǵa kiriń
+2104|Его панель отдельная|Onıń paneli bólek
+2105|Обслуживающий персонал|Xızmet kórsetiwshi xızmetker
+2109|Наличные|Naq
+2111|Терминал|Terminal
+2112|Настройка входа|Kiriwdi sazlaw
+2113|Вход в систему|Sistemaǵa kiriw
+2114|Введите номер телефона и придумайте 4-значный PIN|Telefon nomerińizdi kirgiziń hám 4 xanalı PIN oylap tabıń
+2115|В следующий раз войдёте с ними|Keyingi ret usılar menen kiresiz
+2116|Введите номер телефона и пароль|Telefon nomerińiz hám parolıńızdı kirgiziń
+2117|Новый PIN (4 цифры|Jańa PIN (4 san
+2118|Повторите PIN|PINdi qaytalań
+2119|Сохранить и войти|Saqlaw hám kiriw
+2120|Забыли PIN|PINdi umıttıńız ba
+2121|Сбросить|Qayta ornatıw
+2122|Слишком много неверных попыток|Júdá kóp qáte urınıw
+2123|секунд — затем попробуйте снова|sekundtan keyin qayta urınıp kóriń
+2124|Введите телефон полностью (9 цифр|Telefon nomerin tolıq kirgiziń (9 san
+2125|PIN должен состоять ровно из 4 цифр|PIN tap 4 sannan ibarat bolsın
+2126|Пароль должен быть из 4–12 цифр|Parol 4–12 sannan ibarat bolsın
+2127|PIN-коды не совпадают|PIN kodlar birdey emes
+2128|Слишком простой PIN|Júdá ańsat PIN
+2129|Выберите другой|Basqasın tańlań
+2130|Браузер не смог сохранить данные|Brauzer maǵlıwmattı saqlay almadı
+2131|Выйдите из режима инкогнито|Jasırın rejimnen shıǵıń
+2132|Нет связи с облаком (библиотека не загрузилась|Bult penen baylanıs ornatılmadı (kitapxana júklenbedi
+2133|Этот аккаунт для другой панели|Bul esap basqa panel ushın
+2134|Облачный аккаунт не найден в списке сотрудников|Bult esabı xızmetkerler diziminde tabılmadı
+2135|Обратитесь к директору|Direktorǵa múrájat etiń
+2136|Проверьте интернет и попробуйте снова|Internetti tekserip, qayta urınıp kóriń
+2137|Неверный телефон или пароль|Telefon yamasa parol nadurıs
+2138|Неверный телефон или PIN|Telefon yamasa PIN nadurıs
+2139|Осталось попыток|Qalǵan urınıwlar
+2140|Сохранённые телефон и PIN удалятся, вы зададите новые|Saqlanǵan telefon hám PIN óshiriledi, jańasın ornatasız
+2141|Остальные данные не удалятся|Basqa maǵlıwmatlar óshpeydi
+2142|Проверьте даты начала и окончания|Baslanıw hám tamamlanıw sánelerin tekseriń
+2143|Выберите хотя бы один день занятий|Keminde bir sabaq kúnin tańlań
+2144|Вместимость группы не должна превышать вместимость кабинета|Topar sıyımlılıǵı xana sıyımlılıǵınan aspawı kerek
+2145|Название|Atı
+2146|Дни занятий|Sabaq kúnleri
+2147|Кабинет|Xana
+2148|Вместимость|Sıyımlılıq
+2149|Начало|Baslanıw
+2150|Окончание|Tamamlanıw
+2151|Цена|Baha
+2152|начиная с завтрашнего дня|erteńgi kúnnen baslap
+2153|Группа с таким названием уже есть|Bul topar atı bar
+2154|Группа создана|Topar jaratıldı
+2155|Данные и название группы обновлены|Topar maǵlıwmatları hám atı jańalandı
+2156|Данные группы сохранены|Topar maǵlıwmatları saqlandı
+2157|Введите полностью имя и телефон с +998|At hám +998 menen telefondı tolıq kirgiziń
+2158|Ученик не найден|Oqıwshı tabılmadı
+2159|— аккаунт восстановлен|akkauntı tiklendi
+2160|новая группа выбирается отдельно|jańa topar bólek tańlanadı
+2161|Ученик или группа не найдены|Oqıwshı yamasa topar tabılmadı
+2162|В закрытую группу добавить нельзя|Jabılǵan toparǵa qosıp bolmaydı
+2163|Дата пробного должна быть в пределах дат группы|Sınaw sánesi topar sáneleri aralıǵında bolsın
+2164|Ученик уже есть в этой группе|Oqıwshı bul toparda bar
+2165|В группе нет свободных мест|Toparda bos orın joq
+2166|Добавлен на пробный урок|Sınawǵa qosıldı
+2167|Запись в группе не найдена|Topardaǵı jazıw tabılmadı
+2168|Восстановить можно только ученика из архива|Tek arxivtegi oqıwshını tiklew múmkin
+2169|Выберите группу|Topardı tańlań
+2170|Выберите другую группу|Basqa topardı tańlań
+2171|В закрытую группу вернуть нельзя|Jabılǵan toparǵa qaytarıp bolmaydı
+2172|Ученик уже есть в этой группе|Oqıwshı bul toparda álleqashan bar
+2173|Возвращён из архива в эту же группу (на пробный|Arxivten usı toparǵa qaytarıldı (sınaw sabaǵına
+2174|Переведён из архива в другую группу|Arxivten basqa toparǵa ótkerildi
+2175|Ученик не заморожен|Oqıwshı muzlatılmaǵan
+2176|Дата возврата не может быть раньше даты заморозки ({}|Qaytıw sánesi muzlatılǵan sáneden ({}) aldın bolmasın
+2177|Возвращён в группу|Toparǵa qaytarıldı
+2178|Возвращён в группу из заморозки|Muzlatıwdan toparǵa qaytarıldı
+2179|Заполните даты и причину заморозки|Muzlatıw sáneleri hám sebebin toltırıń
+2180|Заморожен|Muzlatıldı
+2181|Выбранная группа закрыта или в ней нет мест|Tańlanǵan topar jabıq yamasa onda bos orın joq
+2182|Ученик уже есть в этой группе|Oqıwshı ótetuǵın toparda bar
+2183|Выберите дату начала в новой группе|Jańa topar qaysı sáneden baslanıwın tańlań
+2184|Дата не может быть раньше даты вступления в старую группу ({}|Sáne eski toparǵa qosılǵan sáneden ({}) aldın bolmaydı
+2185|Дата не может быть позже окончания новой группы ({}|Sáne jańa topar tamamlanıw sánesinen ({}) keyin bolmaydı
+2186|Сменил группу|Topar almastırdı
+2187|Ушёл после пробного урока|Sınaw sabaǵınan keyin ketti
+2188|Удалён, не придя на пробный урок|Sınaw sabaǵına kelmey óshirildi
+2189|Активный ученик удалён|Aktiv oqıwshı óshirildi
+2190|с даты|sáneden
+2191|Сумма оплаты — кратно 1 000 сум, и способ оплаты должен быть верным|Tólem summası 1 000 sum birliginde hám tólem usılı durıs kirgizilsin
+2192|сум оплата|sum tólem
+2193|Введите доли обоих филиалов|Eki filial úlesin kirgiziń
+2194|Всего должно быть 100%|Jámi 100% bolıwı kerek
+2195|Этот месяц утверждён|Bul ay tastıyıqlanǵan
+2196|Сохранённое распределение изменить нельзя|Saqlanǵan bólistiriwdi ózgertip bolmaydı
+2197|Доли маркетинга сохранены|Marketing úlesleri saqlandı
+2198|Сумма должна быть в целых сумах|Summa pútin sumda bolıwı kerek
+2199|Время занятий пересекается|Sabaq waqtı soqlıǵısadı
+2200|Выберите другую группу|Basqa topar tańlań
+2201|— добавлен в группу (параллельно|toparǵa qosıldı (parallel
+2202|Введите цену кратно 1 000 сум|Bahanı 1 000 sum birliginde kirgiziń
+2203|Выберите, с какого месяца действует цена|Baha qaysı aydan baslanıwın tańlań
+2204|Месячная цена изменена|Aylıq baha ózgertildi
+2205|— начиная с этого месяца|aydan baslap
+2206|Лиды (колл-оператор|Lidler (call operator
+2207|Новые записи|Jańa jazılǵanlar
+2208|На тест|Test sheshiwge
+2209|Придут позже|Keyinirek keletuǵınlar
+2210|Ожидание|Kútiw
+2211|Подходящие группы|Say toparlar
+2212|Готовые группы|Tayar toparlar
+2213|В лидах|Lidde
+2214|Удалён из лидов|Lidten óshirildi
+2215|На пробном уроке|Sınaw sabaǵında
+2216|Удалён, не посетив занятие|Sabaqqa qatnaspay óshirildi
+2217|Удалён после пробного урока|Sınaw sabaǵınan keyin óshirildi
+2220|Телефон|Telefon
+2221|Рекомендация|Usınıs
+2222|Сайт|Sayt
+2223|Введите название|Atın kirgiziń
+2224|Такой источник уже есть|Bunday derek bar
+2225|Введите название источника|Derek atın kirgiziń
+2226|Источник клиента|Klient deregi
+2227|Создать источник|Derek jaratıw
+2228|Отмена|Biykar
+2229|Удалить|Óshirilsin be
+2230|Запись в лидах сохранится|Lidlerdegi jazıw saqlanadı
+2231|Да, удалить|Awa, óshiriw
+2232|Дорого|Qımbat
+2233|Время не подошло|Waqtı say kelmedi
+2234|Не взял трубку|Telefondı kótermedi
+2235|Выбрал другой центр|Basqa oraydı tańladı
+2236|Потерял интерес|Qızıqpay qaldı
+2237|Далеко расположено|Jaylasıwı uzaq
+2239|Имя или фамилия|Atı yamasa familiyası
+2240|чтобы перенести карточку, снимите замок с исходного раздела|kartanı kóshiriw ushın derek bólim qulıbın ashıń
+2241|микрорайон / 21-микрорайон|mikrorayon / 21-mikrorayon
+2242|Доска лидов|Lidler taxtası
+2243|Лиды за месяц|Aylıq lidler
+2244|Раздел|Bólim
+2245|Все разделы|Barlıq bólimler
+2246|Сняв замок, зажмите карточку лида|Qulıp ashılǵannan keyin lid kartasın tıshqannıń
+2247|правой кнопкой мыши|oń túymesin basıp turıp
+2248|и перетащите в любой раздел|qálegen bólimge tartıń
+2249|Все учителя|Barlıq oqıtıwshılar
+2250|Кто ввёл|Kim kirgizgen
+2251|Все сотрудники|Barlıq xızmetkerler
+2252|Источник|Derek
+2253|Все источники|Barlıq derekler
+2254|Статус|Status
+2255|Все статусы|Barlıq statuslar
+2256|Дата ввода|Kirgizilgen sáne
+2257|Образец доски|Úlgi taxta
+2259|микрорайон|mikrorayon

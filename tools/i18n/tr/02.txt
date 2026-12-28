@@ -1,0 +1,408 @@
+330|Остановить|Toqtatıw
+331|Подтвердить|Tastıyıqlaw
+332|Наблюдение урока|Sabaq baqlaw
+333|завершено|tamamlanǵan
+334|Месячная оценка по 100-балльной шкале|Aylıq 100 ballıq bahalaw
+335|Вид|Kórinis
+336|Общий рейтинг|Ulıwma reyting
+337|Все должности|Barlıq lawazımlar
+338|Сертификат B2 +2, C1 +4 добавляются отдельно|B2 sertifikat +2, C1 +4 bólek qosıladı
+339|Менеджер и команда маркетинга не участвуют|Menedjer hám marketing komandası qatnaspaydı
+340|Место|Orın
+341|Сертификат|Sertifikat
+342|По этому фильтру сотрудники не найдены|Bul filtr boyınsha xızmetker tabılmadı
+343|Лучшая тройка|Kúshli úshlik
+344|набравшие больше всего баллов|eń kóp ball toplaǵanlar
+345|Этот месяц|Usı ay
+346|Общий|Ulıwma
+347|Нет сотрудников для рейтинга|Reyting ushın xızmetker joq
+348|место — ваше|orındasız
+349|Вы лидер|Siz jetekshisiz
+350|Удерживайте позицию|Orındı uslap qalıń
+351|До следующей ступени не хватает {} балл.|Bir basqısh joqarıǵa {} ball jetpeydi
+352|до тройки {}{} балл.|úshlikke {}{} ball
+354|Недельный отчёт о наблюдении уроков|Háptelik sabaq baqlaw esabatı
+355|Подготовить новые учебные материалы|Jańa oqıw materialların tayarlaw
+356|Для плана на следующий месяц|Keyingi ay jobası ushın
+357|Этап ещё не определён|Basqısh ele belgilenbegen
+358|Текущий|Házirgi
+359|Высший этап|Eń joqarı basqısh
+360|Следующий|Keyingi
+361|Задача не введена|Wazıypa kirgizilmegen
+362|Задача|Wazıypa
+363|Нет задач|Wazıypa joq
+364|Подтверждено|Tastıyıqlanǵan
+365|Не подтверждено|Tastıyıqlanbaǵan
+366|Месяц сдачи следующего сертификата|Keyingi sertifikat tapsırıw ayı
+367|Название задачи|Wazıypa atı
+368|всего|jámi
+369|Сохранено|Saqlandı
+370|Аванс|Avans
+371|Бонус|Bonus
+372|Цель|Maqset
+373|удалить|óshiriw
+374|Янв|Yan
+375|Фев|Fev
+376|Апр|Apr
+377|Авг|Avg
+378|Окт|Okt
+379|Ноя|Noy
+380|Дек|Dek
+381|Определяет директор|Direktor belgileydi
+382|Подробнее|Tolıǵıraq
+383|Остаток суммы|Qalǵan summa
+384|Рабочий день|Jumıs kúni
+385|раб. дней|jumıs kúni
+386|Новых уведомлений пока нет|Házirshe jańa bildiriw joq
+387|Главная|Bas bet
+388|Тип недели|Hápte túri
+389|Горизонтально|Gorizontal
+390|Компактно|Ixsham
+391|Воскресенье и особые дни|Ekshembi hám arnawlı kúnler
+392|новый|jańa
+393|дн.|kún
+394|В этот тип дней занятий нет|Bul kún túri ushın sabaq joq
+395|Сейчас|Házir
+396|занятий|sabaq
+397|Изменить дату|Sáneni ózgertiw
+398|Самая поздняя допустимая дата|Eń kesh ruqsat etilgen sáne
+399|Нельзя выбрать прошедшую дату|Ótken sáneni belgilep bolmaydı
+400|Дата не должна быть позже {}|Sáne {} dan aspawı kerek
+401|Дата оплаты сохранена|Tólem sánesi saqlandı
+402|Подготовьте график наблюдений на следующую неделю|Keyingi hápte ushın baqlawlar kestesin tayarlań
+403|Проверить готовность классов|Klass xanaları tayarlıǵın tekseriw
+404|Проверьте оборудование и чистоту в каждом кабинете и отправьте отчёт|Hár bir xanada úskeneler hám tazalıqtı tekserip, esabat jiberiń
+405|План|Joba
+406|Текущая зарплата|Házirgi aylıq
+407|Уроки за другого учителя|Basqa oqıtıwshı sabaqları
+408|Проверенные домашние задания|Tekserilgen homework
+409|Принятые speaking|Alınǵan speaking
+410|Наблюдение за уроком|Sabaq baqlaw
+411|Провести урок за другого учителя|Basqa oqıtıwshı sabaǵın ótiw
+412|Текущий сертификат|Házirgi sertifikat
+413|В этом месяце наблюдений ещё не было|Bul ay ele sabaq baqlanbaǵan
+414|В этом месяце уроков не проведено|Bul ay sabaq ótilmegen
+419|Часть|Bólim
+420|Уровень|Dáreje
+421|Модуль|Modul
+422|Повторить|Qayta urınıw
+423|Попробуйте снова|Qayta urınıp kóriń
+424|Открыть|Ashıw
+425|нет занятий и посещаемости|sabaq hám qatnas joq
+427|Загружается из облака|Bulttan júklenbekte
+428|Сохраняется|Saqlanbaqta
+429|повторная попытка|qayta urınılmaqta
+430|Нажмите|Basıń
+431|секунд|sekund
+432|Проверьте интернет|Internetti tekseriń
+433|Язык|Til
+435|Скопировано|Kóshirip alındı
+436|Отправлено|Jiberildi
+437|Обновите страницу и попробуйте снова|Betti jańalap, qayta urınıp kóriń
+438|Принять|Qabıl etiw
+439|Записывается|Jazılmaqta
+440|Перезаписать|Qayta jazıw
+441|Главное меню|Tiykarǵı menyu
+443|Учитель|Ustaz
+444|и|hám
+445|Руководство|Basshılıq
+446|За этот месяц бонусов и штрафов нет|Bul ay ushın bonus yamasa járiyma belgilenbegen
+447|Общее влияние|Jámi tásir
+448|Рейтинг сотрудников ещё не рассчитан|Xızmetkerler reytingi ele esaplanbaǵan
+449|Он обновляется автоматически, когда открыта панель директора, менеджера филиала или админа|Ol direktor, filial menedjeri yamasa admin paneli ashılǵanda avtomat jańalanadı
+450|Сумма баллов по месяцам с начала учебного года (с {})|Oqıw jılı basınan ({}dan) hár ay toplanǵan ballar jıyındısı
+451|Действует фильтр по филиалу и должности|Filial hám lawazım filtri ámel etedi
+452|вы|siz
+453|Обновлено|Jańalanǵan
+454|Бонус за сертификат|Sertifikat bonusı
+455|Месячный рейтинг|Aylıq reyting
+456|Общий (учебный год|Ulıwma (oqıw jılı
+459|Свободная тема|Erkin tema
+460|Индивидуальный|Individual
+462|Сб|Sh
+463|занятие (Part|sabaq (Part
+464|последний|aqırǵı
+465|Выберите уровень|Dárejeni tańlań
+466|Выбранный способ|Tańlanǵan usıl
+467|тему пишу сам(а)|temanı ózim jazaman
+468|Можно изменить, пока не записана первая тема|Birinshi tema jazılǵansha ózgertiw múmkin
+469|Вернуться к способу «по уровню» (уроки платформы)|Dáreje boyınsha (platforma sabaqları) usılına qaytıw
+470|ИЛИ|YAMASA
+471|СПОСОБ|USÍL
+472|Если уровень не нужен, вы сами пишете тему каждого занятия и ставите 0–{} баллов|Dáreje kerek bolmasa, hár sabaq temasın ózińiz jazasız hám hár sabaqqa 0–{} ball qoyasız
+473|У ученика уроки платформы не открываются, он видит только свои баллы|Oqıwshıda platforma sabaqları ashılmaydı, ol tek ballarıń kóredi
+474|Способ выбирается один раз в начале группы|Usıl topar basında bir ret tańlanadı
+475|Тему пишу сам(а)|Temanı ózim jazaman
+476|Способ выбирается в начале группы|Usıl topar basında tańlanadı
+477|занятия начались, изменить нельзя|sabaqlar baslanǵan, ózgertip bolmaydı
+478|Индивидуальная группа|Individual topar
+479|тему занятия пишет учитель|sabaq temasın ustaz ózi jazadı
+480|занятия по уровню (платформа|sabaqlar dáreje boyınsha (platforma
+481|Теперь тему каждого занятия пишете вы|Endi hár sabaq temasın ózińiz jazasız
+482|Теперь выберите уровень и модуль|Endi dáreje hám moduldı tańlań
+483|— в этой группе вы сами пишете тему каждого занятия и ставите 0–{} баллов|toparında hár sabaq temasın ózińiz jazasız hám hár sabaqqa 0–{} ball qoyasız
+484|Уроки платформы (модули) у ученика не открываются|Oqıwshıda platforma sabaqları (moduller) ashılmaydı
+485|После записи первой темы способ изменить нельзя|Birinshi tema jazılǵannan keyin usıldı ózgertip bolmaydı
+486|открытые сейчас закроются|házir ashıqları jabıladı
+487|ПЕРЕД НАЧАЛОМ ЗАНЯТИЯ|SABAQTÍ BASLAWDAN ALDÍN
+488|выберите уровень и модуль|dáreje hám moduldı tańlań
+489|Сначала выберите уровень английского, затем модуль (тема вручную не пишется|Aldın inglis tili dárejesin, keyin moduldı tańlań (tema qolda jazılmaydı
+490|После выбора посещаемость откроется автоматически, у учеников откроется только выбранная часть (пройденные модули остаются открытыми|Tańlaǵannan keyin qatnas avtomat ashıladı, oqıwshılarda tek tańlanǵan bólim ashıladı (ótilgen moduller ashıq qaladı
+491|Выбор можно изменить, пока посещаемость не отмечена|Qatnas belgilengenshe tańlawdı ózgertiw múmkin
+492|Модуль занятия|Sabaq modulı
+493|Сначала выберите уровень|Aldın dárejeni tańlań
+494|Выберите модуль|Moduldı tańlań
+495|выберите модуль|moduldı tańlań
+496|Перед каждым занятием обязательно выбрать модуль|Hár bir sabaqtan aldın modul tańlaw májbúriy
+497|INTERMEDIATE ЗАВЕРШЁН|INTERMEDIATE TAMAMLANDÍ
+498|Какой курс проходите с группой дальше|Topar menen keyingi qaysı kurstı ótesiz
+499|дошла до последнего занятия уровня Intermediate (12 b)|Intermediate dárejesiniń aqırǵı sabaǵına (12 b) jetti
+500|курс группы изменится, после этого тему каждого занятия пишете вы (списка модулей и материалов для этих курсов пока нет|topar kursı ózgeredi, sonnan keyin hár sabaq temasın ózińiz jazasız (bul kurslarda moduller dizimi hám materiallar házirshe joq
+501|СЛЕДУЮЩИЕ КУРСЫ|KEYINGI KURSLAR
+502|Эти курсы закрыты|Bul kurslar qulıplı
+503|когда группа закончит Intermediate (занятие 12 b), система спросит, какой курс вы выбираете|topar Intermediate dárejesin pitkergende (12 b sabaǵı) qaysı birin ótiwińiz soraladı
+504|Курс группы станет «{}»|Topar kursı «{}» boladı
+505|У учеников модули Intermediate закроются|Oqıwshılarda Intermediate modulleri jabıladı
+506|в этом курсе пока нет раздела «Модули» и материалов|bul kursta Moduller bólimi hám materiallar házirshe joq
+507|Тему каждого занятия пишете вы, без темы посещаемость не отмечается|Hár sabaq temasın ózińiz jazasız, temasız qatnas belgilenbeydi
+508|Выбрать курс|Kurstı tańlaw
+509|Курс выбирается после занятия Intermediate 12 b|Kurs Intermediate 12 b sabaǵınan keyin tańlanadı
+510|Курс выбран|Kurs tańlandı
+511|Intermediate завершён|Intermediate tamamlandı
+512|курс теперь «{}»|kurs «{}» boldı
+513|Теперь вы пишете тему занятия|Endi sabaq temasın jazasız
+514|напишите тему занятия|sabaq temasın jazıń
+515|В этом курсе нет списка модулей|Bul kursta moduller dizimi joq
+516|тему (модуль) каждого занятия пишете вы|hár sabaq temasın (modulın) ózińiz jazasız
+517|Без темы посещаемость не отмечается|Tema jazılmasa qatnas belgilenbeydi
+518|Тему можно изменить, пока посещаемость не отмечена|Qatnas belgilengenshe temanı ózgertiw múmkin
+519|Тема занятия|Sabaq teması
+520|Сохранить и открыть посещаемость|Saqlaw hám qatnastı ashıw
+521|Последнее|Aqırǵı
+524|Напишите тему занятия|Sabaq temasın jazıń
+525|без темы посещаемость не отмечается|temasız qatnas belgilenbeydi
+526|тема занятия|sabaq teması
+527|тема сохранена|tema saqlandı
+528|модуль занятия выбран, все навыки открыты|sabaq modulı tańlandı, barlıq skiller ashıldı
+529|выбрано|tańlandı
+530|УРОВЕНЬ ГРУППЫ|TOPAR DÁREJESI
+531|После выбора уровня в списке модулей будут только модули этого уровня|Dáreje belgilengennen keyin sabaq modulın tańlawda tek usı dáreje modulleri shıǵadı
+532|Уровень можно изменить и позже|Dárejeni keyin de ózgertiw múmkin
+533|Изменить уровень группы|Topar dárejesin ózgertiw
+534|Сначала укажите уровень группы|Aldın topar dárejesin belgileń
+535|Уровень не найден|Dáreje tabılmadı
+536|Уровень группы|Topar dárejesi
+537|уровень|dárejesi
+538|выберите модуль занятия|sabaq modulın tańlań
+539|Изменить уровень|Dárejeni ózgertiw
+540|После выбора откроется посещаемость|Tańlaǵannan keyin qatnas ashıladı
+541|Последний модуль этого уровня пройден|Bul dárejeniń aqırǵı modulı ótilgen
+542|Если начинаете следующий уровень, сначала измените уровень на|Keyingi dárejeni baslap atırǵan bolsańız, aldın dárejeni
+543| |ge ózgertiń
+544|Можно выбрать только модуль уровня группы|Tek topar dárejesindegi moduldı tańlaw múmkin
+545|модуль занятия выбран|sabaq modulı tańlandı
+546|Перед посещаемостью укажите уровень группы|Qatnastan aldın topar dárejesin belgileń
+547|Перед посещаемостью выберите модуль этого занятия|Qatnastan aldın usı sabaq ushın moduldı tańlań
+548|Начальный (Beginner|Baslanǵısh (Beginner
+549|Уверенный начальный|Bekkemlengen baslanǵısh
+550|Элементарный (Elementary|Elementar (Elementary
+551|Средний (Intermediate|Orta (Intermediate
+552|Переход к выше среднего|Joqarı ortaǵa ótiw
+553|Выше среднего (Upper-Intermediate|Joqarı orta (Upper-Intermediate
+554|Продвинутый (Advanced|Ilgeri (Advanced
+555|Национальный сертификат (CEFR Multilevel|Milliy sertifikat (CEFR Multilevel
+556|Международный IELTS|Xalıqaralıq IELTS
+557|Высокий IELTS|Joqarı IELTS
+558|Выдано как зарплата|Aylıq sıpatında berilgen
+559|РАСЧЁТ|ESAP-SANAQ
+560|Пример данных|Mısal maǵlıwmat
+561|Утверждённая зарплата|Tastıyıqlanǵan aylıq
+562|Аванс (выдан заранее|Avans (aldınnan berilgen
+563|ПО ГРУППАМ|TOPARLAR BOYÍNSHA
+564|МОЯ ЗАРПЛАТА|MENIŃ AYLÍǴÍM
+565|Текущая зарплата считается по посещаемости занятий|Házirgi aylıq sabaq qatnasınan esaplanadı
+566|закрытый месяц|jabılǵan ay
+567|Доля по категории|Kategoriya úlesi
+568|Учитываются только отметки «Был», «Нет» или «Опоздал», поставленные после окончания занятия|Esapqa tek sabaq tamamlanǵannan keyin qoyılǵan Bar, Joq yamasa Keshikti qatnası kiredi
+569|Первый бесплатный пробный урок, пустая посещаемость и замороженные ученики не учитываются|Sınawdıń birinshi biypul sabaǵı, bos qatnas hám muzlatılǵan oqıwshı esaplanbaydı
+570|Остаток после вычета аванса|Avans alıp taslanǵannan keyingi qaldıq
+571|Начислено {} сум|Esaplanǵan {} sum
+572|полученный аванс −{} сум|alınǵan avans −{} sum
+573|Начислено на сегодня|Házirge shekem esaplanǵan
+574|Считается онлайн|Onlayn esaplanbaqta
+575|занятий по плану|joba sabaǵı
+576|Учитываемой посещаемости пока нет|Esaplanatuǵın qatnas házirshe joq
+577|Активная группа не найдена|Aktiv topar tabılmadı
+578|Текущая зарплата скрыта|Házirgi aylıq jasırılǵan
+579|Менеджер филиала временно скрыл текущую зарплату|Filial menedjeri házirgi aylıq kórinisin waqtınsha jasırǵan
+580|Утверждённых зарплат ещё нет|Ele tastıyıqlanǵan aylıq joq
+581|Появится здесь после закрытия месяца и утверждения директором|Ay jabılıp, direktor tastıyıqlaǵannan keyin usı jerde kórinedi
+582|Нет кабинета|Xana joq
+583|Учебник не выбран|Sabaqlıq tańlanbaǵan
+584|Модуль не введён|Modul kirgizilmegen
+585|ЗАДАЧИ|WAZÍYPALAR
+586|Ближайшие сроки|Jaqın múddetler
+587|Здравствуйте, {}|Assalawma áleykum, {} ustaz
+588|РАБОЧЕЕ ВРЕМЯ|JUMÍS WAQTÍ
+589|РАСПИСАНИЕ|SABAQ KESTESI
+590|ПРОФЕССИОНАЛЬНЫЙ РОСТ|KÁSIPLIK RAWAJLANÍW
+591|Вы сейчас на работе|Házir jumıstasız
+592|Вы не на работе|Jumısta emessiz
+593|Сегодня выходной|Búgin dem alıs kúni
+594|Мои группы|Toparlarım
+595|Ожидает проверки|Tekseriw kútilmekte
+596|Активные задачи|Aktiv wazıypa
+597|Сегодня у вас нет занятий|Búgin sabaǵıńız joq
+598|В эти дни групп нет|Bul kúnlerde topar joq
+599|За вами не закреплена группа|Sizge topar biriktirilmegen
+600|Группы создаёт директор или администратор|Toparlardı direktor yamasa administrator jaratadı
+601|Категория не указана|Kategoriya kirgizilmegen
+602|КАБИНЕТ УЧИТЕЛЯ|OQÍTÍWSHÍ KABINETI
+603|Ваши активные группы ({}|Sizge biriktirilgen aktiv toparlar ({}
+604|В эти дни у вас нет групп|Bul kúnlerde sizge biriktirilgen topar joq
+605|Группа не найдена или удалена|Topar tabılmadı yamasa óshirilgen
+606|Учебник|Sabaqlıq
+607|Журнал|Jurnal
+608|Чат|Chat
+610|для посещаемости сначала выберите в разделе «Учебник»|qatnas ushın aldın Sabaqlıq bóliminde tańlań
+611|Уровень не выбран|Dáreje tańlanbaǵan
+612|Выберите уровень в разделе «Посещаемость» или «Модуль», тогда у учеников откроются уроки|Qatnas yamasa Modul bóliminde dárejeni tańlań, sonda oqıwshılarda sabaqlar ashıladı
+613|тему занятия пишете в посещаемости|sabaq temasın qatnasta jazasız
+614|для посещаемости сначала укажите в разделе «Модуль»|qatnas ushın aldın Modul bóliminde kirgiziń
+615|Оценивание|Bahalaw
+616|Навыки|Skiller
+617|учитель болеет / праздник|ustaz kesel / bayram
+618|Посещаемость со старой даты перейдёт на новую|Eski sánedegi qatnas jańa sánege kóshedi
+619|занятие ещё не закончилось (в зарплату войдёт после окончания|sabaq ele tamamlanbaǵan (aylıqqa sabaq tamamlanǵannan keyin esaplanadı
+620|будущее занятие|keleshek sabaǵı
+621|посещаемость не отмечается|qatnas qoyılmaydı
+622|Перенести занятие на другой день|Sabaqtı basqa kúnge kóshiriw
+623|изменить (пока посещаемость не отмечена|ózgertiw (qatnas belgilengenshe
+624|Тему|Temanı
+625|Модуль|Moduldı
+626|был/нет/опоздал|bar/joq/kesh
+627|Нет телефона|Telefon joq
+628|В этом месяце нет дат занятий|Bul ayda sabaq sáneleri joq
+629|Недостаточно данных|Maǵlıwmat jeterli emes
+630|Анализ навыков появится после 3 завершённых модулей (сейчас|Skill analizi keminde 3 tamamlanǵan modul bolǵanda shıǵadı (házir
+631|Балл экзаменационного дня|Imtixan kúni balı
+632|в блоке выше|joqarıdaǵı blokta
+633|Будущая дата|Keleshek sáne
+634|Посещаемость не отмечена|Qatnas belgilenbegen
+635|За каждое занятие 0–{} баллов|Hár sabaqta 0–{} ball
+636|Сохранить баллы|Ballardı saqlaw
+637|Балл ставится только ученику с отметкой «Пришёл» или «Опоздал» (сначала посещаемость|Ball tek qatnasta «Keldi» yamasa «Keshikti» belgilengen oqıwshıǵa qoyıladı (aldın Qatnas
+638|Баллы входят в общий рейтинг месяца и видны ученику в разделе «Мои результаты»|Ballar usı ay ulıwma reytingine qosıladı hám oqıwshınıń «Nátiyjelerim» bóliminde kórinedi
+639|В этом месяце нет занятий|Bul ayda sabaq kúnleri joq
+640|В этой группе баллы за занятие не ставятся|Bul toparda sabaqlıq ball qoyılmaydı
+641|балл должен быть от 0 до {}|ball 0 den {} ge shekem bolsın
+642|День экзамена|Imtixan kúni
+643|прошлые занятия|aldınǵı sabaqlar
+644|По каждой части урока (a/b или c/d) первые попытки ученика дают до 35 баллов и переводятся в 10-балльную шкалу|Hár sabaq bólimi (a/b yamasa c/d) boyınsha oqıwshınıń birinshi urınıwları 35 balldan jıynaladı hám 10 ballıqqa ótedi
+645|Балл считается автоматически и входит в общий рейтинг месяца|Ball ózi esaplanadı hám usı ay ulıwma reytingine qosıladı
+646|упражнение, сделанное позже, повысит балл этой части|keyin islengen shınıǵıw usı bólim balın asıradı
+647|Этот месяц — по старой системе|Bul ay eski sistemada
+648|сумма баллов первых попыток (до 35 за часть урока).{} 10-балльная система начнётся 1 января 2027 года|birinshi urınıw balları jıyındısı (bir sabaq bóliminde 35 ke shekem).{} 10 ballıq sistema 2027-jıl 1-yanvardan baslanadı
+649|— деление|ge bólinedi
+650|Сначала укажите модуль в разделе «Модуль»|Aldın Modul bóliminde moduldı kirgiziń
+651|Баллы совпадают с таблицей «Моя группа» в панели ученика|Ballar oqıwshı panelindegi “Meniń toparım” kestesi menen birdey
+652|Каждый навык 10 баллов, модуль 60 баллов (проходной|Hár skill 10 ball, modul 60 ball (ótiw
+653|в этой таблице баллы навыков полные|bul kestede skill balları tolıq
+654|в общий рейтинг и «Балл» входят, делённые на 2|ulıwma reytingke hám «Ball»ǵa 2 ge bólinip túsedi
+655|НАВЫКИ УЧЕНИКА|OQÍWSHÍ SKILLERI
+656|Выберите ученика|Oqıwshını tańlań
+657|Среднее первых попыток в завершённых модулях|Tamamlanǵan modullerdegi birinshi urınıwlar ortashası
+658|Открыть страницу результатов|Nátiyjelerim betin ashıw
+659|Экзамен Unit 4|Unit 4 imtixanı
+660|Название экзамена|Imtixan atı
+661|РАСПРЕДЕЛИТЕ БАЛЛЫ ПО НАВЫКАМ|BALLDÍ SKILLER BOYÍNSHA BÓLISTIRIŃ
+662|Проходной балл (из 100|Ótiw balı (100 balldan
+663|Введите название и дату|At hám sáneni kirgiziń
+664|введите целое число в пределах|aralıǵında pútin san jazıń
+665|Сумма баллов по навыкам должна быть 100 (сейчас|Skiller boyınsha ballar jámi 100 bolsın (házir
+666|Проходной балл — от 0 до 100|Ótiw balı 0–100 aralıǵında bolsın
+667|Введите длительность|Dawamlılıqtı kirgiziń
+668|НОВЫЙ ЭКЗАМЕН|JAŃA IMTIXAN
+669|БАЛЛ|BALL
+670|Добавить экзамен|Imtixan qosıw
+671|мин|min
+672|Ввод результатов (100 баллов|Nátiyjelerdi kirgiziw (100 ball
+673|Пересдача|Qayta tapsırıw
+674|не сдал(а)|ótpedi
+675|ученикам выставлено|oqıwshıǵa qoyılǵan
+676|ещё не выставлено|ele qoyılmaǵan
+677|Экзаменов пока нет|Házirshe imtixan joq
+678|Изменить экзамен|Imtixandı ózgertiw
+679|— результат превысит 100|nátiyjesi 100 den asadı
+680|— балл ({}) выше нового распределения ({})|balı ({}) jańa bólistiriwden ({}) asadı
+681|сначала исправьте результат|aldın nátiyjeni dúzetiń
+682|экзамен изменён ({}, проходной|imtixanı ózgertildi ({}, ótiw
+683|Экзамен сохранён|Imtixan saqlandı
+685|ДЕНЬ ЭКЗАМЕНА|IMTIXAN KÚNI
+686|Экзамен ещё не назначен|Imtixan ele belgilenbegen
+687|Экзамены» — добавьте там экзамен|Imtixanlar» bóliminde imtixan qosıń
+688|в день экзамена здесь вы ставите каждому ученику 0–{} баллов|imtixan kúni usı jerde hár oqıwshıǵa 0–{} ball qoyasız
+689|Сохранить баллы за день экзамена|Imtixan kúni balların saqlaw
+690|В день экзамена каждому ученику ставится 0–{} баллов, они входят в рейтинг месяца|Imtixan kúni hár oqıwshıǵa 0–{} ball qoyıladı hám usı ay reytingine qosıladı
+691|-балльный результат экзамена в рейтинг не входит|ballıq imtixan nátiyjesi reytingke kirmeydi
+692|он виден только в разделе «Экзамены» ученика|ol tek oqıwshınıń «Imtixanlar» bóliminde
+693|День экзамена ещё не наступил|Imtixan kúni ele kelmegen
+694|Ученик добавлен после экзамена|Oqıwshı imtixannan keyin qosılǵan
+695|Этот экзамен {}|Bul imtixan {} kúni
+696|балл ставится начиная с этого дня|ball usı kúnnen baslap qoyıladı
+697|этот балл тоже делится на 2|bul ball da 2 ge bólinip túsedi
+698|Экзамен не найден|Imtixan tabılmadı
+699|На этот день назначен экзамен|Bul kúnge imtixan belgilengen
+700|модуль не выбирается, новые модули и навыки ученикам не открываются|modul tańlanbaydı, oqıwshılarǵa jańa modul hám skill ashılmaydı
+701|Откройте посещаемость|Qatnastı ashıń
+702|после экзамена введите 100-балльный результат в «Экзамены», а в «Балл» — 0–{} баллов|imtixannan keyin «Imtixanlar» bóliminde 100 ballıq nátiyjeni, «Ball» bóliminde 0–{} ball qoyıń
+703|Экзаменационное занятие|Imtixan sabaǵı
+704|открыть посещаемость|qatnastı ashıw
+705|день экзамена (новый модуль не открывается|imtixan kúni (jańa modul ashılmaydı
+706|день экзамена|imtixan kúni
+707|ученики|oqıwshıları
+708|Отчёт родителям|Ata-anaǵa esabat
+709|МОИ РЕЗУЛЬТАТЫ|NÁTIYJELERIM
+710|КАРТА НАВЫКОВ|SKILL KARTASÍ
+711|ЭКЗАМЕНЫ (100 БАЛЛОВ|IMTIXANLAR (100 BALL
+712|нет модуля|modul joq
+713|Модуль ещё не открыт|Modul ele ashılmaǵan
+714|Результат экзамена не введён|Imtixan nátiyjesi kirgizilmegen
+715|ДОПОЛНИТЕЛЬНАЯ ПОПЫТКА|QOSÍMSHA URÍNÍW
+716|Навык|Skill
+717|Дать повторную попытку|Qayta urınıw beriw
+718|попыток использовано, лимит|urınıw isletilgen, limit
+719|закрыто, так как ответы просмотрены|juwaplar kórilgeni ushın jabılǵan
+720|модуль {}: дана +1 попытка|modul {} ushın +1 urınıw berildi
+721|Отчёт NEW ACTION|NEW ACTION esabat
+722|Текущий модуль|Házirgi modul
+723|Итого за модуль|Modul jámi
+724|Место в группе|Topardaǵı orın
+725|Посещаемость (этот месяц|Qatnas (usı ay
+726|был {}, нет {}, опоздал|bar {}, joq {}, keshikti
+727|Скопировать|Kóshirip alıw
+728|Отправить через Telegram|Telegram arqalı jiberiw
+729|Выделите текст и скопируйте|Tekstti belgilep kóshirip alıń
+730|Ещё|Jáne
+731|Активность учеников в Wordlist|Oqıwshılardıń Wordlist aktivligi
+732|освоенные слова, активные дни за последние 14 дней и словарные тесты модулей|ózlestirilgen sózler, sońǵı 14 kúndegi aktiv kúnler hám modul sóz testleri
+733|+2 бонуса к Exercises|Exercises’ke +2 bonus
+734|слов|sóz
+736|точность|anıqlıq
+737|активных дней|kún aktiv
+738|последние|sońǵı
+739|тесты|testler
+740|добавлен|qosılǵan
+741|Баллы модуля — только показатель навыков|Modul balları tek skill kórsetkishi ushın
+742|Баллы вводятся ежедневно в разделе “Балл”|Ballar “Ball” bóliminde kúnlik kirgiziledi
+743|Баллы модуля не влияют на рейтинг|Modul balları reytingke tásir etpeydi
+744|только показатель навыков|tek skill kórsetkishi
+745|Баллы модуля ученики проверяют сами (показатель навыков|Modul balların oqıwshılar ózleri sınap aladı (skill kórsetkishi
+746|Баллы учитель вводит на каждом занятии в разделе “Балл”|Ballardı ustaz “Ball” bóliminde hár sabaqta kirgizedi
+753|пройдено|ótilgen
+754|текущий|házirgi
+755|предстоящий|keleshek
+756|УЧЕБНИК|SABAQLÍQ
+757|Учебник для группы выбираете вы|Topar ushın sabaqlıqtı ózińiz tańlaysız
+758|На его основе у учеников строится дорожная карта (пройденный и предстоящий путь)|Oqıwshılarda sonıń tiykarında jol kartası (basıp ótilgen hám keleshek jol) qáliplesedi
+759|уровни B2|B2 dárejeleri

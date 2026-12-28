@@ -1,0 +1,499 @@
+4330|И на следующие месяцы|Keyingi aylarǵa da
+4331|Всего выдано|Jámi berildi
+4332|В этом месяце оплаты аренды нет|Bul ayda ijara tólemi kirgizilmegen
+4333|Чтобы ввести оплату, сначала|Tólem kirgiziw ushın aldın
+4334|За будущий месяц оплату аренды ввести нельзя|Keleshek ayı ijarası ushın tólem kirgizip bolmaydı
+4335|Чтобы ввести оплату, выберите выше «Аренда за какой месяц»|Tólem kirgiziw ushın joqarıda «Qaysı ay ijarası»n tańlań
+4336|Аренда за этот месяц закрыта полностью|Bul ay ijarası tolıq jabılǵan
+4337|выдано лишнего|artıqsha berilgen
+4338|часть|bólim
+4339|Ввести оплату аренды|Ijara tólemin kirgiziw
+4340|Ввести оплату|Tólemdi kirgiziw
+4341|Аренда филиала считается по сумме за месяц|Filial ijarası ayına belgilengen summa boyınsha esaplanadı
+4342|Оплату можно вносить частями|Tólem bir neshe bólimde beriliwi múmkin
+4343|каждая видна здесь и в «Расходах» как «Аренда»|hár biri usı jerde hám Qárejetler bóliminde “Ijara” sıpatında kórinedi
+4344|Оплату вводят, меняют и удаляют директор, менеджер и администратор|Tólemdi direktor, menedjer hám administrator kirgizedi, ózgertedi hám óshiredi
+4345|К выдаче|Beriliwi kerek
+4346|Выдано|Berildi
+4347|Осталось|Qaldı
+4348|Нет месяца|Ay joq
+4349|Сумму аренды задаёт только директор|Ijara summasın tek direktor belgileydi
+4350|Введите сумму аренды кратно 1 000 сум|Ijara summasın 1 000 sum birliginde kirgiziń
+4351|Сумма аренды сохранена|Ijara summası saqlandı
+4352|Сначала директор должен задать сумму аренды|Aldın direktor ijara summasın belgilewi kerek
+4353|Сумма не должна превышать остаток аренды (осталось|Summa qalǵan ijaradan aspasın (qaldı
+4354|Введите дату правильно (не будущую|Sáneni durıs kirgiziń (keleshek sánesi bolmaydı
+4355|Оплата аренды введена|Ijara tólemi kirgizildi
+4356|Оплата аренды удалена|Ijara tólemi óshirildi
+4357|Оплата аренды|Ijara tólemi
+4358|Изменение обновится и в «Расходах», история правок сохраняется|Ózgeris Qárejetler bóliminde de jańalanadı, ózgertiw tariyxı saqlanadı
+4359|За будущий месяц оплаты аренды не бывает|Keleshek ayı ijarası ushın tólem bolmaydı
+4360|Сумма не должна превышать остаток аренды (максимум|Summa qalǵan ijaradan aspasın (eń kóbi
+4361|Оплата аренды обновлена|Ijara tólemi jańalandı
+4362|Сумму аренды меняет только директор|Ijara summasın tek direktor ózgertedi
+4363|Сумма аренды убрана|Ijara summası alıp taslandı
+4364|Этого месяца нет в списке|Bul ay dizimde joq
+4365|пароль НЕ ИЗМЕНЁН|parol ÓZGERMEDI
+4366|не дошёл до облака, введите заново|bultqa jetpedi, qayta kirgiziń
+4367|и вступил в силу|hám kúshke kirdi
+4368|ошибка связи, введите заново|baylanıs qátesi, qayta kirgiziń
+4369|облачный аккаунт сейчас не сохранён|bult esabı házir saqlanbadı
+4370|нет связи|baylanıs joq
+4371|После восстановления связи отправится само|Baylanıs tiklengennen keyin ózi qayta jiberiledi
+4372|Местоположение филиала|Filial jaylasıwı
+4373|приход/уход сотрудников|xızmetkerler keldi/ketti
+4374|Если указано местоположение, сотрудник может нажать «Пришёл / Ушёл с работы» только на территории филиала (в радиусе|Jaylasıw kirgizilgen filialda xızmetker “Keldim / Jumıstan shıqtım”dı tek filial aymaǵında (radius ishinde) basa aladı
+4375|Телефон или компьютер запросит доступ к местоположению|Telefon yamasa kompyuter jaylasıwǵa ruqsat soraydı
+4376|Ссылка Google Maps или координаты (необязательно|Google Maps siltemesi yamasa koordinata (májbúriy emes
+4377|Широта (lat|Keńlik (lat
+4378|Долгота (lng|Uzınlıq (lng
+4379|Радиус (метр|Radius (metr
+4380|Моё текущее местоположение|Házirgi jaylasıwım
+4381|включено|qosılǵan
+4382|не указано (без ограничений|kirgizilmegen (sheklew joq
+4383|Посмотреть на карте|Kartada kóriw
+4384|Координаты взяты из ссылки|Koordinata siltemeden alındı
+4385|Определяется местоположение|Jaylasıw anıqlanbaqta
+4386|Точность|Anıqlıq
+4387|Нажмите «Сохранить»|Saqlawdı basıń
+4388|Местоположение филиала удалено|Filial jaylasıwı óshirildi
+4389|Введите широту и долготу правильно|Keńlik hám uzınlıqtı durıs kirgiziń
+4390|Радиус должен быть 30–2000 метров|Radius 30–2000 metr bolsın
+4391|— местоположение сохранено|jaylasıwı saqlandı
+4392|Выдайте сотруднику аванс из зарплаты текущего месяца|Xızmetkerge házirgi ay aylıǵınan avans beriń
+4393|Аванс записывается в расходы как «Аванс», сразу вычитается из текущей зарплаты и удерживается при утверждении месяца|Avans qárejetlerge “Avans” bolıp jazıladı, xızmetkerdiń házirgi onlayn aylıǵınan dárhal alınadı hám ay tastıyıqlanǵanda aylıqtan uslap qalınadı
+4394|Сотрудник видит это и в своей панели|Xızmetker óz panelindegi aylıǵında da kóredi
+4395|Аванс за этот месяц|Usı ay berilgen avans
+4396|Число авансов|Avanslar sanı
+4397|Сотрудники, чья прошлая утверждённая зарплата не закрыта|Aldınǵı tastıyıqlanǵan aylıǵı tolıq jabılmaǵan xızmetkerler
+4398|новый аванс им не выдаётся|olarǵa jańa avans berilmeydi
+4399|Сначала закройте их зарплату в «Финансы за месяц»|Aldın Aylıq finans bóliminde aylıǵın tolıq jabıń
+4400|зарплата, остаток|aylıǵı, qaldıq
+4401|За будущий месяц аванс выдать нельзя|Keleshek ayı ushın avans berip bolmaydı
+4402|аванс в середине месяца|ay ortasındaǵı avans
+4403|Карта|Karta
+4404|Выдать аванс|Avans beriw
+4405|прошлая зарплата не закрыта|aldınǵı aylıq jabılmaǵan
+4406|В этом месяце авансов нет|Bul ayda avans berilmegen
+4407|— оклад (FIX) не задан|ushın FIX aylıq belgilenbegen
+4408|Сначала «Сотрудники|Aldın Xızmetkerler
+4409|Категории и Roadmap» — задайте FIX|Kategoriyalar hám Roadmap» bóliminde FIXti belgileń
+4410|— остаток из доли (FIX {}|úlesinen (FIX {}) qalǵan summa
+4411|Аванс не должен его превышать|Avans onnan aspasın
+4412|Сначала закройте зарплату в «Финансы за месяц»|Aldın Aylıq finans bóliminde aylıǵın jabıń
+4413|— зарплата закрыта не полностью (остаток|aylıǵı tolıq jabılmaǵan (qaldıq
+4414|Аванс записан|Avans jazıldı
+4415|Аванс отменён|Avans biykar etildi
+4416|Пароль должен состоять ровно из 6 цифр|Parol tap 6 san bolsın
+4417|Поиск ученика по имени или телефону|Oqıwshını atı yamasa telefon boyınsha izlew
+4418|Поиск учеников|Oqıwshılardı izlew
+4419|без группы|toparsız
+4420|Введите название причины|Sebep atın kirgiziń
+4421|Такая причина есть|Bunday sebep bar
+4422|Создать причину|Sebep jaratıw
+4423|Прежние записи сохраняются|Aldınǵı jazıwlar saqlanadı
+4424|Да|Awa
+4425|Редактировать причины|Sebeplerdi ózgertiw
+4427|Какое видео|Qaysı video
+4428|По какому видео написал клиент|Klient qaysı videonı kórip jazdı
+4429|Нет видео / неизвестно|Video joq / belgisiz
+4430|Поиск по названию видео|Video atı boyınsha izlew
+4431|Видео без названия|Atsız video
+4432|Видеотека пока пуста|Video kitapxana ele bos
+4433|видео добавляет маркетинг-менеджер|marketing menedjeri videolardı qosadı
+4434|Видео|Video
+4435|Пробный урок|Sınaw sabaǵı
+4436|Стал учеником|Oqıwshı boldı
+4437|Лиды без указанного видео|Video belgilenbegen lidler
+4438|Учитываются только лиды из Instagram, Telegram и телефона|Tek Instagram, Telegram hám Telefon derekli lidler esaplanadı
+4439|остальные источники — сарафанный маркетинг|qalǵan derekler sarafan marketing
+4440|Видео ещё не добавлены|Ele video qosılmaǵan
+4441|Видео хранятся в Google Drive|Videolar Google Drive’ta turadı
+4442|CRM хранит только ссылку и данные|CRM tek silteme hám maǵlıwmattı saqlaydı
+4443|Оператор при добавлении лида выбирает «Какое видео?»|Operator lid qosqanda “Qaysı video?” dep tańlaydı
+4444|Написать сценарий с ИИ|AI skript jazıw
+4445|Добавить видео|Video qosıw
+4446|Результат по видео|Videolar boyınsha nátiyje
+4447|Последние 30 дней|Sońǵı 30 kún
+4448|Библиотека|Kitapxana
+4449|Показать архив|Arxivti kórsetiw
+4450|Сценарий ИИ|AI skript
+4451|использование (30 дней|paydalanıw (30 kún
+4452|Токены (вход/выход|Token (kiriw/shıǵıw
+4453|Ещё не использовано|Ele paydalanılmaǵan
+4455|Видео и сценарий ИИ|Videolar hám AI skript
+4456|По этому филиалу/направлению нет учителя|Bul filial/baǵdarda oqıtıwshı joq
+4457|пробный|sınaw
+4459|Пост|Post
+4460|Видео ещё нет|Ele video joq
+4461|— нажмите «Добавить видео»|Video qosıw” túymesin basıń
+4462|История Мадины|Madina hikayası
+4463|Название видео|Video atı
+4464|Ссылка Google Drive|Google Drive siltemesi
+4465|Ссылка на обложку (thumbnail|Súwret (thumbnail) siltemesi
+4466|если пусто, берётся из Drive|bos bolsa Drive’tan alınadı
+4467|Платформа|Platforma
+4468|Дата выхода|Shıqqan sáne
+4469|Ссылка на пост|Post siltemesi
+4470|Краткий сценарий / комментарий|Qısqa scenariy / túsindirme
+4471|Редактировать видео|Videonı ózgertiw
+4472|Новое видео|Jańa video
+4473|Введите название видео|Video atın kirgiziń
+4474|Введите ссылку Google Drive|Google Drive siltemesin kirgiziń
+4475|Не удалось сохранить|Saqlap bolmadı
+4476|Английский язык (общий|Inglis tili (ulıwma
+4477|Kids (английский для детей|Kids (balalar inglis tili
+4478|О центре (общее|Oray haqqında (ulıwma
+4483|слайдов|slayd
+4484|Пост в Telegram (видео + текст|Telegram post (video + tekst
+4485|Сбор лидов (писать в Direct/Telegram|Lid jıynaw (Direkt/Telegramǵa jazıw
+4486|Запись на бесплатный пробный урок|Biypul sınaw sabaǵına jazılıw
+4487|Объявление акции / скидки|Akciya / shegirme daǵazası
+4488|Результат / история ученика|Oqıwshı nátiyjesi / hikayası
+4489|Знакомство с учителем|Ustazdı tanıstırıw
+4490|Полезный урок (дать ценность|Paydalı sabaq (qádir beriw
+4491|Весёлый, лёгкий|Quwnaq, jeńil
+4492|Уверенный, серьёзный|Isenimli, salmaqlı
+4493|Эмоциональный, вдохновляющий|Sezimli, ilhamlandırıwshı
+4494|Юмор, в стиле тренда|Házil, trend uslubında
+4498|Копировать|Nusqa alıw
+4499|Превратить в видео|Videoǵa aylandırıw
+4500|Облако не подключено|Bult jalǵanbaǵan
+4501|Для ИИ войдите с облачным аккаунтом (телефон + пароль|AI ushın bult esabı menen kiriń (telefon + parol
+4502|Не удалось связаться с ИИ|AI menen baylanısıp bolmadı
+4503|летний интенсивный курс для учеников 9-11 классов|jazǵı intensiv kurs, 9-11 klass oqıwshıları ushın
+4507|гарантия|kepillik
+4508|Помощник сценариев ИИ|AI skript járdemshisi
+4509|Новый сценарий|Jańa skript
+4510|О центре|Oray haqqında
+4511|Сохранённые|Saqlanǵanlar
+4512|Тон|Ton
+4513|На русском|Russha
+4514|Похоже на это видео|Usı videoǵa uqsas
+4515|Дополнительное пожелание|Qosımsha tilek
+4516|вариантов написать|variant jazıw
+4517|ИИ всегда опирается на эти данные|AI bárqulla usı maǵlıwmatqa súyenedi
+4518|филиалы, направления, цены, акции, преимущества и что нельзя говорить|filiallar, baǵdarlar, bahalar, akciyalar, abzallıqlar hám neni aytpaw kerekligi
+4519|Заметка «О центре» пуста|Oray haqqında” eskertpesi bos
+4520|вместо цены и адреса ИИ оставит [цена], [адрес]|AI baha hám mánzil ornına [baha], [mánzil] dep qaldıradı
+4521|Последнее изменение|Aqırǵı ózgeris
+4522|Сохранённых сценариев ещё нет|Ele saqlanǵan skript joq
+4524|ИИ пишет|AI jazbaqta
+4525|Сценарии готовятся|Skriptler tayarlanbaqta
+4526|Ответ пуст|Juwap bos
+4527|Скопируйте|Nusqa alıń
+4528|Память|Yad
+4529|Память браузера|Brauzer yadı
+4530|почти заполнена|derlik tolǵan
+4531|внимание|dıqqat
+4532|достаточно|jeterli
+4533|сжато|qısılǵan
+4534|Если номер неверный или видно 0 учеников|San nadurıs yamasa 0 oqıwshı kórinse
+4535|Перезагрузить данные|Maǵlıwmattı qayta júklew
+4536|настоящий ИИ не работает|haqıyqıy AI islemeydi
+4537|Для настоящего ИИ войдите с облачным аккаунтом (телефон + пароль|Haqıyqıy AI ushın bult esabı menen kiriń (telefon + parol
+4538|Ответ ИИ не пришёл|AI juwabı kelmedi
+4539|Ответ настоящего ИИ|Haqıyqıy AI juwabı
+4540|перед важным решением проверьте цифры в разделе|áhmiyetli qarardan aldın bólimdegi sanlardı tekseriń
+4541|Проекты заданий (подтверждаете вы|Tapsırma joybarları (siz tastıyıqlaysız
+4542|ИИ не сработал|AI islemedi
+4543|Ср|Sár
+4544|Чт|Piy
+4545|Сб|Sh
+4546|Снимается|Súwretke alınbaqta
+4547|Черновик|Qaralama
+4548|Менеджер|Menedjer
+4549|Опубликовано|Jaylastırıldı
+4550|План не сохранён|Joba saqlanbadı
+4551|память браузера заполнена|brauzer yadı tolǵan
+4552|ИИ не работает|AI islemeydi
+4553|Войдите с облачным аккаунтом|Bult esabı menen kiriń
+4554|ИИ временно не работает|AI waqıtsha islemedi
+4555|Попробуйте позже|Keyinirek urınıp kóriń
+4557|Публикация|Jaylastırıw
+4558|Открыть в Drive|Drive’ta ashıw
+4559|Неверная ссылка|Silteme nadurıs
+4560|Опубликовать сегодня|Búgin jaylastırıw
+4561|Скопировать текст|Tekstti nusqalaw
+4562|новая группа IELTS с января|yanvardan jańa IELTS topar
+4563|Мадина получила IELTS 7.5|Madina IELTS 7.5 aldı
+4564|зимняя скидка|qısqı shegirme
+4565|Заказ|Buyırtpa
+4566|неделя|háptesi
+4567|Число постов-видео|Post videolar sanı
+4568|Длительность поста (сек|Post dawamlılıǵı (sekund
+4569|Число Reels|Reels sanı
+4570|Длительность Reels|Reels dawamlılıǵı
+4571|Сети|Tarmaqlar
+4572|Новости и предложения этой недели|Bul hápte jańalıqlar hám usınıslar
+4573|ИИ включит их в сценарии|AI usılardı scenariylerge kirgizedi
+4574|Проанализировать CRM|CRM’di analiz qılıw
+4575|Написать сценарии|Scenariylerdi jazıw
+4576|Анализ ИИ|AI analizi
+4577|Вопросы ИИ|AI sorawları
+4578|всё опубликовано|hámmesi jaylastırılǵan
+4579|Следующая неделя|Keyingi hápte
+4580|Эта неделя|Usı hápte
+4581|Прошлая неделя|Ótken hápte
+4582|видео не опубликовано|video jaylastırılmaǵan
+4583|съёмка опаздывает|súwretke alıw keshikti
+4584|пост + {} reels|post + {} reels
+4585|готово|tayar
+4586|Подтвердить и отправить мобилографу|Tastıyıqlaw hám mobilografqa jiberiw
+4587|Удалить черновик|Qaralamanı óshiriw
+4588|Дописать остальное ({}|Qalǵanın jazıw ({}
+4589|Новости и анализ ИИ|Jańalıqlar hám AI analizi
+4590|съёмка|súwretke alıw
+4591|Открытые недели|Ashıq hápteler
+4592|видео|video
+4593|Контент-план на неделю|Háptelik kontent reje
+4594|Каждый понедельник ИИ пишет сценарии на следующую неделю|Hár dúyshembi AI keyingi hápte ushın scenariylerdi jazadı
+4595|вы подтверждаете|siz tastıyıqlaysız
+4596|мобилограф снимает в съёмочные дни (Вт/Чт/Сб) и отправляет ссылку Drive|mobilograf súwretke alıw kúnleri (Si/Piy/Sh) alıp Drive siltemesin jiberedi
+4597|вы проверяете|siz tekseresiz
+4598|публикуется в назначенный день|belgilengen kúni jaylastırıladı
+4599|Неделя уходит в архив, когда все видео опубликованы|Hápte hámme videosı jaylastırılǵannan keyin arxivke túsedi
+4600|С прошлых недель ещё не опубликовано {} видео|Ótken háptelerden {} video ele jaylastırılmaǵan
+4601|Они стоят ниже в своей неделе|Olar óz háptesinde tómende tur
+4602|когда все опубликуются, неделя уйдёт в архив|hámmesi jaylastırılǵannan keyin hápte arxivke túsedi
+4603|не снято|ewi súwretke alınbaǵan
+4604|Число постов-видео должно быть 0–7|Post videolar sanı 0–7 aralıǵında bolsın
+4605|Число Reels должно быть 0–21 (не более 3 в день|Reels sanı 0–21 aralıǵında bolsın (kúnine kóbi menen 3
+4606|Введите хотя бы одно число видео|Keminde bir video sanın kirgiziń
+4607|Анализируется|Analiz qılınbaqta
+4608|Написанное сохранено|Jazılǵanları saqlandı
+4609|— продолжите кнопкой «Дописать остальное»|Qalǵanın jazıw” menen dawam ettiriń
+4610|Правка директора к этому сценарию|Direktordıń usı scenariy ushın dúzetiwi
+4611|ИИ не вернул сценарий|AI scenariy qaytarmadı
+4612|В списке сотрудников нет активного мобилографа (сотрудник маркетинга, должность «Мобилограф|Xızmetkerler diziminde aktiv mobilograf joq (Marketing xızmetkeri, lawazımı “Mobilograf
+4613|Подтверждено и отправлено мобилографу|Tastıyıqlandı hám mobilografqa jiberildi
+4614|сценариев отправлено мобилографу|scenariy mobilografqa jiberildi
+4615|Видео принято|Video qabıl etildi
+4616|— при нажатии «Опубликовать» оно попадёт в видеотеку|Jaylastırıw» basılǵanda ol video kitapxanaǵa túsedi
+4617|Опубликовано (отметил: {}|Jaylastırıldı ({} belgiledi
+4618|звук тихий, переснимите 2-й кадр|dawıs tómen, 2-kadrdı qayta alıń
+4619|Комментарий мобилографу (обязательно|Mobilografqa túsindirme (májbúriy
+4620|Напишите причину возврата в комментарии|Qaytarıw sebebin túsindirmede jazıń
+4621|Видео возвращено с комментарием|Video túsindirme menen qaytarıldı
+4622|Заголовок|Atama
+4623|Длительность (с|Dawamlılıǵı (s
+4624|Сеть|Tarmaq
+4625|Hook (первые 2 секунды|Hook (dáslepki 2 sekund
+4626|Кадры|Kadrlar
+4627|в каждой строке|hár qatarda
+4628|что снимается ¦ что говорится ¦ надпись на экране|ne súwretke alınadı ¦ ne aytıladı ¦ ekrandaǵı jazıw
+4629|Текст поста (caption|Post teksti (caption
+4630|Хештеги|Xeshtegler
+4631|Призыв (CTA|Shaqırıq (CTA
+4632|Дата сдачи|Tapsırıw sánesi
+4633|Дата публикации|Jaylastırıw sánesi
+4634|Видео принято|Video qabıl etilgen
+4635|После публикации в соцсети нажмите «📤 Опубликовать»|Sociallıq tarmaqqa jaylastırǵannan keyin «📤 Jaylastırıw» túymesin basıń
+4636|Возвращено|Qaytarılǵan
+4637|Видео в Drive|Drive’taǵı video
+4638|Адаптируйте под курс Kids|Kids kursına maslastırıń
+4639|Пусть ИИ перепишет|AI qayta jazsın
+4640|Что изменить|Neni ózgertiw kerek
+4641|Введите даты полностью|Sánelerdi tolıq kirgiziń
+4642|Дата сдачи не может быть позже публикации|Tapsırıw sánesi jaylastırıw sánesinen keyin bolmasın
+4643|Заголовок не должен быть пустым|Atama bos bolmasın
+4644|Сценарий сохранён|Scenariy saqlandı
+4645|— опубликовано в соцсети|sociallıq tarmaqqa jaylastırıldı ma
+4646|Видео будет отмечено «Опубликовано»|Video «Jaylastırıldı» dep belgilenedi
+4647|Видео отмечено «Опубликовано»|Video «Jaylastırıldı» dep belgilendi
+4648|Текст скопирован|Tekst nusqalandı
+4649|Скопируйте текст|Tekstti nusqalań
+4650|ИИ переписал сценарий|AI scenariydi qayta jazdı
+4651|Удалить этот сценарий из черновика|Bul scenariy qaralamadan óshirilsin be
+4652|Удалить черновые сценарии этой недели|Usı hápteniń qaralama scenariyleri óshirilsin be
+4653|Подтверждённые не затрагиваются|Tastıyıqlanǵanlarǵa tiyilmeydi
+4654|видео ждут вас (проверка / публикация сегодня|video sizdi kútpekte (tekseriw / búgin jaylastırıw
+4655|Сегодня понедельник|Búgin dúyshembi
+4656|поручите ИИ сценарии на следующую неделю ({} – {}|keyingi hápte ({} – {}) ushın video scenariylerdi AI’ge jazdırıń
+4657|Открыть план недели|Háptelik jobanı ashıw
+4658|CRM / Главная|CRM / Bas bet
+4659|филиал|filial
+4660|Активный филиал|Aktiv filial
+4661|записи в группах|topardaǵı jazılıwlar
+4662|Активные лиды|Aktiv lidler
+4663|Поступления за месяц|Ay túsimi
+4664|оплаты курса|kurs tólemleri
+4665|Поступления за месяц|Aylıq túsim
+4666|Расписание занятий|Sabaq kestesi
+4667|микрорайон, филиал|mikrorayon filialı
+4668|профиль группы объединяет расписание, учеников, занятия и балансы|topar profili keste, oqıwshı, sabaq hám balanslardı jıynaydı
+4669|Ученики на пробном|Sınaw sabaǵındaǵı oqıwshılar
+4670|Введите день рождения учителя (обязательно|Oqıtıwshınıń tuwılǵan kúnin kirgiziń (májbúriy
+4671|Данные для входа учителя созданы|Oqıtıwshı ushın kiriw maǵlıwmatları jaratıldı
+4672|Этот сотрудник не закреплён ни за одним филиалом|Bul xızmetker hesh bir filialǵa biriktirilmegen
+4674|Кабинет / время|Xana / waqıt
+4675|исторический вид|tariyxıy kórinis
+4676|добавить ученика|oqıwshı qosıw
+4677|список показан ниже|dizimi tómende kórsetilgen
+4678|— добавлен на пробный|sınawına qosıldı
+4679|статистика учителей|oqıtıwshılar statistikası
+4680|— редактировать|ni ózgertiw
+4681|Редактировать учителя|Oqıtıwshını ózgertiw
+4682|Введите имя и телефон полностью|At hám telefondı tolıq kirgiziń
+4683|Учитель сохранён|Oqıtıwshı saqlandı
+4686|Изменить день рождения и пароль|Tuwılǵan kún hám paroldi ózgertiw
+4687|вы|ózińiz
+4688|Посещаемость сотрудников|Xızmetker qatnası
+4689|Отчёт сдан|Esabat tapsırıldı
+4690|Финансовые записи в этом браузере не найдены|Finans jazıwları bul brauzerde tabılmadı
+4691|— оплаты за курс и дополнительные за период|dáwirinde kurs hám qosımsha tólemler
+4692|Разница после вычета расходов из поступлений|Túsimnen qárejet alınǵannan keyingi parq
+4693|это не чистая прибыль|bul taza payda emes
+4694|Записи групп и учеников в этом браузере не найдены|Topar hám oqıwshı jazıwları bul brauzerde tabılmadı
+4695|Текущее состояние филиала|Házirgi filial halatı
+4696|открытых групп|ashıq topar
+4697|активных|aktiv
+4698|на пробном|sınawdaǵı
+4699|Исторических данных о числе учеников за прошлый месяц нет|Ótken ay ushın oqıwshılar sanınıń tariyxıy nusqası joq
+4700|показаны текущие цифры|kórsetilgen sanlar házirgi halat
+4701|Список должников в этом браузере не найден|Qarızdarlar dizimi bul brauzerde tabılmadı
+4702|Сейчас в списке должников|Házirgi qarızdarlar diziminde
+4703|сумма их отрицательных балансов|olardıń minus balansları jıyındısı
+4704|Это не исторический остаток прошлого месяца|Bul ótken aydıń tariyxıy qaldıǵı emes
+4705|— за период, по этому филиалу|dáwirinde usı filialǵa tiyisli
+4706|активных лидов есть|aktiv lid jazıwı bar
+4707|Записи лидов в этом браузере не найдены|Lidler jazıwı bul brauzerde tabılmadı
+4708|Незавершённые задания, закреплённые за этим филиалом|Házir usı filialǵa biriktirilgen, ele juwmaqlanbaǵan tapsırmalar
+4709|Поступления и расход|Túsim hám qárejet
+4710|Разница (не чистая прибыль|Parq (taza payda emes
+4711|Расход превысил поступления|Qárejet túsimnen asıp ketken
+4712|проверьте записи расходов|qárejet jazıwların kórip shıǵıń
+4713|Ученики и группы|Oqıwshılar hám toparlar
+4714|Открытые группы|Ashıq toparlar
+4715|На пробном|Sınawdaǵılar
+4716|Можно дать сотруднику задание связаться с должниками|Qarızdarlar menen baylanısıw ushın xızmetkerge tapsırma beriwińiz múmkin
+4717|Связаться с учениками-должниками|Qarızdar oqıwshılar menen baylanısıw
+4718|Сейчас {} учеников-должников|Házir {} qarızdar oqıwshı bar
+4719|Позвоните им, уточните дату оплаты и отчитайтесь о результате|Olarǵa qońıraw etip tólem sánesin anıqlań hám nátiyjesin esabat qılıń
+4720|учеников-должников|qarızdar oqıwshı
+4721|Общее состояние филиала|Filialdıń ulıwma halatı
+4722|По вашему филиалу|Filialıńız boyınsha
+4723|поступления и расходы, ученики и группы, должники, лиды, задачи, посещаемость, готовность к повышению категории и состав сотрудников|túsim hám qárejet, oqıwshılar hám toparlar, qarızdarlar, lidler, wazıypalar, qatnas, kategoriya kóteriwge tayarlıq hám xızmetkerler quramı
+4724|Выберите одну из кнопок ниже|Tómendegi túymelerden birewin tańlań
+4725|На основе сохранённых записей|Saqlanǵan jazıwlar tiykarında
+4726|например|mısalı
+4727|кто больше всех опоздал|kim eń kóp keshikti
+4728|Анализирует поступления, учеников, должников, задачи и посещаемость вашего филиала, даёт краткий вывод и проект задания|Filialıńızdaǵı túsim, oqıwshılar, qarızdarlar, wazıypalar hám qatnastı analiz qılıp, qısqa juwmaq hám tapsırma joybarın beredi
+4729|Ответы строятся по данным CRM в облаке, только по филиалу {} (филиал проверяется на сервере|Juwaplar bulttaǵı CRM maǵlıwmatlarınan, tek {} filialı boyınsha dúziledi (filial serverde tekseriledi
+4730|Помощник записи не меняет|Járdemshi jazıwlardı ózgertpeydi
+4732|Показывать текущую зарплату в панели учителя|Oqıtıwshı panelinde házirgi aylıqtı kórsetiw
+4733|Учителю показывается текущая зарплата|Oqıtıwshıǵa házirgi aylıq kórsetiledi
+4734|Текущая зарплата скрыта от учителя|Oqıtıwshıdan házirgi aylıq jasırıldı
+4735|Посмотреть всех должников|Barlıq qarızdarlardı kóriw
+4736|список в разделе «Все»|dizim “Barlıǵı” bóliminde
+4737|Должны оплатить сегодня|Búgin tólewi kerek
+4738|Учеников-должников пока нет|Házirshe qarızdar oqıwshı joq
+4739|Группа другого филиала|Basqa filial toparı
+4740|можно только смотреть и добавлять новых учеников|tek kóriw hám jańa oqıwshı qosıw múmkin
+4741|Ученик другого филиала|Basqa filial oqıwshısı
+4742|Лиды другого филиала можно только смотреть и добавлять новые|Basqa filial lidlerin tek kóriw hám jańa lid qosıw múmkin
+4743|Открыть раздел «Ученики»|Oqıwshılar bólimin ashıw
+4746|Текущее состояние вашего филиала|Filialıńızdıń házirgi halatı
+4747|основной филиал|tiykarǵı filial
+4748|Активные ученики выбранного филиала за месяц|Tańlanǵan filialdıń aylıq aktiv oqıwshıları
+4749|Оплаты курса в выбранном филиале|Tańlanǵan filialdıń kurs tólemleri
+4750|Ученики филиала|Filial oqıwshıları
+4751|по баллу рейтинга|reyting balı boyınsha
+4752|Добавить ученика в группу|Oqıwshını toparǵa qosıw
+4753|Локальный макет|Jergilikli maket
+4754|запись сохраняется в этом браузере|kirgizilgen jazıw usı brauzerde saqlanadı
+4755|пример|úlgi
+4756|Пришёл на работу|Jumısqa keldi
+4757|Аванс / выплачено|Avans / tólengen
+4758|рабочий день = один рабочий день|jumıs kúni = bir jumıs kúni
+4759|сум — округление|sumǵa shekem dóńgeleklenedi
+4760|к первым дням может добавиться на 1000 сум больше|dáslepki kúnlerge 1000 sumnan kóbirek jazılıwı múmkin
+4761|За каждый день на работе сумма прибавляется|Jumısqa kelgen hár bir kún ushın summa qosılıp baradı
+4762|За этот день|Usı kún ushın
+4763|Всего начислено|Jámi esaplanǵan
+4764|Зарплата закрыта|Aylıq jabıldı
+4765|из них KPI|sonnan KPI
+4766|из них аванс|sonnan avans
+4768|KPI-бонусы, заданные директором|Direktor belgilegen KPI bonusları
+4769|Событие записывается один раз на лид и считается отдельно от 100-балльного рейтинга|Waqıya hár bir lid ushın bir ret jazıladı hám 100 ballıq reytingten bólek esaplanadı
+4770|Число|Sanı
+4771|За одно событие|Bir waqıya ushın
+4772|Всего текущий KPI|Házirgi KPI jámi
+4773|Данные посещаемости примерные|Qatnas maǵlıwmatı úlgi
+4774|считается, что все рабочие дни до сегодня отработаны|búginge shekem barlıq jumıs kúnleri kelgen dep alındı
+4780|Список в режиме просмотра|Dizim kóriw rejiminde
+4781|данные учителя можно менять внутри профиля|profil ishinen oqıtıwshı maǵlıwmatın ózgertiw múmkin
+4782|Режим просмотра|Kóriw rejimi
+4783|менять и удалять данные сотрудников нельзя|xızmetkerler maǵlıwmatların ózgertiw hám óshiriw múmkin emes
+4785|Этот сотрудник закреплён за другим филиалом|Bul xızmetker basqa filialǵa biriktirilgen
+4788|примерный макет|úlgi maket
+4789|действие в базу не записывается|ámel bazaǵa jazılmaydı
+4790|За этот месяц данные поступлений по дням не введены|Bul ay boyınsha kúnlik túsim maǵlıwmatları kirgizilmegen
+4791|Всего за месяц {} сум|Ay jámi {} sum
+4792|Всего {} сум|Jámi {} sum
+4793|В выбранный день занятий нет|Tańlanǵan kúnde sabaq joq
+4794|Изменить пароль (свой|Paroldi ózgertiw (ózińizdiki
+4795|статистика учеников по филиалам и месяцам|filial hám ay boyınsha oqıwshılar statistikası
+4797|Не назначен|Tayınlanbaǵan
+4798|Если ввести GPS-координаты, карта появится здесь|GPS koordinata kirgizilse, karta usı jerde kórinedi
+4799|радиус {} м|radius {} m
+4800|Управление филиалами|Filiallardı basqarıw
+4801|Данные филиалов, менеджеры, GPS и статус|Filial maǵlıwmatları, menedjerler, GPS hám halat
+4802|Новый филиал|Jańa filial
+4803|Активные филиалы|Aktiv filiallar
+4804|Временно закрыт|Waqıtsha jabıq
+4805|Всего групп|Jámi toparlar
+4806|Касса нового филиала начинается с 0 сум|Jańa filial kassası 0 sumnan baslanadı
+4807|Кабинеты, группы, расписание и тарифы филиала управляются отдельно|Xana, topar, keste hám filial tarifleri bólek basqarıladı
+4808|общий каталог курсов остаётся на уровне центра|ulıwma kurs katalogı oray boyınsha qaladı
+4809|примерные данные макета|makettegi úlgi maǵlıwmatlar
+4810|сум в кассе|sum kassa
+4811|Цели на месяц|Aylıq maqsetler
+4812|Начало работы|Jumıs baslanǵan
+4813|GPS посещаемости|Qatnas GPS
+4814|Открыть на карте|Kartada ashıw
+4815|Архивный филиал повторно не открывается|Arxivlengen filial qayta ashılmaydı
+4816|история сохраняется|tariyxı saqlanadı
+4817|Перейти в филиал|Filialǵa ótiw
+4818|Временно закрыть|Waqıtsha jabıw
+4819|Открыть снова|Qayta ashıw
+4820|Состояние архива|Arxiv halatı
+4821|Обязательные поля|Májbúriy maydanlar
+4822|название, адрес, дата начала работы и рабочее время|at, mánzil, jumıs baslaw sánesi hám jumıs waqtı
+4823|Название филиала|Filial atı
+4824|Адрес|Mánzil
+4825|Дата начала работы|Jumıs baslaw sánesi
+4826|Список берётся из сотрудников с должностью «Менеджер филиала»|Dizim Xızmetkerler bólimindegi “Filial menedjeri” lawazımındaǵılardan alınadı
+4827|GPS широта|GPS keńlik
+4828|обязательно|májbúriy
+4829|GPS долгота|GPS uzınlıq
+4830|Радиус посещаемости (метр|Qatnas radiusı (metr
+4831|Нажмите на карту, чтобы сдвинуть точку (схематично|Kartanı basıp noqattı jıljıtıwıńız múmkin (sxemalıq kórinis
+4832|Открыть на реальной карте|Haqıyqıy kartada ashıw
+4833|План по ученикам|Oqıwshılar jobası
+4834|План по посещаемости|Qatnas jobası
+4835|План поступлений (млн сум|Túsim jobası (mln sum
+4836|Касса нового филиала будет 0 сум|Jańa filialdıń kassası 0 sum boladı
+4837|GPS-координаты используются для проверки посещаемости сотрудников|GPS koordinatası xızmetkerler qatnasın tekseriw ushın paydalanıladı
+4838|Редактировать филиал|Filialdı ózgertiw
+4839|Нельзя архивировать|Arxivlep bolmadı
+4840|в филиале {} групп и {} сотрудников|filialda {} topar hám {} xızmetker bar
+4841|Архивировать филиал|Filialdı arxivleysiz be
+4842|Его история и долги сохранятся|Onıń tariyxı hám qarızları saqlanadı
+4843|Цели филиалов|Filiallar maqsetleri
+4844|Данные филиалов не найдены|Filiallar maǵlıwmatı tabılmadı
+4845|Откройте раздел «Филиалы»|Filiallar bólimin ashıń
+4846|Самый низкий показатель|Eń tómen kórsetkish
+4847|— план выполнен на {}%|jobası {}% orınlanǵan
+4848|— можно дать задание менеджеру филиала, чтобы выйти на план|boyınsha jobaǵa jetiwi ushın filial menedjerine tapsırma beriwińiz múmkin
+4849|Значения поступлений и посещаемости|Túsim hám qatnas mánisleri
+4850|Примерные цифры из раздела «Филиалы»|Filiallar bólimindegi úlgi kirgizilgen sanlar
+4851|С разделом «Финансы» ещё не связано|Finans bólimi menen ele baylanıspaǵan
+4852|выполнение плана|jobasın orınlaw
+4853|— показатель отстаёт от плана|kórsetkishi jobadan artta
+4854|Напишите меры для выхода на план и сдавайте отчёт раз в неделю|Jobaǵa jetiw ilajların jazıń hám háptelik esabat beriń
+4855|группа / сотрудник|topar / xızmetker
+4856|Сравнение филиалов|Filiallardı salıstırıw
+4857|активных филиалов: основные показатели|aktiv filial boyınsha tiykarǵı kórsetkishler
+4858|Данных филиалов нет|Filial maǵlıwmatı joq
+4859|Лидеры рейтинга|Reyting jetekshileri

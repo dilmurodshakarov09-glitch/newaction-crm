@@ -1,0 +1,340 @@
+760|уровень × {} модулей|dáreje × {} modul
+761|Сначала выберите учебник|Aldın sabaqlıqtı tańlań
+762|Ежедневный балл|Kúnlik ball
+763|максимум {} баллов за занятие|hár sabaqta maksimum {} ball
+764|Балл — только за занятие с отмеченной посещаемостью|Ball tek qatnas belgilengen sabaqqa
+765|Пришёл» или «Опоздал» — балл ставится таким ученикам (сначала посещаемость|Keldi» yamasa «Keshikti» belgilengen oqıwshıǵa qoyıladı (aldın Qatnas
+766|За каждое занятие|Hár sabaqta
+767|Если через {} минут после занятия балл не поставлен, придёт уведомление|Sabaq tamamlanǵannan {} minut ótip ball qoyılmasa, bildiriw keledi
+768|Балл каждый месяц начинается с 0|Ball hár ay 0 den baslanadı
+769|Не более {} баллов|Kóbi menen {} ball
+770|ОЦЕНИВАНИЕ|BAHALAW
+771|Перейти в раздел «Учебник»|Sabaqlıq bólimine ótiw
+772|ПОКАЗАТЕЛИ НАВЫКОВ|SKILL KÓRSETKISHLERI
+773|Ученики языков сами проверяют навыки каждого модуля (как в английском|Til oqıwshıları hár modul skillerin ózleri sınap kóredi (inglis tilindegidey
+774|Баллы — только показатель навыков|Ballar tek skill kórsetkishi
+775|на рейтинг не влияют|reytingke tásir etpeydi
+776|Баллы вы ставите на каждом занятии в разделе “Балл”|Ballardı siz “Ball” bóliminde hár sabaqta qoyasız
+777|СРЕДНЕЕ (все модули|ORTASHA (barlıq moduller
+778|Сохранено|Saqlanǵan
+779|Ещё не оценено|Ele bahalanbaǵan
+780|ОЦЕНКА МОДУЛЯ|MODUL BAHALAW
+781|Каждый навык 0–10 баллов, всего|Hár skill 0–10 ball, jámi
+782|балл. (этот месяц|ball (usı ay
+783|ЭТОТ МЕСЯЦ|USÍ AY
+784|В раздел «Балл»|Ball bólimine
+785|В этом месяце баллов ещё нет|Bul ayda ele ball qoyılmaǵan
+786|НАВЫКИ (среднее|SKILLER (ortasha
+787|МОДУЛИ|MODULLER
+788|Оценок за модули ещё нет|Ele modul bahası qoyılmaǵan
+789|введите баллы по всем {} навыкам|barlıq {} skill ushın ball kirgiziń
+790|каждый навык — от 0 до 10|hár skill 0 den 10 ǵa shekem bolsın
+791|Ни одному ученику балл не введён|Hesh bir oqıwshıǵa ball kirgizilmedi
+792|ТЕКУЩИЙ УРОВЕНЬ И МОДУЛЬ|HÁZIRGI DÁREJE HÁM MODUL
+793|Сначала выберите уровень, затем модуль|Aldın dárejeni, keyin moduldı tańlań
+794|все навыки этой части автоматически откроются ученикам группы (при a/b — только 1-я часть модуля|usı bólimniń barlıq skilleri topar oqıwshılarında avtomat ashıladı (a/b tańlansa moduldıń tek 1-bólimi
+795|Пройденные модули остаются открытыми и при смене уровня|Ótilgen moduller dáreje almassa da ashıq qaladı
+796|пропустивший занятие ученик тоже может выполнить их и получить балл|sabaqqa kelmegen oqıwshı da olardı islep ball aladı
+797|Уровень и модуль не выбраны|Dáreje hám modul tańlanbaǵan
+798|Этап {}/{} курса Turbo (Beginner|Turbo kursınıń {}/{} basqıshı (Beginner
+799|— этап {}/{} уровня|dárejesiniń {}/{} basqıshı
+800|Чтобы отметить посещаемость, сначала выберите уровень и модуль|Qatnas belgilew ushın aldın dáreje hám moduldı tańlań
+801|предыдущая запись|aldınǵı jazıw
+802|В рейтинг (общий рейтинг, «Балл») баллы Turbo входят, делённые на 2|Reytingke (ulıwma reyting, «Ball») Turbo balları 2 ge bólinip túsedi
+803|результаты навыков полные|skill nátiyjeleri tolıq
+804|ОТКРЫТЫЕ МОДУЛИ|ASHÍLǴAN MODULLER
+805|ТЕКУЩАЯ ТЕМА|HÁZIRGI TEMA
+806|В этом курсе пока нет списка модулей и материалов|Bul kursta moduller dizimi hám materiallar házirshe joq
+807|Тему каждого занятия вы пишете в разделе «Посещаемость»|Hár sabaq temasın Qatnas bóliminde ózińiz jazasız
+808|Перейти в «Посещаемость»|Qatnas bólimine ótiw
+809|Тема ещё не записана|Tema ele jazılmaǵan
+810|ПОСЛЕДНИЕ ТЕМЫ|AQÍRǴÍ TEMALAR
+811|ТЕКУЩИЙ МОДУЛЬ|HÁZIRGI MODUL
+812|При выборе модуля все навыки этой части откроются ученикам автоматически (при {} — только 1-я часть модуля|Moduldı tańlasańız, usı bólimniń barlıq skilleri topar oqıwshılarında avtomat ashıladı ({} tańlansa moduldıń tek 1-bólimi
+813|Пройденные модули остаются открытыми|Ótilgen moduller ashıq qaladı
+814|Этап {}/{} курса|Kurstıń {}/{} basqıshı
+815|Чтобы отметить посещаемость, сначала выберите модуль|Qatnas belgilew ushın aldın moduldı tańlań
+816|Объявление или сообщение|Daǵaza yamasa xabar
+817|Сообщения видны также админу и менеджеру (в истории группы|Xabarlar admin hám menedjerge de kórinedi (topar tariyxında
+818|Сообщений ещё нет|Ele xabar joq
+819|Напишите объявление для группы|Topar ushın daǵaza jazıń
+820|Напишите комментарий об ученике|Oqıwshı haqqında túsindirme jazıń
+821|Комментарий сохранён в CRM|Túsindirme CRMda saqlandı
+822|Этот балл в рейтинг не входит|Bul ball reytingke kirmeydi
+823|он виден в разделе «Экзамены» ученика|oqıwshınıń «Imtixanlar» bóliminde kórinedi
+824|Введите баллы по каждому навыку (в скобках|Hár skill boyınsha ball jazıń (qawısta
+825|максимум этого навыка|usı skill maksimumı
+826|Всего из 100 баллов, проходной|Jámi 100 balldan, ótiw
+827|Если поле пустое, результат ученику не записывается|Bos qaldırılǵan oqıwshıǵa nátiyje jazılmaydı
+828|— допустимые пределы|aralıǵında bolsın
+829|балл должен быть 0–{}|ball 0–{} aralıǵında bolsın
+830|результатов сохранено|nátiyje saqlandı
+833|Самостоятельное задание|Óz betinshe wazıypa
+834|Упражнения Unit 3|Unit 3 shınıǵıwları
+835|Упражнения выполнены, вопросы 1–10 отмечены верно|Shınıǵıwlar orınlandı, 1–10 sorawlar durıs belgilendi
+836|РАБОТЫ УЧЕНИКОВ|OQÍWSHÍ JUMÍSLARÍ
+837|Проверка|Tekseriw
+838|Выберите свою группу|Toparıńızdı tańlań
+839|работы Writing и Speaking, сданные ИИ, и ответы на ваши задания|oqıwshılardıń AI ge tapsırǵan Writing hám Speaking jumısları hám sizdiń wazıypalarıńız juwapları
+840|Показаны работы из приложения ученика|Oqıwshı qosımshasındaǵı jumıslar kórsetilmekte
+841|Примеры работ|Úlgi jumıslar
+842|когда приложение ученика подключено, здесь будут настоящие (newActionStudentWorksV|oqıwshı qosımshası jalǵanǵanda haqıyqıyları usı jerge túsedi (newActionStudentWorksV
+843|не проверено|tekserilmegen
+844|несогласие|narazılıq
+845|Дать задание|Wazıypa beriw
+846|задание|wazıypa
+847|не согласен|narazı
+848|Проверено|Tekserilgen
+849|Ученик не согласен с оценкой|Oqıwshı bahadan narazı
+850|Оценил ИИ|AI bahaladı
+851|задание учителя|ustaz wazıypası
+853|Ответ ещё не сдан|Juwap ele tapsırılmaǵan
+854|Аудиозапись (в виде текста|Audio jazıw (tekst kórinisi
+855|Оценка учителя|Ustaz bahası
+856|Несогласие рассмотрено|Narazılıq kórip shıǵılǵan
+857|Рассмотреть несогласие|Narazılıqtı kórip shıǵıw
+858|Изменить оценку|Bahanı qayta ózgertiw
+859|Проверить и изменить|Tekseriw hám ózgertiw
+860|В этом разделе нет работ|Bul bólimde jumıs joq
+861|Орфография|Imla
+862|Грамматика|Grammatika
+863|Подозрение на ИИ / списывание|AI / kóshirilgen gúmanı
+864|ВЫСОКОЕ|JOQARÍ
+865|среднее|orta
+866|Возможно, написано ИИ или списано|AI jazǵan / kóshirilgen bolıwı múmkin
+867|Это приблизительная проверка|Bul shama menen tekseriw
+868|оценка автоматически не снижается, решает учитель|baha avtomat túsirilmeydi, qarar oqıtıwshıda
+869|текст|tekst
+870|Аудио не сохранено|Audio saqlanbaǵan
+871|введено учеником|oqıwshı kirgizgen
+872|Оценка|Baha
+873|Оценка ИИ|AI bahası
+874|Не хватает|Jetpeydi
+875|При желании измените|Qáleseńiz ózgertiń
+876|Поставьте оценку за эту работу|Bul jumıs ushın baha qoyıń
+877|Оценка должна быть от 0 до 10|Baha 0–10 aralıǵında bolsın
+878|Оценка сохранена|Baha saqlandı
+879|Упражнения Unit 4|Unit 4 shınıǵıwları
+880|Описание|Táriyp
+881|Отправить группе|Toparǵa jiberiw
+882|Задание отправлено группе|Wazıypa toparǵa jiberildi
+883|Мар|Mar
+884|Июн|Iyn
+885|Июл|Iyl
+886|Сен|Sen
+887|Опоздал|Kesh
+888|под датой — тема занятия|sáne astında sabaq teması
+889|РЕЗУЛЬТАТЫ МЕСЯЦА|AYLÍQ NÁTIYJELER
+890|совпадает с панелью директора|direktor paneli menen birdey
+891|Рейтинг учеников|Oqıwshılar reytingi
+892|филиал, центр или ваши ученики|filial, oray yamasa óz oqıwshılarıńız
+893|Мои ученики|Meniń oqıwshılarım
+894|Общий рейтинг этого месяца|Usı aydıń ulıwma reytingi
+895|все направления в одной шкале|barlıq baǵdarlar bir ólshemde
+896|Нет данных рейтинга|Reyting maǵlıwmatı joq
+897|не более 10 баллов за занятие|hár sabaq ushın kóbi menen 10 ball
+898|В английском Beginner–Intermediate балл считается по упражнениям (Turbo|Inglis tili Beginner–Intermediate’da ball shınıǵıwlardan ózi shıǵadı (Turbo
+899|половина), в остальных группах его ставите вы|yarımı), qalǵan toparlarda onı siz qoyasız
+900|в английском — баллы первых попыток, в Kids, русском и турецком — балл, который вы ставите на занятии (не более|inglis tilinde birinshi urınıw balları, Kids, rus hám túrk tilinde siz hár sabaqta qoyǵan ball (bir sabaqta kóbi menen
+901|нужно ещё {}|jáne {} kerek
+902|выполнено|orınlanǵan
+903|ОПРЕДЕЛИЛ ДИРЕКТОР|DIREKTOR BELGILEGEN
+904|Профессиональный рост|Kásiplik rawajlanıw
+905|Категория, сертификат и roadmap|Kategoriya, sertifikat hám roadmap
+906|ТЕКУЩИЙ ЭТАП|HÁZIRGI BASQÍSH
+907|ТРЕБОВАНИЯ СЛЕДУЮЩЕЙ КАТЕГОРИИ|KEYINGI KATEGORIYA TALAPLARÍ
+908|СЕРТИФИКАТЫ МОИХ УЧЕНИКОВ|OQÍWSHÍLARÍMNÍŃ SERTIFIKATLARÍ
+909|ЗАДАЧИ ROADMAP|ROADMAP WAZÍYPALARÍ
+910|категория|kategoriya
+911|ПОДГОТОВКА|TAYARLÍQ
+912|Планируйте подготовку под этот срок|Tayarlıqtı usı múddetke maslap jobalastırıń
+913|Месяц сдачи прошёл|Tapsırıw ayı ótip ketken
+914|Сдача сертификата|Sertifikat tapsırıw
+915|этот месяц|usı ay
+916|Финальный экзамен|Final imtixan
+917|баллов и выше|balldan joqarı
+918|Результаты рассчитаны по активным ученикам|Nátiyjeler aktiv oqıwshılar boyınsha esaplanǵan
+919|Результаты экзаменов и сертификатов ещё не введены|Imtixan hám sertifikat nátiyjeleri ele kirgizilmegen
+920|ЗАДАНИЯ|TAPSÍRMALAR
+921|Ваши задания и отчёты|Sizge berilgen wazıypalar hám esabatlarıńız
+922|Выданные задачи|Berilgen wazıypalar
+923|В этом списке задач нет|Bul dizimde wazıypa joq
+924|Отчётов ещё не отправлено|Ele esabat jiberilmegen
+925|Задача принята|Wazıypa qabıl etildi
+926|Файл или фото (необязательно|Fayl yamasa súwret (májbúriy emes
+927|Выдал|Berdi
+928|Рабочая посещаемость|Jumıs qatnası
+929|Отметки прихода и ухода связаны с посещаемостью сотрудников|Keliw hám ketiw belgileri xızmetkerler qatnası menen ulıwma
+930|Всего за месяц|Usı ay jámi
+931|опозданий, всего|keshiktińiz, ulıwma
+932|опоздал(а)|keshikti
+933|Пришёл(а) вовремя|Óz waqtında keldi
+934|В этом месяце отметок нет|Bul ayda belgi joq
+935|НАБЛЮДЕНИЕ УРОКА|SABAQ BAQLAW
+936|Если посетили урок другого учителя, отправьте отчёт директору|Basqa oqıtıwshınıń sabaǵına kirseńiz, esabattı direktorǵa jiberiń
+937|Отчёт о наблюдении урока|Sabaq baqlaw esabatı
+938|Я наблюдал(а)|Men baqladım
+939|Наблюдали за мной|Meni baqladı
+940|отправлено директору|direktorǵa jiberilgen
+941|Комментарий не написан|Túsindirme jazılmaǵan
+942|Вы ещё не отправляли отчёт о наблюдении|Ele sabaq baqlaw esabatın jibermegensiz
+943|За вашими уроками пока не наблюдали|Házirshe sabaǵıńız baqlanbaǵan
+944|Ваши наблюдения об уроке|Sabaq haqqında baqlawlarıńız
+945|Сначала выберите учителя|Aldın oqıtıwshını tańlań
+946|Отправить директору|Direktorǵa jiberiw
+947|Выберите учителя и группу|Oqıtıwshı hám topardı tańlań
+948|Нельзя ввести будущую дату|Keleshek sánesin kirgizip bolmaydı
+949|Напишите комментарий|Túsindirme jazıń
+950|Отчёт отправлен директору|Esabat direktorǵa jiberildi
+951|Отправка отчётов и наблюдения|Esabat jiberiw hám baqlawlar
+952|Филиал и центр|Filial hám oray
+953|Категория, сертификат, roadmap|Kategoriya, sertifikat, roadmap
+954|игры|oyınlar
+955|ДРУГИЕ РАЗДЕЛЫ|BASQA BÓLIMLER
+956|Отчёт возвращён|Esabat qaytarıldı
+957|Срок истёк|Múddeti ótti
+958|Срок близко|Múddet jaqın
+959|Новая задача|Jańa wazıypa
+960|Сегодняшнее занятие закончилось|Búgingi sabaq tamamlanǵan
+961|балл не поставлен|ball qoyılmaǵan
+962|поставьте каждому ученику 0–{} баллов|hár oqıwshıǵa 0–{} ball qoyıń
+963|Несогласие с оценкой|Bahadan narazılıq
+965|пересмотрите|qayta kórip shıǵıń
+966|Отметьте свой приход на работу|Jumısqa kelgenińizdi belgileń
+967|Прошло более {} минут после занятия|Sabaq tamamlanǵanına {} minuttan astı
+968|Поставьте каждому пришедшему ученику 0–{} баллов|Sabaqqa kelgen hár oqıwshıǵa 0–{} ball qoyıń
+969|Поставить балл|Ball qoyıw
+971|баллов рейтинга сохранено|reyting balı saqlandı
+972|баллов сохранено|ball saqlandı
+973|ученикам сохранены баллы|oqıwshı ushın ball saqlandı
+974|Выберите ровно {} навыка|Anıq {} skill tańlań
+975|открыт|ashıldı
+976|Модуль и навыки сохранены|Modul hám skiller saqlandı
+977|все навыки открыты|barlıq skiller ashıldı
+978|Можно выбрать только {} навыка|Tek {} skill tańlanadı
+979|экзамен назначен ({}, 100 баллов, проходной|imtixanı belgilendi ({}, 100 ball, ótiw
+980|Ваш номер не найден в списке сотрудников|Xızmetkerler diziminde sizdiń nomerińiz tabılmadı
+981|Обратитесь к администратору|Administratorǵa múrájat etiń
+983|Этот аккаунт не для учителя|Bul akkaunt oqıtıwshı ushın emes
+984|Неверный номер телефона или пароль|Telefon nomeri yamasa parol nadurıs
+985|Не удалось подключиться к облаку|Bult penen baylanıs ornatılmadı
+986|Неверный номер телефона или PIN|Telefon nomeri yamasa PIN nadurıs
+987|Профиль|Profil
+988|Нижнее меню|Tómengi menyu
+990|ВХОД СОТРУДНИКА|XÍZMETKER KIRIWI
+991|Рабочая панель для экрана телефона|Telefon ekranına say jumıs paneli
+992|PIN / пароль|PIN / parol
+993|УЧИТЕЛЬ|OQÍTÍWSHÍ
+994|Панель учителя|Oqıtıwshı paneli
+995|данные группы|topar maǵlıwmatları
+996|Нажмите на группу|Topar ústine basıń
+997|баллы, экзамены, телефоны и посещаемость (только просмотр|ballar, imtixanlar, telefon nomerleri hám qatnas (tek kóriw
+999|ПРИЁМ|QABÍLLAW
+1000|Приём учеников|Oqıwshılardı qabıllaw
+1001|График|Grafik
+1002|Занятое время сегодня|Búgingi bánt waqıtlar
+1003|на ближайшее время записей нет|jaqın waqıtlarda bánt joq
+1004|Только комментарий|Tek túsindirme
+1005|записался сам|ózi jazılǵan
+1006|приём учеников каждые полчаса|hár yarım saatta oqıwshılardı qabıllaw
+1007|Модуль приёма не загрузился|Qabıllaw modulı júklenbedi
+1008|Обновите страницу|Betti jańalań
+1009|Баллы не загрузились|Ballar júklenbedi
+1010|повторит автоматически|ózi qayta urınadı
+1011|Баллы загружаются|Ballar júklenbekte
+1012|Упражнения каждой части урока (a/b или c/d) — по 10-балльной шкале|Hár sabaq bólimi (a/b yamasa c/d) shınıǵıwları 10 ballıqta
+1013|сумма баллов первых попыток|birinshi urınıw balları jıyındısı
+1014|-балльная система с 1 января 2027 года|ballıq sistema 2027-jıl 1-yanvardan
+1015|Нет связи|Baylanıs joq
+1016|последние полученные баллы|aqırǵı alınǵan ballar
+1017|пересдача|qayta tapsırıw
+1018|Экзамен ещё не проведён|Imtixan ele ótkerilmegen
+1019|Результат ещё не введён|Nátiyje ele kirgizilmegen
+1020|В этой группе нет экзаменов|Bul toparda imtixan joq
+1021|На каждом занятии учитель ставит 0–{} баллов|Hár sabaqta ustaz 0–{} ball qoyadı
+1022|Учитель ещё не выбрал модуль|Ustaz ele modul tańlamaǵan
+1023|Баллы совпадают с таблицей в панели учителя|Ballar oqıtıwshı panelindegi keste menen birdey
+1024|Проходной|Ótiw
+1025|ПОСЕЩАЕМОСТЬ ЗА МЕСЯЦ|AYLÍQ QATNAS
+1026|Время вашего прихода и ухода|Keliw hám ketiw waqıtlarıńız
+1027|опозданий, всего|keshikkensiz, ulıwma
+1028|В этом месяце|Bul ayda
+1029|В этом месяце отметок посещаемости нет|Bul ayda qatnas belgisi joq
+1030|Моя посещаемость за месяц|Aylıq qatnasım
+1031|Отработано дней|Islengen kún
+1032|Активных задач нет|Aktiv wazıypa joq
+1033|Ваши задачи и отправленные отчёты|Sizge berilgen wazıypalar hám jibergen esabatlarıńız
+1034|Ожидает проверки|Tekseriwdi kútpekte
+1035|Вы пока не отправляли отчёт|Házirshe esabat jibermegensiz
+1036|Файл или фото (необязательно, до 5, каждый до 10 МБ|Fayl yamasa súwret (májbúriy emes, 5 ke shekem, hár biri 10 MB ǵa shekem
+1037|ЕЖЕДНЕВНЫЕ РАБОТЫ|KÚNLIK JUMÍSLAR
+1038|Мои работы|Jumıslarım
+1039|Выполненные работы, наблюдение уроков и уроки за других учителей|Orınlanǵan jumıslar, sabaq baqlaw hám basqa oqıtıwshı sabaqları
+1040|Выполненные|Orınlanǵan
+1041|Проведение урока|Sabaq ótiw
+1042|ВЫПОЛНЕННЫЕ РАБОТЫ|ORÍNLANǴAN JUMÍSLAR
+1043|Проверенные домашние задания|Tekserilgen homeworkler
+1044|Принятые speaking|Alınǵan speakingler
+1045|ВСЕГО|JÁMI
+1046|наблюдений уроков|sabaq baqlaw
+1047|Обязательно {} в месяц|Ayına {} májbúriy
+1048|за каждое {} баллов рейтинга|hár birine {} reyting ball
+1049|Я посетил(а) урок для наблюдения|Sabaq baqlawǵa kirdim
+1050|уроков проведено|sabaq ótilgen
+1051|За каждый урок {} (автоматически|Hár bir sabaq ushın {} (avtomat
+1052|Сумму может изменить директор или менеджер|Summanı direktor yamasa menedjer ózgertiwi múmkin
+1053|Провёл(а) урок за другого учителя|Basqa oqıtıwshı sabaǵın óttim
+1054|Сумма изменена|Summa ózgertilgen
+1055|Наблюдения об уроке|Sabaq haqqında baqlawlar
+1056|Посетить урок для наблюдения|Sabaq baqlawǵa kiriw
+1057|Наблюдение урока добавлено|Sabaq baqlaw qosıldı
+1058|Поступившая сумма|Túsken summa
+1059|Считается автоматически|Avtomat esaplanadı
+1060|Изменения вносит директор или менеджер|Ózgeristi direktor yamasa menedjer kirgizedi
+1061|Урок добавлен|Sabaq qosıldı
+1062|Ваш путь развития, категория и сертификат|Rawajlanıw jolıńız, kategoriya hám sertifikat
+1063|Текущая зарплата считается по дням|Házirgi aylıq kúnbe-kún esaplanadı
+1064|Утверждённая зарплата закрыта|Tastıyıqlanǵan aylıq tamamlanǵan
+1065|Рассчитывается|Esaplanbaqta
+1066|ПО ДНЯМ|KÚNBE-KÚN
+1067|ОКЛАД (FIX) НЕ УКАЗАН|AYLÍQ (FIX) BELGILENBEGEN
+1068|Ваш оклад (FIX) ещё не введён в систему, поэтому начисленная сумма — 0|Sizdiń aylıq (FIX) summańız ele sistemaǵa kirgizilmegen, sonlıqtan esaplanǵan summa 0 kórinedi
+1069|После того как директор укажет его в разделе «Категории и Roadmap», здесь появится расчёт по дням|Direktor onı «Kategoriyalar hám Roadmap» bóliminde belgilegennen keyin, kúnbe-kún esap usı jerde shıǵadı
+1070|Ваша посещаемость учитывается|Qatnasıńız esapqa alınbaqta
+1071|отработанных дней|islengen kún
+1072|За отработанные дни|Islengen kúnler ushın
+1073|Выплаченная зарплата|Tólengen aylıq
+1074|ПРОВЕДЕНИЕ УРОКА|SABAQ ÓTIW
+1075|Фильтр по месяцу, филиалу и должности|Ay, filial hám lawazım boyınsha filtrleń
+1076|Ваш номер не найден в списке сотрудников|Xızmetkerler diziminde nomerińiz tabılmadı
+1077|Этот аккаунт не для саппортера|Bul akkaunt supporter ushın emes
+1078|САППОРТЕР|SUPPORTER
+1079|Панель саппортера|Supporter paneli
+1080|Приём|Qabıllaw
+1083|Проверяется|Tekserilmekte
+1084|Запись к саппортеру|Supporterge jazılıw
+1085|читайте|oqıń
+1087|Ответ|Juwap
+1088|Сдать|Tapsırıw
+1090|Сообщений пока нет|Házirshe xabar joq
+1091|Предложения, жалобы и сообщения|Usınıs, shaǵım hám xabarlar
+1092|Загружается|Júklenbekte
+1093|В этом филиале нет учителя по этому направлению|Bul filialda usı baǵdar oqıtıwshısı joq
+1094|В этом филиале нет учителей|Bul filialda oqıtıwshı joq
+1095|другое направление|basqa baǵdar
+1096|Память устройства заполнена|Qurılma yadı toldı
+1097|изменение не сохранено на устройстве|ózgeris qurılmaǵa saqlanbadı
+1098|Пока страница открыта, всё работает|Bet ashıq turǵanda isley beredi
+1099|при наличии интернета отправится в облако|internet bolsa bultqa jiberiledi
+1100|Не удалось сохранить данные на устройстве|Maǵlıwmattı qurılmaǵa saqlap bolmadı
+1102|Не удалось сохранить уроки на устройстве|Sabaqlardı qurılmaǵa saqlap bolmadı
+1103|в следующий раз загрузятся из интернета|keyingi ret internetten qayta júklenedi
+1104|Не удалось сохранить аудио на устройстве|Audio maǵlıwmatın qurılmaǵa saqlap bolmadı
+1108|уроки и аудио хранятся, только пока открыта страница|sabaqlar hám audio tek usı bet ashıq turǵanda saqlanadı
+1109|Аудио не сохранено на устройстве (только на этой странице|Audio qurılmaǵa saqlanbadı (tek usı bette tur
+1110|Аудио не сохранено на устройстве (возможно, память заполнена|Audio qurılmaǵa saqlanbadı (yad tolǵan bolıwı múmkin
+1111|Попробуем отправить на сервер|Serverge jiberiwge háreket etiledi
+1113|Аудио не сохранено на устройстве|Audio qurılmaǵa saqlanbadı
+1114|Аудио Speaking не поместилось на сервер (лимит 6 МБ|Speaking audioları serverge sıymadı (6 MB shegarası
+1115|Аудио сохранено на этом устройстве|Audio usı qurılmada saqlandı
+1116|учителю пока отправится только текст|ustazǵa házirshe tek tekst baradı

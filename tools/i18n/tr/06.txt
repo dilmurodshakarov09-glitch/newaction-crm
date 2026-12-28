@@ -1,0 +1,489 @@
+2260|Количество лидов по статусам|Statuslar boyınsha lidler sanı
+2261|Удалённые лиды|Óshirilgen lidler
+2262|Уходы из групп|Topardan shıǵıwlar
+2263|Здесь фиксируется уход только учеников, закреплённых за группой|Bul jerde tek toparǵa biriktirilgen oqıwshılardıń shıǵıwı jazıladı
+2264|Удалённые из лидов не включаются|Lidten óshirilgenler kirgizilmeydi
+2265|История уходов|Shıǵıwlar tariyxı
+2266|Этап|Basqısh
+2267|Все|Barlıǵı
+2268|Этап ухода|Shıǵıw basqıshı
+2269|Выполнил действие|Ámeldi orınlaǵan
+2270|Уходы фиксируются автоматически|Shıǵıwlar avtomat jazıladı
+2271|Когда админ, менеджер филиала или директор убирает ученика из группы, выбранный статус попадает в этот список|Admin, filial menedjeri yamasa direktor topar ishinen oqıwshını shıǵarǵanda, tańlanǵan status usı dizimge túsedi
+2272|В этом окне нельзя добавлять или менять уходы|Bul aynada shıǵıw qosıp yamasa ózgertip bolmaydı
+2273|От пробного до активации|Sınawdan aktivlestiriwge shekem
+2274|Только ученики, закреплённые за группой на пробный урок|Tek sınaw sabaǵına toparǵa biriktirilgen oqıwshılar
+2275|Ранее активные ученики в этот отчёт не входят|Aldınnan aktiv oqıwshılar bul esabatqa kirmeydi
+2276|Состояние пробного процесса|Sınaw procesi halatı
+2277|Причина удаления, сотрудник и комментарии лида сохраняются в истории|Óshiriw sebebi, onı orınlaǵan xızmetker hám lid túsindirmeleri tariyxta saqlanadı
+2278|С даты|Sáneden
+2279|По дату|Sánege shekem
+2280|Все причины|Barlıq sebepler
+2281|Очистить|Tazalaw
+2282|Дата удаления|Óshirilgen sáne
+2283|ID лида|Lid ID
+2284|Последний раздел|Aqırǵı bólim
+2285|Удалил сотрудник|Óshirgen xızmetker
+2286|Комментарии|Túsindirmeler
+2288|Действия с папкой|Papka ámelleri
+2289|Действия|Ámeller
+2290|Превратить в группу|Toparǵa aylandırıw
+2291|Направление|Baǵdar
+2292|Выберите направление|Baǵdardı tańlań
+2293|Выбор курса|Kurs tańlaw
+2294|Дни|Kúnler
+2295|Выберите дни|Kúnlerdi tańlań
+2296|Пн/Ср/Пт|Dú/Sár/Ju
+2297|Вт/Чт/Сб|Si/Piy/Sh
+2298|Другие дни|Basqa kúnler
+2299|Время начала занятия|Sabaqtıń baslanıw waqtı
+2300|Выберите время|Waqıttı tańlań
+2301|Редактировать папку группы|Topar papkasın ózgertiw
+2302|Новая папка группы|Jańa topar papkası
+2303|По этому направлению нет курса (Настройки|Bul baǵdarda kurs joq (Sazlamalar
+2304|Курсы|Kurslar
+2305|Введите название папки|Papka atın kirgiziń
+2306|Папка с таким названием уже есть|Bunday atlı papka álleqashan bar
+2307|Выберите дни занятий|Sabaq kúnlerin tańlań
+2308|Выберите время начала занятия|Sabaqtıń baslanıw waqtın tańlań
+2309|Папка обновлена|Papka jańalandı
+2310|Папка добавлена|Papka qosıldı
+2311|Число учеников|Oqıwshı sanı
+2312|Лиды в папке|Papkadaǵı lidler
+2313|Название группы|Topar atı
+2314|Выберите кабинет|Xananı tańlań
+2315|Вместимость группы|Topar sıyımlılıǵı
+2316|Дата начала группы|Topar baslanıw sánesi
+2317|Дата окончания группы|Topar tamamlanıw sánesi
+2318|Открыть группу|Topar ashıw
+2319|они добавятся в новую группу на пробный урок|olar jańa toparǵa sınaw sabaǵına qosıladı
+2320|вместимость|sıyımlılıǵı
+2321|Введите название группы|Topar atın kirgiziń
+2322|Введите вместимость группы|Topar sıyımlılıǵın kirgiziń
+2323|Правильно введите даты начала и окончания|Baslanıw hám tamamlanıw sánelerin durıs kirgiziń
+2324|Группа с таким названием уже есть|Bul atlı topar álleqashan bar
+2325|Введите другое название|Basqa at kirgiziń
+2326|Запланировано|Jobalastırılǵan
+2327|Открыта из готовой группы в лидах|Lidlerdegi tayar topardan ashıldı
+2328|Добавлен на пробный из готовой группы в лидах|Lidlerdegi tayar topardan sınawǵa qosıldı
+2329|Готовая группа превращена в группу {}|Tayar topar {} toparına aylandırıldı
+2330|дата пробного|sınaw sánesi
+2331|— группа открыта|toparı ashıldı
+2332|лидов добавлено на пробный|lid sınawǵa qosıldı
+2333|ошибка|qáte
+2334|действия|ámelleri
+2335|Создать новую папку|Jańa papka jaratıw
+2336|Новый клиент|Jańa klient
+2337|замок|qulıbın
+2338|Открыт|Ashıq
+2339|Закрыт|Jabıq
+2340|нажмите, чтобы открыть|ashıw ushın basıń
+2341|— редактировать папку|papkasın ózgertiw
+2342|— удалить папку|papkasın óshiriw
+2343|данные|maǵlıwmatları
+2344|История комментариев|Túsindirmeler tariyxı
+2345|история комментариев|túsindirmeler tariyxı
+2346|лидов|lid
+2347|все итоговые статусы по месяцу ввода|kirgizilgen ay boyınsha barlıq juwmaqlawshı halatlar
+2348|удалено|óshirildi
+2349|По выбранным фильтрам лидов нет|Tańlanǵan filtrlerge say lid tabılmadı
+2350|Окончил курс|Kurstı tamamladı
+2351|Всего записано на пробный|Jámi sınaw sabaǵına qoyılǵanlar
+2352|Удалены, не придя на пробный|Sınaw sabaǵına kelmey óshirilgenler
+2353|Не пришли после пробного|Sınaw sabaǵınan keyin kelmey qalǵanlar
+2354|Активированы|Aktivlestirilgenler
+2355|Всего уходов|Ulıwma shıǵıw
+2356|уход|shıǵıw
+2357|В выбранном месяце и этапе уходов нет|Tańlanǵan ay hám basqıshta shıǵıw joq
+2358|Записаны на пробный|Sınawǵa qoyılǵanlar
+2359|Показано|Kórsetilmekte
+2360|на пробном|sınawshı
+2361|Обновлено|Jańalandı
+2362|Комментариев пока нет|Házirshe túsindirme joq
+2363|удалённых лидов|óshirilgen lid
+2364|применён фильтр|filtr qollanılǵan
+2365|Читать комментарии|Túsindirmelerdi oqıw
+2366|Не указано|Kórsetilmegen
+2367|По выбранному фильтру удалённых лидов нет|Tańlanǵan filtrge say óshirilgen lid joq
+2368|прежний выбор|aldınǵı tańlaw
+2369|Группа не выбрана|Topar tańlanbaǵan
+2370|Удалить лид|Lidti óshiriw
+2371|Редактировать лид|Lidti ózgertiw
+2372|Родители не согласны|Ata-anası razı emes
+2373|будет перемещён в список удалённых лидов|óshirilgen lidler dizimine ótkeriledi
+2374|Причина удаления|Óshiriw sebebi
+2375|Новая причина|Jańa sebep
+2376|Добавить новую причину|Jańa sebep qosıw
+2377|телефон|telefon
+2378|необязательно|májbúriy emes
+2379|Добавить в группу (на пробный|Toparǵa qosıw (sınaw sabaǵına
+2380|Последний комментарий|Aqırǵı túsindirme
+2381|Добавлять причины могут только директор и менеджер филиала|Jańa sebep qosıw tek direktor hám filial menedjerine ruqsat etilgen
+2382|Введите название причины|Jańa sebep atın kirgiziń
+2383|Выберите причину удаления|Óshiriw sebebin tańlań
+2384|причина|sebep
+2385|Выбранная группа не найдена|Tańlanǵan topar tabılmadı
+2386|Добавлен на пробный из раздела «Лиды»|Lidler bóliminen sınawǵa qosıldı
+2387|Записан в группу|Toparǵa qoyıldı
+2388|Не добавлен в группу|Toparǵa qosılmadı
+2389|Название папки|Papka atı
+2390|— в папке {} лидов|papkasında {} lid bar
+2391|Сначала перенесите их в другой раздел, затем удалите|Aldın olardı basqa bólimge ótkeriń, keyin óshiriń
+2392|— удалить папку|papkası óshirilsin be
+2393|Папка удалена|Papka óshirildi
+2394|Добавить|Qosıw
+2395|Сначала откройте замок раздела|Aldın bólim qulıbın ashıń
+2396|— перенесён в другой раздел|basqa bólimge ótti
+2399|Создать|Jaratıw
+2400|Комментарий не введён|Túsindirme kirgizilmegen
+2401|не указано|kórsetilmegen
+2402|Добавлено|Qosıldı
+2403|Подробности|Tolıq maǵlıwmat
+2404|Напишите новый комментарий|Jańa túsindirme jazıń
+2405|Новый комментарий|Jańa túsindirme
+2406|Добавить комментарий|Túsindirme qosıw
+2407|Введите текст комментария|Túsindirme tekstin kirgiziń
+2409|Проверить и сохранить|Tekseriw hám saqlaw
+2410|Добавить новый источник|Jańa derek qosıw
+2411|Редактировать источники|Dereklerdi ózgertiw
+2412|Введите название нового источника|Jańa derek atın kirgiziń
+2413|Ученик из архива|Arxivlengen oqıwshı
+2414|Прежняя группа|Aldınǵı topar
+2415|Новый клиент добавлен в список лидов|Jańa klient lidler dizimine qosıldı
+2416|Введите телефон полностью с кодом +998|Telefondı +998 kodı menen tolıq kirgiziń
+2417|Выберите раздел|Bólimdi tańlań
+2418|Такой аккаунт, возможно, уже есть|Bul akkaunt bar bolıwı múmkin
+2419|Телефон или имя найдены в истории лидов или среди архивных учеников|Telefon yamasa at-familiya lidler tariyxında yamasa arxivlengen oqıwshılar diziminde tabıldı
+2420|Восстановить существующий аккаунт или открыть новый|Bar akkaunttı qayta tikleysiz be yamasa jańasın ashasız ba
+2421|Восстановить выбранный аккаунт|Tańlanǵan akkaunttı tiklew
+2422|Открыть новый аккаунт|Jańa akkaunt ashıw
+2423|совпадение|saylıq
+2424|Аккаунт восстановлен|Akkaunt tiklendi
+2425|Выберите новую группу в разделе «Ученики»|Oqıwshılar bóliminen jańa topardı tańlań
+2426|Восстановить|Tiklew
+2427|Открыт существующий лид|Bar lid ashıldı
+2428|Список групп по филиалу|Filial boyınsha toparlar dizimi
+2429|Активные группы|Aktiv toparlar
+2430|Группы набора|Nabor toparları
+2431|Архивные группы|Arxiv toparları
+2432|Завершённая группа|Juwmaqlanǵan topar
+2433|Все направления|Barlıq baǵdarlar
+2434|По курсу|Kurs boyınsha
+2435|Все курсы|Barlıq kurslar
+2436|Заполненность|Tolıw
+2437|Набор|Nabor
+2438|группа|topar
+2439|По направлениям|Baǵdarlar boyınsha
+2440|выбрано|tańlanǵan
+2441|Количество|Muǵdar
+2442|Уровень заполненности|Tolıw dárejesi
+2443|Свободные места|Bos orınlar
+2444|Действия с группой|Topar ámelleri
+2445|модуль не указан|modul kirgizilmegen
+2446|Открыть в разделе «Лиды»|Lidler bóliminde ashıw
+2447|Готовая группа в лидах|Lidlerdegi tayar topar
+2448|кабинет не выбран|xana tańlanbaǵan
+2449|лид|lid
+2450|По выбранным фильтрам групп нет|Tańlanǵan filtrlerge say topar tabılmadı
+2451|В группе есть ученики|Toparda oqıwshılar bar
+2452|Сначала переведите их в другую группу или архивируйте внутри группы|Aldın olardı basqa toparǵa ótkeriń yamasa topar ishinen arxivleń
+2453|— перенести группу в архив и скрыть из списка|toparın arxivke ótkerip, dizimnen jasırayın ba
+2454|История сохраняется|Tariyx saqlanadı
+2455|Группа перенесена в архив|Topar arxivke ótkerildi
+2456|история сохранена|tariyxı saqlandı
+2457|Добавить новую группу|Jańa topar qosıw
+2458|Курс / уровень|Kurs / dáreje
+2459|Выберите курс или уровень|Kurs yamasa dárejeni tańlań
+2460|Точные дни|Anıq kúnler
+2461|Длительность занятия берётся из настроек курса (в примере 90 минут|Sabaq dawamlılıǵı kurs sazlamasındaǵı mánis boyınsha alınadı (úlgide 90 minut
+2462|Вместимость группы ({}) не должна превышать вместимость кабинета ({}|Topar sıyımlılıǵı ({}) xana sıyımlılıǵınan ({}) aspawı kerek
+2463|Найдено пересечение в расписании|Keste soqlıǵısıwı tabıldı
+2464|С таким расписанием группа не сохранится|Bul keste menen topar saqlanbaydı
+2466|Редактировать группу|Topardı ózgertiw
+2467|При выборе «Другие дни» отметьте хотя бы один день|Basqa kúnler” tańlanǵanda keminde bir kúndi belgileń
+2468|Группа без учителя не сохраняется|Oqıtıwshısız topar saqlanbaydı
+2469|Вы можете открывать группы только в своём филиале|Tek óz filialıńızda topar ashıwıńız múmkin
+2470|Этого курса нет в выбранном филиале|Bul kurs tańlanǵan filialda joq
+2471|В этом филиале название группы занято|Bul filialda topar atı bánt
+2472|Время не указано|Waqıt kirgizilmegen
+2473|Введён как лид|Lid sıpatında kirgizildi
+2474|Этап лида изменён|Lid basqıshı ózgerdi
+2477|— открыть группу|toparın ashıw
+2478|Изменить месячную цену|Aylıq bahanı ózgertiw
+2479|присутствовал, {} отсутствовал|qatnasqan, {} kelmegen
+2480|Время занятия|Sabaq waqtı
+2481|Даты группы|Topar sáneleri
+2482|Дата добавления|Qosılǵan sáne
+2483|Дата активации|Aktivlesken sáne
+2484|Цена для ученика|Oqıwshı ushın baha
+2485|Баланс|Balans
+2486|Место в группе|Topardaǵı ornı
+2487|Всего отмечено занятий|Jámi belgilengen sabaq
+2488|Ученик ещё не добавлен в группу|Oqıwshı ele toparǵa qosılmaǵan
+2489|Кто и когда написал|Kim jazǵanı hám jazılǵan waqtı menen
+2490|Сотрудник|Xızmetker
+2491|Дата и время|Jazılǵan sáne hám waqıt
+2492|Комментариев пока нет|Házirshe túsindirme jazılmaǵan
+2493|Отмеченные занятия по группам|Toparlar boyınsha belgilengen sabaqlar
+2494|Посещаемость ещё не отмечена|Qatnas ele belgilenbegen
+2495|Добавлен в группу|Toparǵa qosıldı
+2496|История этапов|Basqıshlar tariyxı
+2497|От первой записи до сегодня|Saqlanǵan birinshi jazıwdan házirge shekem
+2498|История групп|Topar tariyxı
+2499|Прошлые и текущие группы|Oqıǵan hám házirgi toparları
+2500|История этого ученика не найдена|Bul oqıwshı ushın lid yamasa halat tariyxı tabılmadı
+2501|История групп не найдена|Topar tariyxı tabılmadı
+2502|Приложение ученика|Oqıwshı qosımshası
+2503|Ежедневные баллы рейтинга|Kúnlik reyting balları
+2504|Новые результаты сверху|Jańa nátiyjeler joqarıda
+2505|всего {} баллов|jámi {} ball
+2506|Ежедневных баллов ещё нет|Kúnlik ball jazıwları ele joq
+2507|Результаты из приложения ученика появятся здесь, начиная с новых дат|Oqıwshı qosımshasınan kelgen nátiyjeler usı jerde jańa sáneden baslap kórinedi
+2508|Разделы профиля ученика|Oqıwshı profili bólimleri
+2510|Оплата курса|Kurs tólemi
+2511|занятий ×|sabaq ×
+2512|Лид создан|Lid jaratıldı
+2513|Связались (звонок|Baylanısqa shıǵıldı (qońıraw
+2514|Записан на пробный урок|Sınaw sabaǵına jazıldı
+2515|В группу|Toparǵa
+2516|полный месяц|tolıq ay
+2517|занятий × {} сум|sabaq × {} sum
+2518|В графике долга нет|Kestede qarız joq
+2519|но в сохранённом балансе|biraq saqlanǵan balansta
+2520|числится (не связан ни с графиком оплат, ни с записью «Дополнительная задолженность»|tur (tólem kestesine de, «Qosımsha qarızdarlıq» jazıwına da baylanıspaǵan
+2521|Если это не настоящий долг, исправьте|Haqıyqıy qarız bolmasa, dúzetiń
+2522|Исправить баланс|Balanstı dúzetiw
+2523|Другие действия с оплатой|Basqa tólem ámelleri
+2525|Оплата|Tólem
+2526|Дополнительная задолженность|Qosımsha qarızdarlıq
+2527|Возврат денег|Puldı qaytarıw
+2528|Телефон не указан|Telefon kirgizilmegen
+2529|Смена группы|Topar almastırıw
+2530|добавить в группу|toparǵa qosıw
+2531|Балл рейтинга|Reyting balı
+2532|По центру|Oray boyınsha
+2533|По филиалу|Filial boyınsha
+2534|Пароль Student App|Student App paroli
+2535|Добавлен|Qosılǵan
+2536|Не выдан|Berilmegen
+2537|Показать пароль|Paroldi kórsetiw
+2538|Без группы|Toparsız
+2539|Сейчас не учится ни в одной группе|Házir hesh bir toparda oqımaydı
+2540|Прошлые группы видны в разделе «История»|Aldınǵı toparları «Tariyx» bóliminde kórinedi
+2541|Все комментарии об ученике|Oqıwshıǵa jazılǵan barlıq túsindirmeler
+2542|кто и когда написал|kim hám qashan jazǵanı menen
+2543|Сколько занятий было за месяц и как посещал ученик|Ay dawamında neshe sabaq boldı hám oqıwshı qanday qatnastı
+2544|Всего занятий|Jámi sabaq
+2545|Отсутствовал|Joq edi
+2546|По месяцам|Aylar boyınsha
+2547|В этом месяце занятий не было|Bul ayda sabaq bolmaǵan
+2548|есть|bar
+2549|опоздал|keshikti
+2550|нет|joq
+2551|принято|qabıl etildi
+2552|Дополнительная оплата|Qosımsha tólem
+2553|Комментарий написан|Túsindirme jazıldı
+2554|Выведен из группы|Topardan shıǵarıldı
+2555|История ученика|Oqıwshı tariyxı
+2556|С момента ввода как лид до сегодня|Lid sıpatında kirgizilgen waqıttan házirge shekem
+2557|кто и когда выполнил|kim hám qashan orınlaǵanı menen
+2558|Прошлые группы|Aldınǵı toparlar
+2559|Группы, где ученик учился раньше|Oqıwshı aldın oqıǵan toparlar
+2560|Вышел|Shıqqan
+2561|Ежедневные баллы|Kúnlik ballar
+2562|баллы за упражнения в приложении, Kids/Рус/Тур|qosımshada islengen shınıǵıwlar balı, Kids/Rus/Túrk
+2563|балл учителя за каждое занятие|ustaz hár sabaqta qoyǵan ball
+2564|Всего за месяц|Ay boyınsha jámi
+2565|Средний балл|Ortasha ball
+2566|Наивысший|Eń joqarı
+2567|Дни с баллами|Ball alǵan kúnler
+2568|День|Kún
+2569|За что|Neden
+2570|баллов нет|ball joq
+2571|День без занятия|Sabaqsız kún
+2572|Убрать|Alıp taslaw
+2573|оплата|tólem
+2574|система|sistema
+2575|Система|Sistema
+2576|занятий (уменьшено из-за праздника|sabaq (bayram sebepli kemeygen
+2577|дополнительные оплаты и кто когда ввёл|qosımsha tólemler hám kim qashan kirgizgeni
+2578|Начисления (−) и оплаты (+) по порядку дат, новые сверху|Sistema qarızı (−) hám tólemler (+) sánesi boyınsha izbe-iz, jańası joqarıda
+2579|дата и время|sáne hám saat
+2581|баланс|balans
+2582|По учебному центру|Oqıw orayı boyınsha
+2583|Дата добавления ученика|Oqıwshı qosılǵan sáne
+2584|Филиалы|Filiallar
+2585|Направления|Baǵdarlar
+2586|Постоянный комментарий|Turaqlı túsindirme
+2587|Состояние баланса за месяц|Aylıq balans halatı
+2588|Возврат в группу|Toparǵa qaytıw
+2589|ПРОФИЛЬ УЧЕНИКА|OQÍWSHÍ PROFILI
+2590|Расписание|Keste
+2591|Цена курса|Kurs bahası
+2592|пришёл|keldi
+2593|не пришёл|kelmedi
+2594|За учеником не закреплена группа|Oqıwshıǵa topar biriktirilmegen
+2595|время не указано|waqıt kirgizilmegen
+2596|Вернуть|Qaytarıw
+2597|Запись об оплате не найдена|Tólem jazıwı tabılmadı
+2598|Действие с учеником|Oqıwshı ámeli
+2599|Порядковый номер|Qatar nomeri
+2600|— открыть профиль|profilin ashıw
+2601|Имя не указано|Atı kirgizilmegen
+2602|Выведен|Shıǵarılǵan
+2603|Вернуть в группу или перевести в другую|Toparǵa qaytarıw yamasa basqa toparǵa ótkeriw
+2604|Вернуть в лиды|Lidke qaytarıw
+2605|Добавить новый комментарий|Jańa túsindirme qosıw
+2606|Сменить группу|Topardı almastırıw
+2607|Убрать из группы|Topardan alıp taslaw
+2608|Активировать|Aktivlestiriw
+2609|Вернуть в группу|Toparǵa qaytarıw
+2610|Заморозить|Muzlatıw
+2611|Нажмите на ячейку, чтобы сменить статус|Kataqtı basıp halattı almastırıń
+2612|Тема, выбранная учителем|Oqıtıwshı tańlaǵan tema
+2613|Учитель не выбрал модуль для этого занятия|Oqıtıwshı bul sabaq ushın modul tańlamaǵan
+2614|архив|arxiv
+2615|Будущее занятие или до добавления|Keleshektegi yamasa qosılıwdan aldınǵı sabaq
+2616|Нажмите, чтобы изменить статус|Basıp halattı ózgertiń
+2617|В выбранном месяце дат занятий для группы нет|Tańlanǵan ayda bul topar ushın sabaq sáneleri tabılmadı
+2618|Проверьте дни группы или перейдите на другой месяц|Topar kúnlerin tekseriń yamasa basqa ayǵa ótiń
+2619|учеников: у {} есть {} баллов|oqıwshıdan {} ewinde {} ball bar
+2620|совпадает с баллом в общем рейтинге|ulıwma reytingtegi ball menen birdey
+2621|за первые попытки упражнений|shınıǵıwlardıń birinshi urınıwınan
+2622|Упражнения, которые ученик сам сделал в приложении (первая попытка|Oqıwshı qosımshada ózi islegen shınıǵıwlar (birinshi urınıw
+2623|Балл, который учитель ставит на каждом занятии|Ustaz hár sabaqta qoyatuǵın ball
+2624|без занятия|sabaqsız
+2625|Упражнения каждой части урока (a/b или c/d) дают до 35 баллов и переводятся в 10-балльную шкалу|Hár sabaq bólimi (a/b yamasa c/d) shınıǵıwları 35 balldan jıynaladı hám 10 ballıqqa ótedi
+2626|Без занятия|Sabaqsız
+2627|день, когда выполнены упражнения прошлого урока (не этого месяца|usı ayda ótilmegen (aldınǵı) sabaq shınıǵıwı islengen kún
+2628|Наведите на балл, чтобы увидеть упражнения|Ball ústine alıp barsańız, shınıǵıwlar kórinedi
+2629|Показаны только дни с баллами|Tek ball alınǵan kúnler kórsetiledi
+2630|Балл записывается на день выполнения, «без занятия|Ball shınıǵıw islengen kúnge jazıladı, «sabaqsız
+2631|выполнено в день без занятия|sabaq bolmaǵan kúnde islengen
+2632|Наведите на балл, чтобы увидеть, какие упражнения выполнены|Ball ústine alıp barsańız, qaysı shınıǵıwlar islengeni kórinedi
+2633|Баллы Multilevel Turbo делятся на 2|Multilevel Turbo balları 2 ge bólingen
+2634|Балл учитель ставит в своей панели|Balldı ustaz óz panelinde qoyadı
+2635|лучший результат по навыкам|skiller boyınsha eń jaqsı nátiyje
+2636|модуль 70 баллов, проходной|modul 70 ball, ótiw
+2637|Данные группы|Topar maǵlıwmatları
+2638|Расписание группы и детали курса|Topar kestesi hám kurs maǵlıwmatları
+2639|Финансовая причина|Finanslıq sebep
+2640|Занят работой|Jumıs penen bánt
+2641|Переехал|Kóship ketti
+2642|Другой центр|Basqa oray
+2643|Не подошло время занятий|Sabaq waqtı say kelmedi
+2644|Не доволен результатом|Nátiyjeden qanaatlanbadı
+2645|Дополнительный комментарий|Qosımsha túsindirme
+2646|Причина ухода|Shıǵıw sebebi
+2647|Выберите причину|Sebepti tańlań
+2648|Выберите причину ухода|Shıǵıw sebebin tańlań
+2649|Напишите новую причину|Jańa sebepti jazıń
+2650|Пн / Ср / Пт|Dú / Sár / Ju
+2651|Вт / Чт / Сб|Si / Piy / Sh
+2652|Новые дни действуют с завтрашнего дня|Jańa kúnler erteńgi kúnnen baslap ámel etedi
+2653|Прошедшие занятия, посещаемость и баллы сохранятся в прежних днях|Ótken sabaqlar, qatnas hám ballar aldınǵı kúnlerde saqlanıp qaladı
+2654|Действие с группой|Topar ámeli
+2655|кабинет|xana
+2656|Даты занятий|Sabaq sáneleri
+2657|на один месяц|bir ay ushın
+2658|Сортировка|Tártiplew
+2659|По баллу рейтинга|Reyting balı boyınsha
+2660|По алфавиту|Álipbe boyınsha
+2661|Новые сначала|Jańa qosılǵanlar
+2662|Старые сначала|Eski qosılǵanlar
+2663|в архиве|arxivte
+2664|Скрыть архивных|Arxivlengenlerdi jasırıw
+2665|Показать архивных учеников|Arxivlengen oqıwshılardı kórsetiw
+2666|Архивные показаны зачёркнутыми|Arxivlengenler sızılǵan halda kórsetiledi
+2667|Их посещаемость и баллы сохраняются в архиве|Olardıń qatnası hám balları arxivte saqlanadı
+2668|В архиве учеников нет|Arxivte oqıwshı joq
+2669|вводятся баллы|ball kirgiziledi
+2670|Баллы можно вводить только сегодня|Ballardı tek búgin kirgiziw múmkin
+2671|После дня экзамена результаты закрываются|Imtixan kúni ótkennen keyin nátiyjeler jabıladı
+2672|Сохранить результаты|Nátiyjelerdi saqlaw
+2673|Балл только в день экзамена|Ball tek imtixan kúni
+2674|вводится|kirgiziledi
+2675|Отменить экзамен|Imtixandı biykar etiw
+2676|День экзамена прошёл|Imtixan kúni ótken
+2677|результаты изменить нельзя|nátiyjelerdi ózgertip bolmaydı
+2678|максимальный|maksimal
+2679|Результат введён|Nátiyje kirgizilgen
+2680|Прошли|Ótkenler
+2681|Назначил|Belgilegen
+2682|ввёл баллы|ball kirgizgen
+2683|Экзамен назначается заранее, а балл вводится только в день экзамена|Imtixan aldınnan belgilenedi, ball bolsa tek imtixan kúni kirgiziledi
+2684|Назначить экзамен|Imtixan belgilew
+2685|Экзамены пока не назначены|Házirshe imtixan belgilenbegen
+2687|Темы, что нужно взять|Temalar, kerekli nárseler
+2688|Дата экзамена|Imtixan sánesi
+2689|Время начала|Baslanıw waqtı
+2690|Максимальный балл|Maksimal ball
+2691|Балл вводится только в день экзамена|Ball tek imtixan sánesiniń ózinde kirgiziledi
+2692|Дата экзамена не может быть раньше сегодняшней|Imtixan sánesi búginnen aldın bolmasın
+2693|Проходной балл не должен превышать максимальный|Ótiw balı maksimal balldan aspasın
+2694|Экзамен назначен|Imtixan belgilendi
+2695|Балл вводится только в день экзамена|Ball tek imtixan kúni kirgiziledi
+2696|Результаты экзамена введены|Imtixan nátiyjeleri kirgizildi
+2697|учеников|oqıwshı
+2698|Результаты сохранены|Nátiyjeler saqlandı
+2699|— отменить экзамен|imtixanın biykar etesiz be
+2700|Экзамен отменён|Imtixan biykar etildi
+2701|Данные группы изменены|Topar maǵlıwmatları ózgertildi
+2702|добавлен в группу|toparǵa qosıldı
+2703|переведён в другую группу|basqa toparǵa kóshirildi
+2704|переведён из группы|toparınan kóshirildi
+2705|Экзамен отменён|Imtixan biykar
+2706|Перенесён в архив|Arxivke ótkerildi
+2707|Изменено|Ózgertilgen
+2708|Создание группы, добавление и уход учеников, правки|Topar jaratılıwı, oqıwshılar qosılıwı hám shıǵarılıwı, ózgertiwler
+2709|кто и когда сделал|kim hám qashan islegeni
+2710|нет даты|sáne joq
+2711|примерная запись|úlgi jazıw
+2712|Записей этого типа нет|Bul túrde jazıw joq
+2713|Учитель не указан|Oqıtıwshı belgilenbegen
+2714|Кабинет не указан|Xana belgilenbegen
+2715|Дни не указаны|Kúnler belgilenbegen
+2716|Режим примера|Úlgi rejimi
+2717|в настоящую базу CRM не записывается|haqıyqıy CRM bazasına jazılmaydı
+2718|учитель болен / кабинет занят|ustaz nawqas / xana bánt
+2719|Отметки посещаемости перейдут на новую дату|Eski sánedegi qatnas belgileri jańa sánege kóshedi
+2720|При смене названия ученики, посещаемость и история оплат перейдут на новое|Atı ózgerse, oqıwshılar, qatnas hám tólem tariyxı jańa atqa kóshedi
+2721|Курс (уровень|Kurs (dáreje
+2722|Завершить группу|Topardı juwmaqlaw
+2723|В группе ещё|Toparda ele
+2724|учеников есть|oqıwshı bar
+2725|Чтобы завершить, сначала выведите всех из группы (указав причину|Juwmaqlaw ushın aldın olardıń hámmesin topardan shıǵarıń (sebep kórsetip
+2726|В группе не осталось учеников|Toparda oqıwshı qalmaǵan
+2727|Завершённая группа скрывается из списка, посещаемость, баллы и история сохраняются|Juwmaqlanǵan topar dizimnen jasırıladı, qatnas, ball hám tariyx saqlanadı
+2728|Вместимость не должна быть меньше числа учеников|Sıyımlılıq topardaǵı oqıwshılardan az bolmasın
+2729|Название группы изменено|Topar atı ózgertildi
+2730|По этому направлению нет курса (добавьте в настройках|Bul baǵdarda kurs joq (Sazlamalarda qosıń
+2731|Да, завершить группу|Awa, topardı juwmaqlaw
+2732|— группа завершена|toparı juwmaqlandı
+2733|Лид|Lid
+2734|Существующий ученик|Bar oqıwshı
+2735|Добавить в группу|Toparǵa qosıw
+2736|Имя или телефон|Atı yamasa telefon nomeri
+2737|Поиск в лидах|Lidlerden izlew
+2738|Ничего не найдено|Hesh nárse tabılmadı
+2739|Дата пробного|Sınaw sánesi
+2740|Направление указывается для нового ученика|Baǵdar jańa oqıwshı ushın belgilenedi
+2741|добавляется к существующему ученику|bar oqıwshıǵa qosıladı
+2742|Выбранный лид перейдёт в статус «На пробном» и уйдёт с доски лидов|Tańlanǵan lid “Sınaw sabaǵında” halatına ótedi hám Lidler taxtasınan alınadı
+2743|Нет лидов, которых можно добавить|Qosıw múmkin bolǵan lid tabılmadı
+2744|Выберите ученика из списка|Dizimnen oqıwshını tańlań
+2745|Лид не найден|Lid tabılmadı
+2746|Укажите причину|Sebebin aytıń
+2747|Добавить заметку|Eskertpe qosıw
+2748|В пробный период долг не начисляется|Sınaw dáwirinde qarız esaplanbaydı
+2749|С этой даты месячная оплата считается по оставшимся занятиям|Usı sáneden baslap aylıq tólem qalǵan sabaqlar boyınsha esaplanadı
+2750|Начиная с даты|Sáneden baslap
+2751|Пересчитать баланс|Balanstı qayta esaplaw
+2752|считаются только занятия до этого дня|tek usı kúnge shekem ótken sabaqlar ushın esaplanadı
+2753|Дата возврата в группу|Toparǵa qaytqan sáne
+2754|Ученик снова станет активным и вернётся в посещаемость|Oqıwshı jáne aktiv boladı hám qatnasqa qaytadı
+2755|За период заморозки оплата не начисляется|Muzlatılǵan dáwir ushın tólem esaplanbaydı
+2756|Ученик выводится из группы и добавляется в «Лиды» («Новые записи»|Oqıwshı topardan shıǵarıladı hám Lidler bólimine (“Jańa jazılǵanlar”) qosıladı
+2757|Новая группа|Jańa topar
+2758|С какой даты|Qaysı sáneden
+2759|Введите дату активации|Aktivlesken sáneni kirgiziń

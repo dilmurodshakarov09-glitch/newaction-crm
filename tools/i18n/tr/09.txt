@@ -1,0 +1,476 @@
+3800|Запись связанного ученика не найдена|Baylanısqan oqıwshı jazıwı tabılmadı
+3801|Введите название услуги|Xızmet atın kirgiziń
+3802|Введите имя плательщика|Tólewshi atın kirgiziń
+3803|Чтобы отменить сумму зарплаты, удалите запись и введите заново|Aylıq summasın biykar etiw ushın jazıwdı óshiriń hám qayta kirgiziń
+3804|Заполните все поля|Barlıq maydanlardı toltırıń
+3805|Доли маркетинга за этот месяц не указаны|Bul ay ushın marketing úlesleri belgilenbegen
+3806|Поступления за день|Kúnlik túsim
+3807|Сент|Sent
+3808|Общая сумма оплат|Ulıwma tólem summası
+3809|Подробнее|Tolıǵıraq
+3810|Остаток в кассе|Kassadaǵı qalǵan summa
+3811|Детали кассы|Kassa maǵlıwmatları
+3812|Поступления по месяцам|Ayma-ay túsim
+3813|Наведите на точку, чтобы увидеть сумму месяца|Noqat ústine kelip aylıq summanı kóriń
+3814|Выберите точку месяца|Ay noqatın tańlań
+3815|Список оплат|Tólemler dizimi
+3816|Все группы|Barlıq toparlar
+3817|Дополнительные оплаты|Qosımsha tólemler
+3818|Остаток прошлых месяцев|Aldınǵı aylar qaldıǵı
+3819|Поступления {} − расход|Túsim {} − qárejet
+3820|По выбранному фильтру записей нет|Tańlanǵan filtrde jazıw joq
+3821|Движение денег выбранного филиала только за один день|Tańlanǵan filialdıń tek bir kúnlik pul háreketi
+3822|Канцелярия|Kancelyariya
+3823|Вода и чай|Suw hám shay
+3824|Услуги уборки|Tazalaw xızmeti
+3825|Интернет|Internet
+3826|по способам|usıllar boyınsha
+3827|Деньги после расходов за день|Kúnlik qárejetlerden keyingi pul
+3828|Оплаты за этот день|Usı kúngi tólemler
+3829|Расходы за этот день|Usı kúngi qárejetler
+3830|Расход за день|Kúnlik qárejet
+3831|Остаток в кассе за день|Kúnlik kassada qalǵan pul
+3832|Поступления за день − расход за день|Kúnlik túsim − kúnlik qárejet
+3833|За этот день оплат нет|Bul kúnde tólem jazıwı joq
+3834|За этот день расходов нет|Bul kúnde qárejet joq
+3835|Цифры за этот день примерные|Bul kún ushın kórsetilgen sanlar úlgi
+3836|Владелец здания|Bina iyesi
+3837|Декабрь|Dekabr ayı
+3838|Время ввода|Kirgizilgen waqıt
+3839|в старой записи не сохранено|eski jazıwda saqlanbaǵan
+3840|Расходы по категориям|Kategoriya boyınsha qárejetler
+3841|Напишите название|Atın jazıń
+3842|Всего расходов|Jámi qárejetler
+3843|реальные записи расходов|haqıyqıy qárejet jazıwları
+3844|Подробно по способам оплаты|Tólem usılları boyınsha tolıq maǵlıwmat
+3845|Расходы по месяцам|Ayma-ay qárejetler
+3846|Нажмите на столбец, чтобы увидеть сумму|Baǵananı basıp summanı kóriń
+3847|Состав расходов за месяц|Aylıq qárejetler quramı
+3848|Список расходов|Qárejetler dizimi
+3849|Категория|Kategoriyası
+3850|В этом месяце расходов нет|Bul ayda qárejet joq
+3851|расходов|qárejet
+3852|Действия с расходом|Qárejet ámelleri
+3853|По выбранному фильтру расходов нет|Tańlanǵan filtrde qárejet joq
+3854|Напишите имя|Atın jazıń
+3855|Номер телефона|Telefon nomer
+3856|Статус ученика|Oqıwshı halatı
+3857|Ученики, которые должны оплатить|Tóleytuǵın oqıwshılar
+3858|Ожидаемая сумма|Tóleniwi kútilip atırǵan summa
+3859|Результат фильтра|Filtr nátiyjesi
+3860|К оплате|Tólenetuǵın summa
+3861|Обещанная дата|Wáde sánesi
+3862|По выбранному фильтру учеников нет|Tańlanǵan filtrde oqıwshı joq
+3863|Уборщица|Tazalawshı
+3864|Посетил пробный урок|Sınaw sabaǵına qatnastı
+3865|Первая оплата курса после пробного|Sınawdan keyingi birinshi kurs tólemi
+3866|Клиент из Telefon / Instagram / Telegram пришёл в центр|Telefon / Instagram / Telegram klienti orayǵa keldi
+3867|доля|úles
+3868|считается с понедельника|dúyshembiden esaplanadı
+3869|выдаётся каждую субботу|hár shembi beriledi
+3870|FIX / {} рабочих дней × {} отработанных|FIX / {} jumıs kúni × {} islengen kún
+3871|активных учеников ({} ступень|aktiv oqıwshı ({} basqısh
+3872|поступления за курс|kurs túsimi
+3874|доля|úlesi
+3875|Начисленная сумма обновляется онлайн|Esaplanǵan summa onlayn jańalanadı
+3876|Утверждённый баланс и фактически выплаченные деньги ведутся отдельно|Tastıyıqlanǵan balans hám haqıyqattan tólengen pul bólek júredi
+3877|Утвердить итоги месяца|Ay juwmaǵın tastıyıqlaw
+3878|по занятиям|sabaqbay
+3879|Админ и саппортер|Admin hám Supporter
+3880|по дням|kúnbay
+3881|Оплата начисляется, когда занятие завершено и посещаемость отмечена|Sabaq juwmaqlanıp, qatnas esaplanǵanda haqı qosıladı
+3882|Процент категории применяется к ставке занятия без скидки|Kategoriya procenti shegirmesiz sabaq stavkasına qollanıladı
+3883|Администратор и саппортер|Administrator hám Supporter
+3884|FIX делится на рабочие дни месяца (по графику, без праздников|FIX usı aydaǵı jumıs kúnlerine bólinedi (jumıs kestesi boyınsha, bayramlarsız
+3885|каждый месяц считается само|hár ay ózi esaplanadı
+3886|В конце отработанного дня добавляется оплата за день|Islengen kún juwmaǵında kúnlik haqı qosıladı
+3887|за день отсутствия не добавляется|kelmegen kúnge qosılmaydı
+3888|KPI-бонусы админа|Admin KPI bonusları
+3889|Суммы задаются отдельно для каждого админа и типа KPI|Summalar hár bir admin hám KPI túri ushın bólek belgilenedi
+3890|Событие записывается один раз на каждый лид|Waqıya hár lidke bir ret jazıladı
+3891|Эти бонусы отдельно от 100-балльного рейтинга|Bul bonuslar 100 ballıq reytingten bólek
+3892|цифры примера только для показа|sample sanlar tek kórsetpe ushın
+3893|Сохранить настройки KPI админа|Admin KPI sazlamaların saqlaw
+3894|выбранная ступень|tańlanǵan basqısh
+3895|Директор задаёт каждому менеджеру филиала ступени оклада и процент от поступлений|Direktor hár filial menedjeri ushın aylıq basqıshları hám túsim procentin bólek belgileydi
+3896|Базовый оклад|Bazalıq aylıq
+3897|Текущее состояние|Házirgi halat
+3898|Доля от поступлений за курс|Kurs túsiminen úles
+3899|Сохранить тариф менеджера|Menedjer tarifin saqlaw
+3900|Начислено за текущий месяц|Házirgi ay esaplanǵan
+3901|Дополнительные оплаты не входят в поступления за курс|Qosımsha tólemler kurs túsimine kirmeydi
+3902|Утверждённая зарплата и фактически выплаченная сумма ведутся отдельно|Tastıyıqlanǵan aylıq hám ámelde tólengen summa bólek júredi
+3903|Команда маркетинга|Marketing komandası
+3904|центральный офис|oraylıq ofis
+3905|FIX показан с начала месяца|FIX ay basınan kórsetiledi
+3906|По филиалам распределяется в долях, заданных директором|Filiallar kesimine direktor belgilegen úleste bólistiriledi
+3907|Укажите долю ниже|Úlesti tómende belgileń
+3908|Всего указанный FIX|Belgilengen FIX jámi
+3909|Месяц утверждён|Ay tastıyıqlanǵan
+3910|ступень|basqısh
+3911|Поступления за курс за выбранный месяц|Tańlanǵan ay kurs túsimi
+3912|Доля поступлений|Túsim úlesi
+3913|Тариф не введён|Tarif kirgizilmegen
+3914|Расчёт появится здесь, когда директор задаст тариф|Direktor tarif belgilegennen keyin, esap usı jerde shıǵadı
+3915|примерно|shama menen
+3916|Обслуживающий персонал|Xızmet kórsetiwshi xızmetkerler
+3917|недельная|háptelik
+3918|Недельная оплата считается в понедельник и выдаётся каждую субботу|Háptelik haqı dúyshembi kúni esaplanadı hám hár shembi kúni beriledi
+3919|Сумму задаёт директор|Summanı direktor belgileydi
+3920|Детали расчёта|Esap maǵlıwmatı
+3921|Начислено за этот месяц|Usı ay esaplanǵan
+3922|недель ×|hápte ×
+3923|ближайший день выплаты|eń jaqın tólem kúni
+3924|выплачено|tólengen
+3925|Недельная оплата|Háptelik haqı
+3926|Текущий KPI|Házirgi KPI
+3927|Событие KPI|KPI waqıyası
+3928|Число примера|Úlgi sanı
+3929|Сумма бонуса|Bonus summası
+3930|Выключено|Óshik
+3931|Выбранная ступень|Tańlanǵan basqısh
+3932|Тариф задан не полностью|Tarif tolıq belgilenbegen
+3933|Базовый оклад не введён|Bazalıq aylıq kirgizilmegen
+3934|оклад ступени|basqısh aylıǵı
+3935|Начисленная зарплата|Esaplanǵan aylıq
+3936|— детали зарплаты|aylıq maǵlıwmatı
+3937|На этой странице показана только ваша текущая зарплата|Bul bette tek sizdiń házirgi aylıq maǵlıwmatlarıńız kórsetiledi
+3938|рабочих дней учтено|jumıs kúni esaplandı
+3939|Тариф зарплаты не задан|Aylıq tarifi belgilenbegen
+3940|распределено на рабочие дни|jumıs kúnine bólistirilgen
+3941|Учтённые дни|Esaplanǵan kúnler
+3942|Когда директор введёт тариф, начисленная сумма появится здесь|Direktor tárepinen aylıq tarifi kirgizilgennen keyin, esaplanǵan summa usı jerde kórinedi
+3943|учтённых занятий (из {} ученико-занятий|esaplanǵan sabaq ({} oqıwshı-sabaqtan
+3944|Зарплата учителя с группы|Topardan oqıtıwshıǵa esaplanǵan aylıq
+3945|цена занятия|sabaq bahası
+3946|Доля учителя|Oqıtıwshı úlesi
+3947|Посещено|Qatnasqan
+3948|Начислено|Esaplanǵan haqı
+3949|Итого по группе|Topar jámi
+3950|В этой группе нет учеников для расчёта|Bul toparda esaplanatuǵın oqıwshı joq
+3951|зарплата, начисленная онлайн|onlayn esaplanǵan aylıq
+3952|цена занятия = цена курса ученика ÷|sabaq bahası = oqıwshı kurs bahası ÷
+3953|Учитель получает процент своей категории от этой суммы|Oqıtıwshı usı summanıń kategoriya procentin aladı
+3954|Считаются только занятия с отмеченной посещаемостью (пришёл/опоздал|Tek qatnas belgilengen (keldi/keshikti) sabaqlar esaplanadı
+3955|оплатил ученик или нет — не важно|oqıwshı tólem etti me-joq pa, parqı joq
+3956|Всего начислено учителю|Oqıtıwshıǵa jámi esaplanǵan aylıq
+3957|бонус|bonus
+3958|штраф|járiyma
+3959|начислено|esaplanǵan
+3960|аванс −{} (сумма выше — остаток после аванса|avans −{} (joqarıdaǵı summa avans alınǵannan keyingi qaldıq
+3961|итого (с бонусом и штрафом|jámi (bonus hám járiyma menen
+3962|Оклад (FIX) задаёт директор|FIX aylıqtı direktor belgileydi
+3963|Изменить FIX в «Категории и Roadmap»|FIXti «Kategoriyalar hám Roadmap»da ózgertiw
+3964|утверждённый баланс|tastıyıqlanǵan balans
+3965|в этом месяце {} рабочих дней (по графику и праздникам|bul ayda {} jumıs kúni (jumıs kestesi hám bayramlardan
+3966|отработанные дни — из посещаемости|islengen kúnler qatnastan
+3967|Сумма за день|Kúnlik summa
+3968|Начислено|Esaplandı
+3969|Проверьте значения расчёта|Esaplaw mánislerin tekseriń
+3970|Проверьте суммы KPI|KPI summaların tekseriń
+3971|Настройки KPI админа сохранены|Admin KPI sazlamaları saqlandı
+3972|Проверьте процент и суммы ступеней|Procent hám kirgizilgen basqısh summaların tekseriń
+3973|Сначала укажите доли маркетинга и тариф менеджера|Aldın marketing úlesleri hám menedjer tarifin belgileń
+3974|доли филиалов|filiallar úlesi
+3975|— задаёт директор|ushın direktor belgileydi
+3976|Применяется к зарплатам и общим расходам на маркетинг|Aylıqlar hám ulıwma marketing qárejetlerine qollanıladı
+3977|Сохранить доли|Úleslerdi saqlaw
+3978|Доля|Úles
+3979|Зарплата маркетинга|Marketing aylıǵı
+3980|Общий расход на маркетинг|Ulıwma marketing qárejeti
+3981|Оплата сохраняется в кассе филиала, откуда ушли деньги|Tólem haqıyqıy pul shıqqan filial kassasında saqlanadı
+3982|Доли распределяют анализ расходов|Úlesler qárejet analizin bólistiredi
+3983|деньги между кассами не переводят|kassalar arasında pul kóshirmeydi
+3984|доли сохранены|úlesler saqlanǵan
+3985|Доли ещё не указаны|Úlesler ele belgilenbegen
+3986|Закрыта полностью|Tolıq jabıldı
+3987|Не закрыта|Jabılmaǵan
+3988|зарплата|aylıǵı
+3989|ещё не закрыта|ele jabılmaǵan
+3990|Выбранный месяц|Tańlanǵan ay
+3991|Полностью закрыто|Tolıq jabılǵan
+3992|— в окне|aynasında
+3993|видно|kórinedi
+3994|зарплата, утверждённая в конце месяца, выдаётся в следующем (обычно до 10 числа|ay aqırında tastıyıqlanǵan aylıq keyingi ayda (ádette 10-sánege shekem) beriledi
+3995|Не закрытые полностью зарплаты прошлых месяцев тоже стоят здесь до закрытия|Aldınǵı aylardan tolıq jabılmaǵan aylıqlar da jabılǵanǵa shekem usı jerde turadı
+3996|Пока зарплата не закрыта полностью, выданная сумма считается авансом|Aylıq tolıq jabılǵanǵa shekem berilgen summa avans esaplanadı
+3997|после полного закрытия отмечается «Закрыта полностью»|tolıq jabılǵanda “Tolıq jabıldı” dep belgilenedi
+3998|Пока эта зарплата не закрыта, новый аванс из текущей не выдаётся|Bul aylıq jabılmaǵanǵa shekem xızmetkerge Házirgi aylıqtan jańa avans berilmeydi
+3999|Расходы филиала|Filial qárejetleri
+4000|распределённый общий расход на маркетинг|bólistirilgen ulıwma marketing qárejeti
+4001|Общая зарплата|Ulıwma aylıq
+4002|зарплаты|aylıqları
+4003|— выдаётся|da beriledi
+4004|Учебный год с {} по {}|Oqıw jılı {} den {} ge shekem
+4005|утверждённых {} мес|tastıyıqlanǵan {} ay
+4006|зарплаты): всего поступлений, зарплат и остаток|aylıqları) boyınsha jámi túsim, aylıqlar hám qalǵan summa
+4007|Нажмите на имя сотрудника, чтобы увидеть месяцы|Xızmetker atın basıp aylar kesimin kóriń
+4008|Показательный пример|Kórsetpe úlgi
+4009|Поступило от учеников|Oqıwshılardan túsken summa
+4010|Зарплата учителя|Oqıtıwshı aylıǵı
+4011|Остаток (прибыль|Qalǵan summa (payda
+4012|Записей учителей нет|Oqıtıwshı jazıwı joq
+4013|Всего учителя|Oqıtıwshılar jámi
+4014|Записей других сотрудников нет|Basqa xızmetker jazıwı joq
+4015|Всего другие сотрудники|Basqa xızmetkerler jámi
+4017|Зарплата за этот месяц введена|Bul ay aylıǵı kirgizilgen
+4018|она выдаётся в следующем месяце и стоит в его окне|ol keyingi ayda beriledi hám keyingi ay aynasında turadı
+4019|— открыть зарплату|aylıǵın ashıw
+4020|Оплата|Haqı
+4021|Из чего рассчитана зарплата|Aylıq neden esaplanǵan
+4022|детали расчёта сохраняются при утверждении месяца|esap maǵlıwmatı ay tastıyıqlanǵanda saqlanadı
+4023|за события KPI админа|admin KPI waqıyaları ushın
+4024|Правки директора|Direktor ózgertiwleri
+4025|учебный год|oqıw jılı
+4026|Утверждённых месяцев нет|Tastıyıqlanǵan ay joq
+4027|Общая зарплата|Ulıwma aylıǵı
+4028|Утверждённая зарплата|Tastıyıqlanǵan aylıǵı
+4029|Штраф|Járiyması
+4030|Аванс|Avansı
+4031|К выдаче|Beriletuǵın summa
+4032|Когда зарплата покрыта полностью, сохраняется как зарплата|Aylıq tolıq qaplanǵanda aylıq sıpatında saqlanadı
+4033|Сохранить выплату|Tólemdi saqlaw
+4034|посещаемость исправлена|qatnas dúzetildi
+4035|Изменить утверждённую зарплату|Tastıyıqlanǵan aylıqtı ózgertiw
+4036|директор|direktor
+4037|Причина изменения|Ózgertiw sebebi
+4038|Напишите причину изменения|Ózgertiw sebebin jazıń
+4039|Суммы должны быть кратны 1 000 сум|Summalar 1 000 sum birliginde bolsın
+4040|Утверждённая запись не найдена|Tastıyıqlanǵan jazıw tabılmadı
+4041|Новая зарплата не может быть меньше уже выданной суммы|Jańa aylıq álleqashan berilgen summadan kem bolmasın
+4042|Утверждённая зарплата изменена|Tastıyıqlanǵan aylıq ózgertildi
+4043|Полный остаток сохраняется как зарплата|Tolıq qaldıq aylıq sıpatında saqlanadı
+4044|Частичная выплата сохраняется как аванс|Bólek tólem avans sıpatında saqlanadı
+4045|Сумма должна быть больше 0 и не больше остатка|Summa 0 den úlken bolsın hám qalǵan aylıqtan aspasın
+4046|Остаток изменился|Qalǵan summa ózgergen
+4047|Откройте окно заново|Aynanı qayta ashıń
+4048|аванс|avansı
+4049|— зарплата закрыта полностью|aylıǵı tolıq jabıldı
+4050|Зарплата закрыта полностью|Aylıq tolıq jabıldı
+4051|В расходы записано как «Выплата зарплаты»|Qárejetlerge «Aylıq tólem» bolıp jazıldı
+4052|Частичная выплата записана как аванс|Bólek tólem avansqa jazıldı
+4053|В расходах «Аванс|Qárejetlerde «Avans
+4054|В этом филиале нет учеников на пробном|Bul filialda sınaw sabaǵındaǵı oqıwshı joq
+4055|учившиеся в этом месяце|usı ayda oqıǵanlar
+4056|ДД.ММ.ГГГГ|KK.AA.JJJJ
+4057|Дата (день.месяц.год|Sáne (kún.ay.jıl
+4058|Открыть календарь|Kalendardı ashıw
+4059|Введите дату в формате ДД.ММ.ГГГГ|Sáneni KK.AA.JJJJ tártibinde durıs kirgiziń
+4060|Дата вне допустимого периода|Sáne ruqsat etilgen aralıqtan tıs
+4061|Вернуться в предыдущий раздел|Aldınǵı bólimge qaytıw
+4062|Сегодня ({}) занятий нет|Búgin ({}) sabaq joq
+4063|Последняя тема|Aqırǵı tema
+4064|Удалён из лидов|Lidten óshti
+4065|На пробном|Sınaw procesinde
+4066|Удалён, не придя на пробный|Sınawǵa kelmey óshti
+4067|Удалён после пробного|Sınawdan keyin óshti
+4068|Ушёл из активных|Aktivten shıqtı
+4118|Уровень не подходит|Dárejesi say emes
+4119|Напрямую|Tuwrıdan-tuwrı
+4120|Записан|Jazıldı
+4121|Введено в этом месяце|Usı ayda kirgizilgen
+4122|лид + добавленные напрямую|lid + tuwrıdan-tuwrı qosılǵan
+4123|Сейчас в лидах|Házir lidte
+4124|Ещё не записан на пробный|Ele sınawǵa qoyılmaǵan
+4125|До записи на пробный|Sınawǵa qoyılmay turıp
+4126|Записан на пробный|Sınawǵa qoyıldı
+4127|Дата пробного указана|Sınaw sánesi belgilengen
+4128|Не пришёл в день пробного|Sınaw kúni kelmedi
+4129|Был на пробном, не остался|Sınawǵa keldi, qalmadı
+4130|Ушли в этом же месяце|Usı aydıń ózinde shıqqan
+4131|Продолжает|Dawam etip atır
+4132|Активны на конец месяца (с замороженными|Ay aqırında aktiv (muzlatılǵanlar menen
+4133|записано|jazıldı
+4134|Пришли на пробный|Sınawǵa keldi
+4135|от предыдущего этапа|aldınǵı basqıshtan
+4136|Удалён|Óshti
+4137|Учитель закрепляется при записи на пробный, поэтому лиды до пробного здесь не видны|Oqıtıwshı sınaw sabaǵına qoyılǵannan keyin biriktiriledi, sonıń ushın sınawǵa shekem bolǵanlar bul jerde kórinbeydi
+4138|Ранее удалённый клиент при повторной записи новым не считается|Aldın óshirilgen klient qayta jazılǵanda jańa klient esaplanbaydı
+4139|Месяцы|Aylar
+4140|Каждый месяц хранится отдельно|Hár bir ay bólek saqlanadı
+4141|Когортный расчёт|Kogorta esabı
+4142|клиент|klient
+4143|к месяцу первого ввода|birinshi ret kirgizilgen ayǵa
+4144|записывается|jazıladı
+4145|Даже если пробный, удаление или активация были позже, меняется показатель этого месяца|Sınaw, óshiriw yamasa aktivlesiw keyingi aylarda bolsa da, usı aydıń kórsetkishi ózgeredi
+4146|повторное обращение|qayta múrájat
+4147|новым не считается|jańa esaplanbaydı
+4148|Очистить фильтры|Filtrlerdi tazalaw
+4149|в лидах|lidte
+4150|удалён из лидов|lidten óshti
+4151|записан на пробный|sınawǵa qoyıldı
+4152|на пробном|sınaw procesinde
+4153|удалён, не придя|kelmey óshti
+4154|удалён после пробного|sınawdan keyin óshti
+4155|активирован|aktivlesti
+4156|продолжает (из них|dawam etip atır (sonnan
+4157|заморожен|muzlatılǵan
+4158|ушёл из активных|aktivten shıqtı
+4159|только те, кто в этом месяце стал лидом, активировался и ушёл|tek usı aydıń ózinde lid bolıp kirip, aktivlesip, usı ayda shıqqanlar
+4160|Все уходы (лиды любого месяца) — в разделе «Уходы»|Barlıq shıǵıwlar (qálegen aydaǵı lid) Shıǵıw bóliminde
+4161|Воронка продаж|Satıw voronkası
+4162|В среднем от записи до активации|Jazılǵannan aktivleskenge shekem ortasha
+4163|если записанный на пробный ученик после 1-го занятия пришёл и на 2-е, со 2-го он активируется автоматически|oqıwshı toparǵa sınawǵa qoyılǵannan keyin, 1-sabaqtan soń 2-sabaqqa da kelse, 2-sabaqtan avtomat aktivlesedi
+4164|Список клиентов|Klientler dizimi
+4165|Введено|Kirgizilgen
+4166|По источнику|Derek boyınsha
+4167|По админу|Admin boyınsha
+4168|По учителю|Oqıtıwshı boyınsha
+4169|Показать всё|Hámmesin kórsetiw
+4170|Открыть историю комментариев|Túsindirmeler tariyxın ashıw
+4171|Подходящих клиентов нет|Say klient tabılmadı
+4172|Показать ещё {}|Jáne {} kórsetiw
+4174|Записан на пробный урок|Sınaw sabaǵına qoyıldı
+4175|Удалены, не придя на пробный|Sınawǵa kelmey óshirilgen
+4176|Не пришли после пробного|Sınawdan keyin kelmey qalǵan
+4177|Пришёл, не остался|Keldi, qalmadı
+4178|Ещё на пробном|Ele sınaw sabaǵında
+4179|Ожидается результат|Nátiyje kútilmekte
+4180|Удалён, не придя|Kelmey óshti
+4181|Ещё на пробном|Ele sınawda
+4182|Активирован|Aktivlesti
+4183|По месяцу записи на пробный|Sınaw sabaǵına qoyılǵan ay boyınsha
+4184|В этом месяце|Usı ayda
+4185|записано на пробный|sınaw sabaǵına qoyılǵan
+4186|В лиды они могли быть введены в другие месяцы|Olar lidler bólimine basqa aylarda kirgizilgen bolıwı múmkin
+4187|Даже если результат пробного выяснится позже, меняется показатель этого месяца|Sınaw nátiyjesi keyingi ayda anıqlansa da, usı aydıń kórsetkishi ózgeredi
+4188|других месяцев|basqa aylardaǵı
+4189|из лидов|lidlerden
+4190|Очистить фильтр|Filtrdi tazalaw
+4191|удалён, не придя|kelmey óshirilgen
+4192|не пришёл после пробного|sınawdan keyin kelmey qalǵan
+4193|ещё на пробном|ele sınawda
+4194|активирован|aktivlestirilgen
+4195|Воронка пробных|Sınaw voronkası
+4196|Распределение результатов|Nátiyjeler bólistiriwi
+4197|если ученик после 1-го пробного пришёл и на 2-е занятие, со 2-го он активируется автоматически|oqıwshı 1-sınaw sabaǵınan keyin 2-sabaqqa da kelse, 2-sabaqtan avtomat aktivlesedi
+4198|По учителям|Oqıtıwshılar kesiminde
+4199|Записано|Qoyıldı
+4200|Ушли потом|Keyin ketti
+4201|На пробном|Sınawda
+4202|Нажмите на строку, чтобы отфильтровать список по учителю|Qatardı bassańız, dizim usı oqıtıwshı boyınsha filtrlenedi
+4203|Список|Dizim
+4204|Лид введён|Lid kirgizilgen
+4205|прошлый месяц|aldınǵı ay
+4206|Подходящих учеников нет|Say oqıwshı tabılmadı
+4207|уходов|shıǵıw
+4208|В этом месяце уходов нет|Bul ayda shıǵıw joq
+4209|По дате ухода|Shıǵıw sánesi boyınsha
+4210|За этот месяц|Usı ay dawamında
+4211|вышли из группы|topardan shıqqan
+4212|В лиды они могли быть введены в любом месяце|Olar lidler bólimine qálegen ayda kirgizilgen bolıwı múmkin
+4213|Причина ухода обязательна|Shıǵıw sebebi májbúriy
+4214|в прошлые месяцы|aldınǵı aylarda
+4215|введённые|kirgizilgenler
+4216|Уходы за месяц|Usı ay shıǵıwlar
+4217|Самая частая причина|Eń kóp sebep
+4218|Введены в прошлые месяцы|Aldınǵı aylarda kirgizilgen
+4219|лиды других месяцев|basqa ay lidleri
+4220|Причины ухода|Shıǵıw sebepleri
+4221|Доля|Úlesi
+4222|ушедшие ученики|shıqqan oqıwshılar
+4223|Дата ухода|Shıǵıw sánesi
+4224|Ввёл|Kirgizgen
+4225|По выбранным учителям|Tańlanǵan oqıtıwshılar boyınsha
+4227|— группа ещё не создана в разделе «Группы» (примерная карточка|toparı ele Toparlar bóliminde jaratılmaǵan (úlgi karta
+4228|Вчера|Keshe
+4229|Этот год|Usı jıl
+4230|Выберите дату начала|Baslanıw sánesin tańlań
+4231|Выберите дату|Sáne tańlań
+4232|Ближайшая дата оплаты сверху|Eń jaqın tólem sánesi joqarıda
+4233|Как считается долг|Qarız qalay esaplanadı
+4234|1 числа каждого месяца система начисляет всем ученикам долг в размере цены курса|Hár aydıń 1-sánesinde sistema barlıq oqıwshılarǵa kurs bahasında qarız jazadı
+4235|Ученик в Student App|Oqıwshı Student App’ta
+4236|чтобы войти в раздел, обязан указать дату оплаты|bólimine kiriwi ushın tólem sánesin belgilewi shárt
+4237|Последний срок|Aqırǵı múddet
+4238|со дня отметки посещаемости|qatnas qoyılǵan kúnnen
+4239|но не позже конца этого месяца (добавленные в конце месяца — только до конца месяца|biraq usı ay aqırınan aspaydı (ay aqırında qosılǵanlar tek ay aqırına shekem sáne qoya aladı
+4240|Если не оплачено в указанную дату, имя ученика|Belgilengen sánede tólenbese, oqıwshı atı
+4241|мигает красным|qızıl janıp turadı
+4242|и в списке группы, и у учителя|topar dizimi hám oqıtıwshı kórinisinde de
+4243|Админ и менеджер могут сами ввести дату, поговорив с учеником|Admin hám menedjer oqıwshı menen sóylesip sáneni ózi kirgize aladı
+4244|Ученики-должники|Qarızdar oqıwshılar
+4245|Общая сумма долга|Jámi qarız summası
+4246|учитель|oqıtıwshı
+4247|Действие|Ámel
+4248|в графике долга нет|kestede qarız joq
+4249|сохранённый баланс|saqlanǵan balans
+4250|Ввести дату|Sáne kirgiziw
+4251|Поговорили с отцом, оплатит после зарплаты|Ákesi menen sóylesildi, aylıq alǵannan keyin tóleydi
+4252|Ввести дату оплаты|Tólem sánesin kirgiziw
+4253|дней, но не позже конца месяца|kún, biraq ay aqırınan aspaydı
+4254|Комментарий (о чём говорили с учеником|Túsindirme (oqıwshı menen ne haqqında sóylesildi
+4255|Дата оплаты указана|Tólem sánesi belgilendi
+4256|Баланс Student App|Student App balansı
+4257|последний срок|aqırǵı múddet
+4258|закрыт (дата не указана|jabıq (sáne belgilenbegen
+4259|ввёл|kirgizdi
+4260|день рождения|tuwılǵan kúni
+4261|лет исполняется|jas toldı
+4262|Завтра|Erteń
+4263|сотрудников без дня рождения|xızmetkerde tuwılǵan kún kirgizilmegen
+4264|Введите в разделе «Сотрудники»|Xızmetkerler bóliminde ózgertip kirgiziń
+4265|и другие|hám basqalar
+4266|В ближайшие дни дней рождения нет|Jaqın kúnlerde tuwılǵan kún joq
+4267|день рождения|tuwılǵan kún
+4268|Ушёл|Shıqtı
+4269|осталось|qalǵan
+4271|Roadmap и сертификат|Roadmap hám sertifikat
+4272|FIX не задан|FIX belgilenbegen
+4273|Введите в разделе «Зарплата»|Aylıq bóliminde kirgiziń
+4274|смена (HW / Sp|mahal (HW / Sp
+4275|В этом месяце ещё не введено|Bul ay ele kirgizilmegen
+4276|Следующий месяц сдачи|Keyingi tapsırıw ayı
+4277|Данные сертификата вводит только директор|Sertifikat maǵlıwmatın tek direktor kirgizedi
+4278|изменено|ózgertilgen
+4279|Сумму меняет только директор или менеджер|Summanı tek direktor yamasa menedjer ózgertedi
+4280|Данные сертификата сохранены|Sertifikat maǵlıwmatı saqlandı
+4281|Изменить сумму|Summanı ózgertiw
+4282|Поступившая сумма (сум|Túsken summa (sum
+4283|Автоматическая сумма|Avtomat summa
+4284|Сумма обновлена|Summa jańalandı
+4285|ученик не указан|oqıwshı belgilenbegen
+4286|— наблюдал урок «{}» (отчёт|‘{}’ sabaǵın baqladı (esabat
+4287|Формат|Format
+4288|На основе записи бонуса/штрафа|Bonus/járiyma jazıwı tiykarında
+4289|За что|Ne ushın
+4290|Выдайте сотруднику бонус или штраф|Xızmetkerge bonus yamasa járiyma beriń
+4291|Комментарий обязателен|Túsindirme májbúriy
+4292|Сумма этого сотрудника|Summa usı xızmetkerdiń
+4293|текущая зарплата|házirgi aylıǵı
+4294|— сразу прибавляется (бонус) или вычитается (штраф), сотрудник видит это в своей панели|na dárhal qosıladı (bonus) yamasa onnan alınadı (járiyma) hám xızmetker óz panelindegi aylıǵında da kóredi
+4295|При утверждении месяца входит в утверждённую зарплату|Ay tastıyıqlanǵanda tastıyıqlanǵan aylıqqa kiredi
+4296|Только за текущий месяц|Tek házirgi ay ushın
+4297|за прошлый или следующий месяц не записывается|ótken yamasa keyingi ayǵa jazılmaydı
+4298|Выберите сотрудника|Xızmetkerdi tańlań
+4299|Комментарий (обязательно|Túsindirme (májbúriy
+4300|Кто выдал|Kim berdi
+4301|В этом месяце бонусов и штрафов нет|Bul ayda bonus yamasa járiyma berilmegen
+4302|напишите причину|sebepti jazıń
+4303|сохранено|saqlandı
+4304|Сумма не указана|Summa belgilenbegen
+4305|остаток|qaldıq
+4306|Из раздела «Расходы»|Qárejetler bóliminen
+4307|Аренда за какой месяц|Qaysı ay ijarası
+4308|— по аренде осталось {}|ijarasınan {} qalǵan
+4309|к выдаче|beriliwi kerek
+4310|выдано|berildi
+4311|Другие сотрудники + аренда (нужно|Basqa xızmetkerler + ijara (kerek
+4312|Выдано лишнего|Artıqsha berilgen
+4313|Действующая сумма|Ámeldegi summa
+4314|только за этот месяц|tek usı ay ushın
+4315|Сумма аренды ещё не задана|Ijara summası ele belgilenbegen
+4316|Аренда филиала|Filial ijarası
+4317|в месяц|ayına
+4318|Только за этот месяц|Tek usı ay ushın
+4319|Введённая вами сумма|Siz kirgizgen summa
+4320|— с этого месяца действует и на следующие, прошлые не меняются|ayınan baslap keyingi aylarǵa da qollanıladı, aldınǵı aylar ózgermeydi
+4321|Если отличается только один месяц, отметьте «Только за этот месяц»|Tek bir ay basqasha bolsa, “Tek usı ay ushın”dı belgileń
+4322|Обновить сумму|Summanı jańalaw
+4323|Задать сумму|Summanı belgilew
+4324|Сумму аренды задаёт и меняет директор|Filial ijarası summasın direktor belgileydi hám ózgertedi
+4325|а оплату можете вводить вы|tólemdi bolsa siz kirgiziwińiz múmkin
+4326|История суммы аренды|Ijara summası tariyxı
+4327|Месяц начала|Baslanıw ayı
+4328|Действие|Ámel etiwi
+4329|Только этот месяц|Tek usı ay

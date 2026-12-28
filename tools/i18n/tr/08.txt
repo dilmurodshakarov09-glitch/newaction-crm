@@ -1,0 +1,511 @@
+3280|Новый срок должен быть в будущем|Jańa múddet keleshekte bolsın
+3281|новый срок|jańa múddet
+3282|Задание отправлено повторно с новым сроком|Tapsırma jańa múddet penen qayta jiberildi
+3283|сотрудник сдаёт в своей панели|xızmetker óz panelinen tapsıradı
+3284|Для проверки можно ввести отчёт от его имени|Sınaw ushın onıń atınan esabat kirgiziw múmkin
+3285|ввести отчёт от имени сотрудника|xızmetker atınan esabat kirgiziw
+3286|Задание принято|Tapsırma qabıl etildi
+3287|задание завершено|tapsırma juwmaqlandı
+3288|Задание подтверждено и завершено|Tapsırma tastıyıqlandı hám juwmaqlandı
+3289|Маркетинг|Marketing
+3290|Остановлено|Toqtatılǵan
+3291|Без расходов|Qárejetsiz
+3292|Оплат ещё нет|Ele tólem joq
+3293|Отлично|Ájayıp
+3294|Хорошо|Jaqsı
+3295|Низко|Tómen
+3296|Убыток|Zıyan
+3297|Учитываемые источники|Esaplanatuǵın derekler
+3298|Период|Sáne aralıǵı
+3299|С|Baslap
+3300|По|Shekem
+3301|Расход на маркетинг|Marketing qárejeti
+3302|Примерные расходы|Úlgi qárejetler
+3303|Из расходов «Маркетинг» в финансах|Finansdaǵı “Marketing” qárejetlerinen
+3304|Цена лида (CPL|Lid bahası (CPL
+3305|расход ÷ лид|qárejet ÷ lid
+3306|Активные ученики|Aktiv oqıwshılar
+3307|Цена активного ученика не рассчитана|Aktiv oqıwshı bahası esaplanbadı
+3308|Каждый активный ученик обошёлся в {}|Hár bir aktiv oqıwshı {}ǵa tústi
+3309|Конверсия|Konversiya
+3310|активный ученик ÷ лид|aktiv oqıwshı ÷ lid
+3311|Реальный пробный|Haqıyqıy sınaw
+3312|Активный ученик|Aktiv oqıwshı
+3313|Самый дешёвый активный ученик|Eń arzan aktiv oqıwshı
+3314|Бюджет можно увеличить|Byudjetti kóbeytiw múmkin
+3315|— самая высокая цена активного ученика|da aktiv oqıwshı bahası eń joqarı
+3316|Пересмотрите расход|Qárejetti qayta kórip shıǵıń
+3317|— потрачено {}, но активных учеников нет|ǵa {} jumsalǵan, biraq aktiv oqıwshı joq
+3318|бюджет превышен на {}|byudjetten {} asıp ketken
+3319|расход не привязан к источнику|qárejet derekke baylanıspaǵan
+3320|В финансах выберите «Источник маркетинга»|Finansda “Marketing deregi”n tańlań
+3321|тогда CPL источника будет точным|sonda derek CPL anıq boladı
+3322|Пока нет ничего, что требует внимания|Házirshe itibar talap etetuǵın halat joq
+3323|Воронка лидов|Lidler voronkası
+3324|реальный пробный|haqıyqıy sınaw
+3325|Эффективность маркетинга|Marketing nátiyjeliligi
+3326|Источники по цене активного ученика (от дешёвых к дорогим|Derekler aktiv oqıwshı bahası boyınsha (arzanınan qımbatına
+3327|динамика по месяцам|aylıq dinamika
+3328|Столбец|Baǵana
+3329|расход|qárejet
+3330|линия|sızıq
+3331|лиды|lidler
+3332|В финансах ещё не введены расходы «Маркетинг», поэтому|Finansda ele “Marketing” qárejeti kirgizilmegen, sonlıqtan
+3333|примерные расходы|úlgi qárejetler
+3334|показаны|kórsetilmekte
+3335|Новый расход|Jańa qárejet
+3336|Категория|Kategoriya
+3337|при выборе «Маркетинг» настоящие расходы автоматически попадут сюда|Marketing tańlansa, haqıyqıyları avtomat usı jerge túsedi
+3338|пришло, каждый лид|keldi, hár bir lid
+3339|— обошёлся во столько|ǵa tústi
+3340|активировано|aktivlestirildi
+3341|каждый активный ученик|hár bir aktiv oqıwshı
+3342|потеряно|joǵaldı
+3343|Все маркетинговые лиды|Barlıq marketing lidleri
+3344|Причины потери|Joǵaltıw sebepleri
+3345|Расход|Qárejet
+3346|Лиды к кампании|Lidler kampaniyaǵa
+3347|источник + филиал + период|derek + filial + sáne aralıǵı
+3348|привязываются автоматически по|boyınsha avtomat baylanısadı
+3349|Из расходов «Маркетинг», где выбрана эта кампания|Finansda usı kampaniya tańlanǵan “Marketing” qárejetlerinen
+3350|Добавить кампанию|Kampaniya qosıw
+3351|Подумайте об остановке или изменении|Toqtatıw yamasa ózgertiwdi kórip shıǵıń
+3352|Расход ещё не введён|Ele qárejet kirgizilmegen
+3353|Можно продолжать|Dawam ettiriw múmkin
+3354|Потрачено / бюджет|Jumsaldı / byudjet
+3355|Цена лида|Lid bahası
+3356|Цена активного ученика|Aktiv oqıwshı bahası
+3357|Продолжить|Dawam ettiriw
+3358|По этому фильтру кампаний нет|Bul filtrde kampaniya joq
+3359|по источникам|derekler boyınsha
+3360|Учитываются только источники из списка|Tek dizimdegi derekler esaplanadı
+3361|Конв|Konv
+3362|Источники прихода|Keliw derekleri
+3363|Маркетинг работает только с лидами из этих 3 источников|Marketing tek usı 3 derektegi lidler menen isleydi
+3364|Другие источники (рекомендация, сайт, Walked by, Old student и т.д.) — сарафанный маркетинг|Basqa derekler (Usınıs, Sayt, Walked by, Old student h.t.b.) sarafan marketing esaplanadı
+3365|они здесь|olar bul jerde
+3366|не учитываются|esaplanbaydı
+3367|видны только в общем подсчёте раздела «Лиды»|tek Lidler bólimindegi ulıwma esapta kórinedi
+3368|Список лидов и сумма активации|Lidler dizimi hám aktivlestiriw summası
+3369|Сумма активации|Aktivlestirilgen summa
+3370|Расход без источника|Dereksiz qárejet
+3371|Расходы на маркетинг без выбранного источника|Finansda derek tańlanbaǵan Marketing qárejetleri
+3372|введено вручную|qolda kirgizilgen
+3373|Из финансов|Finanstan
+3374|не введено|kirgizilmegen
+3375|За этот период маркетинговых лидов нет|Bul dáwirde marketing lidi joq
+3376|При возврате напишите причину или нужное исправление|Qaytarıwda sebep yamasa kerekli dúzetiwdi jazıń
+3377|во сколько обходится маркетинг и какой даёт результат|marketing nege túsip atırǵanı hám qanshelli nátiyje berip atırǵanı
+3378|Отчёты маркетинг-менеджера|Marketing menedjeri esabatları
+3379|последний день|aqırǵı kúni
+3380|план на неделю|háptelik joba
+3381|суббота|shembi
+3382|отчёт о контенте|kontent esabatı
+3383|понедельник|dúyshembi
+3384|Тип отчёта|Esabat túri
+3385|План на неделю|Háptelik joba
+3386|Посты и сторис|Post hám storis
+3387|Комментарий директора|Direktor túsindirmesi
+3388|Подтверждение или возврат с комментарием сохраняется в истории|Tastıyıqlaw yamasa túsindirme menen qaytarıw tariyxta saqlanadı
+3389|Общий вид|Ulıwma kórinis
+3390|Кампании|Kampaniyalar
+3391|источники|derekler
+3392|Отчёты по месяцам|Aylıq esabatlar
+3393|Подтвердите|Tastıyıqlań
+3394|Бюджет (сум|Byudjet (sum
+3395|Редактировать кампанию|Kampaniyanı ózgertiw
+3396|Новая кампания|Jańa kampaniya
+3397|Дата окончания не может быть раньше начала|Tamamlanıw sánesi baslanıwdan aldın bolmasın
+3398|Кампания с таким названием есть|Bunday atlı kampaniya bar
+3400|Новый источник прихода|Jańa keliw deregi
+3401|Название источника|Derek atı
+3402|Этот источник добавится в расчёт маркетинга и появится в разделе «Лиды»|Bul derek Marketing esabına qosıladı hám Lidler bóliminde tańlanatuǵın boladı
+3403|Введите название|At kirgiziń
+3404|Этот источник уже в списке|Bul derek dizimde bar
+3405|Источник добавлен|Derek qosıldı
+3406|первая сумма, оплаченная при активации|aktivlestirilgende tólegen birinshi summa
+3407|Сумма (сум|Summa (sum
+3408|Сумма должна быть кратна 1 000 сум|Summa 1 000 sum birliginde bolsın
+3409|— удалить кампанию|kampaniyasın óshiresiz be
+3410|Расходы в финансах не удалятся|Finansdaǵı qárejetler óshpeydi
+3411|— удалить источник|deregin óshiresiz be
+3412|Эта неделя|Bul hápte
+3413|Отчёт менеджера за выбранный месяц ещё не сдан|Tańlanǵan ay ushın menedjer esabatı ele tapsırılmaǵan
+3414|Файл отчёта|Esabat faylı
+3415|Файл не прикреплён|Fayl biriktirilmegen
+3416|Выполненные работы|Orınlanǵan jumıslar
+3417|Число / названия постов|Postlar sanı / atları
+3418|Число сторис|Storisler sanı
+3419|Всего просмотров|Ulıwma kóriwler
+3420|Подписчики|Jazılıwshılar
+3421|начало месяца|ay bası
+3422|конец месяца|ay aqırı
+3423|Маркетинговые лиды и воронка|Marketing lidleri hám voronkası
+3424|Эффективные источники|Nátiyjeli derekler
+3425|Недостаток|Kemshilik
+3426|Проблема и решение|Mashqala hám sheshim
+3427|План и бюджет на следующий месяц|Keyingi ay jobası hám byudjet
+3428|Цели на неделю|Háptelik maqsetler
+3429|Запланированные работы|Jobalastırılǵan jumıslar
+3430|Ожидаемый результат|Kútilip atırǵan nátiyje
+3431|Бюджет плана|Joba byudjeti
+3432|Комментарий к неделе|Hápte túsindirmesi
+3433|— сдано|da tapsırıldı
+3434|Приложения|Qosımshalar
+3435|Повтор|Qayta
+3436|Без комментария|Túsindirmesiz
+3437|Напишите причину возврата|Qaytarıw sebebin jazıń
+3438|Возвращено на доработку|Qayta islewge qaytarıldı
+3439|Состояние отчёта сохранено|Esabat halatı demo maketta saqlandı
+3440|Оценка ещё не поставлена|Baha ele qoyılmaǵan
+3441|Движение учеников|Oqıwshılar háreketi
+3442|Дисциплина|Tártip
+3443|Новые ученики / пробный|Jańa oqıwshılar / sınaw
+3444|Первая оплата|Birinshi tólem
+3445|Порядок лидов / групп|Lid / topar tazalıǵı
+3446|Урок за другого учителя|Basqa ustaz sabaǵı
+3447|Лучший сотрудник в целом|Ulıwma eń jaqsı xızmetker
+3448|Лучший учитель|Eń jaqsı oqıtıwshı
+3449|Лучший администратор|Eń jaqsı administrator
+3450|Лучший саппортер|Eń jaqsı supporter
+3451|микрорайон — победитель|mikrorayon jeńimpazı
+3452|только учитель, администратор и саппортер|tek oqıtıwshı, administrator hám supporter
+3453|Таблица рейтинга|Reyting kestesi
+3454|Основной балл не больше 100|Tiykarǵı ball 100 den aspaydı
+3455|критерий|ólshem
+3456|Основной балл|Tiykarǵı ball
+3457|Номинации месяца|Aylıq nominaciyalar
+3458|Кандидаты предлагаются по баллам|Kandidatlar ball boyınsha usınıladı
+3459|При равных баллах выбирает директор|Teń ball bolsa direktor tańlaydı
+3460|сумма бонуса вводится каждый месяц отдельно|bonus summası hár ay bólek kirgiziledi
+3461|Подтверждение не переходит в реальный баланс|Tastıyıq haqıyqıy balansqa ótpeydi
+3462|это локальный пример|maket jergilikli úlgi
+3463|примерные данные|úlgi maǵlıwmatlar
+3464|Критерии оценки учителя|Oqıtıwshını bahalaw ólshemleri
+3465|В начале месяца 20 баллов|Ay basında 20 ball
+3466|За каждую смену с опозданием −1, за день отсутствия|Hár bir keshikken mahal −1, kelmegen kún
+3467|Минимум|Minimum
+3468|Автоматически|Avtomat
+3469|В начале месяца 30 баллов|Ay basında 30 ball
+3470|За каждого ученика, не пришедшего после пробного|Sınaw sabaǵınan keyin kelmey qalǵan hár bir oqıwshı ushın
+3471|В начале месяца 10 баллов|Ay basında 10 ball
+3472|Админ или менеджер филиала вводит штраф с причиной (вовремя посещаемость, чистота кабинета и т.д|Admin yamasa filial menedjeri sebep penen járiyma kirgizedi (waqtında qatnas, xana tazalıǵı h.t.b
+3473|Только директор вводит штраф с комментарием по недельным задачам|Tek direktor háptelik wazıypalarǵa qarap túsindirme menen járiyma kirgizedi
+3474|в течение месяца онлайн, в конце месяца фиксируется|ay dawamında janlı, ay aqırında qatadı
+3475|и больше — 20 баллов|hám onnan kóp bolsa 20 ball
+3476|В начале месяца каждый сотрудник начинает со 100 баллов|Ay basında hár bir xızmetker 100 ball menen baslaydı
+3477|если штрафов нет, остаётся 100 баллов|járiyma jazılmasa ball 100 liginshe qaladı
+3478|При вводе штрафов рейтинг обновляется онлайн|Járiymalar kirgiziliwi menen reyting onlayn jańalanadı
+3479|Если нет активных учеников|Aktiv oqıwshı bolmasa
+3480|Критерии оценки администратора|Administratordı bahalaw ólshemleri
+3481|За каждую смену с опозданием −1, за каждый день отсутствия|Hár bir keshikken mahal −1, hár bir kelmegen kún
+3482|Автоматически из посещаемости, онлайн|Xızmetker qatnasınan avtomat, onlayn
+3483|Из лида на пробный|Lidten sınawǵa keliw
+3484|Доля пришедших на пробный из лидов, введённых админом за месяц, считается онлайн|Admin usı ayda kirgizgen (sóylesken) lidlerden sınaw sabaǵına haqıyqattan kelgenler úlesi, onlayn esaplanadı
+3485|и выше|hám onnan joqarı
+3486|Доля учеников, оплативших курс впервые, из записанных админом на пробный, считается онлайн|Admin sınawǵa qoyǵan oqıwshılardan birinshi kurs tólemin etkenler úlesi, onlayn esaplanadı
+3487|Порядок данных|Maǵlıwmatlar tártibi
+3488|Штраф с причиной вводят только менеджер филиала или директор|Tek filial menedjeri yamasa direktor sebep penen járiyma kirgizedi
+3489|при вводе штрафа балл сразу (онлайн) снижается|járiyma kirgiziliwi menen ball dárhal (onlayn) kemeyedi
+3490|Приход на пробный|Sınawǵa keliw
+3491|за каждый следующий 1% на 1 балл меньше|hár keyingi 1% te 1 ball kemeyip
+3492|и 21% или ниже|hám 21% yamasa tómen
+3493|Берётся целая часть процента|Procenttiń pútin bólimi alınadı
+3494|Критерии оценки саппортера|Supporterdi bahalaw ólshemleri
+3495|В начале месяца|Ay basında
+3496|За день опоздания −1, за день отсутствия|Hár keshikken kún −1, kelmegen kún
+3497|При недостатках директор вводит штраф с причиной|Direktor kemshilik bolsa sebepli járiyma kirgizedi
+3498|Lesson 1 и Lesson|Lesson 1 hám Lesson
+3499|учитель, группа, дата, комментарий|oqıtıwshı, topar, sáne, túsindirme
+3500|Каждая полная запись|Hár tolıq jazıw
+3501|Хотя бы одна запись урока в месяц|Ayda keminde bir sabaq jazıwı
+3502|Больше уроков балл не увеличивают|Kóbirek sabaq balldı kóbeytpeydi
+3503|Если саппортер изменит или удалит запись урока, 10 баллов пересчитаются по имеющимся записям|Supporter óz qosımshasında qosımsha sabaq jazıwın ózgertse yamasa óshirse, 10 ball bar jazıwlarǵa qarap qayta esaplanadı
+3504|Смены с опозданием|Keshikken mahallar
+3505|дни отсутствия|kelmegen kúnler
+3506|Ученики, не пришедшие после пробного|Sınaw sabaǵınan keyin kelmey qalǵan oqıwshılar
+3507|чел|adam
+3508|Админ / менеджер филиала|Admin / filial menedjeri
+3509|активных учеников|aktiv oqıwshı
+3510|по таблице {}/20 баллов|keste boyınsha {}/20 ball
+3511|не пришёл|kelmegen
+3512|лидов обработал|lid penen sóylesken
+3513|реально пришли на пробный|ewi sınaw sabaǵına haqıyqattan kelgen
+3514|В этом месяце лидов ещё нет|Bul ay ele lid kirgizilmegen
+3515|учеников записано на пробный|oqıwshı sınawǵa qoyılǵan
+3516|оплатили курс впервые|ewi birinshi kurs tólemin etken
+3517|На пробный ещё никто не записан|Ele sınawǵa qoyılǵan oqıwshı joq
+3518|баллов − {} = {}/20 баллов|ball − {} = {}/20 ball
+3519|Штрафов нет|Járiyma jazılmaǵan
+3520|Примерный архивный результат завершённого месяца|Juwmaqlanǵan ay ushın úlgi arxiv nátiyjesi
+3521|баллов − {} = {}/30 баллов|ball − {} = {}/30 ball
+3522|наблюдение|baqlaw
+3523|комментарий|túsindirme
+3524|не заполнено|toltırılmaǵan
+3525|записей|jazıw
+3526|Всего +10 баллов|Jámi +10 ball
+3527|Записей о заменённых уроках нет|Ornına ótilgen sabaq jazıwı joq
+3528|Сотрудники в рейтинге|Reytingtegi xızmetkerler
+3529|Лучший результат|Eń joqarı nátiyje
+3530|Рейтинг текущего месяца|Házirgi ay reytingi
+3531|демо|demo
+3532|Архив прошлых месяцев|Ótken ay arxivi
+3533|Кандидат|Kandidat
+3534|Введите сумму|Summanı kirgiziń
+3535|Бонус (сум|Bonus (sum
+3536|Равные баллы|Teń ball
+3537|выберите победителя|jeńimpazdı tańlań
+3538|Архив завершённого месяца|Juwmaqlanǵan ay arxivi
+3539|Приложение саппортера|Supporter qosımshası
+3540|примерные записи|úlgi jazıwlar
+3541|Эти записи сразу пересчитывают рейтинг месяца|Tómendegi jazıwlar usı aydıń reytingin dárhal qayta esaplaydı
+3542|Они сохраняются только в этом браузере|Olar tek usı brauzerde saqlanadı
+3543|Проведение урока другого учителя|Basqa oqıtıwshınıń sabaǵın ótiw
+3544|Хотя бы одна запись в месяц — 10 баллов|Ayda keminde bir jazıw bolsa 10 ball
+3545|Записи саппортер может менять или удалять сам|Jazıwlardı Supporter ózi ózgerte yamasa óshire aladı
+3546|Основной учитель|Tiykarǵı oqıtıwshı
+3547|Записать урок|Sabaqtı jazıw
+3548|Сохранить изменение|Ózgertiwdi saqlaw
+3549|Сохранить наблюдение|Baqlawdı saqlaw
+3550|Записей нет|Jazıw joq
+3551|Запись урока для этой группы и даты уже есть|Bul topar hám sáne ushın sabaq jazıwı bar
+3552|Штрафные баллы|Járiyma balları
+3553|Вычитается из балла Roadmap|Roadmap balınan alınadı
+3554|только менеджер филиала и директор|tek filial menedjeri hám direktor
+3555|в начале месяца 30 баллов|ay basında 30 ball
+3556|При вводе штрафа балл снижается онлайн|Járiyma kirgiziliwi menen ball onlayn kemeyedi
+3557|Вы не можете вводить штраф|Járiymanı siz kirgize almaysız
+3558|это право у менеджера филиала и директора|bul huqıq filial menedjeri hám direktorda
+3559|полный балл|tolıq ball
+3560|Ввести штраф|Járiyma kirgiziw
+3561|Вычитаемый балл|Alınatuǵın ball
+3562|Ввести штраф|Járiymanı kirgiziw
+3563|За завершённый месяц штраф ввести нельзя|Juwmaqlanǵan ayǵa járiyma kirgizip bolmaydı
+3564|Рейтинг обновлён|Reyting jańalandı
+3565|Штраф должен быть от 1 до {} баллов, и нужно написать причину|Járiyma 1–{} ball aralıǵında bolıwı hám sebep jazılıwı kerek
+3566|Основной|Tiykarǵı
+3567|максимум|maksimum
+3568|Штраф за порядок данных|Maǵlıwmatlar tártibi boyınsha járiyma
+3569|штрафы|járiymaları
+3570|Если штрафов нет, балл сохраняется полностью|Járiyma jazılmasa ball tolıq saqlanadı
+3571|в начале месяца 20 баллов|ay basında 20 ball
+3572|Директор пишет штраф и комментарий по недельным задачам|Direktor háptelik wazıypalarǵa qarap járiyma hám túsindirme jazadı
+3573|в начале месяца 10 баллов|ay basında 10 ball
+3574|Штраф пишется за посещаемость вовремя, чистоту кабинета и подобное|Waqtında qatnas, xana tazalıǵı hám usı sıyaqlı sebepler boyınsha járiyma jazıladı
+3575|— ввод штрафа|boyınsha járiyma kirgiziw
+3576|Штраф должен быть от 1 до {} баллов, и нужно указать: {}|Járiyma 1–{} ball aralıǵında bolıwı hám {} jazılıwı kerek
+3577|Введите сумму бонуса|Bonus summasın kirgiziń
+3578|Баллы каждого месяца (основной балл + сертификат) суммируются|Hár bir ayda toplanǵan ballar (tiykarǵı ball + sertifikat) qosıp barıladı
+3579|общее место определяется по сумме баллов|ulıwma orın ballar jıyındısına qarap belgilenedi
+3580|Фильтр филиала и должности зависит от выбора выше|Filial hám lawazım filtri joqarıdaǵı tańlawǵa baǵınadı
+3581|Общий балл|Ulıwma ball
+3582|С октября по сегодня|Oktyabrden házirge shekem
+3584|Всего баллов|Jámi ball
+3585|основной|tiykarǵı
+3586|сертификат|sertifikat
+3587|Саппортеры|Supporterler
+3588|Админы|Adminler
+3589|Сотрудники маркетинга|Marketing xızmetkerleri
+3590|Категории и Roadmap|Kategoriyalar hám Roadmap
+3591|Путь развития, задачи, категории и оклады (FIX) сотрудников|Xızmetkerlerdiń rawajlanıw jolı, wazıypaları, kategoriyaları hám FIX aylıqları
+3592|Утверждённые директором Roadmap, задачи и категории|Direktor tastıyıqlaǵan Roadmap, wazıypalar hám kategoriyalar
+3594|Активные задачи|Aktiv wazıypalar
+3595|Просроченная задача|Múddeti ótken wazıypa
+3596|Этап указан|Basqıshı belgilengen
+3597|Путь Roadmap|Roadmap jolı
+3598|Категории и оклад (FIX|Kategoriyalar hám FIX aylıq
+3599|Категории и тарифы|Kategoriyalar hám tarifler
+3600|Нет категории|Kategoriya joq
+3601|Оклад (FIX|Aylıq FIX
+3602|по категории|kategoriya boyınsha
+3603|ожидает подтверждения|tastıyıq kútpekte
+3604|Следующий IELTS|Keyingi IELTS
+3605|задач|wazıypa
+3606|Ближайшая|Eń jaqın
+3607|Категория|Kategoriya
+3608|категории|kategoriyaları
+3609|Категорию назначает директор|Kategoriyanı direktor belgileydi
+3610|Админ|Admin
+3611|Доля от уроков (процент|Sabaq haqı úlesi (procent
+3612|используется в расчёте зарплаты|aylıq esabında paydalanıladı
+3613|— расчёт «Текущей зарплаты» берётся отсюда|Házirgi aylıq» esabı usınnan alınadı
+3614|При изменении суммы FIX всех сотрудников этой категории обновляется с текущего месяца (кроме личных сумм|Summa ózgerse, usı kategoriyadaǵı hámme xızmetkerdiń FIXi házirgi aydan jańalanadı (jeke summa qoyılǵanlardan tısqarı
+3615|Оплата за уроки|Sabaq haqı
+3616|личная сумма|jeke summa
+3617|новое изменение ждёт подтверждения|jańa ózgertiw tastıyıq kútpekte
+3619|выберите этап, напишите сертификат|basqıshtı tańlań, sertifikatın jazıń
+3620|Текущий этап|Házirgi basqısh
+3621|Текущий сертификат|Házirgi sertifikatı
+3622|Этап Roadmap|Roadmap basqıshı
+3623|Следующая цель IELTS|Keyingi IELTS maqseti
+3624|Выберите этап|Basqıshtı tańlań
+3625|Этап подтверждён|Basqısh tastıyıqlandı
+3626|Изменения видны менеджеру филиала после нажатия «Подтвердить»|Ózgerisler «Tastıyıqlaw» basılǵannan keyin filial menedjerine kórinedi
+3627|Введите название и срок задачи|Wazıypa atı hám múddetin kirgiziń
+3628|Задачи Roadmap подтверждены|Roadmap wazıypaları tastıyıqlandı
+3629|Назначить категорию|Kategoriyanı belgilew
+3630|Выберите категорию|Kategoriyanı tańlań
+3631|Категория подтверждена|Kategoriya tastıyıqlandı
+3632|Если пусто|Bos bolsa
+3633|сумма категории|kategoriya summası
+3634|выберите категорию или напишите отдельную сумму сотруднику|kategoriyanı tańlań yamasa usı xızmetkerge bólek summa jazıń
+3635|Без категории|Kategoriyasız
+3636|Личный оклад (FIX), сум (необязательно|Jeke FIX aylıq, sum (májbúriy emes
+3637|Учитывается с текущего месяца|Házirgi aydan esapqa alınadı
+3638|Утверждённые месяцы не меняются|Tastıyıqlanǵan aylar ózgermeydi
+3639|Рабочие дни каждый месяц считаются сами по графику и праздникам|Jumıs kúnleri hár ay jumıs kestesi hám bayramlardan ózi esaplanadı
+3640|Выберите категорию или напишите сумму FIX|Kategoriyanı tańlań yamasa FIX summanı jazıń
+3641|сумма категории не введена|kategoriyanıń summası kirgizilmegen
+3642|Сначала введите в «Категории и оклад (FIX)» или напишите личную сумму|Aldın «Kategoriyalar hám FIX aylıq» bóliminde kirgiziń yamasa jeke summa jazıń
+3643|Оклад (FIX) сохранён|FIX aylıq saqlandı
+3644|Проверьте тариф|Tarifti tekseriń
+3645|Категории сохранены|Kategoriyalar saqlandı
+3646|Final exam 75+ баллов|Final exam 75+ ball
+3647|Final exam 90+ баллов|Final exam 90+ ball
+3648|Сертификат Multilevel|Multilevel sertifikatı
+3649|IELTS (требование|IELTS (talap
+3650|Поиск учителя|Oqıtıwshı izlew
+3651|Условия перевода учителей в следующую категорию и их выполнение|Oqıtıwshılardı keyingi kategoriyaǵa ótkeriw shártleri hám olardıń orınlanıwı
+3652|Таблица категорий и требований|Kategoriyalar hám talaplar kestesi
+3653|Доля от уроков|Sabaq haqı úlesi
+3654|Личный сертификат|Jeke sertifikat
+3655|Результаты учеников (с прошлого повышения|Oqıwshılar nátiyjesi (aldınǵı ótiwden baslap
+3656|При переходе в новую категорию результаты учеников обнуляются и считаются заново|Jańa kategoriyaǵa ótilgende oqıwshılar nátiyjeleri nollanadı hám qaytadan esaplanadı
+3657|Результаты финала вводит менеджер филиала, сертификаты и планы экзаменов — директор|Final nátiyjelerin filial menedjeri, sertifikat hám imtixan jobaların direktor kirgizedi
+3659|Требований нет|Talap joq
+3660|Готов к следующей категории|Keyingi kategoriyaǵa tayar
+3661|Категория не указана|Kategoriya belgilenbegen
+3662|Запланированные экзамены|Jobalastırılǵan imtixanlar
+3663|Счёт начат|Esap baslanǵan
+3664|оплата за уроки|sabaq haqı
+3665|категория E|E kategoriya
+3666|высший уровень|eń joqarı dáreje
+3667|требования для перехода в категорию|kategoriyaǵa ótiw talapları
+3668|Требования начальной категории (A|Baslanǵısh kategoriya (A) talapları
+3669|Собственные сертификаты учителя|Oqıtıwshınıń óz sertifikatları
+3670|Результаты учеников|Oqıwshılar nátiyjesi
+3671|Сертификаты учеников|Oqıwshılarınıń sertifikatları
+3672|Все требования выполнены|Barlıq talaplar orınlanǵan
+3673|подтверждает директор|direktor tastıyıqlaydı
+3674|Ввести результат|Nátiyje kirgiziw
+3675|Сертификат и план|Sertifikat hám joba
+3676|— перевести в категорию|kategoriyaǵa ótkeriw
+3677|сейчас всего|házirgi jámi
+3678|требование|talap
+3679|Результаты финала за декабрь|Dekabr final nátiyjeleri
+3680|— результаты собственных учеников с этой даты|den beri ózi oqıtqan oqıwshılar nátiyjesi
+3681|Старые результаты сохраняются|Eski nátiyjeler saqlanadı
+3682|введённые новые числа|kirgizgen jańa sanlar
+3683|добавляются к ним|ústine qosıladı
+3684|Если новых результатов нет, оставьте 0|Jańa nátiyje bolmasa 0 qaldırıń
+3685|новый результат|jańa nátiyje
+3686|Сертификаты учеников|Oqıwshılar sertifikatları
+3687|Введите числа правильно|Sanlardı durıs kirgiziń
+3688|Введите хотя бы один результат больше 0|Keminde bir nátiyjege 0 den úlken san kirgiziń
+3689|Результат добавлен|Nátiyje qosıldı
+3690|Комментарий (целевой балл и т.д|Túsindirme (maqset ball h.t.b
+3691|Сертификат и план экзаменов|Sertifikat hám imtixan jobası
+3692|текущие сертификаты|házirgi sertifikatlar
+3693|Тип экзамена|Imtixan túri
+3695|Запланированных экзаменов нет|Jobalastırılǵan imtixan joq
+3696|Выберите дату экзамена|Imtixan sánesin tańlań
+3698|Сертификаты|Sertifikatlar
+3699|запланированные экзамены|jobadaǵı imtixanlar
+3700|Назначить начальную категорию|Baslanǵısh kategoriyanı belgilew
+3701|Категория назначена|Kategoriya belgilendi
+3702|Повысить категорию|Kategoriyanı kóteriw
+3703|После подтверждения результаты учеников обнуляются и считаются заново для новой категории|Tastıyıqlansa, oqıwshılar nátiyjeleri nollanadı hám jańa kategoriya ushın qaytadan esaplanadı
+3704|Категория повышена|Kategoriya kóterildi
+3705|результаты обнулены|nátiyjeler nollandı
+3706|Записей пока нет|Házirshe jazıw joq
+3707|Разделы сотрудников|Xızmetkerler bólimleri
+3708|Разделы финансов|Finans bólimleri
+3709|Поступления, расходы, задолженность и зарплата по филиалам|Filial kesiminde túsim, qárejet, qarızdarlıq hám aylıq
+3710|Все оплаты|Barlıq tólemler
+3711|Расходы|Qárejetler
+3712|Должники|Qarızdarlar
+3713|Текущая зарплата|Házirgi aylıq
+3714|Финансы за месяц|Aylıq finans
+3715|По этому фильтру записей нет|Bul filtr boyınsha jazıw joq
+3716|Имя, телефон или группа|Atı, telefon yamasa topar
+3717|Поступления за курс и дополнительные|Kurs hám qosımsha túsim
+3718|Реальные оплаты по текущему фильтру|Házirgi filtrdegi haqıyqıy tólemler
+3719|График поступлений за месяц|Aylıq túsim grafigi
+3720|Нажмите на точку, чтобы увидеть сумму за дату|Noqattı basıp sáneniń summasın kóriń
+3721|Выберите дату|Sáneni tańlań
+3722|Все способы|Barlıq usıllar
+3723|Все назначения|Barlıq maqsetler
+3724|Книга|Kitap
+3725|дата|sáne
+3726|Всего реальных расходов|Jámi haqıyqıy qárejet
+3727|Начисленная, но не выплаченная зарплата не включается|Esaplanǵan, tólenbegen aylıq kirgizilmeydi
+3728|Коммунальные|Kommunal
+3729|Получатель|Alıwshı
+3730|Сохранить расход|Qárejetti saqlaw
+3731|Способ|Usıl
+3732|Исполнитель|Orınlawshı
+3733|Источник маркетинга|Marketing deregi
+3734|Без источника (общий|Dereksiz (ulıwma
+3735|Кампания|Kampaniya
+3736|Без кампании|Kampaniyasız
+3737|Выбранный филиал|Tańlanǵan filial
+3738|Всего долгов|Jámi qarız
+3739|Отрицательный баланс учеников|Minus oqıwshı balansı
+3740|Ожидаемая оплата|Kútilip atırǵan tólem
+3741|Обещание|Wáde
+3742|не реальное поступление|haqıyqıy túsim emes
+3743|Список должников|Qarızdarlar dizimi
+3744|Ближайшая обещанная дата сверху|Eń jaqın wáde sánesi joqarıda
+3745|Начисленная зарплата|Esaplanǵan aylıq
+3746|Утверждённый баланс|Tastıyıqlanǵan balans
+3747|Фактически выплачено|Haqıyqattan tólengen
+3748|При выплате записывается в расходы|Tólengende qárejetke jazıladı
+3749|Начисленная сумма не вычитается из кассы|Esaplanǵan haqı kassadan alınbaydı
+3750|При реальной выплате зарплаты или аванса появляется запись расхода|Haqıyqıy aylıq yamasa avans tóleminde qárejet jazıwı payda boladı
+3751|Начислено|Esaplanǵan
+3752|По месяцам|Ayma-ay
+3753|с сентября|sentyabrden
+3754|Зарплаты в целом|Ulıwma aylıqlar
+3755|Начислено за текущий период|Házirgi dáwir esaplanǵan summa
+3756|Авансы|Avanslar
+3757|Выдано сотрудникам|Xızmetkerlerge berilgen
+3758|Бонусы|Bonuslar
+3759|Утверждённые бонусы|Tastıyıqlanǵan bonuslar
+3760|Штрафы|Járiymalar
+3761|Записаны с комментарием|Túsindirme menen jazılǵan
+3762|По сотрудникам|Xızmetkerler kesiminde
+3763|по сумме зарплаты|aylıq summası boyınsha
+3764|Список отсортирован по начисленной зарплате от большей к меньшей|Dizim esaplanǵan aylıq boyınsha úlkennen kishige tártiplengen
+3765|Прибыль учителя|Oqıtıwshı paydası
+3766|поступления за курс по фильтру − начисленная зарплата|usı filtrdegi kurs túsimi − esaplanǵan aylıq
+3767|Поступления и расходы|Túsim hám qárejetler
+3768|выбранный филиал|tańlanǵan filial
+3769|Реальный расход|Haqıyqıy qárejet
+3770|Операционный остаток|Operacion qaldıq
+3771|Не бухгалтерская прибыль|Buxgalteriya paydası emes
+3772|год, 1 сентября|jıl 1-sentyabr
+3773|год, 31 августа|jıl 31-avgust
+3774|Поступления от учеников|Oqıwshılardan túsim
+3775|Прибыль|Payda
+3776|Тип|Túri
+3777|Сотрудник / время ввода|Xızmetker / kirgizilgen waqıt
+3778|Действия с оплатой|Tólem ámelleri
+3779|Ожидается|Kútilip atırǵan
+3780|Нет даты|Sáne joq
+3781|Введите сумму расхода кратно 1 000 сум|Qárejet summasın 1 000 sum birliginde kirgiziń
+3782|Сначала укажите доли маркетинга за этот месяц|Aldın usı ay ushın marketing úleslerin belgileń
+3783|Расход сохранён|Qárejet saqlandı
+3784|Запись не найдена или относится к другому филиалу|Jazıw tabılmadı yamasa basqa filialǵa tiyisli
+3785|— запись удаляется|jazıwı óshiriledi
+3786|Это действие обновит и итоги выбранного филиала|Bul ámel tańlanǵan filialdıń jıyındıların da jańalaydı
+3787|Баланс ученика тоже обновится соответственно|Oqıwshı balansı da soǵan say jańalanadı
+3789|Зарплата|Aylıq
+3791|Сумма зарплаты привязана к расчёту|Aylıq summası aylıq esabına baylanısqan
+3792|Отмените неверную сумму удалением, затем введите правильную|Nadurıs summanı óshiriw arqalı biykar etiń, soń durıs summanı qayta kirgiziń
+3793|Плательщик|Tólewshi
+3794|Баланс связанного ученика обновляется автоматически|Baylanısqan oqıwshı balansı avtomat jańalanadı
+3795|Запись изменилась или не найдена|Jazıw ózgergen yamasa tabılmadı
+3796|Запись удалена|Jazıw óshirildi
+3797|Запись обновлена|Jazıw jańalandı
+3798|Проверьте дату и сумму|Sáne hám summanı tekseriń
+3799|Сумма должна быть кратна 1 000 сум|Summa 1 000 sum qádeminde bolsın

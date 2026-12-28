@@ -1,0 +1,384 @@
+1348|Вопросы|Sorawlar
+1353|Вы написали {} слов (требуется|Siz {} sóz jazdıńız (talap
+1354|Начинайте каждое предложение с заглавной буквы и заканчивайте точкой|Hár gápti bas háripten baslap, noqat penen tamamlań
+1355|Недостаточно слов|Sóz sanı jeterli emes
+1356|раскройте тему шире|temanı keńirek ashıń
+1357|Связывайте предложения союзами “and, but, because, then”|Gáplerdi “and, but, because, then” sıyaqlı dánekerler menen baylanıstırıń
+1358|Вы хорошо использовали союзы|Dánekerlerden jaqsı paydalandıńız
+1359|Напишите не менее 3–4 полных предложений|Keminde 3–4 tolıq gáp jazıń
+1360|С I используется только “am”|I menen tek “am” qollanıladı
+1361|в 3-м лице ед. числа к глаголу добавляется -s|bet birlikte feyilge -s qosıladı
+1362|в 3-м лице используется “doesn't”|bette “doesn't” qollanıladı
+1363|— с “am” обычный глагол не используется|am” menen ápiwayı feyil qollanılmaydı
+1365|Возраст говорят “I am 20 years old”|Jas “I am 20 years old” dep aytıladı
+1366|agree” — глагол, “am” не нужен|agree” feyil, “am” kerek emes
+1367|В ед. числе используется “is / has”|Birlikte “is / has” qollanıladı
+1368|name” в ед. числе|name” birlikte
+1369|Перед профессией нужен a/an|Kásip aldınan a/an kerek
+1370|an + гласный звук|an + dawıslı ses
+1371|Перед гласным звуком “an|Dawıslı sesten aldın “an
+1372|a + согласный звук|a + dawıssız ses
+1373|Перед согласным звуком “a|Dawıssız sesten aldın “a
+1374|I like + глагол-ing|I like + feyil-ing
+1375|после like/love/enjoy — форма -ing|like/love/enjoy dan keyin -ing forması
+1378|very like” — неправильно|very like” nadurıs
+1379|Предложение начинается с заглавной буквы|Gáp bas hárip penen baslanadı
+1380|Точка в конце предложения|Gáp noqat
+1381|— так заканчивается|menen tamamlanadı
+1382|Орфографических и грамматических ошибок не найдено|Imla hám grammatikalıq qáte tabılmadı
+1383|Орфографические ошибки (возможно|Imla qáteleri (gúman
+1384|проверьте правильность написания|durıs jazılıwın tekseriń
+1385|Грамматические ошибки|Grammatikalıq qáteler
+1386|{}% текста скопировано из другого места (paste|Teksttiń {}% i basqa jerden kóshirip qoyılǵan (paste
+1387|В текст вставлено {} символов (paste|Tekstke {} belgi kóshirip qoyılǵan (paste
+1388|Необычная скорость набора|Jazıw tezligi ádettegidey emes
+1389|{} символов в секунду|sekundına {} belgi
+1390|Много сложных слов для уровня Beginner ({}|Beginner dárejesine say emes quramalı sózler kóp ({}
+1391|Слишком длинные предложения (в среднем {} слов|Gápler júdá uzın (ortasha {} sóz
+1392|Выражения, которые обычно пишет ИИ|Ádette AI jazatuǵın sóz dizbekleri
+1393|Есть символы, которых обычно нет на клавиатуре|Ádette klaviaturadan jazılmaytuǵın belgiler bar
+1394|Все предложения одинаковой длины и ровные|Barlıq gápler birdey uzınlıqta hám tegis
+1395|Возраст|Jas
+1396|Откуда вы / где живёте|Qay jerdensiz / jasaysız
+1397|Семья|Shańaraq
+1398|Профессия / учёба|Kásip / oqıw
+1399|Хобби|Xobbi
+1400|Цель / мечта|Maqset / árman
+1401|Имя|Atı
+1402|Возраст|Jası
+1403|Откуда / где живёт|Qay jerden / qay jerde jasaydı
+1404|Профессия / учёба|Kásibi / oqıwı
+1405|Внешность / характер|Sırtqı kórinisi / minezi
+1406|Хобби|Xobbisi
+1407|Почему друг|Nege dos
+1408|Что делает|Ne isleydi
+1409|Любимое занятие|Súyikli shınıǵıwı
+1410|Когда / как часто|Qashan / qanshelli jiyi
+1411|С кем|Kim menen
+1412|Где|Qay jerde
+1413|Что не нравится|Ne unamaydı
+1414|Почему нравится|Nege unaydı
+1415|Тип дома / где|Úy túri / qay jerde
+1416|С кем живёт|Kim menen jasaydı
+1417|Мебель и вещи|Mebel hám buyımlar
+1418|Размер / описание|Kólemi / táriypi
+1419|Любимая комната|Súyikli xana
+1420|Что делает дома / почему нравится|Úyde ne isleydi / nege unaydı
+1421|Название города / где|Qala atı / qay jerde
+1422|Размер / расположение|Kólemi / jaylasıwı
+1423|Известные места|Belgili orınlar
+1424|Транспорт|Transport
+1425|Что можно делать|Ne islew múmkin
+1426|Погода / люди / еда|Hawa rayı / adamlar / awqat
+1427|Любимое место / почему нравится|Súyikli orın / nege unaydı
+1428|Любимое блюдо|Súyikli awqat
+1429|Любимые фрукты|Súyikli miyweler
+1430|Как часто / количество|Qanshelli jiyi / muǵdarı
+1431|Кто готовит / где ест|Kim tayarlaydı / qay jerde jeydi
+1432|Нелюбимое блюдо|Unatpaytuǵın awqat
+1433|Напитки / другие продукты|Ishimlik / basqa ónimler
+1434|Вы написали {} слов и {} предложений (требуется|Siz {} sóz hám {} gáp jazdıńız (talap
+1435|не менее {} слов|keminde {} sóz
+1436|баллы снижены|ballar túsirildi
+1437|Текст короче 20 слов, поэтому балл не больше половины максимума|Tekst 20 sózden qısqa bolǵanı ushın ball maksimumnıń yarımınan aspaydı
+1438|Не раскрытые темы|Ashılmaǵan temalar
+1439|Все 7 тем раскрыты|Barlıq 7 tema ashılǵan
+1440|Возможна орфографическая ошибка|Imla qátesi bolıwı múmkin
+1441|слов|sóz
+1442|Используйте не менее 3 разных союзов (and, but, because, also…|Keminde 3 túrli dáneker (and, but, because, also…) qollanıń
+1443|I” всегда пишите с большой буквы|I” háribin bárqulla úlken jazıń
+1444|Каждое предложение заканчивайте точкой|Hár gáp noqat penen tamamlansın
+1446|тем раскрыто: {}|temadan {} ewin ashtıńız
+1447|Раскрытые темы|Ashılǵan temalar
+1448|Вы начали текст с приветствия/знакомства|Tekstti sálemlesiw/tanıstırıw menen basladıńız
+1449|Вы закончили текст заключительным предложением|Tekstti juwmaqlawshı gáp penen tamamladıńız
+1450|Грамматических ошибок не найдено|Grammatikalıq qáte tabılmadı
+1451|Орфографических ошибок не найдено|Imla qátesi tabılmadı
+1452|Количество слов соответствует требованию ({}|Sóz sanı talapqa say ({}
+1453|Текст короткий|Tekst qısqa
+1454|слов, нужно не менее {}|sóz, keminde {} kerek
+1455|об этом не написано|haqqında jazılmaǵan
+1456|показаны ниже с исправлениями|tómendegi dizimde dúzetiwleri menen kórsetilgen
+1457|связывайте предложения союзами and, but, because, also, so|and, but, because, also, so sıyaqlı dánekerler menen gáplerdi baylanıstırıń
+1458|Начните текст с “This is my friend …”|Tekstti “This is my friend …” menen baslań
+1459|Начните текст с “In my free time, I …”|Tekstti “In my free time, I …” menen baslań
+1460|Начните текст с “Hello|Tekstti “Hello
+1461|My name is …”|My name is …” menen baslań
+1462|В конце добавьте заключительное предложение, например “He is my best friend.|Aqırında “He is my best friend.” sıyaqlı juwmaqlawshı gáp qosıń
+1463|В конце добавьте заключительное предложение, например “I love my free time!|Aqırında “I love my free time!” sıyaqlı juwmaqlawshı gáp qosıń
+1464|В конце добавьте предложение, например “Thank you for reading” или “Nice to meet you|Aqırında “Thank you for reading” yamasa “Nice to meet you” sıyaqlı juwmaqlawshı gáp qosıń
+1465|Постарайтесь написать не менее 6 полных предложений|Keminde 6 tolıq gáp jazıwǵa háreket etiń
+1466|Добавьте описательные слова|Táriyplewshi sózler qosıń
+1468|Следующий этап|Keyingi basqısh
+1469|напишите по 2 предложения на каждую тему и добавьте причину с “because|hár tema haqqında 2 den gáp jazıń hám “because” menen sebep qosıń
+1470|Имя пишется с заглавной буквы (например|At bas hárip penen jazılıwı kerek (mısalı
+1472|Напишите полное слово, только буквами|Tek háripler menen, tolıq sóz jazıń
+1473|Национальность пишется с заглавной буквы (например|Millet bas hárip penen jazılsın (mısalı
+1475|Телефон — только цифры (не менее 6|Telefon nomer tek sanlardan ibarat bolsın (keminde 6 san
+1476|Введите email в правильном формате (name@mail.com|Email durıs formatta bolsın (name@mail.com
+1477|Напишите полный адрес (улица, дом, город|Mánzildi tolıq jazıń (kóshe, úy, qala
+1478|Напишите возраст цифрами (например|Jastı san menen jazıń (mısalı
+1479|Не заполнено|Bos qaldırılǵan
+1480|Неправильный ответ|Nadurıs juwap
+1481|Выберите одно|Birewin tańlań
+1482|Должно совпадать с полным именем (First name + Surname|Tolıq atıńız (First name + Surname) menen birdey bolsın
+1483|В качестве подписи напишите имя буквами|Imza sıpatında atıńızdı háripler menen jazıń
+1484|Напишите дату (например|Sáneni jazıń (mısalı
+1485|или 8 December|yamasa 8 December
+1486|Напишите хотя бы одно полное слово (по-английски|Keminde bir tolıq sóz jazıń (inglisshe
+1487|Напишите цифрой или словом (например|San yamasa sóz benen jazıń (mısalı
+1491|Ваш ответ|Juwabıńız
+1493|поймите, какую информацию просят в форме|formanı toltırıwda sizden qanday maǵlıwmat soralıp atırǵanın túsiniń
+1494|Напишите о себе|Ózińiz haqqıńızda maǵlıwmat jazıń
+1495|Пишите здесь|Usı jerge jazıń
+1497|Не менее {} слов|Keminde {} sóz
+1498|Ваш план из упражнения E (смотрите во время письма|E-shınıǵıwdaǵı jobańız (jazıp atırǵanda kórip turıń
+1499|Правила письма и оценивание|Jazıw qaǵıydaları hám bahalaw
+1500|Критерии (4 × 2,5 = 10 баллов|Ólshem (4 × 2,5 = 10 ball
+1501|оценка за задание приводится к {} баллам|tapsırma bahası {} ballǵa keltiriledi
+1502|Условия|Shártler
+1503|тем — балл за каждую|temadan hár biri ushın ball
+1504|тем = полный балл|tema = tolıq ball
+1505|Если текст короче 40 слов, балл снижается пропорционально|Tekst 40 sózden qısqa bolsa, ball sóz sanına say kemeyedi
+1507|Союзы (3 вида = 1), число предложений (6+ = 0,75), начало с приветствия (0,35), заключительное предложение|Dánekerler (3 túri = 1), gápler sanı (6+ = 0,75), sálemlesiw menen baslaw (0,35), juwmaqlawshı gáp
+1508|Разные слова (30+ = 1), длинные слова (0,5), прилагательные (0,5), неповторяющиеся предложения|Túrli sózler (30+ = 1), uzın sózler (0,5), kelbetlikler (0,5), gáplerdiń tákirarlanbawı
+1509|Заглавная буква (0,7), точка (0,5), “I” большая (0,3), правильные конструкции (0,8), без ошибок|Bas hárip (0,7), noqat (0,5), “I” úlken (0,3), durıs dúzilisler (0,8), qátesizlik
+1510|Каждая грамматическая ошибка|Hár bir grammatikalıq qáte
+1511|Орфографическая ошибка|Imla qátesi
+1512|из Lexical −0,15 (макс|Lexical dan −0,15 (maks
+1513|— текст короче этого числа слов|sózden qısqa tekst
+1514|максимум {} баллов (из {}|maksimum {} ball ({} balldan
+1515|Учитель может изменить оценку ИИ|AI bahasın ustaz ózgertiwi múmkin
+1517|На этом устройстве нет озвучивания|Bul qurılmada dawıs oqıw joq
+1518|прочитайте вопрос сами|sorawdı ózińiz oqıń
+1519|Ошибка озвучивания|Dawıs oqıwda qátelik
+1520|Здесь нет записи голоса|Bul jerde dawıs jazıw joq
+1521|введите ответ текстом|juwaptı jazıp kirgiziń
+1522|Аудио не поместилось в память|Audio yadqa sıymadı
+1523|сохранён только текст|tek tekst saqlandı
+1524|Учителю отправится текст|Ustazǵa tekst baradı
+1525|Нет доступа к микрофону|Mikrofonǵa ruqsat berilmedi
+1526|Время вышло|Waqıt pitti
+1527|ответы сданы|juwaplar tapsırıldı
+1533|Притяжательность|Tiyislilik
+1534|my father’s name” (добавляется ’s|my father’s name” (’s qosıladı
+1535|С I / you / we / they используется “have got”|I / you / we / they menen “have got” qollanıladı
+1536|С he / she / it используется “has got”|he / she / it menen “has got” qollanıladı
+1537|Не хватает глагола|Feyil jetpeydi
+1538|Говорят “My name is …”|My name is …” dep aytıladı
+1539|С he / she / it используется “is”|he / she / it menen “is” qollanıladı
+1541|С they / we / you используется “are”|they / we / you menen “are” qollanıladı
+1542|Говорят “His name is …”|His name is …” dep aytıladı
+1543|Ответ не дан|Juwap berilmegen
+1544|Вы ответили по вопросу полным предложением|Sorawǵa say, tolıq gáp penen juwap berdińiz
+1545|Ответ слишком короткий|Juwap júdá qısqa
+1546|скажите полным предложением|tolıq gáp penen aytıń
+1547|Не хватает ключевой фразы по вопросу|Sorawǵa say gilt sóz dizbegi jetpeydi
+1548|Ответ достаточной длины|Juwap jeterli uzınlıqta
+1549|Ответ короткий|Juwap qısqa
+1550|ошибок найдено|qáte tabıldı
+1551|ниже с исправлениями|tómende dúzetiwleri menen
+1552|вопросов — вы ответили|sorawǵa juwap berdińiz
+1553|ваших ответов — полные предложения|juwabıńız tolıq gáp formasında
+1554|Во всех ответах ошибок не найдено|Barlıq juwaplarda imla hám grammatikalıq qáte tabılmadı
+1555|вопросов без ответа|sorawǵa juwap berilmegen
+1556|отвечайте до окончания времени|waqıt pitpesten juwap beriń
+1557|Всего найдено ошибок: {} (исправление под каждым вопросом|Jámi {} qáte tabıldı (hár soraw astında dúzetiw kórsetilgen
+1558|Некоторые ответы короткие или не по вопросу|Ayırım juwaplar qısqa yamasa sorawǵa say emes
+1559|Говорите каждый ответ полным предложением|Hár juwaptı tolıq gáp penen aytıń
+1560|Повторите грамматику модуля 1|Modul 1 grammatikasın qaytalań
+1561|Произношение (pronunciation) учитель оценивает, слушая аудио|Aytılıw (pronunciation) ólshemin ustaz audionı tıńlap bahalaydı
+1565|Всего вы сказали {} слов|Jámi {} sóz ayttıńız
+1566|Если забыли пароль|Paroldi umıtsańız
+1567|обратитесь к администратору|administratorǵa múrájat etiń
+1568|Сначала выберите филиал|Aldın filialdı tańlań
+1569|Пароль (не менее 4 символов|Parol (keminde 4 belgi
+1570|Регистрация|Dizimnen ótiw
+1571|Один номер телефона|Bir telefon nomeri
+1572|один аккаунт|bir akkaunt
+1573|Во вторую группу добавляет только администратор|Ekinshi toparǵa tek administrator qosadı
+1574|Этот аккаунт не для ученика|Bul akkaunt oqıwshı ushın emes
+1575|Введите номер телефона полностью|Telefon nomerin tolıq kirgiziń
+1576|Этот номер уже зарегистрирован|Bul telefon nomeri álleqashan dizimnen ótken
+1577|Используйте раздел «Вход»|Kiriw bóliminen paydalanıń
+1578|зарегистрировался сам|ózi dizimnen ótti
+1579|Модули|Moduller
+1580|Мои результаты|Nátiyjelerim
+1581|Мои курсы|Kurslarım
+1582|Моя группа|Meniń toparım
+1583|Мой баланс|Meniń balansım
+1584|Новости группы|Topar jańalıqları
+1585|Учитель поставил {}: {}/5|Oqıtıwshı {} bahasın {}/5 etti
+1586|Кабинет|Kabinet
+1587|учитель|ustaz
+1588|ВАШ УЧЕБНЫЙ ПУТЬ|SIZDIŃ OQÍW JOLÍŃÍZ
+1593|уровень по желанию|májbúriy emes dáreje
+1594|Первый шаг|Birinshi qádem
+1595|Первое задание|Birinshi tapsırma
+1596|Победитель модуля|Modul jeńimpazı
+1597|Вы прошли модуль|Modulden óttińiz
+1598|Отлично|Mukammal
+1599|Недельная серия|Háptelik seriya
+1600|Тройка группы|Topar úshligi
+1601|Моя карта навыков|Meniń skill kartam
+1602|Завершите не менее 3 модулей|Keminde 3 moduldı tamamlań
+1603|В этом модуле Grammar есть только в части {}|Bul modulde Grammar tek {} bóliminde
+1604|Учитель ещё не открыл|Ustaz ele ashpaǵan
+1605|попыток осталось|urınıw qaldı
+1606|Материал скоро загрузится|Material tez arada júklenedi
+1608|Курс турецкого языка|Túrk tili kursı
+1609|Курс русского языка|Rus tili kursı
+1610|Курс для детей|Balalar ushın kurs
+1611|Личный кабинет|Jeke kabinet
+1612|Войдите в своё направление|Ózińiz oqıp atırǵan baǵdarǵa kiriń
+1613|Закрытые курсы за вами не закреплены|Qulıplanǵan kurslar sizge biriktirilmegen
+1614|За вами не закреплён|Sizge biriktirilmegen
+1615|книга|kitap
+1616|занятия не будет|sabaq bolmaydı
+1617|Учитель ещё не выбрал учебник|Ustaz ele sabaqlıqtı tańlamaǵan
+1618|После выбора здесь появится ваша дорожная карта|Tańlaǵannan keyin jol kartańız usı jerde payda boladı
+1619|пройдено|basıp ótilgen
+1620|текущий этап|házirgi basqısh
+1621|предстоящий путь|keleshek jol
+1622|В этом месяце посещаемость не отмечена|Bul ayda qatnas belgilenbegen
+1623|Баллы рейтинга каждый месяц начинаются с 0|Reyting balları hár ay 0 den baslanadı
+1624|учитель после каждого занятия оценивает из {} баллов|ustaz hár sabaqtan keyin {} balldan bahalaydı
+1625|Все дни|Barlıq kúnler
+1626|Баллы рейтинга за этот месяц|Usı ay toplaǵan reyting balı
+1627|Посмотреть оценки учителя|Ustaz qoyǵan bahalardı kóriw
+1628|Выберите только файл изображения|Tek súwret faylın tańlań
+1629|Фото сохранено|Súwret saqlandı
+1630|Фото не сохранено|Súwret saqlanbadı
+1631|память заполнена|yad tolǵan
+1632|Не удалось прочитать фото|Súwretti oqıp bolmadı
+1633|Мои группы {}|Meniń {}toparlarım
+1634|Вас ещё не добавили в группу|Siz ele toparǵa biriktirilmegensiz
+1635|Мои группы|Meniń toparlarım
+1636|Материалы этого курса скоро добавятся|Bul kurs materialları tez arada qosıladı
+1637|Учитель вас уведомит|Ustazıńız sizge xabar beredi
+1638|Учитель ещё не выбрал уровень группы|Ustaz topar dárejesin ele tańlamaǵan
+1639|когда выберет уровень и модуль, уроки откроются здесь|dárejeni hám moduldı tańlaǵannan keyin, sabaqlar usı jerde ashıladı
+1640|Вы пока не добавлены ни в одну группу|Siz házirshe hesh bir toparǵa biriktirilmegensiz
+1641|Администратор должен добавить вас в группу|Administrator sizdi toparǵa qosıwı kerek
+1642|Добро пожаловать|Xosh keldińiz
+1643|Ваши места в рейтинге|Reytingtegi orınlarıńız
+1644|Тема текущего занятия|Házirgi sabaq teması
+1645|Занятия идут по плану учителя, тему каждого занятия пишет учитель|Sabaqlar ustaz jobası boyınsha ótiledi, hár sabaq temasın ustaz jazadı
+1646|Ваши баллы за каждое занятие|Hár sabaqtaǵı ballarıńız
+1647|в «Мои результаты|Nátiyjelerim»de
+1648|Для этого курса материалы пока не добавлены|Bul kurs ushın materiallar házirshe qosılmaǵan
+1649|Занятия проходят с учителем в группе, тему каждого занятия пишет учитель|Sabaqlar ustaz benen toparda ótiledi, hár sabaq temasın ustaz jazadı
+1650|Учитель ещё не открыл модуль|Ustaz ele modul ashpaǵan
+1651|когда он укажет модуль группе, разделы откроются здесь|toparǵa moduldı kirgizgennen keyin, bólimler usı jerde ashıladı
+1652|Сегодня хороший день, чтобы продолжить учёбу|Búgin oqıwdı dawam ettiriw ushın jaqsı kún
+1653|Результат модуля|Modul nátiyjesi
+1654|дней подряд|kúnlik seriya
+1655|значок|nıshan
+1656|Продолжайте|Dawam etiń
+1657|Все модули|Barlıq moduller
+1658|разделов выполнено|bólim orınlanǵan
+1659|Продолжить|Dawam etiw
+1660|Разделы модуля {}|Module {} bólimleri
+1661|Встреча с саппортером|Supporter menen ushırasıw
+1662|Если есть вопрос, выберите свободное время саппортера и запишитесь|Sorawıńız bolsa, supporterdiń bos waqtın tańlap jazılıń
+1663|Модуль не загрузился|Modul júklenbedi
+1664|Для записи к саппортеру нужен интернет|Supporterge jazılıw ushın internet kerek
+1665|Проверьте подключение|Baylanıstı tekseriń
+1666|Материалы учителя|Oqıtıwshı materialları
+1667|Здесь видны текст, PDF, фото, аудио, видео и дополнительные задания учителя к Module {}|Module {} ushın ustaz jaylastırǵan tekst, PDF, súwret, audio, video hám qosımsha tapsırmalar usı jerde kórinedi
+1668|Учитель пока не добавил материалы|Házirshe ustaz material jaylastırmaǵan
+1669|Баллы за дополнительные задания не входят в 60 баллов|Qosımsha tapsırma balları 60 ballǵa qosılmaydı
+1670|В каждом модуле 6 навыков|Hár modulde 6 skill bar
+1671|Навыки вы проверяете сами|Skillerdi ózińiz sınap kóresiz
+1672|Баллы — только показатель навыков|Ballar tek skill kórsetkishi ushın
+1673|на рейтинг не влияют (рейтинг ставит учитель на каждом занятии|reytingke tásir etpeydi (reytingti ustaz hár sabaqta qoyadı
+1674|уровень|dáreje
+1675|Не начато|Baslanbaǵan
+1676|Навыки проверены|Skiller sınap kórilgen
+1677|Материалы скоро добавятся|Materiallar tez arada qosıladı
+1678|Появится, когда откроет учитель|Ustaz ashqannan keyin kórinedi
+1679|Пройденный уровень|Ótilgen dáreje
+1680|закрыт|jabıq
+1681|Учитель не открыл этот модуль|Ustaz bul moduldı ashpaǵan
+1682|Откроется, когда выберет учитель|Ustaz tańlaǵannan keyin ashıladı
+1683|Открытые учителем модули остаются открытыми и потом|Ustaz ashqan moduller keyin de ashıq turadı
+1684|даже если вы пропустили занятие, можно выполнить их и добавить баллы первой попытки в рейтинг|sabaqqa kelmegen bolsańız da olardı islep, birinshi urınıw balıńızdı reytingke qosa alasız
+1685|откроется здесь после выбора|tańlaǵannan keyin usı jerde ashıladı
+1686|Предыдущие уровни|Aldınǵı dárejeler
+1687|Вернуться к модулям|Modullerge qaytıw
+1688|Чтобы пройти модуль, выполните все 6 разделов и наберите не менее 49/70 баллов|Modulden ótiw ushın barlıq 6 bólimdi orınlań hám keminde 49/70 ball toplań
+1689|Текущий балл|Házirgi ball
+1690|баллов не хватило|ball jetpedi
+1691|повторите|tákirarlań
+1709|Каракалпакский|Qaraqalpaqsha
+1710|Разбор по вопросам|Sorawlar boyınsha analiz
+1711|нет ответа|juwap berilmegen
+1712|Прослушать текст|Tekstti tıńlaw
+1713|Прослушайте текст|Tekstti tıńlań
+1714|Это упражнение для развития навыка аудирования|Bul shınıǵıw tıńlaw kónlikpesin rawajlandırıw ushın
+1715|слушайте сколько угодно, на балл не влияет|qálegenińizshe tıńlawıńız múmkin, ballǵa tásir etpeydi
+1716|Для навыка аудирования|Tıńlaw kónlikpesi ushın
+1717|сколько угодно, на балл не влияет|qálegenshe, ballǵa tásir etpeydi
+1718|Предупреждение|Eskertiw
+1719|— после нажатия «Начать упражнение» пойдёт отсчёт {} минут|Shınıǵıwdı baslaw” túymesin bassańız, {} minut waqıt esaplana baslaydı
+1720|Когда время выйдет, введённые ответы сдадутся автоматически|Waqıt pitse, kirgizilgen juwaplar avtomat tapsırıladı
+1721|Прочитав материал, перейдите к тесту кнопкой ниже|Materialdı oqıp shıqqannan keyin, tómendegi túyme menen testke ótiń
+1722|Правило|Qaǵıyda
+1723|Всего Writing|Jámi Writing
+1724|баллов (каждая часть 5 баллов|ball (hár bir bólim 5 ball
+1725|Каждую часть оценивает ИИ, учитель может пересмотреть|Hár bir bólimde AI bahalaydı, ustaz qayta kórip shıǵıwı múmkin
+1726|Всего Reading|Jámi Reading
+1727|Текст и вопросы появятся в начале попытки|Tekst hám sorawlar urınıw baslanǵanda kórinedi
+1728|Всего Speaking|Jámi Speaking
+1729|баллов (каждая часть 5 баллов, 5 вопросов, на каждый отдельное время|ball (hár bir bólim 5 ball, 5 soraw, hár birine bólek waqıt
+1730|Перед первым вопросом может появиться запрос на микрофон|Birinshi sorawdan aldın mikrofon ruqsatı soralıwı múmkin
+1731|Всего Listening|Jámi Listening
+1732|баллов (балл каждой части указан выше|ball (hár bir bólimniń balı joqarıda kórsetilgen
+1733|В первой попытке аудио каждой части можно прослушать 2 раза|Hár bir bólimde birinshi urınıwda audionı 2 ret tıńlaw múmkin
+1734|Каждая часть 5 баллов, всего Exercises|Hár bir bólim 5 ball, jámi Exercises
+1735|Перед началом появится предупреждение|Baslawdan aldın eskertiw shıǵadı
+1736|Бонус Wordlist, максимум|Wordlist bonus, eń kóbi
+1737|Каждая часть|Hár bir bólim
+1738|сначала прочитайте урок, затем переходите к тесту|aldın sabaqlıqtı oqıń, soń testke ótiń
+1739|Каждая часть 5 баллов, всего Grammar|Hár bólim 5 ball, jámi Grammar
+1740|Ответы|Juwaplar
+1741|Правильный ответ|Durıs juwap
+1742|Ваш ответ|Sizdiń juwabıńız
+1743|Найдите нужное предложение в тексте|Teksttegi say gápti tabıń
+1744|ответ именно в этом предложении|juwap tap usı gápte keltirilgen
+1745|Осталось попыток|Qalǵan urınıw
+1746|Лучший результат|Eń jaqsı nátiyje
+1747|Таймер идёт, даже если выйти со страницы|Taymer betten shıqsańız da isley beredi
+1748|Когда время выйдет, имеющиеся ответы сдадутся автоматически|Waqıt pitse, bar juwaplar avtomat tapsırıladı
+1749|Ответы сохраняются автоматически|Juwaplar avtomat saqlanadı
+1750|В каждой попытке задание выполняется заново|Hár urınıwda tapsırma jańadan orınlanadı
+1751|Начать упражнение|Shınıǵıwdı baslaw
+1752|Перейти к тесту|Testke ótiw
+1753|Попытки закончились.{} Попросите у учителя дополнительную попытку|Urınıwlar tawsılǵan.{} Ustazdan qosımsha urınıw sorań
+1754|Закрыто, так как ответы просмотрены|Juwaplar kórilgeni ushın jabılǵan
+1755|Посмотреть последний результат|Aqırǵı nátiyjeni kóriw
+1756|Осталось времени|Qalǵan waqıt
+1757|Письменные ответы|Jazba juwaplar
+1758|полностью|tolıq
+1759|с правильными заглавными/строчными буквами|bas/kishi háripleri durıs
+1760|— так нужно писать (например|jazılıwı kerek (mısalı
+1761|Иначе ответ считается неверным|Bolmasa juwap qáte esaplanadı
+1762|закрыть / открыть|jabıw / ashıw
+1763|После окончания аудио|Audio tamamlanǵannan keyin
+1764|даётся.{} ответы (даже с пропусками) отправятся автоматически|beriledi.{} juwaplar (bos orınlar bolsa da) avtomat jiberiledi
+1765|Осталось прослушиваний|Qalǵan tıńlaw
+1766|Аудио в этой попытке|Audionı bul urınıwda
+1767|можно прослушать|tıńlaw múmkin
+1768|прослушивание: вопросы 1–{}, вопросы {}{}–{} появятся на экране|tıńlawda 1–{}-sorawlar, {}{}–{}-sorawlar ekranda shıǵadı
+1769|затем откроются все вопросы 1–{}|keyin 1–{} sorawlardıń hámmesi ashıladı
+1770|Первая попытка|Birinshi urınıw
+1771|аудио|audionı
+1772|В этой попытке аудио можно только|Bul urınıwda audionı tek
+1773|Если за это время не начать следующее прослушивание|Usı waqıt ishinde keyingi tıńlawdı baslamasańız
+1774|Затем|Soń
+1775|Прослушать аудио|Audionı tıńlaw
+1776|Слушать аудио|Audionı esitiw
+1777|Аудио воспроизводится|Audio oynatılmaqta
+1778|Аудио закончилось|Audio tamamlandı
+1779|отметьте ответы, по истечении времени они отправятся автоматически|juwaplardı belgileń, waqıt pitkennen keyin avtomat jiberiledi
+1780|Нажмите кнопку, чтобы начать|Baslaw ushın túymeni basıń

@@ -1,0 +1,510 @@
+2760|Дата активации не может быть раньше даты добавления в группу|Aktivlesken sáne toparǵa qosılǵan sáneden aldın bolmaydı
+2761|Активирован|Aktivlestirildi
+2762|Напишите причину|Sebepti jazıń
+2763|Возвращён в лиды|Lidke qaytarıldı
+2764|Вернувшийся ученик|Qaytqan oqıwshı
+2765|Ученик возвращён из группы в лиды|Oqıwshı topardan lidke qaytarıldı
+2766|исправление баланса|balanstı dúzetiw
+2767|Почему исправляется|Nege dúzetilip atır
+2768|оплата за декабрь убрана, а баланс остался|dekabr tólemi alıp taslanǵan, balans qalıp ketken
+2769|Текущий баланс|Házirgi balans
+2770|По графику оплат|Tólem kestesi boyınsha
+2771|Сохранённый (вне графика|Saqlanǵan (kesteden tıs
+2772|Меняется только сохранённая часть|Tek saqlanǵan bólim ózgeredi
+2773|график и история оплат не меняются|tólem kestesi hám tólemler tariyxı ózgermeydi
+2774|Новый баланс (сум|Jańa balans (sum
+2775|нет ни долга, ни переплаты|qarız da, artıqsha da joq
+2776|Минус|Minus
+2777|долг, плюс|qarız, plyus
+2778|переплата|artıqsha tólem
+2779|Введите баланс целым числом|Balanstı pútin san menen kirgiziń
+2780|Напишите причину (не менее 5 символов|Sebepti jazıń (keminde 5 belgi
+2781|Баланс уже такой|Balans álleqashan sonday
+2782|Баланс исправлен|Balans dúzetildi
+2783|редактирование|ózgertiw
+2784|Задолженность|Qarızdarlıqtı
+2785|Оплату|Tólemdi
+2786|Комментарий (необязательно|Májbúriy emes túsindirme
+2787|Введите сумму кратно 1 000 сум|Summanı 1 000 sum birliginde kirgiziń
+2788|Сумма долга|Qarız summası
+2789|Способ оплаты|Tólem usılı
+2790|изменено|ózgertildi
+2791|Убрать запись|Jazıwdı alıp taslaw
+2792|Эта запись убирается из расчёта, и баланс пересчитывается|Bul jazıw esaptan alıp taslanadı hám balans qayta esaplanadı
+2793|Запись|Jazıw
+2794|сохранённый (вне графика) баланс|saqlanǵan (kesteden tıs) balans
+2795|удаление записи на него не влияет|jazıwdı alıp taslaw oǵan tásir etpeydi
+2796|При необходимости потом используйте «⚖ Исправить баланс»|Kerek bolsa keyin «⚖ Balanstı dúzetiw»den paydalanıń
+2797|Запись убрана|Jazıw alıp taslandı
+2799|Да, убрать|Awa, alıp taslaw
+2800|восстановление из архива|arxivten tiklew
+2801|хочет продолжить учёбу|qayta oqıwdı dawam ettirmekshi
+2802|— вернуть в группу|toparına qaytarıw
+2803|Перевести в другую группу|Basqa toparǵa ótkeriw
+2804|группа заполнена|topar tolǵan
+2805|Нет других активных групп с местами|Basqa bos aktiv topar tabılmadı
+2806|Выберите новую группу|Jańa topardı tańlań
+2807|— переведён в группу|toparına ótkerildi
+2808|— возвращён в группу на пробный урок|toparǵa sınaw sabaǵına qaytarıldı
+2809|месячная цена|aylıq baha
+2810|Текущая месячная цена|Házirgi aylıq baha
+2811|Новая месячная цена|Jańa aylıq baha
+2812|С какого месяца|Qaysı aydan baslap
+2813|Прошлые месяцы остаются по старой цене|Ótken aylar eski bahada qaladı
+2814|новая цена считается с выбранного месяца|jańa baha tańlanǵan aydan baslap esaplanadı
+2815|Удалить ученика|Oqıwshını óshiriw
+2816|Ученик удаляется вместе с профилем, посещаемостью и историей оплат|Oqıwshı profili, qatnası hám tólem tariyxı menen birge óshiriledi
+2817|Это нельзя отменить|Bunı qaytarıp bolmaydı
+2818|Редактировать ученика|Oqıwshını ózgertiw
+2819|Пароль Student App (4 цифры|Student App paroli (4 san
+2820|Ученик входит в Student App с этим паролем|Oqıwshı Student App qa usı parol menen kiredi
+2821|Пароль может менять только директор, менеджер или администратор|Paroldi tek direktor, menedjer yamasa administrator ózgerte aladı
+2822|в профиле он всегда виден|profilde bárqulla kórinip turadı
+2823|Введите полностью имя и телефон +998|At hám +998 telefondı tolıq kirgiziń
+2824|Пароль должен состоять ровно из 4 цифр|Parol tap 4 sannan ibarat bolsın
+2825|Данные ученика изменены|Oqıwshı maǵlıwmatları ózgertildi
+2826|Пароль Student App изменён|Student App paroli ózgertildi
+2827|Профиль ученика не найден|Oqıwshı profili tabılmadı
+2828|Выберите способ: наличные, Click или терминал|Naq, Click yamasa Terminal usılın tańlań
+2829|Выберите дату оплаты|Tólem sánesin tańlań
+2830|Деньги возвращены|Pul qaytarıldı
+2831|смена группы|topar almastırıw
+2832|Причина смены группы|Topardı almastırıw sebebi
+2833|В этом филиале нет другой группы для смены|Bul filialda almastırıw ushın basqa topar tabılmadı
+2834|Текущая группа сохраняется|Házirgi topar saqlanadı
+2835|Ученик учится параллельно в двух группах, посещаемость и баланс ведутся отдельно|Oqıwshı eki toparda parallel oqıydı, hár topar ushın qatnas hám balans bólek júritiledi
+2836|Если время занятий пересекается, не добавляется|Sabaq waqtı soqlıǵıssa, qosılmaydı
+2837|В этом филиале нет другой активной группы для добавления|Bul filialda qosıw múmkin bolǵan basqa aktiv topar tabılmadı
+2838|добавить оплату|tólem qosıw
+2839|Назначение оплаты|Tólem maqseti
+2840|Независимо от назначения оплата сначала закрывает|Maqsetke qaramay tólem aldın
+2841|долг за курс|kurs qarızın
+2842|затем|soń
+2843|дополнительные долги|qosımsha qarızlardı
+2844|(начиная со старых|eskisinen) jabadı
+2845|остаток остаётся на балансе и пойдёт на следующий долг|artqanı balansta qaladı hám keyingi birinshi qarızǵa jumsaladı
+2846|В выбранной группе нет активной записи|Tańlanǵan toparda aktiv jazıw tabılmadı
+2847|дополнительная задолженность|qosımsha qarızdarlıq
+2848|книга, форма, доп. услуга|kitap, forma, qosımsha xızmet
+2849|Название услуги|Xızmet atı
+2850|Сумма задолженности|Qarızdarlıq summası
+2851|Если на балансе ученика есть переплата, долг сначала закрывается из неё|Oqıwshı balansında artıqsha pul bolsa, qarız aldın sonnan jabıladı
+2852|Срок оплаты|Tólew múddeti
+2853|Выберите дату задолженности|Qarızdarlıq sánesin tańlań
+2854|возврат денег|puldı qaytarıw
+2855|Тип возврата|Qaytarıw túri
+2856|Сумма возврата|Qaytarılatuǵın summa
+2857|В этом филиале нет другой активной группы для перевода|Bul filialda kóshiriw múmkin bolǵan basqa aktiv topar tabılmadı
+2858|данные ученика|oqıwshı maǵlıwmatı
+2859|Перейдите в профиль|Profilge ótiń
+2860|цифр|san
+2861|должник|qarızdar
+2862|дней просрочки|kún keshikti
+2863|Активирован|Aktivlestirilgen
+2865|Поиск по имени или телефону|Atı yamasa telefon boyınsha izlew
+2866|Поиск|Izlew
+2867|Страницы|Betler
+2868|Предыдущая страница|Aldınǵı bet
+2869|Следующая страница|Keyingi bet
+2870|записей|jazıw
+2871|по рейтингу|reyting boyınsha
+2872|цифр|san
+2873|Пароль Student App (ровно 4 цифры|Student App paroli (tap 4 san
+2874|Добавить в новую группу|Jańa toparǵa qosıw
+2875|История прежней группы сохраняется|Eski topar tariyxı saqlanadı
+2876|Новая запись создаётся в статусе «пробный»|Jańa jazılıw sınaw halatında jaratıladı
+2877|Восстановить аккаунт|Akkaunttı tiklew
+2878|Действия в группе|Topardaǵı ámeller
+2879|Введите телефон полностью с +998|Telefondı +998 menen tolıq kirgiziń
+2880|Выберите группу отдельно|Topardı bólek tańlań
+2881|Редактировать ученика|Oqıwshını ózgertiw
+2882|Восстановить / перевести в группу|Tiklew / toparǵa ótkeriw
+2883|Вывести ученика из группы|Oqıwshını topardan shıǵarıw
+2884|переходит в архив, история сохраняется|arxivke ótedi, tariyxı saqlanadı
+2885|Сотрудники и учителя всех филиалов центра|Oray boyınsha barlıq filial xızmetkerleri hám oqıtıwshılar
+2886|— сотрудники и учителя филиала|filialı xızmetkerleri hám oqıtıwshıları
+2887|только просмотр|tek kóriw
+2888|Новый сотрудник|Jańa xızmetker
+2889|Все филиалы|Barlıq filiallar
+2890|Последние изменения|Sońǵı ózgerisler
+2891|Всего сотрудников|Jámi xızmetkerler
+2892|Учителя|Oqıtıwshılar
+2893|Другие сотрудники|Basqa xızmetkerler
+2894|центр|oray
+2896|день рождения не указан|tuwılǵan kún kirgizilmegen
+2897|Показать|Kórsetiw
+2898|Пароль хранится в облаке и из соображений безопасности не виден|Parol qáwipsizlik ushın bultta saqlanadı hám kórinbeydi
+2899|Новый задайте кнопкой 🔑|Jańasın 🔑 túymesi menen qoyıń
+2900|скрыт|jasırın
+2901|Штраф Roadmap и комментарий|Roadmap járiyması hám túsindirme
+2902|Штраф за дисциплину|Tártip járiyması
+2903|Штраф Roadmap|Roadmap járiyma
+2904|Дисциплинарный штраф|Tártip járiyma
+2905|Штраф за порядок данных (вычитается балл из рейтинга|Maǵlıwmatlar tártibi boyınsha járiyma (reytingten ball alınadı
+2906|Штраф саппортера (вычитается из балла Roadmap|Supporter járiyması (Roadmap balınan alınadı
+2907|Задать / сменить пароль|Parol qoyıw / ózgertiw
+2908|Указать рабочее время|Jumıs waqtın belgilew
+2909|Только директор|Tek direktor
+2910|Изменений пока нет|Házirshe ózgeris joq
+2911|Категория C, Мобилограф|C kategoriya, Mobilograf
+2912|Телефон (логин для входа|Telefon nomeri (kiriw logini
+2913|Описание должности|Lawazım táriypi
+2914|День рождения (обязательно|Tuwılǵan kún (májbúriy
+2915|Сотрудник входит в свой аккаунт с этим телефоном и паролем|Xızmetker usı telefon nomeri hám parol menen óz akkauntına kiredi
+2916|После сохранения в списке не виден|Saqlanǵannan keyin dizimde kórinbeydi
+2917|сообщите сотруднику сейчас|xızmetkerge házir aytıń
+2918|мобилограф|mobilograf
+2919|— входит на этой странице с этим телефоном и паролем|betinen usı telefon nomeri hám parol menen kiredi
+2920|Сценарии недельного контент-плана отправляются этому сотруднику|Háptelik kontent rejedegi scenariyler usı xızmetkerge jiberiledi
+2921|Редактировать сотрудника|Xızmetkerdi ózgertiw
+2922|Новый пароль (ровно 6 цифр|Jańa parol (tap 6 san
+2923|если не меняете, оставьте пустым|ózgertpeseńiz bos qaldırıń
+2924|Пароль (ровно 6 цифр, для входа в CRM|Parol (tap 6 san, CRM ge kiriw ushın
+2925|Введите имя и фамилию|At-familiyanı kirgiziń
+2926|Телефон должен состоять из 9 цифр (после +998|Telefon nomeri 9 sannan ibarat bolsın (+998 den keyin
+2927|Пароль должен состоять ровно из 6 цифр|Parol tap 6 sannan ibarat bolsın
+2928|У вас нет права назначать эту должность|Bul lawazımdı belgilew huqıqıńız joq
+2929|Введите день рождения сотрудника (обязательно|Xızmetkerdiń tuwılǵan kúnin kirgiziń (májbúriy
+2930|Этот телефон есть у другого сотрудника|Bul telefon nomeri basqa xızmetkerde bar
+2931|— данные изменены|maǵlıwmatları ózgertildi
+2932|пароль/телефон обновлён|parol/telefon jańalandı
+2933|Новый сотрудник добавлен|Jańa xızmetker qosıldı
+2934|Сотрудник обновлён|Xızmetker jańalandı
+2935|Удалить сотрудника|Xızmetkerdi óshiriw
+2936|удаляется из списка и не сможет войти в CRM|dizimnen óshiriledi hám CRM ge kire almaydı
+2937|История посещаемости сохраняется|Qatnas tariyxı saqlanadı
+2938|Сотрудник удалён|Xızmetker óshirildi
+2939|логин|login
+2940|После сохранения старый пароль не работает|Saqlanǵannan keyin eski parol islemeydi
+2941|Новый пароль в списке не виден|Jańa parol dizimde kórinbeydi
+2942|— установлен новый пароль|ushın jańa parol ornatıldı
+2943|новый пароль сохранён|jańa parol saqlandı
+2944|Рабочее время укажите в разделе «Посещаемость»|Jumıs waqtın Qatnas bóliminen belgileń
+2945|Новый учитель|Jańa oqıtıwshı
+2946|Имя не совпадает|Atı say kelmey atır
+2947|В группах указаны эти учителя, но в «Сотрудниках» нет активного учителя с таким именем|Toparlarda tómendegi oqıtıwshılar jazılǵan, biraq «Xızmetkerler»de usı atlı aktiv oqıtıwshı joq
+2948|поэтому их группы и ученики не видны в этом списке|sonıń ushın olardıń toparları hám oqıwshıları bul dizimde kórinbeydi
+2949|Напишите имя сотрудника как в группе (или смените учителя в группе|Xızmetker atın topardaǵıday jazıń (yamasa topardaǵı oqıtıwshını almastırıń
+2950|групп, {} учеников|topar, {} oqıwshı
+2951|Поиск по имени|Atı boyınsha izlew
+2952|Число групп|Toparlar sanı
+2953|Число учеников|Oqıwshılar sanı
+2954|Закреплено в этом месяце|Bul ay biriktirildi
+2955|Ушли после пробного|Sınawdan keyin ketti
+2956|учителей|oqıtıwshı
+2957|профиль|profili
+2958|Учитель не найден|Oqıtıwshı tabılmadı
+2960|Редактировать профиль учителя|Oqıtıwshı profilin ózgertiw
+2961|Профиль учителя|Oqıtıwshı profili
+2962|Роли|Roller
+2963|Филиал не указан|Filial kórsetilmegen
+2964|У этого учителя пока нет групп|Bul oqıtıwshıda házirshe topar joq
+2965|Перейти в группу|Toparǵa ótiw
+2966|Неизвестный ученик|Belgisiz oqıwshı
+2967|Список имён для этой группы не найден|Bul topar ushın at-familiya dizimi tabılmadı
+2968|Проверьте имя и телефон|At-familiya hám telefondı tekseriń
+2969|Всего курсов|Jámi kurslar
+2970|Общий (оба филиала|Ulıwma (eki filial
+2971|Администратор может курсы|Administrator kurslardı
+2972|только просматривать|tek kóre aladı
+2973|Курсами управляют директор (для обоих филиалов) и менеджер филиала (для своего|Kurslardı direktor (eki filial ushın) hám filial menedjeri (óz filialı ushın) basqaradı
+2974|Курсы, введённые директором|Direktor kirgizgen kurslardı
+2975|можно только просматривать|tek kóriw múmkin
+2976|их нельзя менять или удалять|olardı ózgertip yamasa óshirip bolmaydı
+2977|Введённые вами курсы|Ózińiz kirgizgen kurslar
+2978|действуют только в филиале {}, их можно менять и удалять|tek {} filialında ámel etedi hám olardı ózgertiw hám óshiriw múmkin
+2979|всеми курсами|barlıq kurslardı
+2980|вы управляете|basqarasız
+2981|Общий курс|Ulıwma kurs
+2982|на оба филиала|eki filialǵa
+2983|влияет|tásir etedi
+2984|курс, введённый для филиала, действует только в нём|filial sheńberinde kirgizilgen kurs tek usı filialda ámel etedi
+2985|Курсы менеджеров вы тоже можете менять|Menedjerler kirgizgen kurslardı da ózgerte alasız
+2986|Курсы вашего филиала|Sizdiń filial kurslarıńız
+2987|Курсы филиала|Filial kursları
+2988|Оба филиала|Eki filial
+2989|Добавить курс|Kurs qosıw
+2990|ввёл|kirgizgen
+2991|Направление не указано|Baǵdar belgilenbegen
+2992|Только|Tek
+2993|активных групп|aktiv topar
+2994|Курс директора|Direktor kursı
+2995|В этом разделе курсов нет|Bul bólimde kurs joq
+2996|— кабинеты филиала|filialınıń xanaları
+2997|Администратор может только просматривать|Administrator tek kóre aladı
+2998|Нельзя удалить кабинет с активной или запланированной группой|Aktiv yamasa jobalastırılǵan topar bar xananı óshirip bolmaydı
+2999|Название кабинета|Xana atı
+3000|Вместимость (учеников|Sıyımlılıǵı (oqıwshı sanı
+3001|Добавить кабинет|Xana qosıw
+3002|Вместимость|Sıyımlılıǵı
+3003|Удалить кабинет|Xananı óshiriw
+3004|В этом филиале кабинеты не введены|Bul filialda xana kirgizilmegen
+3005|Даты, указанные директором|Direktor belgilegen sáneler
+3006|Даты без занятий в расписании групп|Topar kestesinde sabaq belgilenbeytuǵın sáneler
+3007|Праздничный день|Bayram kúni
+3008|Добавить дату|Sáne qosıw
+3009|Удалить дату|Sáneni óshiriw
+3010|Выходные дни пока не указаны|Házirshe dem alıs kúni belgilenbegen
+3011|филиал|filialı
+3012|курсы, кабинеты и выходные дни|kurslar, xanalar hám dem alıs kúnleri
+3013|Общие и филиальные курсы, выходные дни|Ulıwma hám filial kursları, dem alıs kúnleri
+3014|Этот курс только|Bul kurs tek
+3015|— действует в филиале, менять его можете только вы|filialında ámel etedi hám onı tek siz ózgerte alasız
+3016|Область действия|Ámel etiw sheńberi
+3017|Область изменить нельзя|Sheńberdi ózgertip bolmaydı
+3018|при необходимости удалите курс и введите заново|kerek bolsa kurstı óshirip, qayta kirgiziń
+3019|Код курса|Kurs kodı
+3020|Длительность занятия|Sabaq dawamlılıǵı
+3021|Длительность курса (мес|Kurs dawamlılıǵı (ay
+3022|Цена (UZS|Baha (UZS
+3023|Редактировать курс|Kurstı ózgertiw
+3024|Добавить новый курс|Jańa kurs qosıw
+3025|Сохранить изменения|Ózgerislerdi saqlaw
+3026|Такое название или код курса уже есть|Bul kurs atı yamasa kodı bar
+3027|Нельзя удалить курс с активной или запланированной группой|Aktiv yamasa jobalastırılǵan topar bar kurstı óshirip bolmaydı
+3028|— удалить курс|kursın óshiresiz be
+3029|Он удалится из обоих филиалов|Ol eki filialdan da óshedi
+3030|В архиве|Arxivlengen
+3031|сотрудник|xızmetker
+3032|Рабочее время|Jumıs waqtı
+3033|В архив|Arxivlew
+3034|Поступления|Túsim
+3035|За этот месяц исторические данные не введены|Bul ay ushın tariyxıy kórsetkishler kirgizilmegen
+3036|Прошлый месяц|Ótken ay
+3037|Учебный год|Oqıw jılı
+3039|IELTS {}+ (сейчас|IELTS {}+ (házir
+3040|не хватает|jetpeydi
+3042|В «Посещаемости» ещё нет данных|Qatnas bóliminde ele maǵlıwmat joq
+3043|Откройте раздел «Посещаемость» один раз, создадутся примерные записи|Qatnas bólimin bir ret ashıń, úlgi jazıwlar jaratıladı
+3044|— сотрудники были в {}% рабочих дней|aralıǵında jumıs kúnleriniń {}% inde xızmetkerler kelgen
+3045|опозданий и {} неявок зафиксировано|ret keshigiw hám {} ret kelmew jazılǵan
+3046|Опозданий и неявок нет|Keshigiw yamasa kelmew joq
+3047|— проведите беседу|menen sáwbet ótkeriń
+3048|раз опоздал, {} дней отсутствовал|ret keshikken, {} kún kelmegen
+3049|Объяснение по посещаемости|Qatnas boyınsha túsindiriw
+3050|— за период {} опозданий и {} дней отсутствия|dáwirinde {} ret keshigiw hám {} kún kelmew jazılǵan
+3051|Объясните причину письменно|Sebebin jazba túsindiriń
+3052|Состояние задач|Wazıypalar halatı
+3053|Всего {} заданий|Jámi {} tapsırma
+3054|завершено, {} ждут проверки, {} в работе, {} новых|juwmaqlanǵan, {} tekseriwdi kútpekte, {} processte, {} jańa
+3055|Просрочено|Múddeti ótkeni
+3056|Ждёт проверки|Tekseriw kútpekte
+3057|Просрочено|Múddeti ótken
+3058|отчётов ждут вашей проверки|esabat tekseriwińizdi kútpekte
+3059|Отправьте напоминание по просроченным заданиям|Múddeti ótken tapsırmalar iyelerine eskertpe jiberiń
+3060|Просроченных заданий нет|Múddeti ótken tapsırma joq
+3061|— срок задания истёк|tapsırmasınıń múddeti ótken
+3062|Пожалуйста, сдайте отчёт сегодня|Iltimas, búgin esabat tapsırıń
+3063|ученики|oqıwshılar
+3064|посещаемость|qatnas
+3065|поступления|túsim
+3066|млн|mln
+3067|План не введён|Joba kirgizilmegen
+3068|Готовность к повышению категории|Kategoriya kóteriwge tayarlıq
+3069|учителей проанализировано|oqıtıwshı analiz qılındı
+3070|готовы к следующей категории|ewi keyingi kategoriyaǵa tayar
+3071|В «Требованиях категорий» данных нет|Kategoriya talapları bóliminde maǵlıwmat tabılmadı
+3072|Готово|Tayar
+3073|Требования категорий|Kategoriya talapları
+3074|ближе всех к|ǵa eń jaqın
+3075|Подтвердите готовых учителей в «Требованиях категорий»|Tayar oqıtıwshılardı Kategoriya talapları bóliminde tastıyıqlań
+3076|Недостающие требования для следующей категории|Keyingi kategoriya ushın jetispeytuǵın talaplar
+3077|Напишите план и даты|Joba hám sánelerdi jazıp jiberiń
+3078|Состав сотрудников|Xızmetkerler quramı
+3079|активных сотрудников|aktiv xızmetker
+3080|заданий просрочено|tapsırma múddeti ótken
+3081|Просроченные задачи|Múddeti ótken wazıypalar
+3082|Больше всех опаздывал|Eń kóp keshikken
+3083|Вывод по посещаемости|Qatnas boyınsha juwmaq
+3084|учителей готовы к следующей категории|oqıtıwshı keyingi kategoriyaǵa tayar
+3085|учителей близки к категории|oqıtıwshı kategoriyaǵa jaqın
+3086|Отчёт за день|Kúnlik esabat
+3087|Отчёт за неделю|Háptelik esabat
+3088|Отчёт за месяц|Aylıq esabat
+3089|На что я могу ответить|Men nelerge juwap bere alaman
+3090|ИИ-помощник выключен|AI járdemshi óshirilgen
+3091|Ниже краткий вывод по данным панели (без ИИ, по правилам|Tómende panel maǵlıwmatlarınan qısqa juwmaq (AI siz, qaǵıyda tiykarında
+3092|Источники|Derekler
+3093|Сделать заданием|Tapsırma etiw
+3094|Модуль ИИ не загрузился|AI modulı júklenbedi
+3095|Проект задания|Tapsırma joybarı
+3096|Подготовил ИИ|AI tayarladı
+3097|отредактируйте перед отправкой|jiberiwden aldın ózgertiń
+3098|Кому|Kimge
+3099|можно отметить нескольких|bir neshewin belgilew múmkin
+3100|Отправить в задачи|Wazıypalarǵa jiberiw
+3101|Отметьте хотя бы одного сотрудника|Keminde bir xızmetkerdi belgileń
+3102|выдал задание (по проекту ИИ|tapsırma berdi (AI joybarı tiykarında
+3103|Задание отправлено {} сотрудникам|Tapsırma {} xızmetkerge jiberildi
+3104|Видно в разделе «Задачи»|Wazıypalar bóliminde kórinedi
+3105|Напишите вопрос|Sorawıńızdı jazıń
+3106|Голосовой ИИ не подключён|Dawıslı AI jalǵanbaǵan
+3108|ИИ-помощник|AI járdemshi
+3109|Подключён настоящий ИИ|Haqıyqıy AI jalǵanǵan
+3110|с дневным лимитом|kúnine sheklengen muǵdarda
+3111|проект задания отправляется только после вашего подтверждения|tapsırma joybarın tek siz tastıyıqlap jiberesiz
+3112|Если ИИ не работает, показывается краткий вывод по данным панели|AI islemese, panel maǵlıwmatlarınan qısqa juwmaq kórsetiledi
+3113|на узбекском|ózbekshe
+3114|Период|Dáwir
+3115|Что анализируем|Neni analiz qılamız
+3116|Выберите тему ниже или напишите свой вопрос|Tómendegi temalardan birewin tańlań yamasa óz sorawıńızdı jazıń
+3117|Сейчас требует внимания|Házir itibar talap etedi
+3118|День|Kúnlik
+3119|Неделя|Háptelik
+3120|Сохранить расписание|Kesteni saqlaw
+3121|Автоотправка (Telegram/SMS) не подключена|Avtomat jiberiw (Telegram/SMS) jalǵanbaǵan
+3122|Кнопки «День/Неделя/Месяц» показывают отчёт здесь|Kúnlik/Háptelik/Aylıq” túymeleri esabattı usı jerde kórsetedi
+3123|Кнопка «Сделать заданием» в ответе ИИ или откройте пустой проект здесь|AI juwabındaǵı “Tapsırma etiw” túymesi yamasa usı jerden bos joybar ashıń
+3124|Отправленное задание попадает в раздел «Задачи»|Jiberilgen tapsırma Wazıypalar bólimine túsedi
+3125|Новый проект|Jańa joybar
+3126|История бесед|Sáwbetler tariyxı
+3127|Включено|Qosılǵan
+3128|Важных предупреждений пока нет|Házirshe áhmiyetli eskertiw joq
+3129|Бесед пока нет|Házirshe sáwbet joq
+3130|Расписание отчёта сохранено|Esabat kestesi saqlandı
+3131|автоотправка не подключена|avtomat jiberiw jalǵanbaǵan
+3133|Пн|Dúy
+3134|Вт|Siy
+3135|Выходной|Dem alıs
+3136|На работе|Jumısta
+3137|Пробка в дороге|Jolda tirbandlik boldı
+3138|Предыдущий день|Aldınǵı kún
+3139|Следующий день|Keyingi kún
+3140|Поиск сотрудника|Xızmetker izlew
+3141|Рабочее время сотрудников и учителей по дням|Xızmetkerler hám oqıtıwshılardıń kúnlik jumıs waqtı
+3142|две смены (утро и после обеда|eki mahal (azanda hám tústen keyin
+3143|смена (утро|mahal (azanda
+3144|смена (после обеда|mahal (tústen keyin
+3145|Отработанное время|Islegen waqıt
+3146|История исправлений|Dúzetiwler tariyxı
+3147|не работает в эту смену|bul mahalda islemeydi
+3148|не указано|belgilenbegen
+3149|план|joba
+3150|не в плане|jobada joq
+3151|Не на работе|Jumısta emes
+3152|Сотрудники по рабочему дню|Jumıs kúni boyınsha xızmetkerler
+3153|Пришли|Kelgenler
+3154|Сейчас на работе|Házir jumısta
+3155|Опоздали|Keshikkenler
+3156|Не пришли|Kelmegenler
+3157|Всего отработано|Jámi islengen waqıt
+3158|считается|esaplanbaqta
+3159|График работы|Jumıs kestesi
+3161|Посещаемость за месяц|Aylıq qatnas
+3162|На этот день сотрудников не найдено|Usı kún ushın xızmetker tabılmadı
+3163|Исправлений пока нет|Házirshe dúzetiw kirgizilmegen
+3164|Моя посещаемость|Meniń qatnasım
+3165|Своё время прихода и ухода менять нельзя|Óz kelgen-ketken waqtıńızdı ózgerte almaysız
+3166|Это исправляет директор|Bunı direktor dúzetedi
+3167|сотрудник забыл отметиться|xızmetker belgilewdi umıtqan
+3168|Ввод / исправление рабочего времени|Jumıs waqtın kirgiziw / dúzetiw
+3169|Ушёл|Ketti
+3170|Комментарий / причина (обязательно|Túsindirme / sebep (májbúriy
+3171|есть время ухода, нет времени прихода|ketiw waqtı bar, keliw waqtı joq
+3172|уход должен быть позже прихода|ketiw waqtı keliwden keyin bolsın
+3173|смена должна начаться после окончания 1-й|mahal 1-mahal tamamlanǵannan keyin baslansın
+3174|Напишите комментарий (причину|Túsindirme (sebep) jazıń
+3175|Исправлено|Dúzetildi
+3176|Посещаемость сохранена|Qatnas saqlandı
+3177|В какие смены работает|Qaysı mahallarda isleydi
+3178|Начало|Baslanıwı
+3179|Окончание|Tamamlanıwı
+3180|Чётные/нечётные дни|Taq/jup kúnler
+3181|задать отдельное время для чётных и нечётных дней|taq hám jup kúnlerge bólek jumıs waqtı qoyıw
+3182|Рабочие дни|Jumıs kúnleri
+3183|Часы можно писать как угодно|Saatlardı qálegenińizshe jazıw múmkin
+3184|Опоздание|Keshigiw
+3185|считается за 2 минуты до начала (для 9:00 — с 8:58|baslanıwınan 2 minut aldın (9:00 ushın 8:58 den) esaplanadı
+3186|минут раньше — не опоздание|minutqa shekem erte keliw keshigiw emes
+3187|Если в течение 30 минут после работы не отмечен уход, он ставится автоматически|Jumıs waqtı tamamlanǵannan keyin 30 minut ishinde shıǵıw basılmasa, avtomat shıǵıw qoyıladı
+3188|Пн, Ср, Пт (и Вс|Dúy, Sár, Juma (hám Ek
+3189|Вт, Чт, Сб|Siy, Piy, Sh
+3190|Рабочие дни не выбраны|Jumıs kúnleri tańlanbaǵan
+3191|Чётные/нечётные дни отдельно|Taq/jup kúnler bólek
+3192|нет рабочих дней|jumıs kúni joq
+3193|Все рабочие дни в одно время|Barlıq jumıs kúnleri birdey waqıtta
+3194|Отметьте хотя бы один рабочий день|Keminde bir jumıs kúnin belgileń
+3195|правильно введите время начала и окончания|baslanıw hám tamamlanıw waqtın durıs kirgiziń
+3196|нечётные|taq
+3197|чётные|jup
+3198|Рабочее время указано|Jumıs waqtı belgilendi
+3199|Рабочее время сохранено|Jumıs waqtı saqlandı
+3200|Отработал|Islegen
+3201|Нажмите на строку, чтобы открыть этот день в таблице|Qatardı bassańız, usı kún tiykarǵı kestede ashıladı
+3202|Дни прихода|Kelgen kúnler
+3203|Всего отработано|Jámi islengen
+3204|Два филиала|Eki filial
+3205|Подходящий сотрудник не найден|Say xızmetker tabılmadı
+3206|Отчёт о состоянии кабинетов за декабрь|Dekabr ayı oqıw xanaları halatı esabatı
+3207|По каждому кабинету|Hár bir xana ushın
+3208|состояние оборудования, чистота, чего не хватает|ásbap-úskeneler halatı, tazalıq, jetispeytuǵın nárseler
+3209|Сдайте с фотографиями|Súwretler menen tapsırıń
+3210|Все кабинеты проверены|Barlıq xanalar kórip shıǵıldı
+3211|в кабинете не работает проектор, отдан в ремонт|xanada proektor islemey atır, remontqa berildi
+3212|План открытия новых групп|Jańa toparlar ashıw jobası
+3213|Группы, открывающиеся в январе|Yanvar ayında ashılatuǵın toparlar
+3214|курс, день и время, учитель|kurs, kún hám waqıt, ustaz
+3215|Результаты взыскания долгов|Qarız óndiriw nátiyjeleri
+3216|Результаты звонков должникам за ноябрь|Noyabr ayı qarızdarları boyınsha qońırawlar nátiyjesi
+3217|Список отправлен|Dizim jiberildi
+3218|Результаты заполнены|Nátiyjeler toltırıldı
+3219|Нет результатов звонков|Qońıraw nátiyjeleri joq
+3220|Сдать отчёт о готовности кабинетов|Xanalar tayarlıǵı esabatın tapsırıw
+3221|Подготовьте состояние каждого кабинета и список недостатков|Hár bir xana halatı hám kemshilikler dizimin tayarlań
+3222|Последние 7 дней|Aqırǵı 7 kún
+3223|новые ученики, ушедшие, проблемы|jańa oqıwshılar, shıqqanlar, mashqalalar
+3224|Заполнить комментарии лидов|Lid túsindirmelerin toltırıw
+3225|Напишите комментарии ко всем сегодняшним лидам|Búgingi barlıq lidler ushın túsindirme jazıń
+3226|Комментарии ко всем лидам написаны (27|Barlıq lidlerge túsindirme jazıldı (27
+3227|Отправить график наблюдений уроков|Sabaq baqlaw kestesin jiberiw
+3228|График наблюдений на следующую неделю|Keyingi hápte ushın baqlawlar kestesi
+3229|Обновить список пробных уроков|Sınaw sabaqları dizimin jańalaw
+3230|Список пришедших и не пришедших на пробные уроки этой недели|Bul háptedegi sınaw sabaqlarına kelgenler hám kelmegenler dizimi
+3231|Повторные звонки|Qayta qońırawlar
+3232|Перезвоните вчерашним лидам и запишите результат|Keshegi lidlerge qayta qońıraw etip, nátiyjesin jazıń
+3233|Звонки сделаны|Qońırawlar etildi
+3234|Столбец результата не заполнен, отправьте снова|Nátiyje baǵanası toltırılmaǵan, qayta jiberiń
+3235|дан новый срок|jańa múddet berildi
+3236|График на следующую неделю для саппортера|Supporter ushın keyingi hápte kestesi
+3237|График обновлён, запланировано 4 наблюдения|Keste jańalandı, 4 baqlaw jobalastırıldı
+3238|на проверке|tekseriwde
+3240|Выдача заданий, приём и проверка отчётов|Tapsırma beriw, qabıl etiw hám esabattı tekseriw
+3241|Дать задание|Tapsırma beriw
+3242|Выданные мной задания|Men bergen tapsırmalar
+3243|Отчёт ждёт проверки|Tekseriwdi kútip atırǵan esabat
+3244|Пришёл|Kelgen
+3245|активен|aktiv
+3246|Полученные задания|Kelgen tapsırmalar
+3247|Выданные задания|Berilgen tapsırmalar
+3248|Дан новый срок|Jańa múddet berildi
+3249|Отправленный отчёт|Jiberilgen esabat
+3250|Заданий нет|Tapsırma joq
+3251|Выдано|Berilgen
+3252|Вы пока не выдавали заданий|Házirshe tapsırma bermegensiz
+3253|— нажмите кнопку «Дать задание|Tapsırma beriw» túymesin basıń
+3254|Отчёты, ожидающие приёма|Qabıl etiwdi kútip atırǵan esabatlar
+3255|Завершённые задания|Juwmaqlanǵan tapsırmalar
+3256|Последняя сдача|Aqırǵı tapsırıw
+3257|Сдано|Tapsırıldı
+3258|Отправить снова|Qayta jiberiw
+3259|Рано|Erte
+3260|Новых отчётов для проверки нет|Tekseriw ushın jańa esabat joq
+3261|-я попытка|urınıwda
+3262|Завершённых заданий ещё нет|Ele juwmaqlanǵan tapsırma joq
+3263|Сначала войдите в систему|Aldın sistemaǵa kiriń
+3264|Название задания|Tapsırma atı
+3265|Что нужно сделать|Nelerdi orınlaw kerek
+3266|Срок (дата|Múddet (sáne
+3267|Час|Saat
+3268|выбрано|tańlandı
+3269|Выбрать всех в списке|Dizimdegilerdi tańlaw
+3270|Отправить задание|Tapsırmanı jiberiw
+3271|Новое задание|Jańa tapsırma
+3272|Подходящих сотрудников нет|Say xızmetker joq
+3273|Выберите хотя бы одного сотрудника|Keminde bir xızmetkerdi tańlań
+3274|Срок должен быть в будущем|Múddet keleshekte bolsın
+3275|срок|múddet
+3276|Файл или фото (необязательно, до 5, каждый до 10 МБ|Fayl yamasa súwret (májbúriy emes, kóbi menen 5, hár biri 10 MB ǵa shekem
+3277|Задание перешло в статус «Выполнено»|Tapsırma «Orınlandı» halatına ótti
+3278|Ошибки и что нужно исправить (обязательно|Qáteler hám dúzetiw kerek bolǵan jerler (májbúriy
+3279|Новый срок (дата|Jańa múddet (sáne

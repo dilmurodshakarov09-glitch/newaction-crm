@@ -1,0 +1,314 @@
+0|Нет связи с сервером|Server menen baylanıs bolmadı
+1|Проверьте интернет и попробуйте чуть позже|Internetti tekserip, birazdan keyin qayta urınıp kóriń
+2|Неверный телефон или пароль|Telefon yamasa parol nadurıs
+3|Аккаунт не активен|Akkaunt aktiv emes
+4|Группы и ученики|Toparlar hám oqıwshılar
+5|Финансы|Finans
+6|Лиды|Lidler
+7|Сотрудники|Xızmetkerler
+8|Посещаемость сотрудников|Xızmetkerler qatnası
+9|Корректировки баланса|Balans dúzetiwleri
+10|Баллы рейтинга|Reyting balları
+11|Результаты экзаменов|Imtixan nátiyjeleri
+12|Работы учеников|Oqıwshı jumısları
+13|Результаты учеников|Oqıwshı nátiyjeleri
+14|Задания|Tapsırmalar
+15|Настройки|Sazlamalar
+16|Праздники|Bayramlar
+17|Уведомления|Bildiriwler
+18|Зарплаты|Aylıqlar
+19|Бонусы и штрафы|Bonus hám járiymalar
+20|Рейтинг сотрудников|Xızmetkerler reytingi
+21|Контент-план|Kontent joba
+22|Видеотека|Video kitapxana
+23|Учебный контент|Oqıw kontenti
+24|Работы саппортера|Supporter jumısları
+25|График приёма|Qabıllaw grafigi
+26|Аренда|Ijara
+27|Категории расходов|Qárejet kategoriyaları
+28|История количества учеников|Oqıwshılar sanı tariyxı
+29|Дорожная карта|Jol kartası
+30|Всё сохранено|Hámmesi saqlandı
+31|Другие данные|Basqa maǵlıwmatlar
+32|Не сохранено|Saqlanbadı
+33|— нет прав на изменение этого раздела|bólimin ózgertiwge ruqsat joq
+34|Сообщите директору или менеджеру филиала|Direktorǵa yamasa filial menedjerine aytıń
+35|— превышен допустимый размер|kólemi shegaradan astı
+36|Сообщите директору|Direktorǵa xabar beriń
+37|ещё не сохранено|ele saqlanbadı
+38|вы вышли из облачного аккаунта|bult akkauntınan shıǵıp ketkensiz
+39|Изменения хранятся в этом браузере|Ózgerisler usı brauzerde tur
+40|войдите снова|qayta kiriń
+41|Изменения в этом браузере, отправятся автоматически|Ózgerisler usı brauzerde tur, ózi qayta jiberiledi
+42|Не закрывайте страницу|Betti jappań
+43|Нет связи с интернетом или облаком|Internet yamasa bult penen baylanıs joq
+44|Сервер занят|Server bánt
+45|Отправить сейчас|Házir jiberiw
+46|Отправляется|Jiberilmekte
+47|Добавлены изменения другого сотрудника|Basqa xızmetkerdiń ózgerisleri qosıldı
+48|Другой сотрудник обновил данные|Basqa xızmetker maǵlıwmatlardı jańaladı
+49|Обновить|Jańalaw
+50|Нет связи с облаком|Bult penen baylanıs joq
+52|Выполнен вход в другой аккаунт|Basqa akkauntqa kirildi
+53|Сеанс облака завершён|Bultqa jalǵanıw tamamlanǵan
+54|Введённые данные сохранены|Kirgizgen maǵlıwmatlarıńız saqlanıp tur
+55|чтобы они не потерялись, войдите снова|olar joǵalmawı ushın qayta kiriń
+56|В другой вкладке этого браузера вошли под другим аккаунтом|Usı brauzerdiń basqa aynasında basqa akkaunt penen kirildi
+57|Вы вышли из облачного аккаунта|Siz bult akkauntınan shıqqansız
+58|Войти снова|Qayta kiriw
+59|Отмена|Biykar etiw
+61|Пробный|Sınaw
+62|Активен|Aktiv
+63|Заморожен|Muzlatılǵan
+64|Архив|Arxiv
+65|Окончил|Pitkerdi
+66|Переведён|Kóshirildi
+67|Английский язык|Inglis tili
+68|Турецкий язык|Túrk tili
+69|Русский язык|Rus tili
+71|Учитель|Oqıtıwshı
+72|Выберите учителя|Oqıtıwshını tańlań
+73|Новый год|Jańa jıl
+74|На этом устройстве нельзя определить местоположение|Bul qurılmada jaylasıwdı anıqlap bolmaydı
+75|Разрешите доступ к местоположению|Jaylasıwǵa ruqsat beriń
+76|когда браузер спросит, нажмите «Разрешить» (или включите местоположение через значок 🔒 в адресной строке) и попробуйте снова|brauzer soraǵanda «Ruqsat beriw»di basıń (yamasa mánzil qatarındaǵı 🔒 belgisinen jaylasıwdı qosıń), keyin qayta urınıp kóriń
+77|Не удалось определить местоположение|Jaylasıwdı anıqlap bolmadı
+78|Проверьте, включён ли GPS на телефоне, и попробуйте снова|Telefonıńızda GPS (jaylasıw) qosılǵanın tekserip, qayta urınıp kóriń
+79|Вы примерно в {1} от филиала {0}|Siz {0} filialınan shama menen {1} uzaqtasız
+80|Приход/уход отмечается только на территории филиала ({} м)|Keldi/ketti tek filial aymaǵında ({} m) belgilenedi
+82|Пн|Dú
+83|Вт|Si
+84|Ср|Sár
+85|Чт|Piy
+86|Пт|Ju
+87|Нечётные дни|Taq kúnler
+88|Чётные дни|Jup kúnler
+89|прошло 30 минут после конца рабочего времени, автоматический уход в {}|jumıs waqtı pitkenine 30 minut boldı, {} de avtomat shıǵıw
+90|Январь|Yanvar
+91|Февраль|Fevral
+92|Март|Mart
+93|Апрель|Aprel
+94|Май|May
+95|Июнь|Iyun
+96|Июль|Iyul
+97|Август|Avgust
+98|Сентябрь|Sentyabr
+99|Октябрь|Oktyabr
+100|Ноябрь|Noyabr
+101|Декабрь|Dekabr
+102|Сегодня|Búgin
+103|Оплачено|Tólengen
+104|сум|sum
+105|Администратор|Administrator
+106|Саппортер|Supporter
+107|Здравствуйте|Assalawma áleykum
+110|Понедельник|Dúyshembi
+111|Среда|Sárshembi
+112|Пятница|Juma
+113|Вторник|Siyshembi
+114|Четверг|Piyshembi
+115|Суббота|Shembi
+116|Воскресенье|Ekshembi
+120|Номер телефона|Telefon nomeri
+121|Пароль|Parol
+122|Войти|Kiriw
+123|Проверьте интернет и обновите страницу|Internetti tekserip, betti jańalań
+124|Проверяется через облако|Bult arqalı tekserilmekte
+125|Завершена|Tamamlanǵan
+126|Учитель занят|Oqıtıwshı bánt
+127|Кабинет занят|Xana bánt
+128|Курс|Kurs
+129|Время|Waqıt
+130|Статус|Jaǵday
+131|Вс|Ek
+132|Причина обязательна|Sebep májbúriy
+133|Ученик не в активной группе|Oqıwshı aktiv toparda emes
+134|Это выходной день|Bul kún dem alıs kúni
+135|посещаемость не отмечается|qatnas belgilenbeydi
+136|Эта дата вне периода ученика в группе|Bul sáne oqıwshınıń topardaǵı dáwirine kirmeydi
+137|Нельзя отметить посещаемость будущего занятия|Keleshektegi sabaqqa qatnas qoyılmaydı
+138|В эту дату ученик заморожен|Bul sánede oqıwshı muzlatılǵan
+139|Посещаемость|Qatnas
+140|Не отмечено|Belgilenbegen
+141|Группа не найдена|Topar tabılmadı
+142|Выберите старую и новую дату|Eski hám jańa sáneni tańlań
+143|Новая дата совпадает со старой|Jańa sáne eski sáne menen birdey
+144|Выбранная старая дата — не день занятий группы|Tańlanǵan eski sáne topardıń sabaq kúni emes
+145|Нельзя перенести на прошедшую дату|Ótken sánege kóshirip bolmaydı
+146|В новую дату у группы уже есть занятие|Jańa sánede bul topardıń sabaǵı álleqashan bar
+147|Новая дата — выходной|Jańa sáne dem alıs kúni
+148|Занятие перенесено|Sabaq kóshirildi
+149|Перенос не найден|Kóshiriw tabılmadı
+150|Прошедший перенос нельзя отменить|Ótip ketken kóshiriwdi biykar etip bolmaydı
+151|Перенос занятия отменён|Sabaq kóshiriliwi biykar etildi
+155|Закрыть|Jabıw
+156|Сохранить|Saqlaw
+157|Нет|Joq
+158|Изменить|Ózgertiw
+159|Удалить|Óshiriw
+160|Имя и фамилия|Atı-familiyası
+161|Месяц|Ay
+162|Филиал|Filial
+163|Выйти|Shıǵıw
+164|Дата|Sáne
+165|Ученик|Oqıwshı
+166|Группа|Topar
+167|Причина|Sebep
+168|Например|Mısalı
+170|Выберите курс|Kurstı tańlań
+171|шт.|dana
+172|нажмите, чтобы закрыть|jabıw ushın basıń
+173|Комментарий|Túsindirme
+174|Нет данных|Maǵlıwmat joq
+175|Выберите|Tańlań
+176|учеников|oqıwshı
+177|Группы|Toparlar
+178|Ученики|Oqıwshılar
+179|открыт|ashıq
+180|История|Tariyx
+181|Балл|Ball
+182|Был(а)|Bar edi
+183|Опоздал(а)|Keshikti
+184|Ещё не отмечено|Ele belgilenbegen
+185|Не введено|Kirgizilmegen
+186|Итого|Jámi
+187|сейчас|házir
+188|балл.|ball
+189|занятий|sabaq
+190|Предыдущий месяц|Aldınǵı ay
+191|Следующий месяц|Keyingi ay
+192|Текущий баланс|Házirgi balans
+193|Задолженность|Qarızdarlıq
+194|место|orın
+195|Частично|Bólekley
+196|Долг|Qarız
+197|Ожидается|Kútilmekte
+198|дополнительно|qosımsha
+199|Платежи|Tólemler
+200|Оплата за месяц|Aylıq tólem
+201|Срок оплаты|Tólem múddeti
+202|К оплате|Tólewi kerek
+203|Остаток|Qaldıq
+204|История долгов и платежей|Qarız hám tólemler tariyxı
+205|Назначение / комментарий|Maqset / túsindirme
+206|Вид оплаты|Tólem túri
+207|Сумма|Summa
+208|Кто внёс|Kim kirgizdi
+209|График платежей не найден|Tólem kestesi tabılmadı
+210|Запись не найдена|Jazıw tabılmadı
+211|Рейтинг|Reyting
+212|только дни занятий группы|tek topar sabaq kúnleri
+213|Текущий месяц|Házirgi ay
+214|Есть|Bar
+215|Тема|Tema
+216|Имя|Atı
+217|Итого за месяц|Ay jámi
+218|До {} баллов за занятие|Hár sabaq ushın {} ballǵa shekem
+219|раб.|jumıs
+221|балл делится на 2|ball 2 ge bólinedi
+222|Балл модуля|Modul balı
+223|Модуль|Modul
+224|модуль|modul
+225|текущий|házirgi
+226|Нет активных учеников|Aktiv oqıwshı joq
+227|Другое|Basqa
+228|Комментарий (необязательно|Túsindirme (májbúriy emes
+229|Экзамены|Imtixanlar
+230|Перенести занятие|Sabaqtı kóshiriw
+231|активных|aktiv
+232|В группе нет активных учеников|Toparda aktiv oqıwshı joq
+233|Сдал(а)|Ótti
+234|Не сдал(а)|Ótpedi
+235|минут|minut
+236|проходной|ótiw
+237|Результат|Nátiyje
+238|Нет учеников|Oqıwshı joq
+239|Длительность (мин.|Dawamlılıǵı (minut
+240|Проходной балл|Ótiw balı
+241|Балл должен быть от 0 до {}|Ball 0 den {} ge shekem bolsın
+242|Все|Hámmesi
+243|Экзамен|Imtixan
+244|История пуста|Tariyx bos
+245|Назад|Artqa
+246|Какое занятие (старая дата|Qaysı sabaq (eski sáne
+247|Новая дата|Jańa sáne
+248|Другие дни не меняются|Basqa kúnler ózgermeydi
+249|Или отменить существующий перенос|Yamasa bar kóshiriwdi biykar etiw
+250|другой филиал|basqa filial
+251|Напоминание|Eslatpa
+252|Дата оплаты|Tólem sánesi
+253|Центр|Oray
+254|Должность|Lawazım
+255|Штраф|Járiyma
+256|Сотрудник не найден|Xızmetker tabılmadı
+257|Удалён|Óshirilgen
+258|Не активен|Aktiv emes
+259|Уволен|Jumıstan bosatılǵan
+260|Ср|Sár
+261|Начать|Baslaw
+262|Вы|Siz
+263|Занятие|Sabaq
+264|мес.|ay
+265|Только просмотр|Tek kóriw
+266|Выходной день|Dem alıs kúni
+267|Выходные дни|Dem alıs kúnleri
+268|Кабинеты|Xanalar
+269|Всего учеников|Jámi oqıwshılar
+270|активных учеников|aktiv oqıwshı
+271|Выполнено|Orınlandı
+272|Завершено|Tamamlandı
+273|В процессе|Processte
+274|опоздание|keshigiw
+275|Задачи|Wazıypalar
+276|Отчёты|Esabatlar
+278|раз|ret
+279|Текст|Tekst
+280|Срок|Múddet
+281|Новый|Jańa
+282|Привет|Sálem
+283|Отправить|Jiberiw
+284|Зарплата|Aylıq
+285|Не пришёл(а)|Kelmedi
+286|Пришёл(а)|Keldi
+287|Образец|Úlgi
+289|сегодня|búgin
+290|Не был(а)|Kelmegen
+291|Я пришёл|Keldim
+292|Я ушёл с работы|Jumıstan shıqtım
+293|отработано сегодня|búgin islengen
+294|Рабочий день завершён|Búgingi jumıs waqtı tamamlandı
+295|Спасибо|Raxmet
+296|Проверяется местоположение|Jaylasıw tekserilmekte
+297|Отметил(а) сам(а)|Ózi belgiledi
+298|Ваш приход отмечен|Kelgenińiz belgilendi
+299|Ваш уход отмечен|Ketkenińiz belgilendi
+300|смена|smena
+301|Необязательно|Májbúriy emes
+302|Браузер не поддерживает хранение файлов|Brauzer fayl saqlawdı qollamaydı
+303|К одному заданию — не более 5 файлов|Bir tapsırmaǵa kóbi menen 5 fayl júkleń
+304|Размер файла не должен превышать 10 МБ|Hár bir fayl 10 MB dan aspasın
+305|Файл не сохранён|Fayl saqlanbadı
+306|Файл не найден|Fayl tabılmadı
+307|Вовремя|Óz waqtında
+308|Принято|Qabıl etildi
+309|Отчёт отправлен|Esabat jiberildi
+310|Возвращено|Qaytarıldı
+311|Подтверждено|Tastıyıqlandı
+312|Обновить график наблюдений уроков|Sabaq baqlaw kestesin jańalaw
+313|просрочено|múddeti ótken
+314|осталось|qaldı
+315|На проверке|Tekseriwde
+316|От кого|Kimnen
+317|Подробности|Tolıǵıraq
+318|попытка|urınıw
+319|Требуется повторная отправка|Qayta jiberiw talap etildi
+320|Принял(а)|Qabıl ettim
+321|Сдать отчёт|Esabat tapsırıw
+322|Задание|Tapsırma
+323|Что сделано, какой результат|Neler orınlandı, nátiyje qanday
+324|О выполненной работе|Orınlanǵan jumıslar haqqında
+325|Напишите текст отчёта или прикрепите файл|Esabat tekstin jazıń yamasa fayl biriktiriń
+326|Образец|Úlgi
+327|в процессе|processte
+328|Нет результата|Nátiyje joq
+329|сдал(а)|ótti
