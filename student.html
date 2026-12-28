@@ -306,7 +306,10 @@ dialog{border:0;border-radius:20px;padding:0;width:min(92vw,440px);background:va
     Farqi: ball 2 ga bo'linmaydi (rf) va daraja tanlanmaguncha (noLv) hech bir modul ochilmaydi (avval namuna matn chiqardi). hasLv — darajasi
     guruhda (g.level) turadigan kurslar. */
  const isInd=g=>!!g&&(!g.direction||g.direction==='Ingliz tili')&&/^individual\b/.test(String(g.course||'').trim().toLowerCase());
- const hasLv=g=>isTurbo(g)||isInd(g),noLv=g=>isInd(g)&&!TURBO_LV.includes(g.level);
+ /* Individual'da ustoz guruh boshida tanlaydi (Dilmurod, 2026-12-28): daraja bo'yicha (platforma darslari) yoki «Erkin mavzu» — mavzuni o'zi yozadi,
+    guruh IELTS kabi ishlaydi (isAdv: har darsga 0–35 ball). Belgi g.level da turadi (ustoz yozadigan maydon, serverga o'zgarish kerak emas). */
+ const FREE='Erkin mavzu',isFree=g=>isInd(g)&&g.level===FREE;
+ const hasLv=g=>isTurbo(g)||isInd(g)&&!isFree(g),noLv=g=>isInd(g)&&!isFree(g)&&!TURBO_LV.includes(g.level);
  /* Kurs nomida narx bo'lishi mumkin («Beginner 299,000») — daraja shu nomning boshidan olinadi (materiallar banki kaliti). */
  const lvn=c=>{const s=String(c||''),q=/^\s*(beginner|elementary|pre-intermediate|intermediate|upper-intermediate)\b/i.exec(s);return q?LVN.find(x=>x.toLowerCase()===q[1].toLowerCase()):/^\s*individual\b/i.test(s)?'Individual':s};
  const lvc=g=>hasLv(g)?(TURBO_LV.includes(g.level)?g.level:isTurbo(g)?'Beginner':''):lvn(g&&g.course);
@@ -314,7 +317,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(92vw,440px);background:va
  const lvOk=(a,g)=>!hasLv(g)||(Number(a&&a.lv)||0)===lvIdx(g),mkey=(g,m)=>hasLv(g)?lvIdx(g)+'.'+m:String(m),rf=g=>isTurbo(g)?0.5:1;
  /* Intermediate'dan keyingi kurslar (Upper-Intermediate, Multilevel, IELTS; Dilmurod, 2026-12-21): modul raqami, Modullar bo'limi va
     materiallar yo'q — ustoz har dars mavzusini o'zi yozadi (g.module = mavzu matni). Hech qanday modul/skill ochilmaydi. */
- const isAdv=g=>{if(!g||(g.direction&&g.direction!=='Ingliz tili'))return false;const c=String(g.course||'').trim().toLowerCase();return c.startsWith('upper')||c==='multilevel'||c.startsWith('ielts')};
+ const isAdv=g=>{if(!g||(g.direction&&g.direction!=='Ingliz tili'))return false;if(isFree(g))return true;const c=String(g.course||'').trim().toLowerCase();return c.startsWith('upper')||c==='multilevel'||c.startsWith('ielts')};
  const modNo=g=>{if(isAdv(g))return 0;const n=parseInt(g&&g.module,10)||0;return g&&/Beginner/.test(lvc(g))?Math.max(n,10):n};
  const selMod=g=>isAdv(g)||noLv(g)?0:(parseInt(g&&g.module,10)||0); /* joriy modul (ustoz oxirgi tanlagani); ochiq qismlar — openSet */
  const att=pid=>((J(AP,{u:{}}).u||{})[pid]||{}).attempts||[];
@@ -348,7 +351,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(92vw,440px);background:va
  const evOf=()=>{let r='';try{r=localStorage.getItem('newActionDirectorSharedV1')||''}catch(e){}if(r!==evR){evR=r;try{evL=(JSON.parse(r).events||[]).filter(e=>e&&(e.type==='group-module'||e.type==='group-course'||e.type==='group-edit'))}catch(e){evL=[]}}return evL};
  const atLv=(g,i)=>Object.assign({},g,{level:TURBO_LV[i],lv0:g.lv0||g.level,module:'',part:'',skills:{}});
  function openSet(g){
-  const S=new Set();if(!g||!g.name||(g.direction&&g.direction!=='Ingliz tili')||/^(upper|ielts)|^multilevel$/.test(String(g.course||'').trim().toLowerCase())||noLv(g))return S;
+  const S=new Set();if(!g||!g.name||(g.direction&&g.direction!=='Ingliz tili')||/^(upper|ielts)|^multilevel$/.test(String(g.course||'').trim().toLowerCase())||isFree(g)||noLv(g))return S;
   const tb=isTurbo(g),ind=isInd(g),RX=/^(?:(.+?) · )?(\d+) (a\/b|c\/d|a|b)$/,lv=lvc(g),cm=parseInt(g.module,10)||0,cp=isP2(g)?2:1,add=(m,p)=>{if(m>=1&&m<=12){S.add(m+'|1');if(p===2)S.add(m+'|2')}},sk=g.skills||{},ev=evOf().filter(e=>e.group===g.name),day={};
   if(cm)add(cm,cp);
   Object.keys(sk).forEach(k=>{const m=parseInt(k,10)||0,p=/cd$/.test(k)?2:1;if((sk[k]||[]).length&&m*2+p<=cm*2+cp)add(m,p)});
@@ -366,7 +369,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(92vw,440px);background:va
     qo'shiladi (server: app_private.rating_rows — qoida bir xil bo'lishi shart). */
  const EXK=['Grammar','Vocabulary','Reading','Writing','Speaking'],ER_MAX=35;
  const examPts=(pid,grp,month)=>(J(OUT,{}).examRating||[]).filter(x=>String(x.studentId)===String(pid)&&x.group===grp&&String(x.date||'').slice(0,7)===month).reduce((t,x)=>{const n=Number(x.pts);return t+(Number.isFinite(n)?Math.max(0,Math.min(ER_MAX,n)):0)},0);
- return{SN,MAXS,PASS,hash,lvIdx,TURBO_LV,isTurbo,isInd,hasLv,noLv,lvc,lvOk,mkey,rf,modNo,selMod,openSet,topN,atLv,isAdv,att,best,has,score,total,done,passed,results,skills,opened,taught,isOpen,pscore,partOpen,PART,pl,partVal,isP2,isP1,label,exams,EXK,ER_MAX,examPts,demo};
+ return{SN,MAXS,PASS,hash,lvIdx,TURBO_LV,isTurbo,isInd,FREE,isFree,hasLv,noLv,lvc,lvOk,mkey,rf,modNo,selMod,openSet,topN,atLv,isAdv,att,best,has,score,total,done,passed,results,skills,opened,taught,isOpen,pscore,partOpen,PART,pl,partVal,isP2,isP1,label,exams,EXK,ER_MAX,examPts,demo};
 })();
 </script>
 <script>/*NA-SEEDCHK-BEGIN*/
@@ -726,7 +729,7 @@ function ocourse(){const c=COURSES.find(x=>x[0]===curCourse)||COURSES[1];return 
 const noLvCard=g=>`<div class="card" data-nolv style="margin-top:14px;text-align:center"><div style="font-size:40px">⏳</div><h3>Ustoz guruh darajasini hali tanlamagan</h3><p class="sub">${esc(g.teacher||'Ustoz')} darajani va modulni tanlagach, darslar shu yerda ochiladi.</p></div>`;
 function home(){if(isKidsOnly()){curCourse=curDir();return ocourse()}const en=curEnr();if(!en)return `<h1>Assalomu alaykum, ${esc(ME.name.split(' ')[0])}</h1><div class="card empty" style="margin-top:16px">Siz hozircha hech qaysi guruhga biriktirilmagansiz. Administrator sizni guruhga qo‘shishi kerak.</div>`;
  const g=grpOf(en.group),m=openN(g),tot=modTotal(g.name,m),n=SN.filter(s=>atts(g.name,m,s).length).length;
- if(NaStu.isAdv(g))return `<div class="row"><div><p class="eyebrow">Xush kelibsiz</p><h1>Assalomu alaykum, ${esc(ME.name.split(' ')[0])}</h1></div>${groupPick()}</div><div class="card" data-adv="1" style="margin-top:14px"><p class="eyebrow">${esc(g.name)}</p><h2 style="margin:4px 0 6px">${esc(g.course)}</h2><p class="sub" style="margin:0">Ustoz: <b>${esc(g.teacher||'—')}</b>${g.module?` · Joriy dars mavzusi: <b>${esc(g.module)}</b>`:''}</p><p class="sub" style="margin:10px 0 0">📚 Bu kurs uchun materiallar hozircha qo‘shilmagan. Darslar ustoz bilan guruhda o‘tiladi, har dars mavzusini ustoz yozadi.</p></div>${supCard()}<div class="grid g3" style="margin-top:14px"><div class="metric m3"><span>Reytingdagi o‘rinlaringiz</span><div class="rk3"><div><small>Guruh</small><b>${myPos('group')}</b></div><div><small>Filial</small><b>${myPos('branch')}</b></div><div><small>Markaz</small><b>${myPos('center')}</b></div></div></div></div>`;
+ if(NaStu.isAdv(g))return `<div class="row"><div><p class="eyebrow">Xush kelibsiz</p><h1>Assalomu alaykum, ${esc(ME.name.split(' ')[0])}</h1></div>${groupPick()}</div><div class="card" data-adv="1" style="margin-top:14px"><p class="eyebrow">${esc(g.name)}</p><h2 style="margin:4px 0 6px">${esc(g.course)}</h2><p class="sub" style="margin:0">Ustoz: <b>${esc(g.teacher||'—')}</b>${g.module?` · Joriy dars mavzusi: <b>${esc(g.module)}</b>`:''}</p><p class="sub" style="margin:10px 0 0">${NaStu.isFree(g)?'📚 Darslar ustoz rejasi bo‘yicha o‘tiladi, har dars mavzusini ustoz yozadi. Har darsdagi ballaringiz — «Natijalarim»da.':'📚 Bu kurs uchun materiallar hozircha qo‘shilmagan. Darslar ustoz bilan guruhda o‘tiladi, har dars mavzusini ustoz yozadi.'}</p></div>${supCard()}<div class="grid g3" style="margin-top:14px"><div class="metric m3"><span>Reytingdagi o‘rinlaringiz</span><div class="rk3"><div><small>Guruh</small><b>${myPos('group')}</b></div><div><small>Filial</small><b>${myPos('branch')}</b></div><div><small>Markaz</small><b>${myPos('center')}</b></div></div></div></div>`;
  if(!m)return `<div class="row"><div><p class="eyebrow">Xush kelibsiz</p><h1>Assalomu alaykum, ${esc(ME.name.split(' ')[0])}</h1></div>${groupPick()}</div>${NaStu.noLv(g)?'':roadHtml(g)}${supCard()}${NaStu.noLv(g)?noLvCard(g):`<div class="card" style="margin-top:14px;text-align:center"><div style="font-size:40px">⏳</div><h3>Ustoz hali modul ochmagan</h3><p class="sub">${esc(g.teacher||'Ustoz')} guruhga modulni kiritgach, bo‘limlar shu yerda ochiladi.</p></div>`}`;
  return `<div class="row"><div><p class="eyebrow">Xush kelibsiz</p><h1>Assalomu alaykum, ${esc(ME.name.split(' ')[0])}</h1><p class="sub">Bugun o‘qishni davom ettirish uchun yaxshi kun.</p></div>${groupPick()}</div>${roadHtml(g)}${supCard()}${skillCard()}
  <div class="grid g3" style="margin-top:14px"><div class="metric m1"><span>Joriy modul</span><b>Module ${m}${g.part?' · '+esc(g.part):''}</b><small style="opacity:.7">${esc(g.course)}${NaStu.hasLv(g)?' · '+esc(NaStu.lvc(g)):''}</small></div><div class="metric m2"><span>Modul natijasi</span><b>${tot} <small style="font-size:13px;opacity:.7">/ 70 ball</small></b></div><div class="metric m3"><span>Reytingdagi o‘rinlaringiz</span><div class="rk3"><div><small>Guruh</small><b>${myPos('group')}</b></div><div><small>Filial</small><b>${myPos('branch')}</b></div><div><small>Markaz</small><b>${myPos('center')}</b></div></div></div></div>

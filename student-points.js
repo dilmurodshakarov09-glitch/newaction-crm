@@ -13,7 +13,7 @@ window.NAPts=window.NAPts||(function(){
    var s=x.workId&&ws[x.workId]!==undefined?Math.min(num(x.max)||10,ws[x.workId]):(num(x.score)||0);add(pid,x.group,d,s,(x.mod?x.mod+'-modul ':'')+x.sec)})});
   (Array.isArray(o.examRating)?o.examRating:[]).forEach(function(x){var n=x&&num(x.pts);if(n===null||n===undefined||!x.date)return;add(String(x.studentId),x.group,String(x.date).slice(0,10),Math.max(0,Math.min(35,n)),x.lesson?'Dars bali':'Imtihon kuni')})}
  var man=function(g){return !!g&&['Kids','Rus tili','Turk tili'].indexOf(g.direction)>=0},
-  adv=function(g){var c=String(g&&g.course||'').trim().toLowerCase();return !man(g)&&(c.indexOf('upper')===0||c==='multilevel'||c.indexOf('ielts')===0)},
+  adv=function(g){var c=String(g&&g.course||'').trim().toLowerCase();return !man(g)&&(/^individual\b/.test(c)&&g.level==='Erkin mavzu'||c.indexOf('upper')===0||c==='multilevel'||c.indexOf('ielts')===0)},
   rf=function(g){return !man(g)&&/^multilevel\s*turbo/.test(String(g&&g.course||'').trim().toLowerCase())?.5:1};
  /* {sana:{p,n,it}} — shu oy */
  function days(pid,g,m){var out={};if(!g)return out;pid=String(pid);
