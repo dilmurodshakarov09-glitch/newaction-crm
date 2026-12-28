@@ -399,7 +399,9 @@ window.NA_GEO={
    throw Error('Siz '+b+' filialidan taxminan '+(d>=1000?(d/1000).toFixed(1)+' km':Math.round(d)+' m')+' uzoqdasiz. Keldi/ketdi faqat filial hududida ('+rad+' m) belgilanadi.')})}
 };
 </script>
-<script>/* Xodimlar davomati: ish vaqti tugagach 30 daqiqa o'tsa avtomatik chiqish; kechikish qoidasi */
+<script>/* Oydagi ish kunlari (Dilmurod, 2026-12-28: «reja kunlari har oyda har xil, belgilash kerak emas»): ish jadvalidagi hafta kunlari − bayramlar. 4 HTMLda bir xil */
+window.NA_WORKDAYS=function(id,m){var J=function(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return {}}},sc=((J('newActionAttendanceV2').schedules||{})[id]||{}).days,hol=(J('newActionDirectorSettingsDemoV1').holidays||[]).map(function(x){return typeof x==='string'?x:x&&x.date}),Y=+m.slice(0,4),M=+m.slice(5),out=[];if(!Array.isArray(sc)||!sc.length)sc=[1,2,3,4,5,6];for(var d=1;d<=new Date(Y,M,0).getDate();d++){var x=m+'-'+String(d).padStart(2,'0');if(sc.indexOf(new Date(Y,M-1,d).getDay())>=0&&hol.indexOf(x)<0)out.push(x)}return out};
+/* Xodimlar davomati: ish vaqti tugagach 30 daqiqa o'tsa avtomatik chiqish; kechikish qoidasi */
 window.NA_LATE=function(inHM,startHM){function m(x){var p=String(x||'').match(/^(\d{1,2}):(\d{2})/);return p?+p[1]*60+ +p[2]:null}var a=m(inHM),b=m(startHM);if(a==null||b==null)return 0;var d=a-b;if(d<-2)return 0;return Math.max(1,d+2)};
 window.NA_AUTO_OUT=(function(){var K='newActionAttendanceV2',GRACE=30,DEF={days:[1,2,3,4,5,6],s1:'09:00',e1:'13:00',s2:'14:00',e2:'18:00'};
 function now(){var p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tashkent',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {date:p.year+'-'+p.month+'-'+p.day,min:+p.hour*60+ +p.minute}}
@@ -533,7 +535,7 @@ body,#app-root{background:var(--page)}
  const REALMODE=()=>Boolean(window.NA_DEMO_OFF&&NA_DEMO_OFF());
  function isApproved(m){if(m>=curMonth())return false;if(approvals().some(a=>a.month===m))return true;return !REALMODE()&&prevMonths(3).slice(1).includes(m)}
  function payroll(id,month){
-  const p=findStaff(id)||{name:'',id},now=nowInfo(),pay=J(PAY,{}),rmp=roadmap(p.name)/* supporterga server `staff` ni bermaydi — FIX roadmapdagi o‘z yozuvidan */,fixed=Number(((pay.staff||{})[p.name]||{}).fixed)||Number(rmp.rate)||(REALMODE()?0:1500000),days=Number(((pay.staff||{})[p.name]||{}).days)||rmp.days||26,amounts=dailyAmounts(fixed,days);
+  const p=findStaff(id)||{name:'',id},now=nowInfo(),pay=J(PAY,{}),rmp=roadmap(p.name)/* supporterga server `staff` ni bermaydi — FIX roadmapdagi o‘z yozuvidan */,fixed=Number(((pay.staff||{})[p.name]||{}).fixed)||Number(rmp.rate)||(REALMODE()?0:1500000),days=NA_WORKDAYS(id,month).length,amounts=dailyAmounts(fixed,days);
   const S=attStore(),sc={...DEF,...((S.schedules||{})[id]||{})},hol=holidays(),dates=monthDates(month).filter(d=>sc.days.includes(wd(d))&&!hol.includes(d));
   const real=REALMODE()||Object.keys(S.records||{}).some(k=>k.startsWith(id+'|'+month)&&(S.records[k].in1||S.records[k].in2));
   const lim=month===now.date.slice(0,7)?now.date:(month<now.date.slice(0,7)?'9999':'0000');
@@ -551,9 +553,9 @@ body,#app-root{background:var(--page)}
  const STAGES=['A1','A1+','A2','B1','B1+','B2','C1','Multilevel','IELTS B2','IELTS C1'];
  function roadmap(name){const d=J(RM,{}),r=((d.assignments)||{})['supporter|'+name]||{};
   const demo={};
-  const cat=(r.approvedCategory&&r.approvedCategory.grade)||demo.cat||'';const rate=Number(r.fix)||((d.supporter||[]).find(x=>x.grade===cat)||{}).rate,days=Number(r.days)||0;
+  const cat=(r.approvedCategory&&r.approvedCategory.grade)||demo.cat||'';const rate=Number(r.fix)||((d.supporter||[]).find(x=>x.grade===cat)||{}).rate;
   const tasks=(r.approvedTasks&&r.approvedTasks.length?r.approvedTasks:(demo.stage?[{id:'1',title:'Haftalik dars kuzatuvi hisoboti',due:'2026-12-12',note:''},{id:'2',title:'Yangi o‘quv materiallarini tayyorlash',due:'2026-12-26',note:'Keyingi oy rejasi uchun'}]:[]));
-  return{stage:r.approvedStage||demo.stage||'',cat,rate,days,cert:r.approvedCertificate??demo.cert??'',nextMonth:r.approvedNextMonth??demo.nextMonth??'',tasks}}
+  return{stage:r.approvedStage||demo.stage||'',cat,rate,cert:r.approvedCertificate??demo.cert??'',nextMonth:r.approvedNextMonth??demo.nextMonth??'',tasks}}
  function setCert(name,cert,nextMonth){const d=J(RM,{teacher:[],supporter:[],tasks:[],assignments:{}});d.assignments=d.assignments||{};const k='supporter|'+name,r=d.assignments[k]||(d.assignments[k]={draftGrade:'',approvedCategory:null,draftTasks:[],approvedTasks:[],categoryApprovedAt:'',roadmapApprovedAt:''});r.approvedCertificate=r.draftCertificate=cert;r.approvedNextMonth=r.draftNextMonth=nextMonth;W(RM,d);try{document.dispatchEvent(new CustomEvent('director:roadmap-changed'))}catch(e){}}
  /* ---- bajarilgan ishlar, dars kuzatish, dars o'tish ---- */
  const works=(id,d)=>(person(id).works||{})[d]||{m1:{},m2:{}};
