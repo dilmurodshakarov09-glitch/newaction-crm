@@ -159,3 +159,14 @@ haftalik hisobot|отчёт за неделю|háptelik esabat
 oylik hisobot|отчёт за месяц|aylıq esabat
 ta ochiq guruh, {} nafar faol va {} nafar sinovdagi o‘quvchi|открытых групп, {} активных и {} учеников на пробном|ashıq topar, {} aktiv hám {} sınawdaǵı oqıwshı
 <davomat bo‘yicha rejaga yetishi uchun filial menejeriga topshiriq berishingiz mumkin|— по посещаемости: можно дать задание менеджеру филиала, чтобы выйти на план|qatnas boyınsha jobaǵa jetiwi ushın filial menedjerine tapsırma beriwińiz múmkin
+Joriy oylik 2027-yil yanvardan hisoblanadi|Текущая зарплата начинает считаться с января 2027 года|Házirgi aylıq 2027-jıl yanvardan esaplanadı
+Oldingi oylar hisobi sinov uchun edi|Расчёт за предыдущие месяцы был пробным|Aldınǵı aylar esabı sınaw ushın edi
+Tasdiqlangan oyligingiz alohida ko‘rsatiladi|Ваша утверждённая зарплата показывается отдельно|Tastıyıqlanǵan aylıǵıńız bólek kórsetiledi
+Mening tasdiqlangan oyligim|Моя утверждённая зарплата|Meniń tastıyıqlanǵan aylıǵım
+«Oylik moliya»dagi tasdiqlangan oyligingiz|Ваша утверждённая зарплата из раздела «Финансы за месяц»|«Aylıq finans»taǵı tastıyıqlanǵan aylıǵıńız
+keyin yozilgan bonus, jarima va avans bilan|с учётом бонусов, штрафов и авансов, записанных позже|keyin jazılǵan bonus, járiyma hám avans penen
+«Oylik moliya»dagi hisob, ikki filial ulushi birga|расчёт из «Финансов за месяц», доли двух филиалов вместе|«Aylıq finans»taǵı esap, eki filial úlesi birge
+Bu oy oyligi hali tasdiqlanmagan|Зарплата за этот месяц ещё не утверждена|Bul ay aylıǵı ele tastıyıqlanbaǵan
+Direktor tasdiqlagach shu yerda chiqadi|Появится здесь после утверждения директором|Direktor tastıyıqlaǵannan keyin usı jerde shıǵadı
+Avans (oldindan berilgan)|Аванс (выдан заранее)|Avans (aldınnan berilgen)
+tasdiqlangan|утверждено|tastıyıqlanǵan

@@ -134,6 +134,7 @@ with sync_playwright() as pw:
         pg.locator('button[data-view=more]').click(); pg.wait_for_timeout(400)
         pg.locator('button:visible', has_text='Oylik').first.click(); pg.wait_for_timeout(500)
         pg.click('[data-tab="salary:ap"]'); pg.wait_for_timeout(500)
+        pg.select_option('#ap-month', PM); pg.wait_for_timeout(400)
         t = pg.inner_text('body')
         ck('ustoz panelida tasdiqlangan oylik: bonus 30 000, qoldiq 930 000', '930000' in dg(t) and '30000' in dg(t), t[:900])
         ck('teacher.html: JS xato yo‘q', not pg.errs, pg.errs)

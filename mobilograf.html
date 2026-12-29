@@ -108,7 +108,7 @@ window.NACloud=(function(){
 })();
 </script>
 <link rel="icon" type="image/png" href="/img/favicon-navy.png"><link rel="manifest" href="/pwa/staff.webmanifest"><meta name="theme-color" content="#16233b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NA Xodim"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="/pwa/staff-apple-180.png">
-<script src="/na-update.js" defer></script></head>
+<script src="/na-update.js" defer></script><script src="/pay-adjust.js"></script></head>
 <body>
 <div class="wrap">
  <div class="brand"><div><b>NEW ACTION</b><small>LEARNING CENTRE · MOBILOGRAF</small></div></div>
@@ -245,20 +245,20 @@ window.NACloud=(function(){
   if(r.hidden){box.innerHTML='<p class="empty">Direktor bu oy uchun oylik ko‘rinishini yopgan. Savol bo‘lsa, direktorga murojaat qiling.</p>';return}
   if(r.other){box.innerHTML='<p class="empty">Bu oy boshqa xodim davriga tegishli — sizning oyligingiz yozuvlari yo‘q.</p>';return}
   const ST={ochiq:'Oy hali tasdiqlanmagan — qoldi FIX oylik bo‘yicha taxminiy hisoblangan',tasdiqlangan:'Oy tasdiqlangan, oylik to‘lanishi kutilmoqda',yopilgan:'Oylik to‘langan'};
-  const appr=r.approved!==undefined?r.approved:(r.accrued??null),num=v=>Number(v)||0,adj=Array.isArray(r.adjustments)?r.adjustments:[];
+  const appr=r.approved!==undefined?r.approved:(r.accrued??null),off=appr==null&&r.state!=='yopilgan'&&$('#mb-month').value<NAMyPay.FROM/* joriy oylik 2027-yil yanvardan (Dilmurod, 2026-12-29) */,num=v=>Number(v)||0,adj=Array.isArray(r.adjustments)?r.adjustments:[];
   const R=(k,label,val,cls,sub)=>`<div class="money ${cls||''}" data-row="${k}"><span>${label}${sub?`<small>${sub}</small>`:''}</span><b>${val}</b></div>`;
   const sg=(c,n)=>num(n)>0?c+money(n):money(0);
   const line=(t,who,v)=>`<div class="adv" data-adj><span>${t}<small>${esc(who||'')}</small></span><b>${v}</b></div>`;
   const adjL=(k,c,tot)=>{const a=adj.filter(x=>x.kind===k),rest=num(tot)-a.reduce((t,x)=>t+num(x.amount),0);
    return (rest>0?line('Oylik tasdiqlashda','',c+money(rest)):'')+a.map(x=>line(`${dm(x.date)} · ${esc(x.reason||'—')}`,x.by,c+money(x.amount))).join('')};
-  box.innerHTML=R('approved','Tasdiqlangan oylik',appr!=null?money(appr):'Tasdiqlanmagan','',appr!=null?'':`taxminiy hisob: FIX ${r.fixed!=null?money(r.fixed):'belgilanmagan'}`)
+  box.innerHTML=R('approved','Tasdiqlangan oylik',appr!=null?money(appr):'Tasdiqlanmagan','',appr!=null?'':off?NAMyPay.NOTE:`taxminiy hisob: FIX ${r.fixed!=null?money(r.fixed):'belgilanmagan'}`)
    +R('reward','Bonus',sg('+',r.reward))+adjL('bonus','+',r.reward)
    +R('penalty','Jarima',sg('−',r.penalty))+adjL('fine','−',r.penalty)
    +R('advance','Avans',sg('−',r.advanceTotal))
    +(r.advances||[]).map(a=>`<div class="adv" data-adv><span>${dm(a.date)}<small>${esc(a.by||'')}${a.branch?' · '+esc(a.branch):''}</small></span><b>${money(a.amount)}</b></div>`).join('')
    +(num(r.paid)>0?R('paid','Oylik sifatida berilgan','−'+money(r.paid)):'')
-   +R('left','Qoldi',money(r.remaining||0),'big')
-   +`<p class="empty">${esc(ST[r.state]||'')}</p>`}catch(e){if(seq!==salSeq)return;box.innerHTML='';showErr(e.message)}}
+   +R('left','Qoldi',money(off?0:r.remaining||0),'big')
+   +`<p class="empty">${esc(off?'Bu oy oyligi hali tasdiqlanmagan. Direktor tasdiqlagach shu yerda chiqadi.':ST[r.state]||'')}</p>`}catch(e){if(seq!==salSeq)return;box.innerHTML='';showErr(e.message)}}
 
  // ---- ishga tushirish ----
  (async()=>{if(!NACloud.available()){showLogin('Bulutga ulanib bo‘lmadi. Internetni tekshirib, sahifani yangilang.');return}try{const p=await NACloud.profile();if(p)return enter(p)}catch(e){}showLogin('')})();

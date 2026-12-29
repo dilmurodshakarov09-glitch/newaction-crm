@@ -102,14 +102,14 @@ def shot(pg, name):  # SHOT_DIR=/yo'l berilsa skrinshot saqlanadi
         pg.screenshot(path=os.path.join(os.environ['SHOT_DIR'], 'mobilograf_' + name + '.png'), full_page=True)
 
 
-def page(br, items=ITEMS, folder=FOLDER):
+def page(br, items=ITEMS, folder=FOLDER, now=datetime(2026, 12, 24, 6, 0, tzinfo=timezone.utc)):
     ctx = br.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
     pg = ctx.new_page()
     errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.on('dialog', lambda d: d.accept())
     pg.route(lambda u: not u.startswith('http://127.0.0.1'), lambda r: r.abort())
-    pg.clock.set_fixed_time(datetime(2026, 12, 24, 6, 0, tzinfo=timezone.utc))  # oy ro'yxati shu sanadan
+    pg.clock.set_fixed_time(now)  # oy ro'yxati shu sanadan
     pg.add_init_script(fake(items, folder))
     pg.goto(f'http://127.0.0.1:{PORT}/mobilograf.html')
     pg.wait_for_selector('#mb-app:not([hidden])', timeout=8000)
@@ -226,8 +226,7 @@ def run_salary(br):
     ck('oy holati', 'tasdiqlangan' in lab.lower(), lab)
     pg.locator('#mb-month').select_option('2026-11'); pg.wait_for_timeout(400)
     lab = txt(pg, '#mb-salary')
-    ck('tasdiqlanmagan oy: «Tasdiqlanmagan» + FIX taxmini', 'Tasdiqlanmagan' in lab and '4 000 000' in lab and 'taxminiy' in lab.lower(), lab)
-    ck('tasdiqlanmagan oy qoldi 4 100 000', '4 100 000' in txt(pg, '#mb-salary [data-row=left]'), txt(pg, '#mb-salary [data-row=left]'))
+    ck('2027-yil yanvargacha tasdiqlanmagan oy: taxminiy hisob yo‘q, qoldi 0', 'Tasdiqlanmagan' in lab and 'yanvardan' in lab and 'taxminiy' not in lab.lower() and '4 000 000' not in lab and txt(pg, '#mb-salary [data-row=left] b').strip() == '0 so‘m', lab)
     pg.locator('#mb-month').select_option('2026-10'); pg.wait_for_timeout(400)
     lab = txt(pg, '#mb-salary')
     ck('yopilgan oy: oylik sifatida berilgan qatori + qoldi 0', 'Oylik sifatida berilgan' in lab and '0 so‘m' in txt(pg, '#mb-salary [data-row=left]'), lab)
@@ -238,6 +237,11 @@ def run_salary(br):
     ck('oylik: gorizontal siljish yo‘q', ow)
     shot(pg, 'salary')
     ck('JS xato yo‘q (oylik)', not errs, errs)
+    ctx.close()
+    ctx, pg, errs = page(br, now=datetime(2027, 1, 15, 6, 0, tzinfo=timezone.utc))
+    pg.locator('.tabs [data-tab=salary]').click(); pg.wait_for_timeout(300)
+    pg.locator('#mb-month').select_option('2027-01'); pg.wait_for_timeout(400); lab = txt(pg, '#mb-salary')
+    ck('2027-yil yanvar: FIX bo‘yicha taxminiy hisob ishlaydi', 'taxminiy' in lab.lower() and '4 000 000' in txt(pg, '#mb-salary [data-row=left]'), lab)
     ctx.close()
 
 

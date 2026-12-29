@@ -10,7 +10,7 @@ srv = subprocess.Popen(['python3', '-m', 'http.server', str(PORT), '--bind', '12
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
 fails = []
-TK = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5)
+TK = datetime.datetime(2027, 1, 15, 12, 0)  # joriy oylik 2027-yil yanvardan hisoblanadi (undan oldin 0), shuning uchun sana qat'iy
 TODAY = TK.strftime('%Y-%m-%d')
 FIRST = TODAY[:8] + '01'
 D1 = (TK - datetime.timedelta(days=2)).strftime('%Y-%m-%d')
@@ -56,6 +56,7 @@ def newpage(br, sd, url, w=1500):
     pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
     pg.route(lambda u: not u.startswith('http://127.0.0.1'), lambda r: r.abort())
+    pg.clock.install(time=TODAY + 'T12:00:00+05:00')
     pg.add_init_script(init_js(sd))
     pg.goto(f'http://127.0.0.1:{PORT}/{url}')
     pg.wait_for_timeout(2500)
