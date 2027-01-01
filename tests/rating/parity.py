@@ -18,7 +18,8 @@ window.DirectorStore={settings:()=>{try{return JSON.parse(localStorage.getItem('
 window.showDirectorView=v=>{document.querySelectorAll('.view-section').forEach(x=>x.hidden=x.id!=='view-'+v)};window.directorToast=()=>{};
 const P=new URLSearchParams(location.search).get('panel')||'director';
 window.NewActionStaff={panel:()=>P,branch:()=>'',me:()=>({name:'Dilmurod'})};window.NewActionManagerStaffBranch='';
-</script><script>%s</script></body></html>'''
+</script><script>RATING_MONTH</script><script>%s</script></body></html>'''
+HEAD_DIR=HEAD_DIR.replace('RATING_MONTH',open(os.path.join(ROOT,'rating-month.js'),encoding='utf-8').read().replace('%','%%'))
 HEAD_SUP='''<!doctype html><html><head><meta charset="utf-8"></head><body><div id="sp-view"></div>
 <script>window.NA_DEMO_OFF=()=>true;'''+NA_LATE+'''</script><script>%s</script>
 <script>const ME='%s';const root=document.querySelector('#sp-view');function render(){root.innerHTML='<div id="nr-root">'+window.NaRating.html(ME)+'</div>'}render();window.NaRating.bind(root,render);</script></body></html>'''

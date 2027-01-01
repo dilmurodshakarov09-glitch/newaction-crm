@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/(sw\\.js|pwa\\.js|offline\\.html|content-seed\\.js|student-seed\\.js|na-update\\.js|supbook\\.js|inbox\\.js|student-points\\.js|lesson-ball\\.js|teacher-link\\.js|pay-adjust\\.js|expense-cats\\.js|i18n\\.js|i18n-ru\\.js|i18n-kaa\\.js)",
+      "source": "/(sw\\.js|pwa\\.js|offline\\.html|content-seed\\.js|student-seed\\.js|na-update\\.js|supbook\\.js|inbox\\.js|student-points\\.js|lesson-ball\\.js|teacher-link\\.js|pay-adjust\\.js|rating-month\\.js|expense-cats\\.js|i18n\\.js|i18n-ru\\.js|i18n-kaa\\.js)",
       "headers": [
         {
           "key": "Cache-Control",

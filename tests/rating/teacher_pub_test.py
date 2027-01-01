@@ -73,7 +73,7 @@ with sync_playwright() as pw:
         pub = publish(d)
         ck('director: tayyor reyting yozildi', bool(pub and pub.get('months')), pub)
         cur = pub['cur'] if pub else ''
-        rows = (pub or {}).get('months', {}).get(cur, {}).get('rows', {})
+        rows = (pub or {}).get('months', {}).get(cur, {}).get('r2', {})
         ck('director: barcha filial xodimlari bor', set(rows) == {'T-1', 'T-2', 'A-1', 'S-1'}, list(rows))
         t1 = rows.get('T-1', {})
         ck('director: o‘qituvchi bali 0 emas (faol o‘quvchilar va boshqa qismlar)', (t1.get('base') or 0) > 0 and len(t1.get('parts', [])) == 5, t1)
@@ -85,10 +85,10 @@ with sync_playwright() as pw:
         ck('director: JS xato yo‘q', not d.errs, d.errs)
         d.context.close()
         # --- manager faqat o'z filialini yozadi, boshqasini o'chirmaydi
-        old = {'v': 1, 'cur': cur, 'months': {cur: {'rows': {'T-2': {'name': 'Miss Gulxatisha', 'role': 'O‘qituvchi', 'branch': '21-mikrorayon', 'parts': [20, 30, 10, 20, 12], 'base': 92, 'cert': 0, 'crit': [], 'ev': []}}}}}
+        old = {'v': 1, 'cur': cur, 'months': {cur: {'r2': {'T-2': {'name': 'Miss Gulxatisha', 'role': 'O‘qituvchi', 'branch': '21-mikrorayon', 'parts': [20, 30, 10, 20, 12], 'base': 92, 'cert': 0, 'crit': [], 'ev': []}}}}}
         m = page(br, 'manager', {**base, 'newActionAuthSessionV1': {'staffId': 'FM-026', 'v': 1, 'at': 1}, 'newActionStaffRatingPubV1': old})
         pub2 = publish(m)
-        r2 = (pub2 or {}).get('months', {}).get(cur, {}).get('rows', {})
+        r2 = (pub2 or {}).get('months', {}).get(cur, {}).get('r2', {})
         ck('manager: o‘z filiali qatorlari yozildi', 'T-1' in r2 and 'A-1' in r2, list(r2))
         ck('manager: boshqa filial qatori tegilmadi', r2.get('T-2', {}).get('base') == 92, r2.get('T-2'))
         ck('manager: JS xato yo‘q', not m.errs, m.errs)

@@ -170,3 +170,22 @@ Bu oy oyligi hali tasdiqlanmagan|Зарплата за этот месяц ещ�
 Direktor tasdiqlagach shu yerda chiqadi|Появится здесь после утверждения директором|Direktor tastıyıqlaǵannan keyin usı jerde shıǵadı
 Avans (oldindan berilgan)|Аванс (выдан заранее)|Avans (aldınnan berilgen)
 tasdiqlangan|утверждено|tastıyıqlanǵan
+kutilmoqda|ожидается|kútilmekte
+Ball kutilmoqda|Балл ожидается|Ball kútilmekte
+hali tasdiqlanmagan|ещё не утверждён|ele tastıyıqlanbaǵan
+Balingiz kutilmoqda|Ваш балл ожидается|Balıńız kútilmekte
+Bu oy uchun ball kiritilmagan|Балл за этот месяц не введён|Bul ay ushın ball kiritilmegen
+Ball qo‘lda kiritilgan|Балл введён вручную|Ball qolda kiritilgen
+Bu oyning bali qo‘lda kiritilgan|Балл за этот месяц введён вручную|Bul aydıń balı qolda kiritilgen
+Avtomatik hisob va jarimalar bu oyga ta’sir qilmaydi|Автоматический расчёт и штрафы на этот месяц не влияют|Avtomat esap hám járiymalar bul ayǵa tásir etpeydi
+Oy boshi|Начало месяца|Ay bası
+to‘liq {} ball|полные {} баллов|tolıq {} ball
+Onlayn hisob {} dan boshlanadi|Онлайн-расчёт начнётся с {}|Onlayn esap {} dan baslanadı
+Oy davomida to‘liq {} ball|В течение месяца полные {} баллов|Ay dawamında tolıq {} ball
+oy tugaganda yozilmagan har bir kuzatuv uchun|в конце месяца за каждое незаписанное наблюдение|ay tamamlanǵanda jazılmaǵan hár bir baqlaw ushın
+oy tugaganda qayd bo‘lmasa|если к концу месяца записи нет|ay tamamlanǵanda jazıw bolmasa
+Hali qayd yo‘q|Записей пока нет|Ele jazıw joq
+Oyning birinchi ish kunidan ball mezonlar bo‘yicha onlayn hisoblanadi|С первого рабочего дня месяца балл считается онлайн по критериям|Aydıń birinshi jumıs kúninen ball ólshemler boyınsha onlayn esaplanadı
+Hali ma’lumoti yo‘q mezon oy davomida to‘liq hisoblanadi|Критерий, по которому ещё нет данных, в течение месяца считается полным|Ele maǵlıwmatı joq ólshem ay dawamında tolıq esaplanadı
+Dekabrdan hozirgacha|С декабря по сегодня|Dekabrden házirge shekem
+jarima yozilmagan|штрафов нет|járiyma jazılmaǵan
