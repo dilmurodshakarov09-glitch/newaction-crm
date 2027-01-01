@@ -189,3 +189,41 @@ Oyning birinchi ish kunidan ball mezonlar bo‘yicha onlayn hisoblanadi|С пе�
 Hali ma’lumoti yo‘q mezon oy davomida to‘liq hisoblanadi|Критерий, по которому ещё нет данных, в течение месяца считается полным|Ele maǵlıwmatı joq ólshem ay dawamında tolıq esaplanadı
 Dekabrdan hozirgacha|С декабря по сегодня|Dekabrden házirge shekem
 jarima yozilmagan|штрафов нет|járiyma jazılmaǵan
+To‘lov uchun karta|Карта для оплаты|Tólem ushın karta
+To‘lov kartasi|Карта для оплаты|Tólem kartası
+Karta egasi|Владелец карты|Karta iyesi
+Nusxalandi ✓|Скопировано ✓|Kóshirip alındı ✓
+Nusxalanmadi|Не скопировано|Kóshirilmedi
+Raqamni bosib turib nusxalang|Нажмите на номер и удерживайте, чтобы скопировать|Nomerdi basıp turıp kóshirip alıń
+To‘lov administrator kiritgandan keyin balansda ko‘rinadi|Оплата появится в балансе после того, как её внесёт администратор|Tólem administrator kirgizgennen keyin balansta kórinedi
+Umumiy va filial kurslari, dam olish kunlari, to‘lov kartasi|Общие курсы и курсы филиалов, выходные дни, карта для оплаты|Ulıwma hám filial kursları, dem alıs kúnleri, tólem kartası
+Bulut bilan aloqa yo‘q. Karta faqat bulutga saqlanadi|Нет связи с облаком. Карта сохраняется только в облаке|Bult penen baylanıs joq. Karta tek bultqa saqlanadı
+Karta faqat bulutga saqlanadi|Карта сохраняется только в облаке|Karta tek bultqa saqlanadı
+Karta ma’lumoti yuklanmadi|Данные карты не загрузились|Karta maǵlıwmatı júklenbedi
+Bu karta o‘quvchi panelidagi «Mening balansim» bo‘limida chiqadi, o‘quvchi raqamni bir bosishda nusxalaydi|Эта карта видна в кабинете ученика в разделе «Мой баланс», ученик копирует номер одним нажатием|Bul karta oqıwshı panelindegi «Meniń balansım» bóliminde shıǵadı, oqıwshı nomerdi bir basıwda kóshirip aladı
+Har bir o‘quvchi o‘z filiali kartasini ko‘radi|Каждый ученик видит карту своего филиала|Hár bir oqıwshı óz filialınıń kartasın kóredi
+Kartani faqat direktor o‘zgartira oladi|Изменить карту может только директор|Kartanı tek direktor ózgerte aladı
+O‘quvchilarga ko‘rinadi|Видна ученикам|Oqıwshılarǵa kórinedi
+Kiritilmagan, o‘quvchilarda chiqmaydi|Не указана, ученикам не видна|Kirgizilmegen, oqıwshılarda shıqpaydı
+Karta raqami|Номер карты|Karta nomeri
+Ism va familiya|Имя и фамилия|Atı hám familiyası
+Olib tashlash|Убрать|Alıp taslaw
+O‘zgarishlar tarixi|История изменений|Ózgerisler tariyxı
+Karta raqami 16 ta raqamdan iborat bo‘lsin|Номер карты должен состоять из 16 цифр|Karta nomeri 16 cifrdan ibarat bolsın
+Karta egasining ismini yozing|Напишите имя владельца карты|Karta iyesiniń atın jazıń
+Karta egasining ismi 60 belgidan oshmasin|Имя владельца карты — не длиннее 60 символов|Karta iyesiniń atı 60 belgiden aspasın
+To‘lov kartasini faqat direktor boshqaradi|Картой для оплаты управляет только директор|Tólem kartasın tek direktor basqaradı
+Filial topilmadi|Филиал не найден|Filial tabılmadı
+Saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring|Не сохранено. Проверьте интернет и попробуйте ещё раз|Saqlanbadı. Internetti tekserip, qayta urınıp kóriń
+Karta saqlandi|Карта сохранена|Karta saqlandı
+Karta olib tashlandi|Карта убрана|Karta alıp taslandı
+Kartani tekshiring|Проверьте карту|Kartanı tekseriń
+Shu filial o‘quvchilari pulni shu kartaga o‘tkazadi|Ученики этого филиала будут переводить деньги на эту карту|Usı filial oqıwshıları puldı usı kartaǵa ótkeredi
+Raqamni kartangiz bilan solishtiring|Сверьте номер со своей картой|Nomerdi óz kartańız benen salıstırıń
+Raqamda xato bo‘lishi mumkin: u karta raqamlari qoidasiga to‘g‘ri kelmadi|Возможно, в номере ошибка: он не прошёл проверку номеров карт|Nomerde qáte bolıwı múmkin: ol karta nomerleri qaǵıydasına tuwrı kelmedi
+Raqamda xato bo‘lishi mumkin|Возможно, в номере ошибка|Nomerde qáte bolıwı múmkin
+u karta raqamlari qoidasiga to‘g‘ri kelmadi|он не прошёл проверку номеров карт|ol karta nomerleri qaǵıydasına tuwrı kelmedi
+To‘g‘ri, saqlash|Верно, сохранить|Durıs, saqlaw
+Karta olib tashlansinmi?|Убрать карту?|Karta alıp taslansın ba?
+Karta shu filial o‘quvchilariga ko‘rinmay qoladi|Карта перестанет быть видна ученикам этого филиала|Karta usı filial oqıwshılarına kórinbey qaladı
+Keyin qayta kiritish mumkin|Потом можно указать снова|Keyin qayta kirgiziw múmkin
