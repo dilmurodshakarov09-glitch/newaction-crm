@@ -2,6 +2,7 @@
 Ishga tushirish:  python3 tests/rating/student_board_test.py
 Tekshiriladi: server qatorlari Guruh/Filial/Markaz bo'yicha to'g'ri ajratiladi, o'z qatori «siz», haqiqiy rejimda soxta (namunaviy)
 ball yo'q, server bo'lmasa o'qituvchi paneli shu qoida bo'yicha mahalliy hisoblaydi."""
+import datetime
 import json, os, subprocess, time
 from playwright.sync_api import sync_playwright
 
@@ -11,7 +12,8 @@ srv = subprocess.Popen(['python3', '-m', 'http.server', str(PORT), '--bind', '12
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
 fails = []
-M = time.strftime('%Y-%m')
+M = '2026-12'  # soxta vaqt: 2027-01 dan ball boshqa qoidada (lesson_ball_test.py), bu test ro‘yxat va jonli yangilanishni tekshiradi
+NOW = datetime.datetime(2026, 12, 20, 7, tzinfo=datetime.timezone.utc)
 FIRST = M + '-01'
 
 
@@ -53,6 +55,7 @@ def mk(br, panel, seed, w=390):
     pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
     pg.route(lambda u: not u.startswith('http://127.0.0.1'), lambda r: r.abort())
+    pg.clock.install(time=NOW)
     pg.add_init_script(init_js(seed))
     pg.goto(f'http://127.0.0.1:{PORT}/{panel}.html')
     pg.wait_for_timeout(3000)

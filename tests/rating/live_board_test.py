@@ -1,6 +1,7 @@
 """Onlayn reyting (2026-12-21): reyting ochiq turganda public.rating_stamp() har 10 s (o‘quvchi) / 15 s (o‘qituvchi) so‘raladi;
 o‘zgarsa reyting darhol qayta olinadi. O‘quvchining o‘z bali (ingliz tili) server hali olmagan bo‘lsa ham darhol ko‘rinadi.
 Soxta bulut (NACloud stub), soxta vaqt. Ishga tushirish:  python3 tests/rating/live_board_test.py"""
+import datetime
 import json, os, subprocess, time
 from playwright.sync_api import sync_playwright
 
@@ -10,7 +11,8 @@ srv = subprocess.Popen(['python3', '-m', 'http.server', str(PORT), '--bind', '12
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
 fails = []
-M = time.strftime('%Y-%m')
+M = '2026-12'  # soxta vaqt: 2027-01 dan ball boshqa qoidada (lesson_ball_test.py), bu test ro‘yxat va jonli yangilanishni tekshiradi
+NOW = datetime.datetime(2026, 12, 20, 7, tzinfo=datetime.timezone.utc)
 FIRST = M + '-01'
 
 
@@ -52,8 +54,8 @@ def mk(br, panel, seed, w=390):
     pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
     pg.route(lambda u: not u.startswith('http://127.0.0.1'), lambda r: r.abort())
+    pg.clock.install(time=NOW)
     pg.add_init_script(init_js(seed))
-    pg.clock.install()
     pg.goto(f'http://127.0.0.1:{PORT}/{panel}.html')
     pg.wait_for_timeout(3000)
     return pg
