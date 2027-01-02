@@ -7,7 +7,10 @@ vakolatlarni ber». Tekshiriladi:
  - 21-mikrorayon menejeri: menyuda «Marketing» (Sozlamalardan oldin), bo'lim ochiladi, hamma tablar (umumiy, kontent reja,
    «Videolar va AI skript», video kutubxona), kontent rejada videoni qabul qilish va joylash ishlaydi, tarixda «Menejer»;
  - (2027-01-02, «Marketing bólimi tóliq … Mr Johnga ham kórinsin») marketing jamoasi Xodimlar ro'yxatida va marketing hisobotlari
-   🔔 bildirishnomada ko'rinadi — faqat ko'rish: parol, tahrirlash, o'chirish, ish vaqti tugmalari yo'q;
+   🔔 bildirishnomada ko'rinadi;
+ - (2027-01-02, kechroq: «oyligi faqat ko'rish, Davomat bo'limida ish davomati, tahrirlash va parol qo'yish; qo'shish va o'chirish ochilmaydi»)
+   🔑 🕘 ✎ bor, 🗑 yo'q; rol, lavozim, filial qulf; Davomatda ko'rinadi va tuzatiladi; FIX faqat ko'rinadi. Server qismi: tests/db/mk_manager_staff_test.py,
+   tests/staff/create_staff_edge_test.mjs;
  - 26-mikrorayon menejeri, admin, nofaol yoki boshqa lavozimdagi xodim: marketing kodi umuman ishga tushmaydi."""
 import json, os, subprocess, sys, time
 from datetime import date, timedelta
@@ -71,6 +74,8 @@ def seed(sid, cloud=None):
          'newActionDirectorMarketingDemoV1': {'v': 2, 'campaigns': [], 'demoExpenses': [], 'activations': {}, 'discountSources': [], 'reports': [
              {'id': 'rep1', 'type': 'monthly', 'name': 'Test Marketolog', 'role': 'Marketing menejer', 'branch': 'Markaz', 'period': '2027-01',
               'month': '2027-01', 'submitted': '2027-01-02', 'status': 'Tasdiq kutilmoqda'}]},
+         'newActionPayrollDemoV1': {'staff': {'Mobilograf': {'fixed': 4100000}, 'Brandface': {'fixed': 3200000}}, 'managerRates': {}, 'approvals': []},
+         'newActionEmployeeRoadmapDemoV1': {'assignments': {'marketing|Mobilograf': {'fix': 4100000}, 'rates|marketing': {'list': [{'grade': 'A', 'rate': 3000000}]}}, 'tasks': [], 'rm2Seeded': 1},
          'newActionVideoLibV1': {'list': []}, 'newActionContentPlanV1': plan(),
          'newActionAuthSessionV1': {'staffId': sid, 'v': 1, 'at': 1}}
     if cloud:
@@ -115,12 +120,31 @@ def no_team(pg, label):
     ck(f'{label}: bildirishnomada marketing yo‘q', bell == [], bell)
 
 
+ATT = """()=>{showDirectorView('attendance');return [...document.querySelectorAll('#at-body tr')].map(tr=>({n:tr.querySelector('.at-name')?.textContent,t:tr.textContent,b:[...tr.querySelectorAll('button.sx2-ico')].map(x=>x.title)}))}"""
+RMV = """()=>{showDirectorView('employeeRoadmap');return [...document.querySelectorAll('#rm-role [data-r]')].map(b=>b.dataset.r)}"""
+
+
+def fix(pg):
+    if pg.evaluate("()=>{showDirectorView('finance');const b=document.querySelector('[data-fin-tab=payroll]');if(!b||!b.offsetParent)return 0;b.click();return 1}"):
+        pg.wait_for_timeout(500)
+    return pg.evaluate("()=>document.querySelector('#view-finance [data-mk-fix]')?.closest('section').textContent||''")
+
+
+def no_access(pg, label):
+    a = pg.evaluate(ATT)
+    ck(f'{label}: Davomatda marketing xodimi yo‘q', not [x for x in a if x['n'] in MKT], a)
+    ck(f'{label}: Roadmapda «Marketing xodimlari» yo‘q', 'marketing' not in pg.evaluate(RMV))
+    ck(f'{label}: «Joriy ish haqi»da marketing FIX yo‘q', not fix(pg))
+
+
 def no_marketing(br, panel, sid, label, cloud=None):
     ctx, pg, errs = open_page(br, panel, sid, cloud, wait=4000)
     s = pg.evaluate(STATE)
     ck(f'{label}: menyuda «Marketing» yo‘q, bo‘lim va marketing kodi ishga tushmagan',
        not s['link'] and not s['view'] and s['cp'] == 'undefined' and s['ed'] == 'undefined' and s['ai'] == 'undefined' and s['injected'] == 0, s)
     no_team(pg, label)
+    no_access(pg, label)
+    ck(f'{label}: marketing xodimini tahrirlash/parol yo‘q', pg.evaluate("()=>{NA_STAFF_ACT.edit('MOB-1');NA_STAFF_ACT.pw('MK-BF');return ['MOB-1','MK-BF','MK-MM'].some(i=>NA_STAFF_ACT.can(i))||!!document.querySelector('dialog.sx2-dialog[open]')}") is False)
     ck(f'{label}: JS xato yo‘q', not errs, errs)
     ctx.close()
 
@@ -181,12 +205,66 @@ with sync_playwright() as pw:
            sorted(names) == sorted(['Test Jon', 'Test Admin', 'Test Ustoz'] + MKT) and 'marketing jamoasi' in s['sub'] and s['cards'][0] == '6', s)
         mk = [x for x in s['rows'] if x['n'] in MKT]
         ck('21 menejer: marketing xodimida lavozim, telefon va «Markaz» bor', len(mk) == 3 and all('Markaz' in x['t'] and '+998 90 000 00' in x['t'] for x in mk) and 'Brandface' in ''.join(x['t'] for x in mk), mk)
-        ck('21 menejer: marketing xodimida hech qanday tugma yo‘q, parol yopiq (faqat ko‘rish)',
-           len(mk) == 3 and all(x['b'] == [] and x['pin'] == '••••' and 'Faqat direktor' in x['t'] for x in mk) and s['can'] == [False] * 3, [mk, s['can']])
+        ck('21 menejer: marketing xodimida 🔑 🕘 ✎ bor, 🗑 yo‘q', len(mk) == 3 and all([b.split(' ')[0] for b in x['b'] if b != 'Ko‘rsatish'] == ['Parol', 'Ish', 'Tahrirlash'] for x in mk) and s['can'] == [True] * 3, [mk, s['can']])
+        ck('21 menejer: marketing xodimining hozirgi paroli ko‘rsatilmaydi (reestrdagi yuborilmagan paroldan tashqari)', all('900900' not in x['t'] for x in mk), mk)
         own = [x for x in s['rows'] if x['n'] == 'Test Ustoz']
         ck('21 menejer: o‘z xodimlaridagi tugmalar avvalgidek', bool(own) and any('Tahrirlash' in b for b in own[0]['b']), own)
+        # tahrirlash: rol, lavozim, filial qulf
+        R = "i=>JSON.parse(localStorage.getItem('newActionStaffRegistryV1')).list.find(x=>x.id===i)"
+        ed = """()=>{const d=document.querySelector('dialog.sx2-dialog[open]');const f=n=>d.querySelector(`[name=${n}]`);return {role:[...f('role').options].map(o=>o.textContent),pos:[f('position').value,f('position').readOnly],br:[f('branch').value,f('branch').tagName,f('branch').readOnly]}}"""
+        for i, role, pos in (('MOB-1', 'Mobilograf', 'Mobilograf'), ('MK-BF', 'Marketing xodimi', 'Brandface'), ('MK-MM', 'Marketing menejer', '')):
+            pg.click(f'#st-body [data-st-edit={i}]')
+            e = pg.evaluate(ed)
+            ck(f'21 menejer: {i} tahrirlashda rol, lavozim va filial qulf', e == {'role': [role], 'pos': [pos, True], 'br': ['Markaz', 'INPUT', True]}, e)
+            pg.evaluate("()=>document.querySelector('dialog.sx2-dialog[open] [data-x]').click()")
+        pg.click('#st-body [data-st-edit=MK-BF]')
+        pg.fill('dialog[open] [name=name]', 'Test Yangi Yuz')
+        pg.fill('dialog[open] [name=phone]', '90 000 00 35')
+        pg.fill('dialog[open] [name=birth]', '2001-05-06')
+        pg.evaluate("()=>{const d=document.querySelector('dialog.sx2-dialog[open]');const p=d.querySelector('[name=position]');p.readOnly=false;p.value='Mobilograf';d.querySelector('[name=branch]').value='21-mikrorayon'}")
+        pg.click('dialog[open] footer .primary')
+        pg.wait_for_timeout(300)
+        x = pg.evaluate(R, 'MK-BF')
+        ck('21 menejer: ism, telefon, tug‘ilgan kun saqlandi; lavozim va filial o‘zgarmadi (sahifada almashtirilsa ham)',
+           [x['name'], x['phone'], x['birth'], x['role'], x['position'], x['branch'], x['status']] == ['Test Yangi Yuz', '+998 90 000 00 35', '2001-05-06', 'Marketing xodimi', 'Brandface', 'Markaz', 'Faol'], x)
+        pg.click('#st-body [data-st-pw=MOB-1]')
+        pg.fill('dialog[open] [name=pin]', '135790')
+        pg.click('dialog[open] footer .primary')
+        pg.wait_for_timeout(300)
+        x = pg.evaluate(R, 'MOB-1')
+        ck('21 menejer: parol qo‘yadi', x['pin'] == '135790' and x['v'] == 2, x)
+        lg = pg.evaluate("()=>document.querySelector('#st-log').textContent")
+        ck('21 menejer: «So‘nggi o‘zgarishlar»da marketing tahrirlari, kim qilgani bilan', 'Test Mobilograf uchun yangi parol o‘rnatildi' in lg and 'Test Yangi Yuz ma’lumotlari tahrirlandi' in lg and 'Test Jon' in lg, lg)
+        pg.click('#st-add')
+        ro = pg.evaluate("()=>[...document.querySelector('dialog.sx2-dialog[open] [name=role]').options].map(o=>o.textContent)")
+        ck('21 menejer: «Yangi xodim»da marketing lavozimi yo‘q', ro and not [r for r in ro if 'arketing' in r or r == 'Mobilograf'], ro)
+        pg.evaluate("()=>document.querySelector('dialog.sx2-dialog[open] [data-x]').click()")
+        # davomat
+        a = pg.evaluate(ATT)
+        mk = [x for x in a if x['n'] in MKT + ['Test Yangi Yuz']]
+        ck('21 menejer: Davomatda o‘z filiali + marketing jamoasi', len(mk) == 3 and len(a) == 6 and all('Markaz' in x['t'] for x in mk), a)
+        ck('21 menejer: Davomatda marketing xodimiga o‘z xodimidagi tugmalar', all(x['b'] == ['Vaqtni kiritish / tuzatish', 'Ish jadvali'] for x in mk), mk)
+        pg.click('#at-body [data-at-edit=MOB-1]')
+        pg.fill('dialog[open] [name=in1]', '09:10')
+        pg.fill('dialog[open] [name=reason]', 'Sinov sababi')
+        pg.click('dialog[open] footer .primary')
+        pg.wait_for_timeout(300)
+        a = pg.evaluate("()=>{const s=JSON.parse(localStorage.getItem('newActionAttendanceV2'));return [Object.entries(s.records).filter(x=>x[0].startsWith('MOB-1|')).map(x=>x[1].in1),document.querySelector('#at-history').textContent,document.querySelector('#at-body').textContent]}")
+        ck('21 menejer: vaqt saqlandi, tuzatishlar tarixida ko‘rinadi', a[0] == ['09:10'] and 'Test Mobilograf' in a[1] and '09:10' in a[2], a)
+        pg.click('#at-body [data-at-person=MOB-1]')
+        ck('21 menejer: oylik davomat oynasi', 'Test Mobilograf' in pg.inner_text('dialog[open]'))
+        pg.evaluate("()=>document.querySelector('dialog.sx2-dialog[open] [data-x]').click()")
+        # oylik: faqat ko'rish
+        ck('21 menejer: Roadmapda «Marketing xodimlari»', pg.evaluate(RMV) == ['teacher', 'supporter', 'admin', 'marketing'])
+        pg.click('#rm-role [data-r=marketing]')
+        t = pg.inner_text('#view-employeeRoadmap')
+        pg.click('[data-rmtab=grades]')
+        ck('21 menejer: Roadmapda FIX ko‘rinadi, o‘zgartirish tugmasi va katagi yo‘q', '4 100 000' in t.replace('\u00a0', ' ').replace(',', ' ') and 'Test Mobilograf' in t and pg.locator('#view-employeeRoadmap [data-rmcat],#view-employeeRoadmap [data-rmtasks],#view-employeeRoadmap [data-rate],#view-employeeRoadmap [data-save-rates]').count() == 0, t)
+        t = fix(pg)
+        ck('21 menejer: «Joriy ish haqi»da marketing FIX va kimligi', 'Mobilograf' in t and 'Test Mobilograf' in t and 'Test Yangi Yuz' in t and '4 100 000' in t.replace('\u00a0', ' ').replace(',', ' ') and 'Ulushni pastda' not in t, t)
+        ck('21 menejer: oylikda kiritish katagi/saqlash yo‘q', pg.evaluate("()=>{const s=document.querySelector('#view-finance [data-mk-fix]').closest('section');return s.querySelectorAll('input,button,select').length+document.querySelectorAll('#fp-save-rate,#fp-save-admin-kpi,#fin-body [data-manager-band]').length}") == 0)
         pg.evaluate("()=>{const r=document.querySelector('#st-role');r.value='Marketing xodimi';r.dispatchEvent(new Event('change',{bubbles:true}))}")
-        ck('21 menejer: Lavozim «Marketing xodimi» bo‘yicha saralanadi', sorted(x['n'] for x in pg.evaluate(STAFF)['rows']) == ['Test Mobilograf', 'Test Yuz'])
+        ck('21 menejer: Lavozim «Marketing xodimi» bo‘yicha saralanadi', sorted(x['n'] for x in pg.evaluate(STAFF)['rows']) == ['Test Mobilograf', 'Test Yangi Yuz'])
         # bildirishnoma: direktordagi marketing qismi bilan bir xil, bosilsa Marketing ochiladi
         mine = pg.evaluate(BELL)
         ck('21 menejer: 🔔 da «Oylik hisobot tasdiqlashni kutmoqda»', any('Oylik hisobot tasdiqlashni kutmoqda' in x for x in mine), mine)

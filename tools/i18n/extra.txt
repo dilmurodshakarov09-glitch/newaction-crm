@@ -228,3 +228,7 @@ Karta olib tashlansinmi?|Убрать карту?|Karta alıp taslansın ba?
 Karta shu filial o‘quvchilariga ko‘rinmay qoladi|Карта перестанет быть видна ученикам этого филиала|Karta usı filial oqıwshılarına kórinbey qaladı
 Keyin qayta kiritish mumkin|Потом можно указать снова|Keyin qayta kirgiziw múmkin
 marketing jamoasi|команда маркетинга|marketing komandası
+Marketing xodimining lavozimi va FIX oyligini faqat direktor o‘zgartiradi|Должность и FIX-оклад сотрудника маркетинга меняет только директор|Marketing xızmetkeriniń lawazımı hám FIX aylıǵın tek direktor ózgertedi
+Marketing xodimini faqat direktor o‘chira oladi|Сотрудника маркетинга может удалить только директор|Marketing xızmetkerin tek direktor óshire aladı
+Marketing xodimlarini boshqarishga ruxsat yo‘q|Нет доступа к управлению сотрудниками маркетинга|Marketing xızmetkerlerin basqarıwǵa ruqsat joq
+Bu telefon raqami boshqa xodim yoki o‘quvchi hisobida|Этот номер телефона уже в аккаунте другого сотрудника или ученика|Bul telefon nomeri basqa xızmetker yamasa oqıwshı esabında
