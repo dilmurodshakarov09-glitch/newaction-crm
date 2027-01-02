@@ -6,6 +6,8 @@ vakolatlarni ber». Tekshiriladi:
  - manager.html dagi marketing kodi director.html bilan bir xil (tools/gen_marketing_manager.py --check);
  - 21-mikrorayon menejeri: menyuda «Marketing» (Sozlamalardan oldin), bo'lim ochiladi, hamma tablar (umumiy, kontent reja,
    «Videolar va AI skript», video kutubxona), kontent rejada videoni qabul qilish va joylash ishlaydi, tarixda «Menejer»;
+ - (2027-01-02, «Marketing bólimi tóliq … Mr Johnga ham kórinsin») marketing jamoasi Xodimlar ro'yxatida va marketing hisobotlari
+   🔔 bildirishnomada ko'rinadi — faqat ko'rish: parol, tahrirlash, o'chirish, ish vaqti tugmalari yo'q;
  - 26-mikrorayon menejeri, admin, nofaol yoki boshqa lavozimdagi xodim: marketing kodi umuman ishga tushmaydi."""
 import json, os, subprocess, sys, time
 from datetime import date, timedelta
@@ -39,7 +41,13 @@ REG = {'list': [st('FM-021', 'Test Jon', 'Filial menejeri', '21-mikrorayon', '+9
                 st('FM-OLD', 'Eski Menejer', 'Filial menejeri', '21-mikrorayon', '+998 90 000 00 22', status='Nofaol'),
                 st('A-021', 'Test Admin', 'Administrator', '21-mikrorayon', '+998 90 000 00 23'),
                 st('D-001', 'Test Direktor', 'Direktor', 'Markaz', '+998 90 000 00 03'),
-                st('MOB-1', 'Test Mobilograf', 'Marketing xodimi', 'Markaz', '+998 90 000 00 09', pos='Mobilograf')], 'history': []}
+                st('MOB-1', 'Test Mobilograf', 'Marketing xodimi', 'Markaz', '+998 90 000 00 09', pos='Mobilograf'),
+                st('MK-BF', 'Test Yuz', 'Marketing xodimi', 'Markaz', '+998 90 000 00 31', pos='Brandface'),
+                st('MK-MM', 'Test Marketolog', 'Marketing menejer', 'Markaz', '+998 90 000 00 32'),
+                st('MK-OLD', 'Eski Mobilograf', 'Marketing xodimi', 'Markaz', '+998 90 000 00 33', status='O‘chirilgan', pos='Mobilograf'),
+                st('T-021', 'Test Ustoz', 'O‘qituvchi', '21-mikrorayon', '+998 90 000 00 41'),
+                st('T-026', 'Boshqa Ustoz', 'O‘qituvchi', '26-mikrorayon', '+998 90 000 00 42')], 'history': []}
+MKT = ['Test Mobilograf', 'Test Yuz', 'Test Marketolog']
 
 
 def plan():
@@ -60,6 +68,9 @@ def seed(sid, cloud=None):
     s = {'newActionDemoOffV1': '1', 'newActionStaffRegistryV1': REG,
          'newActionDirectorSharedV1': {'groups': [], 'people': [], 'enrollments': [], 'events': [], 'marketingShares': {}},
          'newActionDirectorLeadsDemoV1': {'leads': [], 'deleted': [], 'sources': [], 'srcHidden': [], 'locks': {}, 'mkDemo': 1},
+         'newActionDirectorMarketingDemoV1': {'v': 2, 'campaigns': [], 'demoExpenses': [], 'activations': {}, 'discountSources': [], 'reports': [
+             {'id': 'rep1', 'type': 'monthly', 'name': 'Test Marketolog', 'role': 'Marketing menejer', 'branch': 'Markaz', 'period': '2027-01',
+              'month': '2027-01', 'submitted': '2027-01-02', 'status': 'Tasdiq kutilmoqda'}]},
          'newActionVideoLibV1': {'list': []}, 'newActionContentPlanV1': plan(),
          'newActionAuthSessionV1': {'staffId': sid, 'v': 1, 'at': 1}}
     if cloud:
@@ -89,11 +100,27 @@ STATE = """()=>({link:!!document.querySelector('nav a[data-view=marketing]'),vie
  injected:document.querySelectorAll('script#na-content-plan').length})"""
 
 
+STAFF = """()=>{document.querySelector('nav [data-manager-view=staff]').click();
+ return {sub:document.querySelector('#view-staff .sx2-head p').textContent,cards:[...document.querySelectorAll('#st-cards strong')].map(x=>x.textContent),
+  rows:[...document.querySelectorAll('#st-body tr')].map(tr=>({n:tr.querySelector('b')?.textContent,t:tr.textContent,b:[...tr.querySelectorAll('button')].map(x=>x.title||x.textContent),pin:tr.querySelector('.sx2-pin')?.textContent})),
+  can:['MOB-1','MK-BF','MK-MM'].map(i=>NA_STAFF_ACT.can(i))}}"""
+BELL = """()=>{document.querySelector('#manager-notifications,#director-notifications').click();const d=document.querySelector('dialog.bd-dlg[open]');
+ const o=[...d.querySelectorAll('[data-mk]')].map(x=>x.textContent);return o}"""
+
+
+def no_team(pg, label):
+    s = pg.evaluate(STAFF)
+    ck(f'{label}: Xodimlarda marketing jamoasi yo‘q', not [x for x in s['rows'] if x['n'] in MKT] and 'arketing' not in s['sub'], s)
+    bell = pg.evaluate("()=>{const b=document.querySelector('#manager-notifications');if(!b)return [];b.click();const d=document.querySelector('dialog.bd-dlg[open]');const o=d?[...d.querySelectorAll('[data-mk]')].map(x=>x.textContent):[];d&&d.close();return o}")
+    ck(f'{label}: bildirishnomada marketing yo‘q', bell == [], bell)
+
+
 def no_marketing(br, panel, sid, label, cloud=None):
     ctx, pg, errs = open_page(br, panel, sid, cloud, wait=4000)
     s = pg.evaluate(STATE)
     ck(f'{label}: menyuda «Marketing» yo‘q, bo‘lim va marketing kodi ishga tushmagan',
        not s['link'] and not s['view'] and s['cp'] == 'undefined' and s['ed'] == 'undefined' and s['ai'] == 'undefined' and s['injected'] == 0, s)
+    no_team(pg, label)
     ck(f'{label}: JS xato yo‘q', not errs, errs)
     ctx.close()
 
@@ -147,6 +174,26 @@ with sync_playwright() as pw:
         ck('21 menejer: videoni joylay oladi (tarixda «menejer belgiladi»), video kutubxonaga tushadi',
            it['status'] == 'Joylandi' and it.get('postedBy') == 'Test Jon' and any('menejer belgiladi' in (l.get('text') or '') for l in it.get('log', []))
            and any(x.get('contentItemId') == 'r1' for x in lib), {'item': it, 'lib': lib})
+        # marketing jamoasi: Xodimlarda ko'rinadi, lekin faqat ko'rish
+        s = pg.evaluate(STAFF)
+        names = [x['n'] for x in s['rows']]
+        ck('21 menejer: Xodimlarda o‘z filiali + marketing jamoasi (o‘chirilgan va boshqa filialniki yo‘q)',
+           sorted(names) == sorted(['Test Jon', 'Test Admin', 'Test Ustoz'] + MKT) and 'marketing jamoasi' in s['sub'] and s['cards'][0] == '6', s)
+        mk = [x for x in s['rows'] if x['n'] in MKT]
+        ck('21 menejer: marketing xodimida lavozim, telefon va «Markaz» bor', len(mk) == 3 and all('Markaz' in x['t'] and '+998 90 000 00' in x['t'] for x in mk) and 'Brandface' in ''.join(x['t'] for x in mk), mk)
+        ck('21 menejer: marketing xodimida hech qanday tugma yo‘q, parol yopiq (faqat ko‘rish)',
+           len(mk) == 3 and all(x['b'] == [] and x['pin'] == '••••' and 'Faqat direktor' in x['t'] for x in mk) and s['can'] == [False] * 3, [mk, s['can']])
+        own = [x for x in s['rows'] if x['n'] == 'Test Ustoz']
+        ck('21 menejer: o‘z xodimlaridagi tugmalar avvalgidek', bool(own) and any('Tahrirlash' in b for b in own[0]['b']), own)
+        pg.evaluate("()=>{const r=document.querySelector('#st-role');r.value='Marketing xodimi';r.dispatchEvent(new Event('change',{bubbles:true}))}")
+        ck('21 menejer: Lavozim «Marketing xodimi» bo‘yicha saralanadi', sorted(x['n'] for x in pg.evaluate(STAFF)['rows']) == ['Test Mobilograf', 'Test Yuz'])
+        # bildirishnoma: direktordagi marketing qismi bilan bir xil, bosilsa Marketing ochiladi
+        mine = pg.evaluate(BELL)
+        ck('21 menejer: 🔔 da «Oylik hisobot tasdiqlashni kutmoqda»', any('Oylik hisobot tasdiqlashni kutmoqda' in x for x in mine), mine)
+        if mine:
+            pg.evaluate("()=>document.querySelector('dialog.bd-dlg [data-mk]').click()")
+            pg.wait_for_timeout(400)
+            ck('21 menejer: bildirishnoma bosilsa Marketing ochiladi', pg.evaluate("()=>document.querySelector('#view-marketing').classList.contains('active')&&!document.querySelector('dialog[open]')") is True)
         # #marketing manzili bilan ochilganda bo'lim o'zi ochiladi
         pg.goto(f'http://127.0.0.1:{PORT}/manager.html#marketing')
         pg.reload()
@@ -166,6 +213,8 @@ with sync_playwright() as pw:
         ctx, pg, errs = open_page(br, 'director', 'D-001')
         s = pg.evaluate(STATE)
         ck('direktor: Marketing va kontent reja avvalgidek', s['link'] and s['view'] and s['cp'] == 'object' and s['injected'] == 1, s)
+        theirs = pg.evaluate(BELL)
+        ck('🔔 marketing qatorlari direktor va 21 menejerda bir xil', theirs == mine and len(theirs) >= 1, [theirs, mine])
         ck('direktor: JS xato yo‘q', not errs, errs)
         ctx.close()
     finally:

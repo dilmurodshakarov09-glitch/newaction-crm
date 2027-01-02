@@ -49,7 +49,8 @@ LOADER = r"""<script>/* Marketing bo'limi: direktordagi kod nusxasi (tools/gen_m
  function run(){if(done||!ok())return;done=true;
   [].forEach.call(document.querySelectorAll('script[type="text/na-mk"]'),function(t){var n=document.createElement('script');if(t.getAttribute('data-id'))n.id=t.getAttribute('data-id');n.textContent=t.textContent;document.body.appendChild(n)});
   var a=document.querySelector('nav a[data-view="marketing"]'),st=document.querySelector('nav [data-manager-view="settings"]');
-  if(a){a.setAttribute('data-manager-view','marketing');if(st&&st.parentNode===a.parentNode)a.parentNode.insertBefore(a,st);if(location.hash==='#marketing')setTimeout(function(){a.click()},0)}}
+  if(a){a.setAttribute('data-manager-view','marketing');if(st&&st.parentNode===a.parentNode)a.parentNode.insertBefore(a,st);if(location.hash==='#marketing')setTimeout(function(){a.click()},0)}
+  document.dispatchEvent(new CustomEvent('na-mk-manager'))}
  window.NAMkManager={allowed:ok,started:function(){return done}};
  run();if(!done){var t=setInterval(function(){run();if(done)clearInterval(t)},1500);document.addEventListener('newaction:staff-changed',run)}
 })();</script>"""

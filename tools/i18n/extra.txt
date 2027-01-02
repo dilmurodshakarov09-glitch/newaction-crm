@@ -227,3 +227,4 @@ To‘g‘ri, saqlash|Верно, сохранить|Durıs, saqlaw
 Karta olib tashlansinmi?|Убрать карту?|Karta alıp taslansın ba?
 Karta shu filial o‘quvchilariga ko‘rinmay qoladi|Карта перестанет быть видна ученикам этого филиала|Karta usı filial oqıwshılarına kórinbey qaladı
 Keyin qayta kiritish mumkin|Потом можно указать снова|Keyin qayta kirgiziw múmkin
+marketing jamoasi|команда маркетинга|marketing komandası
